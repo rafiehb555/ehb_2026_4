@@ -19,8 +19,9 @@ if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot '.git'))) {
     }
 }
 
-$remoteList = git remote 2>$null
-if ($remoteList -match '(?m)^origin\s') {
+$remoteList = @(git remote 2>$null)
+$hasOrigin = $remoteList -contains 'origin'
+if ($hasOrigin) {
     git remote set-url origin $GitHubUrl
 } else {
     git remote add origin $GitHubUrl
@@ -51,11 +52,16 @@ if ([string]::IsNullOrWhiteSpace($porcelain) -and -not $hasHead) {
 
 if (-not [string]::IsNullOrWhiteSpace($porcelain)) {
     git add -A
-    $msg = 'auto sync {0}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
-    git commit -m $msg
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host '[auto-push] commit fail — global git user set karein.' -ForegroundColor Red
-        exit 1
+    git diff --cached --quiet
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host '[auto-push] Kuch stage nahi hua (submodule / skip) — commit skip.' -ForegroundColor Yellow
+    } else {
+        $msg = 'auto sync {0}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+        git commit -m $msg
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host '[auto-push] commit fail — `git config user.email` / `user.name` check karein.' -ForegroundColor Red
+            exit 1
+        }
     }
 } else {
     Write-Host '[auto-push] Working tree clean — sirf push.' -ForegroundColor Yellow
