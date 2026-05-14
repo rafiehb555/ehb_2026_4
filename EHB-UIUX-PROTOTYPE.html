@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EHB UI/UX Prototype Hub — Living Design System</title>
+<style>
+  /* ============================================================
+     EHB UI/UX PROTOTYPE HUB
+     Living interactive prototype for EHB Technologies
+     3 Themes: MS Fluent (public) · iOS Diamond (franchise) · Dark Glass (internal)
+     ============================================================ */
+
+  :root {
+    /* MS Fluent Theme (default · public pages) */
+    --primary: #1A237E;
+    --primary-light: #283593;
+    --secondary: #FFB300;
+    --success: #2E7D32;
+    --error: #C62828;
+    --warning: #F57F17;
+    --bg: #F5F5F5;
+    --paper: #FFFFFF;
+    --text: #212121;
+    --text-muted: #616161;
+    --border: #E0E0E0;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  [data-theme="diamond"] {
+    --primary: #007AFF;
+    --primary-light: #4DA3FF;
+    --secondary: #FFD700;
+    --bg: #F2F2F7;
+    --paper: #FFFFFF;
+    --text: #1C1C1E;
+    --text-muted: #8E8E93;
+    --border: #D1D1D6;
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(0,0,0,0.06);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.1);
+  }
+
+  [data-theme="dark"] {
+    --primary: #90CAF9;
+    --primary-light: #BBDEFB;
+    --secondary: #FFD54F;
+    --success: #66BB6A;
+    --error: #EF5350;
+    --bg: #0A0A1A;
+    --paper: rgba(20,20,40,0.7);
+    --text: #ECEFF1;
+    --text-muted: #90A4AE;
+    --border: rgba(255,255,255,0.12);
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  [data-theme="dark"] body {
+    background: linear-gradient(135deg, #0A0A1A 0%, #1A1A3A 100%);
+  }
+
+  /* ===== HEADER (Profile ALWAYS top-right · LOCKED) ===== */
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] header {
+    background: rgba(20,20,40,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: var(--secondary);
+    color: var(--primary);
+    border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 18px; font-weight: 900;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: grid; place-items: center;
+    transition: background 0.2s;
+  }
+  .header-btn:hover { background: rgba(255,255,255,0.3); }
+  .lang-switch {
+    background: rgba(255,255,255,0.15);
+    border: none; color:#fff;
+    padding: 7px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .profile-btn {
+    background: var(--secondary);
+    color: var(--primary);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 800;
+    display: grid; place-items: center;
+    border: 2px solid #fff;
+    font-size: 15px;
+  }
+
+  /* ===== LAYOUT ===== */
+  .app-body {
+    display: flex;
+    min-height: calc(100vh - 60px);
+  }
+  .sidebar {
+    width: 240px;
+    background: var(--paper);
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    overflow-y: auto;
+    max-height: calc(100vh - 60px);
+    position: sticky;
+    top: 60px;
+    flex-shrink: 0;
+  }
+  [data-theme="dark"] .sidebar { backdrop-filter: blur(20px); }
+  .nav-section {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 14px 20px 6px;
+  }
+  .nav-item {
+    padding: 9px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover { background: var(--bg); }
+  .nav-item.active {
+    background: var(--bg);
+    border-left-color: var(--primary);
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  .nav-status {
+    margin-left: auto;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .st-done { background: var(--success); }
+  .st-partial { background: var(--warning); }
+  .st-empty { background: var(--error); }
+
+  .content {
+    flex: 1;
+    padding: 28px 36px;
+    overflow-x: hidden;
+  }
+
+  /* ===== PAGE HEADER ===== */
+  .page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .page-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .page-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge-done { background: #E8F5E9; color: #2E7D32; }
+  .badge-partial { background: #FFF8E1; color: #F57F17; }
+  .badge-empty { background: #FFEBEE; color: #C62828; }
+  [data-theme="dark"] .badge-done { background: rgba(102,187,106,0.2); color: #66BB6A; }
+  [data-theme="dark"] .badge-partial { background: rgba(245,127,23,0.2); color: #FFB74D; }
+  [data-theme="dark"] .badge-empty { background: rgba(239,83,80,0.2); color: #EF5350; }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s;
+  }
+  .tab:hover { color: var(--primary); }
+  .tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fade 0.25s; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== CARDS ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .card-status {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .card-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+  .chip {
+    background: var(--bg);
+    padding: 3px 9px;
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* ===== PROMPT BOX (for incomplete sections) ===== */
+  .prompt-box {
+    background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+    border: 2px dashed var(--warning);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 16px 0;
+  }
+  [data-theme="dark"] .prompt-box {
+    background: rgba(245,127,23,0.08);
+  }
+  .prompt-box h4 {
+    color: var(--warning);
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .prompt-text {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: "Consolas", monospace;
+    font-size: 12px;
+    color: var(--text);
+    margin-top: 8px;
+    white-space: pre-wrap;
+    user-select: all;
+  }
+  .copy-btn {
+    background: var(--warning);
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  /* ===== FLOW + STORY ===== */
+  .flow-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .flow-num {
+    background: var(--primary);
+    color: #fff;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .story-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .story-id {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+  }
+  .story-text { font-size: 14px; margin: 6px 0; }
+  .story-ac {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+
+  /* ===== INTEGRATION MAP ===== */
+  .integ-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .integ-node {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .integ-arrow { color: var(--primary); font-weight: 700; }
+
+  /* ===== HOME HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 30px; margin-bottom: 8px; }
+  .hero p { opacity: 0.9; font-size: 15px; max-width: 640px; }
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { }
+  .hero-stat .num { font-size: 26px; font-weight: 800; }
+  .hero-stat .lbl { font-size: 12px; opacity: 0.8; }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 26px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== AI CHAT FLOAT (always bottom-right · LOCKED) ===== */
+  .ai-float {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    z-index: 200;
+    border: 3px solid var(--secondary);
+    transition: transform 0.2s;
+  }
+  .ai-float:hover { transform: scale(1.08); }
+
+  /* ===== AI PANEL ===== */
+  .ai-panel {
+    position: fixed;
+    bottom: 100px; right: 24px;
+    width: 340px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    z-index: 200;
+    display: none;
+    overflow: hidden;
+  }
+  .ai-panel.open { display: block; }
+  .ai-panel-head {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 16px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .ai-panel-body {
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  /* ===== THEME SWITCHER ===== */
+  .theme-switch {
+    display: flex;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 3px;
+  }
+  .theme-opt {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    padding: 5px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .theme-opt.active {
+    background: #fff;
+    color: var(--primary);
+  }
+
+  /* ===== PROJECT FILES DROP ZONE ===== */
+  .dropzone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 16px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px) {
+    .sidebar { display: none; }
+    .content { padding: 20px; }
+    .hero { padding: 24px; }
+    .hero h1 { font-size: 24px; }
+  }
+
+  .empty-note {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-style: italic;
+    padding: 20px;
+    text-align: center;
+  }
+  .info-box {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 16px;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .info-box code {
+    background: var(--paper);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  a.txt-link { color: var(--primary); cursor: pointer; text-decoration: underline; }
+</style>
+</head>
+<body data-theme="fluent">
+
+<!-- ===== HEADER (Logo left · Profile ALWAYS top-right · LOCKED) ===== -->
+<header>
+  <div class="logo" onclick="navigate('home')">
+    <span class="logo-mark">E</span>
+    <span>EHB</span>
+  </div>
+  <div class="header-right">
+    <div class="theme-switch">
+      <button class="theme-opt active" onclick="setTheme('fluent', this)">Public</button>
+      <button class="theme-opt" onclick="setTheme('diamond', this)">Franchise</button>
+      <button class="theme-opt" onclick="setTheme('dark', this)">Internal</button>
+    </div>
+    <button class="lang-switch" onclick="toggleLang()">اردو / EN</button>
+    <button class="header-btn" title="Notifications">&#128276;</button>
+    <button class="profile-btn" title="Profile (always top-right · LOCKED)">MR</button>
+  </div>
+</header>
+
+<div class="app-body">
+  <!-- ===== SIDEBAR NAV ===== -->
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="content" id="content"></main>
+</div>
+
+<!-- ===== AI CHAT FLOAT (always bottom-right · LOCKED) ===== -->
+<div class="ai-float" onclick="toggleAI()" title="AI Helper (always available)">&#129302;</div>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-head">&#129302; EHB AI Helper</div>
+  <div class="ai-panel-body">
+    <p><b>AI Ocean Principle:</b> EHB is an ocean · AI is the water · every department and industry is a ship sailing in it.</p>
+    <p style="margin-top:10px">This AI Helper is present on <b>every screen</b> (founder lock). In production it connects to Claude API across 11 subscription tiers (L0 free → L10 supreme).</p>
+    <p style="margin-top:10px"><b>Use this prototype:</b> Click any incomplete card → copy the agent prompt → ask your AI agent to complete that section. It will write the UI + user flow + user story + integration mapping.</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   EHB DATA MODEL
+   ------------------------------------------------------------
+   This is the single source of truth for the prototype.
+   AGENTS: To complete any section, edit the objects below.
+   Status values: 'done' | 'partial' | 'empty'
+   ============================================================ */
+
+const EHB_DATA = {
+
+  /* ---------- HOME ---------- */
+  home: {
+    stats: [
+      { num: "11", lbl: "Departments" },
+      { num: "38", lbl: "Industries" },
+      { num: "5+1", lbl: "Franchise Tiers" },
+      { num: "700+", lbl: "AI Integration Points" },
+      { num: "320", lbl: "User Stories" }
+    ]
+  },
+
+  /* ---------- 11 DEPARTMENTS ---------- */
+  departments: {
+    PSS: {
+      name: "PSS — Personal Security Score", icon: "&#128272;", status: "done",
+      desc: "Identity trust ladder L0-L10. NADRA-verified. Every user passes through this.",
+      uiCards: [
+        { icon:"&#128241;", title:"Phone OTP Entry", desc:"L1 verification screen", status:"done" },
+        { icon:"&#127991;", title:"CNIC + NADRA Check", desc:"L2 verification with NADRA cross-check", status:"done" },
+        { icon:"&#129302;", title:"Selfie + AI Liveness", desc:"L3 · AI quality check overlay", status:"done" },
+        { icon:"&#127968;", title:"Address Verification", desc:"L4 · utility bill + GPS pin", status:"done" },
+        { icon:"&#127909;", title:"Video KYC Screen", desc:"L5 · 15-min officer call", status:"partial" },
+        { icon:"&#128202;", title:"PSS Dashboard Widget", desc:"Badge + next-level CTA + refill countdown", status:"done" }
+      ],
+      userFlow: [
+        "User opens EHB app → taps Sign Up",
+        "Enter phone number → receive + verify OTP (PSS L1 achieved)",
+        "Enter CNIC → NADRA API cross-check (PSS L2)",
+        "Capture selfie → AI quality check (blur/lighting/face) → liveness (PSS L3)",
+        "Upload utility bill + drop GPS pin (PSS L4)",
+        "Optional: video KYC call with officer (PSS L5+)",
+        "PSS badge displayed on Home Dashboard · refill cycle starts (6-month decay)"
+      ],
+      userStories: [
+        { id:"PSS-001", text:"As a new user, I want to verify my phone with OTP so I can start using EHB at PSS L1.", ac:"OTP delivered in <30s · 3 retry attempts · L1 badge shown on success." },
+        { id:"PSS-002", text:"As a user, I want my CNIC verified against NADRA so I reach PSS L2 and unlock buying.", ac:"NADRA match ≥85% confidence auto-passes · <85% routes to human officer." },
+        { id:"PSS-003", text:"As a seller, I want to complete PSS L4 so I can list services that need home access.", ac:"Utility bill OCR + GPS pin within 500m of CNIC address · L4 badge issued." }
+      ],
+      integrations: ["CRB (requires PSS L3+)", "DMO (STL drop triggers re-verify)", "Wallet (PSS gates high-value txns)", "Home Dashboard (badge display)"]
+    },
+    CRB: {
+      name: "CRB — Capability + Refill + Background", icon: "&#127891;", status: "done",
+      desc: "Service-provider trust ladder L1-L10. Industry-specific exams + regulator cross-check + physical verification.",
+      uiCards: [
+        { icon:"&#127970;", title:"Industry Selection", desc:"Seller picks industry from 38", status:"done" },
+        { icon:"&#128196;", title:"Document Upload + OCR", desc:"AI OCR with regulator validation", status:"done" },
+        { icon:"&#128221;", title:"Industry CRB Exam", desc:"AI-generated 50-MCQ timed exam", status:"done" },
+        { icon:"&#128205;", title:"Field Agent Verification", desc:"GPS check-in + photo proof", status:"partial" },
+        { icon:"&#127942;", title:"Certificate Gallery", desc:"QR + blockchain hash", status:"done" },
+        { icon:"&#9203;", title:"Refill Schedule", desc:"Auto-reminder 30 days before expiry", status:"done" }
+      ],
+      userFlow: [
+        "Seller (PSS L3+) selects industry → CRB flow begins",
+        "Upload credentials (degree/license) → AI OCR extracts data",
+        "AI cross-checks regulators (HEC/PMDC/PSQCA/ICAP/PTA/FBR/DRAP)",
+        "Take industry-specific exam (AI-generated 50 MCQs, 70% pass)",
+        "Franchise field agent does physical verification (GPS + photo)",
+        "AI scans proof photos for tampering",
+        "CRB L1 issued → certificate with QR + blockchain hash → seller goes live"
+      ],
+      userStories: [
+        { id:"CRB-001", text:"As a seller, I want an industry-specific exam so my capability is proven before listing.", ac:"50 AI-generated MCQs · 70% pass · 3 attempts max · 7-day cooldown." },
+        { id:"CRB-002", text:"As a seller, I want my license cross-checked with regulators so buyers trust my CRB badge.", ac:"AI validates against HEC/PMDC/etc · mismatch auto-rejects with reason." }
+      ],
+      integrations: ["PSS (requires L3+ baseline)", "JPS (gates job eligibility)", "Blockchain (cert anchoring)", "Franchise (field agent routing)", "DMO (cert revocation)"]
+    },
+    JPS: {
+      name: "JPS — Jobs Platform & Skills", icon: "&#128188;", status: "done",
+      desc: "Job posting → AI matching → contract → work tracking → payment.",
+      uiCards: [
+        { icon:"&#128221;", title:"Post a Job", desc:"Employer job posting wizard", status:"done" },
+        { icon:"&#129302;", title:"AI Match Suggestions", desc:"STL > Skills > CRB > Experience > Location", status:"done" },
+        { icon:"&#128203;", title:"Application Form", desc:"AI auto-fills from JPS profile", status:"done" },
+        { icon:"&#9997;", title:"Contract Signer", desc:"Template-based e-signature", status:"partial" },
+        { icon:"&#128205;", title:"GPS Work Check-in", desc:"Field job location verification", status:"done" },
+        { icon:"&#128176;", title:"Salary Disbursement", desc:"Wallet payout on proof verification", status:"done" }
+      ],
+      userFlow: [
+        "Employer posts job (requires PSS L2 + CRB L1)",
+        "AI matches → pushes to top 10 candidates",
+        "Candidate applies (PSS + CRB + AI-generated resume)",
+        "Employer shortlists → interviews → makes offer",
+        "Candidate accepts → wallet escrow locked → contract issued",
+        "Candidate does work → GPS check-in → uploads proof",
+        "AI verifies proof → wallet releases payment → DMO logs closure"
+      ],
+      userStories: [
+        { id:"JPS-001", text:"As an employer, I want AI-ranked candidates so I hire the most trustworthy fit fast.", ac:"Ranking uses STL>Skills>CRB>Experience>Location · top 10 shown." },
+        { id:"JPS-002", text:"As a field worker, I want GPS check-in so my work location is verified for payment.", ac:"Check-in within 100m of job site · photo proof required · AI verifies." }
+      ],
+      integrations: ["PSS + CRB (eligibility gates)", "Wallet (escrow + payout)", "DMO (contract disputes)", "AI Marketplace (resume builder)"]
+    },
+    DMO: {
+      name: "DMO — Digital Management Office", icon: "&#9878;", status: "done",
+      desc: "Governance brain. 7-tier escalation, slashing matrix, AI-first triage, kill switches, audit trail.",
+      uiCards: [
+        { icon:"&#128221;", title:"File a Complaint", desc:"User complaint form · AI auto-categorizes", status:"done" },
+        { icon:"&#128203;", title:"Tier 1 Officer Queue", desc:"Junior officer · SLA-sorted cards", status:"done" },
+        { icon:"&#129518;", title:"Industry Specialist Queue", desc:"Tier 3 · pattern detection sidebar", status:"done" },
+        { icon:"&#9889;", title:"Slashing Decision UI", desc:"5-severity matrix picker", status:"done" },
+        { icon:"&#128680;", title:"Kill Switch Console", desc:"2FA + co-signer · regional/industry", status:"partial" },
+        { icon:"&#128209;", title:"Audit Log Viewer", desc:"Searchable · tamper-detection alerts", status:"done" }
+      ],
+      userFlow: [
+        "User files complaint (text or voice → AI auto-categorizes severity)",
+        "AI Triage (Tier 0): low-risk → auto-resolve · medium+ → escalate",
+        "Tier 1 Junior Officer (24h SLA) → Tier 2 Senior (72h) → Tier 3 Specialist (5d)",
+        "Tier 4 Regional → Tier 5 Country Head → Tier 6 Director → Tier 7 Founder Council",
+        "Decision made → Slashing Matrix applied (Minor/Moderate/Major/Severe/Catastrophic)",
+        "STL adjusted · wallet impact · suspension · audit log entry (immutable)"
+      ],
+      userStories: [
+        { id:"DMO-001", text:"As a user, I want to file a complaint by voice so even illiterate users get justice.", ac:"Voice → AI transcription → auto-category · complaint ID + SLA estimate shown." },
+        { id:"DMO-002", text:"As a DMO officer, I want AI recommendations alongside cases so I decide faster and fairer.", ac:"Every case card shows AI recommendation · officer can accept/override · logged." }
+      ],
+      integrations: ["ALL departments (governance brain)", "PSS (STL re-verify)", "CRB (cert revocation)", "Wallet (refunds/fines/AML)", "Franchise (regional kill switches)"]
+    },
+    Wallet: {
+      name: "Wallet & Finance", icon: "&#128176;", status: "done",
+      desc: "JazzCash + Easypaisa + UBL. Revenue split engine. AML. Escrow. Reserve Fund.",
+      uiCards: [
+        { icon:"&#128184;", title:"Wallet Home", desc:"Balance + top-up CTA + history", status:"done" },
+        { icon:"&#128179;", title:"Top-Up Flow", desc:"JazzCash · Easypaisa · UBL card · RAAST", status:"done" },
+        { icon:"&#127974;", title:"Withdraw Flow", desc:"AML check messaging if flagged", status:"done" },
+        { icon:"&#128202;", title:"Revenue Split Pie", desc:"HQ50/Sub20/Master10/Agent10/Reserve10", status:"done" },
+        { icon:"&#128178;", title:"Multi-Currency Selector", desc:"PKR/USD/AED/SAR (Phase 2)", status:"partial" },
+        { icon:"&#128270;", title:"Reconciliation Dashboard", desc:"UBL settlement vs wallet ledger", status:"partial" }
+      ],
+      userFlow: [
+        "User taps Top-Up → picks method (JazzCash/Easypaisa/UBL card/RAAST)",
+        "Payment processor settles to UBL IBAN PK34 UNIL 0109 0003 4515 5665",
+        "Wallet credited immediately (escrow state) → daily cron reconciles",
+        "User makes purchase → escrow holds funds → revenue split engine runs",
+        "HQ 50% · Sub 20% · Master 10% · Agent 10% · Reserve 10%",
+        "Withdraw → AML check → DMO approval if flagged → UBL outbound payment"
+      ],
+      userStories: [
+        { id:"WAL-001", text:"As a user, I want to top up via JazzCash so I can pay without a credit card.", ac:"JazzCash settles T+1 to UBL · wallet credits immediately · SMS confirmation." },
+        { id:"WAL-002", text:"As a seller, I want to see my revenue split so I trust how my earnings are calculated.", ac:"Live pie chart shows 5-way split · drill-down to per-transaction detail." }
+      ],
+      integrations: ["UBL Bank (physical settlement)", "DMO (AML + refunds)", "Franchise (revenue split)", "AI Marketplace (subscription billing)", "JPS (salary payouts)"]
+    },
+    Franchise: {
+      name: "Franchise — 5+1 Model", icon: "&#127970;", status: "done",
+      desc: "Online OF · Sub L1-L10 · Master · Corporate · Country. Revenue split locked. Anti-MLM compliant.",
+      uiCards: [
+        { icon:"&#128241;", title:"Online OF Dashboard", desc:"Mobile-first · GPS · customers · earnings", status:"done" },
+        { icon:"&#127970;", title:"Sub L1-L10 Dashboard", desc:"Team · revenue · seller pipeline", status:"done" },
+        { icon:"&#127757;", title:"Master Dashboard", desc:"Provincial roll-up · Sub rankings", status:"done" },
+        { icon:"&#127979;", title:"Corporate Dashboard", desc:"Custom branded · industry KPIs", status:"partial" },
+        { icon:"&#127963;", title:"Country/HQ Dashboard", desc:"Multi-Master · policy editor · kill switches", status:"done" },
+        { icon:"&#128221;", title:"Franchise Application", desc:"8-step wizard · tier selection", status:"partial" }
+      ],
+      userFlow: [
+        "Applicant picks tier (Online OF / Sub L1-10 / Master / Corporate)",
+        "PSS check (L5+ Sub · L7+ Master) → KYB documents → AML audit",
+        "AI scoring (financial + industry + network + STL)",
+        "Interview with Country Head (Sub) or Founder Council (Master+)",
+        "Capital deposit (60% operating · 30% Reserve Trust · 10% HQ)",
+        "Contract signed (5-year auto-renewable) → 14-day training",
+        "Franchise dashboard activated → 30-day soft launch onboarding sellers"
+      ],
+      userStories: [
+        { id:"FRN-001", text:"As a franchise applicant, I want a clear tier comparison so I pick the right capital level.", ac:"Each tier shows capital · territory size · earning potential · requirements." },
+        { id:"FRN-002", text:"As a Sub franchisee, I want to see my 5-way revenue split live so I trust the system.", ac:"Dashboard shows HQ/Sub/Master/Agent/Reserve breakdown updating in real-time." }
+      ],
+      integrations: ["Wallet (revenue split + capital escrow)", "DMO (governance + kill switch)", "PSS + CRB (applicant + field agent verification)", "ALL industries (territory operations)"]
+    },
+    AI: {
+      name: "AI Marketplace", icon: "&#129302;", status: "done",
+      desc: "11 subscription tiers (L0-L10). 6 AI Flagships. 3 AI modes (Assistant/Agent/Robot).",
+      uiCards: [
+        { icon:"&#128202;", title:"Tier Comparison Page", desc:"L0 free → L10 supreme cards", status:"done" },
+        { icon:"&#9878;", title:"AI Lawyer Interface", desc:"Chat + 50+ template library", status:"done" },
+        { icon:"&#129658;", title:"AI Diagnosis", desc:"Symptom checker + disclaimer", status:"done" },
+        { icon:"&#128218;", title:"AI Tutor", desc:"Kid-friendly mode · K-12 + uni", status:"done" },
+        { icon:"&#128196;", title:"AI Resume Builder", desc:"Live preview · PDF/DOCX export", status:"done" },
+        { icon:"&#128200;", title:"AI Business Advisor", desc:"Seller analytics · L5+ tier", status:"partial" }
+      ],
+      userFlow: [
+        "User opens AI module → subscription tier check",
+        "If below required tier → upgrade prompt → wallet payment",
+        "If sufficient → load user context (PSS/CRB/history/industry)",
+        "Mode selection: Assistant (L0+) / Agent (L7+) / Robot (L10)",
+        "Query sent to Claude API → safety filter → response generated",
+        "Logged for audit · displayed · user feedback → routes to DMO if harmful"
+      ],
+      userStories: [
+        { id:"AIM-001", text:"As a free user, I want 5 AI Tutor questions/day so I can try before subscribing.", ac:"L0 gives 5 questions/day · upgrade banner after limit · resets at midnight." },
+        { id:"AIM-002", text:"As a seller, I want AI Business Advisor so I get pricing and marketing guidance.", ac:"L5+ subscription · analytics tab · AI-generated weekly recommendations." }
+      ],
+      integrations: ["ALL departments (AI is the medium)", "ALL industries (industry-tuned AI)", "Wallet (subscription billing)", "DMO (AI policy decisions)"]
+    },
+    Admin: {
+      name: "Admin Panel — Super Admin", icon: "&#128736;", status: "done",
+      desc: "All 9 department control panels. Industry on/off. Officer management. Founder console (Tier 7).",
+      uiCards: [
+        { icon:"&#127760;", title:"Industry Control Panel", desc:"38 industry on/off toggles", status:"done" },
+        { icon:"&#128101;", title:"Officer Management", desc:"CRUD · tier assignment · performance", status:"done" },
+        { icon:"&#128202;", title:"KPI Executive Dashboard", desc:"Real-time platform metrics", status:"done" },
+        { icon:"&#128209;", title:"Audit Trail Viewer", desc:"Searchable · exportable", status:"done" },
+        { icon:"&#128273;", title:"Permission Matrix", desc:"Visual role-permission grid", status:"partial" },
+        { icon:"&#128081;", title:"Founder Console", desc:"Tier 7 · biometric + 2FA gate", status:"partial" }
+      ],
+      userFlow: [
+        "Super Admin logs in (biometric gate · PSS L7+ required)",
+        "Role check determines visible panels (Tier 1-7)",
+        "Industry control: toggle any of 38 industries on/off per region",
+        "Officer management: add/remove/promote DMO officers",
+        "KPI dashboard: monitor users · GMV · errors · SLA breaches",
+        "Founder console (Tier 7 only): change locked rules · kill switches · policy"
+      ],
+      userStories: [
+        { id:"ADM-001", text:"As founder, I want to toggle an industry off per region so I can pause problem areas.", ac:"Industry toggle per region · takes effect <1min · audit-logged · users notified." },
+        { id:"ADM-002", text:"As a Tier 5 officer, I want a regional KPI view so I monitor my country's health.", ac:"Geo-filtered dashboard · drill-down per industry · trend graphs." }
+      ],
+      integrations: ["ALL departments (bidirectional sync)", "ALL industries (control panel)", "DMO (officer queues)", "Industry Registry (config)"]
+    },
+    HomeDash: {
+      name: "Home Dashboard — User Facing", icon: "&#127968;", status: "done",
+      desc: "Universal layout. Profile always top-right. Providing vs Consuming sections. Accessibility-first.",
+      uiCards: [
+        { icon:"&#128228;", title:"What I'm Providing", desc:"Services the user sells", status:"done" },
+        { icon:"&#128229;", title:"What I'm Consuming", desc:"Services the user buys", status:"done" },
+        { icon:"&#129302;", title:"AI Suggested Actions", desc:"Smart next-step recommendations", status:"done" },
+        { icon:"&#128279;", title:"Industry Drill-down", desc:"Same-position cards · zero confusion", status:"done" },
+        { icon:"&#9881;", title:"Settings", desc:"Theme · language · accessibility", status:"done" },
+        { icon:"&#127908;", title:"Voice Navigation", desc:"Voice-first mode for illiterate users", status:"partial" }
+      ],
+      userFlow: [
+        "User logs in → Home Dashboard loads (universal layout)",
+        "Profile button always top-right · AI float always bottom-right · logo top-left",
+        "'What I'm Providing' shows services user sells with STL badges",
+        "'What I'm Consuming' shows services user buys",
+        "AI suggests next actions based on behavior + industry",
+        "Tap any industry card → drill into that industry's main dashboard (same layout)"
+      ],
+      userStories: [
+        { id:"HOM-001", text:"As an illiterate user, I want voice navigation so I can use EHB without reading.", ac:"Voice button on every screen · Urdu/regional · large icon fallback." },
+        { id:"HOM-002", text:"As a user with multiple roles, I want Providing/Consuming separated so I'm not confused.", ac:"Two clear sections · profile always same position across all dashboards." }
+      ],
+      integrations: ["ALL departments (per-user aggregation)", "ALL industries (drill-down)", "AI Marketplace (suggestions)", "Admin Panel (bidirectional sync)"]
+    },
+    STL: {
+      name: "STL — Service Trust Level", icon: "&#11088;", status: "done",
+      desc: "10-color trust ladder. Calculation engine. STL→PSS feedback loop. Accessibility (shapes+numbers).",
+      uiCards: [
+        { icon:"&#11088;", title:"STL Badge Component", desc:"Color + number + shape (color-blind safe)", status:"done" },
+        { icon:"&#128200;", title:"STL Trend Chart", desc:"Historic STL movement", status:"done" },
+        { icon:"&#128259;", title:"Recovery Path", desc:"Next milestones to rebuild trust", status:"partial" },
+        { icon:"&#9855;", title:"Accessibility Mode", desc:"Color-blind alternative display", status:"done" }
+      ],
+      userFlow: [
+        "Every entity (user/product/service/franchise/company) gets an STL",
+        "Score = PSS points + CRB points + DMO points (MIN-chain anti-fraud)",
+        "STL drop ≥10 in 30 days → triggers PSS re-verification",
+        "STL stays ≥80 for 90 days → PSS upgrade prompt (incentive)",
+        "Recovery: +1 per positive transaction · +5 per refill cycle · +10 per cert"
+      ],
+      userStories: [
+        { id:"STL-001", text:"As a color-blind user, I want STL shown with shapes and numbers so I can read trust levels.", ac:"Badge shows color + number + shape · screen reader announces full context." }
+      ],
+      integrations: ["PSS (feedback loop)", "CRB (capability points)", "DMO (behavior points + slashing)", "ALL industries (listing display)"]
+    },
+    Blockchain: {
+      name: "Blockchain — BSC Phase 1", icon: "&#128279;", status: "done",
+      desc: "BSC → EHB Mosaic → Polkadot roadmap. Cert issuance with QR. 2-of-3 multi-sig custody.",
+      uiCards: [
+        { icon:"&#127942;", title:"Certificate Gallery", desc:"QR + blockchain link", status:"done" },
+        { icon:"&#128247;", title:"QR Verifier", desc:"Public verification scanner", status:"done" },
+        { icon:"&#128202;", title:"Blockchain Ops Dashboard", desc:"Gas budget · pending writes · multi-sig", status:"partial" }
+      ],
+      userFlow: [
+        "User completes course/exam → AI auto-grades (≥70% pass)",
+        "Cert generator creates unique ID + QR code",
+        "Hash anchored to BSC (Phase 1) · ~$0.10 gas per cert",
+        "Issuer signs + timestamps → PDF + mobile wallet card issued",
+        "Anyone scans QR → blockchain lookup → tamper-proof verification"
+      ],
+      userStories: [
+        { id:"BLK-001", text:"As an employer, I want to verify a candidate's certificate via QR so I trust it's real.", ac:"QR scan → blockchain lookup → shows issuer + date + tamper status." }
+      ],
+      integrations: ["CRB (cert anchoring)", "DMO (catastrophic decisions on-chain)", "HPS/OBS industries (education certs)"]
+    }
+  },
+
+  /* ---------- 38 INDUSTRIES ---------- */
+  industries: {
+    /* Phase 1 — deep specs */
+    HPS: { name:"HPS — Human Performance Solution", icon:"&#127891;", phase:"Phase 1", status:"done",
+      desc:"Education + Fitness ecosystem. Schools, teachers, tutoring, certifications, fitness training.",
+      subServices:["School enrollment","Teacher hire","Tutoring 1-on-1","Certifications","Fitness training","Sports coaching","Wellness programs","Continuing education"],
+      ai:["AI Tutor","AI exam generation","AI proctor","AI grading","AI curriculum recommendation"],
+      uiCards:[
+        {icon:"&#127979;",title:"School Browse + Filter",desc:"By city/STL/fees/grade",status:"done"},
+        {icon:"&#128104;&#8205;&#127979;",title:"Teacher Profile",desc:"HEC-verified credentials",status:"done"},
+        {icon:"&#128118;",title:"Enroll My Child",desc:"Parent enrollment flow",status:"partial"},
+        {icon:"&#128221;",title:"Take Exam Screen",desc:"AI-proctored timed exam",status:"partial"}
+      ],
+      userFlow:["Parent searches schools by city/STL/fees","Views school profile (STL, CRB, reviews)","Adds child details → submits enrollment","School admin reviews → accepts","Pays first month + admission fee via wallet","Parent dashboard active (attendance/grades/fees)"],
+      userStories:[{id:"HPS-001",text:"As a parent, I want to filter schools by trust level so I enroll my child safely.",ac:"Filter by STL/city/fees/grade · school profiles show verification badges."}],
+      integrations:["PSS (teacher L4 · parent L1)","CRB (teacher HEC verification)","Blockchain (certificates)","Wallet (tuition payments)","AI Marketplace (AI Tutor)"]
+    },
+    GSM: { name:"GSM — Global Service Marketplace", icon:"&#128722;", phase:"Phase 1", status:"done",
+      desc:"Universal verified-seller marketplace for products + services with PSS+CRB+STL trust layer.",
+      subServices:["Physical products","Digital products","Service bookings","Subscription boxes","Rentals","Pre-order/dropship","Wholesale","Auctions","Custom orders","Group buying","Cross-border","Resale certified"],
+      ai:["AI product search","AI fake review detection","AI image quality check","AI pricing recommendation","AI demand forecasting"],
+      uiCards:[
+        {icon:"&#128717;",title:"Marketplace Home",desc:"Category browse + AI search",status:"done"},
+        {icon:"&#128230;",title:"Product Detail Page",desc:"Seller STL + reviews + escrow buy",status:"done"},
+        {icon:"&#128179;",title:"Checkout Flow",desc:"Cart → wallet → escrow",status:"partial"},
+        {icon:"&#128666;",title:"Order Tracking",desc:"Timeline with delivery GPS",status:"partial"}
+      ],
+      userFlow:["Buyer browses/searches (AI STL-weighted ranking)","Adds to cart → checkout → wallet payment","Order placed (escrow held) → seller confirms → ships","Delivered with photo proof → buyer confirms + rates","Escrow released to seller (after revenue split)"],
+      userStories:[{id:"GSM-001",text:"As a buyer, I want escrow protection so my money is safe until I receive the product.",ac:"Funds held in escrow · released only on delivery confirmation · 7-day dispute window."}],
+      integrations:["PSS (seller L3 · buyer L1)","CRB (seller verification)","Wallet (escrow)","DMO (disputes)","STL (ranking)"]
+    },
+    OBS: { name:"OBS — Online School", icon:"&#128187;", phase:"Phase 1", status:"done",
+      desc:"Pure digital education. Live classes, recorded courses, AI tutoring. Low-bandwidth, Urdu-native.",
+      subServices:["Live 1-on-1 tutoring","Group live classes","Recorded course library","Quiz/assignment grading","Certification exams","Parent-teacher messaging","Homework helper","Test prep","Skill courses"],
+      ai:["AI Tutor","AI auto-grading","AI essay scoring","AI proctor","AI auto-transcript","AI quiz generation","AI study plan"],
+      uiCards:[
+        {icon:"&#128218;",title:"Tutor Browse",desc:"By subject/level/rating/price",status:"done"},
+        {icon:"&#127909;",title:"Live Class Room",desc:"Video + whiteboard + chat",status:"partial"},
+        {icon:"&#128196;",title:"Course Library",desc:"Recorded courses + AI transcripts",status:"partial"},
+        {icon:"&#128221;",title:"Book a Session",desc:"Calendar + wallet escrow",status:"done"}
+      ],
+      userFlow:["Student browses tutors → AI recommends top 5","Views tutor profile (video intro, qualifications)","Books 1-on-1 or group class → wallet escrow","Joins live class at scheduled time","Class auto-recorded + AI transcript","Rates tutor → escrow released → AI generates follow-up quiz"],
+      userStories:[{id:"OBS-001",text:"As a student, I want AI to generate a follow-up quiz so I reinforce what I learned.",ac:"After each session AI creates quiz from class transcript · scored automatically."}],
+      integrations:["PSS (tutor L3)","CRB (subject expertise verification)","Wallet (session escrow)","AI Marketplace (AI Tutor core)","Blockchain (course certificates)"]
+    },
+    ELS: { name:"ELS — E-Local Services", icon:"&#128296;", phase:"Phase 1", status:"done",
+      desc:"GPS-verified local service providers. Electricians, plumbers, cleaners, cooks, drivers.",
+      subServices:["Electrician","Plumber","AC repair","Home cleaning","Cook/chef hire","Driver hire","Mechanic home service","Electronics repair","Mason/carpenter/painter","Pet care"],
+      ai:["AI matcher (nearest qualified)","AI quote estimator","AI photo verification","AI service quality assessment","AI route optimization"],
+      uiCards:[
+        {icon:"&#128241;",title:"Request a Service",desc:"Voice-first · big buttons",status:"done"},
+        {icon:"&#128205;",title:"Provider List + Map",desc:"Nearest first · STL-weighted",status:"done"},
+        {icon:"&#128666;",title:"Provider On The Way",desc:"Live GPS tracking",status:"partial"},
+        {icon:"&#128247;",title:"Completion Proof",desc:"Before/after photo verification",status:"partial"}
+      ],
+      userFlow:["Customer requests service (voice or tap) → GPS captured","AI finds nearest qualified providers (STL-weighted)","Customer picks provider → provider accepts → ETA shown","Provider GPS check-in at location → photo of issue → quote","Customer approves → escrow locked → work done → photo proof","AI verifies before/after → escrow released → rating"],
+      userStories:[{id:"ELS-001",text:"As a customer, I want voice service requests so I can book a plumber without typing.",ac:"Voice request → AI transcribes → category detected → provider matched."}],
+      integrations:["PSS (provider L4 · home access)","CRB (trade verification)","Wallet (escrow)","DMO (disputes Tier 2-3)","STL (provider ranking)"]
+    },
+    /* Phase 2 */
+    WMS: { name:"WMS — Wellness & Medical Services", icon:"&#127973;", phase:"Phase 2", status:"partial",
+      desc:"PMDC-verified medical marketplace. Doctors, pharmacies, labs, home nursing. AI Diagnosis routing.",
+      subServices:["Doctor consultations","Pharmacy ordering","Diagnostic labs","Hospital admission","Home nursing","Physiotherapy","Mental health","Dental","Veterinary"],
+      ai:["AI Diagnosis","AI medicine cross-check","AI prescription verification","AI lab report interpretation","AI mental health crisis detector"],
+      uiCards:[
+        {icon:"&#128104;&#8205;&#9877;",title:"Doctor Browse",desc:"PMDC-verified · specialty filter",status:"partial"},
+        {icon:"&#128138;",title:"Pharmacy Order",desc:"DRAP-verified medicines",status:"empty"},
+        {icon:"&#129658;",title:"Lab Test Booking",desc:"Home sample collection",status:"empty"}
+      ],
+      userFlow:["Patient uses AI Diagnosis (symptom checker + disclaimer)","AI routes to verified WMS doctor by specialty","Books consultation (in-person or telemedicine)","Wallet escrow → consultation → prescription","AI cross-checks prescription against DRAP","Follow-up reminders sent"],
+      userStories:[{id:"WMS-001",text:"As a patient, I want AI symptom pre-screening so I see the right specialist.",ac:"AI Diagnosis with disclaimer → specialty recommendation → verified doctor list."}],
+      integrations:["PSS (doctor L5 video KYC)","CRB (PMDC cross-check)","AI Marketplace (AI Diagnosis)","Blockchain (license verification)","DMO (Tier 3-5 medical)"]
+    },
+    LAW: { name:"LAW — Online Legal Services", icon:"&#9878;", phase:"Phase 2", status:"partial",
+      desc:"Bar Council-verified lawyers + AI Lawyer drafting tool.",
+      subServices:["Document drafting","Property law","Family law","Corporate law","Criminal defense","Tax law","Notary","Legal translation","Estate planning","Pro bono legal aid"],
+      ai:["AI Lawyer","AI contract drafting","AI legal research","AI document review","AI Bar Council cross-check"],
+      uiCards:[
+        {icon:"&#128196;",title:"AI Lawyer Chat",desc:"Legal Q&A + template library",status:"partial"},
+        {icon:"&#128104;&#8205;&#9878;",title:"Lawyer Browse",desc:"Bar Council-verified by specialty",status:"empty"}
+      ],
+      userFlow:["User asks legal question via AI Lawyer (L3+ subscription)","AI provides guidance + relevant templates","For complex matters → routes to verified lawyer","Books consultation → wallet escrow → legal work","Documents drafted/reviewed → delivered"],
+      userStories:[{id:"LAW-001",text:"As a small business owner, I want AI Lawyer to draft an NDA so I save legal fees.",ac:"AI generates NDA from template · user customizes · option to have lawyer review."}],
+      integrations:["PSS (lawyer L5)","CRB (Bar Council verification)","AI Marketplace (AI Lawyer)","Wallet (escrow)","DMO (malpractice Tier 3-5)"]
+    },
+    TPS: { name:"TPS — Travel & Pilgrim Services", icon:"&#9992;", phase:"Phase 2", status:"empty",
+      desc:"MORA-approved Hajj/Umrah + domestic tourism + international travel.",
+      subServices:["Hajj packages","Umrah packages","Domestic tours","International tours","Hotel bookings","Flight ticketing","Visa processing","Tour guides","Cultural experiences","Rental cars"],
+      ai:["AI Hajj package authenticity check","AI Arabic phrase coach","AI itinerary optimizer","AI fraud detection","AI weather alerts"],
+      uiCards:[],
+      userFlow:[],
+      userStories:[],
+      integrations:["PSS (operators L4)","CRB (MORA verification)","Wallet (multi-currency)","DMO (Hajj Specialist Tier 3)"]
+    },
+    AGR: { name:"AGR — Agriculture & Rural Marketplace", icon:"&#127806;", phase:"Phase 2", status:"empty",
+      desc:"Connects farmers to verified inputs + buyers + insurance + credit.",
+      subServices:["Seed/fertilizer","Pesticides","Farm equipment","Livestock trading","Veterinary","Crop insurance","Soil testing","Storage/cold chain","Direct-to-consumer crops","Agricultural credit"],
+      ai:["AI crop disease identifier","AI fertilizer recommendation","AI weather/irrigation planner","AI counterfeit detection","AI yield prediction"],
+      uiCards:[],
+      userFlow:[],
+      userStories:[],
+      integrations:["PSS (dealers L3 · farmers L1)","CRB (dealer verification)","Wallet (Easypaisa kiosk)","Franchise (rural Subs)"]
+    }
+    /* Phase 3+ 30 industries are in the grid view — see industries-grid page */
+  },
+
+  /* ---------- FRANCHISE TIERS ---------- */
+  franchise: {
+    OnlineOF: { name:"Online OF (Online Field Officer)", icon:"&#128241;", capital:"PKR 50,000", territory:"1 tehsil", earning:"10% of HQ slice", status:"done" },
+    Sub: { name:"Sub Franchise (L1-L10)", icon:"&#127970;", capital:"PKR 500K - 5M", territory:"1 city", earning:"20% of HQ slice", status:"done" },
+    Master: { name:"Master Franchise", icon:"&#127757;", capital:"PKR 5M", territory:"1 province", earning:"10% of HQ slice", status:"done" },
+    Corporate: { name:"Corporate Franchise", icon:"&#127979;", capital:"PKR 20M+", territory:"National", earning:"Hybrid", status:"partial" },
+    Country: { name:"Country / EHB Core", icon:"&#127963;", capital:"N/A (HQ-owned)", territory:"Entire country", earning:"50% of all transactions", status:"done" }
+  }
+};
+
+/* Phase 3+ industries (catalog-level · grid display) */
+const PHASE3_INDUSTRIES = [
+  {code:"ATS",name:"Auto & Transport",icon:"&#128663;"},{code:"RES",name:"Real Estate",icon:"&#127968;"},
+  {code:"ITS",name:"IT Services B2B",icon:"&#128187;"},{code:"FIN",name:"Finance & Fintech",icon:"&#128176;"},
+  {code:"FBS",name:"Food & Beverage",icon:"&#127869;"},{code:"EDS",name:"E-Design",icon:"&#127912;"},
+  {code:"EFS",name:"Fashion",icon:"&#128087;"},{code:"FWS",name:"Fitness/Wellness",icon:"&#128170;"},
+  {code:"INS",name:"Insurance",icon:"&#128737;"},{code:"TCS",name:"Telecom",icon:"&#128225;"},
+  {code:"CMS",name:"Construction",icon:"&#127959;"},{code:"CNS",name:"Consulting",icon:"&#128202;"},
+  {code:"LSM",name:"Logistics",icon:"&#128230;"},{code:"HMS",name:"Hospitality/Hotels",icon:"&#127976;"},
+  {code:"MAS",name:"Media & Advertising",icon:"&#128226;"},{code:"MFS",name:"Manufacturing",icon:"&#127981;"},
+  {code:"SCS",name:"Security & Compliance",icon:"&#128274;"},{code:"SOT",name:"Sports & Outdoor",icon:"&#9917;"},
+  {code:"RRS",name:"Retail & Resale",icon:"&#128717;"},{code:"LDS",name:"Landscaping/Domestic",icon:"&#127793;"},
+  {code:"WES",name:"Wedding & Events",icon:"&#128141;"},{code:"GES",name:"Government E-Services",icon:"&#127963;"},
+  {code:"EAS",name:"Entertainment & Arts",icon:"&#127917;"},{code:"EPS",name:"Education Premium",icon:"&#127891;"},
+  {code:"ERS",name:"Emergency & Rescue",icon:"&#128680;"},{code:"GSS",name:"General SaaS",icon:"&#9729;"},
+  {code:"HCS",name:"Healthcare Auxiliary",icon:"&#129657;"},{code:"BCS",name:"Beauty & Cosmetics",icon:"&#128132;"},
+  {code:"MUSIC",name:"EHB Music Platform",icon:"&#127925;"},{code:"TUBE",name:"EHB Video Platform",icon:"&#128250;"}
+];
+
+/* ============================================================
+   ROUTER + RENDERING
+   ============================================================ */
+let currentPage = 'home';
+let currentLang = 'en';
+
+function statusClass(s){ return s==='done'?'st-done':s==='partial'?'st-partial':'st-empty'; }
+function statusBadge(s){
+  const map={done:['badge-done','&#10003; Complete'],partial:['badge-partial','&#9898; Partial'],empty:['badge-empty','&#9888; Needs Build']};
+  const [cls,txt]=map[s]||map.empty;
+  return `<span class="badge ${cls}">${txt}</span>`;
+}
+
+function buildSidebar(){
+  const sb=document.getElementById('sidebar');
+  let html=`<div class="nav-section">Main</div>
+    <div class="nav-item ${currentPage==='home'?'active':''}" onclick="navigate('home')">
+      <span class="nav-icon">&#127968;</span> Home Dashboard</div>`;
+
+  html+=`<div class="nav-section">Departments (11)</div>`;
+  for(const k in EHB_DATA.departments){
+    const d=EHB_DATA.departments[k];
+    html+=`<div class="nav-item ${currentPage==='dept-'+k?'active':''}" onclick="navigate('dept-${k}')">
+      <span class="nav-icon">${d.icon}</span> ${d.name.split('—')[0].trim()}
+      <span class="nav-status ${statusClass(d.status)}"></span></div>`;
+  }
+
+  html+=`<div class="nav-section">Industries — Phase 1 & 2</div>`;
+  for(const k in EHB_DATA.industries){
+    const ind=EHB_DATA.industries[k];
+    html+=`<div class="nav-item ${currentPage==='ind-'+k?'active':''}" onclick="navigate('ind-${k}')">
+      <span class="nav-icon">${ind.icon}</span> ${k}
+      <span class="nav-status ${statusClass(ind.status)}"></span></div>`;
+  }
+  html+=`<div class="nav-item ${currentPage==='industries-grid'?'active':''}" onclick="navigate('industries-grid')">
+    <span class="nav-icon">&#128202;</span> Phase 3+ (30 more)</div>`;
+
+  html+=`<div class="nav-section">Franchise</div>
+    <div class="nav-item ${currentPage==='franchise'?'active':''}" onclick="navigate('franchise')">
+    <span class="nav-icon">&#127970;</span> 5+1 Franchise Model</div>`;
+
+  html+=`<div class="nav-section">System</div>
+    <div class="nav-item ${currentPage==='project-files'?'active':''}" onclick="navigate('project-files')">
+    <span class="nav-icon">&#128193;</span> Project Files</div>
+    <div class="nav-item ${currentPage==='how-to-use'?'active':''}" onclick="navigate('how-to-use')">
+    <span class="nav-icon">&#10067;</span> How To Use This</div>`;
+
+  sb.innerHTML=html;
+}
+
+function navigate(page){
+  currentPage=page;
+  buildSidebar();
+  const c=document.getElementById('content');
+  window.scrollTo(0,0);
+
+  if(page==='home') c.innerHTML=renderHome();
+  else if(page.startsWith('dept-')) c.innerHTML=renderDept(page.slice(5));
+  else if(page.startsWith('ind-')) c.innerHTML=renderIndustry(page.slice(4));
+  else if(page==='industries-grid') c.innerHTML=renderIndustriesGrid();
+  else if(page==='franchise') c.innerHTML=renderFranchise();
+  else if(page==='project-files') c.innerHTML=renderProjectFiles();
+  else if(page==='how-to-use') c.innerHTML=renderHowToUse();
+}
+
+function renderHome(){
+  const h=EHB_DATA.home;
+  let stats=h.stats.map(s=>`<div class="hero-stat"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>`).join('');
+
+  let deptCards='';
+  for(const k in EHB_DATA.departments){
+    const d=EHB_DATA.departments[k];
+    deptCards+=`<div class="card" onclick="navigate('dept-${k}')">
+      <div class="card-status ${statusClass(d.status)}"></div>
+      <div class="card-icon">${d.icon}</div>
+      <div class="card-title">${d.name.split('—')[0].trim()}</div>
+      <div class="card-desc">${d.desc}</div>
+      <div class="card-meta"><span class="chip">${d.uiCards.length} screens</span><span class="chip">${d.userStories.length} stories</span></div>
+    </div>`;
+  }
+
+  let indCards='';
+  for(const k in EHB_DATA.industries){
+    const ind=EHB_DATA.industries[k];
+    indCards+=`<div class="card" onclick="navigate('ind-${k}')">
+      <div class="card-status ${statusClass(ind.status)}"></div>
+      <div class="card-icon">${ind.icon}</div>
+      <div class="card-title">${k} — ${ind.name.split('—')[1]?ind.name.split('—')[1].trim():ind.name}</div>
+      <div class="card-desc">${ind.desc}</div>
+      <div class="card-meta"><span class="chip">${ind.phase}</span><span class="chip">${ind.subServices.length} sub-services</span></div>
+    </div>`;
+  }
+
+  return `
+    <div class="hero">
+      <h1>EHB UI/UX Prototype Hub &#127754;</h1>
+      <p>EHB is an ocean &middot; AI is the water &middot; every department and industry is a ship sailing in it.
+      Click any card below to open that page. Incomplete sections show a prompt you can copy to your AI agent.</p>
+      <div class="hero-stats">${stats}</div>
+    </div>
+
+    <div class="section-title">&#127968; The 11 Departments</div>
+    <div class="card-grid">${deptCards}</div>
+
+    <div class="section-title">&#127970; Phase 1 &amp; 2 Industries (deep-spec)</div>
+    <div class="card-grid">${indCards}</div>
+
+    <div class="section-title">&#128202; More</div>
+    <div class="card-grid">
+      <div class="card" onclick="navigate('industries-grid')">
+        <div class="card-icon">&#128203;</div>
+        <div class="card-title">Phase 3+ Industries</div>
+        <div class="card-desc">30 more industries · catalog level · activate when ready</div>
+      </div>
+      <div class="card" onclick="navigate('franchise')">
+        <div class="card-icon">&#127970;</div>
+        <div class="card-title">5+1 Franchise Model</div>
+        <div class="card-desc">Online OF · Sub · Master · Corporate · Country</div>
+      </div>
+      <div class="card" onclick="navigate('project-files')">
+        <div class="card-icon">&#128193;</div>
+        <div class="card-title">Project Files</div>
+        <div class="card-desc">Drop a project file → it appears here linked into the prototype</div>
+      </div>
+      <div class="card" onclick="navigate('how-to-use')">
+        <div class="card-icon">&#10067;</div>
+        <div class="card-title">How To Use This Prototype</div>
+        <div class="card-desc">The agent-prompt workflow explained</div>
+      </div>
+    </div>
+  `;
+}
+
+function promptBox(context){
+  const prompt = `Complete the EHB ${context} in EHB-UIUX-PROTOTYPE.html.\n`+
+    `Edit the EHB_DATA object for this section. Provide:\n`+
+    `1. uiCards[] — each with icon, title, desc, status\n`+
+    `2. userFlow[] — step-by-step user journey\n`+
+    `3. userStories[] — each with id, text (As a... I want... so that...), ac (acceptance criteria)\n`+
+    `4. integrations[] — which departments/industries this connects to\n`+
+    `Follow EHB locks: profile top-right, AI float bottom-right, 3 themes, accessibility-first, AI integration mandatory.`;
+  return `<div class="prompt-box">
+    <h4>&#9888; This section needs building — prompt your AI agent</h4>
+    <div style="font-size:13px;color:var(--text-muted)">Copy this prompt and give it to your AI agent. It will fill in the UI cards, user flow, user stories, and integration mapping.</div>
+    <div class="prompt-text" id="pt-${context.replace(/\s/g,'')}">${prompt}</div>
+    <button class="copy-btn" onclick="copyPrompt('pt-${context.replace(/\s/g,'')}')">&#128203; Copy Prompt</button>
+  </div>`;
+}
+
+function renderDept(key){
+  const d=EHB_DATA.departments[key];
+  if(!d) return '<div class="empty-note">Department not found.</div>';
+
+  const tabs=`
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'ui')">UI / Screens</div>
+      <div class="tab" onclick="switchTab(this,'flow')">User Flow</div>
+      <div class="tab" onclick="switchTab(this,'story')">User Stories</div>
+      <div class="tab" onclick="switchTab(this,'integ')">Integration Map</div>
+    </div>`;
+
+  // UI panel
+  let uiPanel='';
+  if(d.uiCards.length){
+    uiPanel=`<div class="card-grid">`+d.uiCards.map(card=>`
+      <div class="card">
+        <div class="card-status ${statusClass(card.status)}"></div>
+        <div class="card-icon">${card.icon}</div>
+        <div class="card-title">${card.title}</div>
+        <div class="card-desc">${card.desc}</div>
+        ${card.status==='empty'?'<div style="font-size:11px;color:var(--error);font-weight:700">&#9888; Screen not designed</div>':''}
+      </div>`).join('')+`</div>`;
+    const hasEmpty=d.uiCards.some(c=>c.status!=='done');
+    if(hasEmpty) uiPanel+=promptBox(d.name+' screens');
+  } else {
+    uiPanel=`<div class="empty-note">No UI screens defined yet.</div>`+promptBox(d.name+' UI screens');
+  }
+
+  // Flow panel
+  let flowPanel='';
+  if(d.userFlow.length){
+    flowPanel=d.userFlow.map((step,i)=>`
+      <div class="flow-step"><div class="flow-num">${i+1}</div><div>${step}</div></div>`).join('');
+  } else {
+    flowPanel=`<div class="empty-note">No user flow defined yet.</div>`+promptBox(d.name+' user flow');
+  }
+
+  // Story panel
+  let storyPanel='';
+  if(d.userStories.length){
+    storyPanel=d.userStories.map(s=>`
+      <div class="story-card">
+        <div class="story-id">${s.id}</div>
+        <div class="story-text">${s.text}</div>
+        <div class="story-ac"><b>Acceptance Criteria:</b> ${s.ac}</div>
+      </div>`).join('');
+  } else {
+    storyPanel=`<div class="empty-note">No user stories defined yet.</div>`+promptBox(d.name+' user stories');
+  }
+
+  // Integration panel
+  let integPanel='';
+  if(d.integrations.length){
+    integPanel=`<div class="integ-grid">`+d.integrations.map(i=>`
+      <div class="integ-node"><span class="integ-arrow">&#8644;</span> ${i}</div>`).join('')+`</div>`;
+  } else {
+    integPanel=`<div class="empty-note">No integration map yet.</div>`+promptBox(d.name+' integration map');
+  }
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">${d.icon} ${d.name}</div>
+        <div class="page-subtitle">${d.desc}</div>
+      </div>
+      ${statusBadge(d.status)}
+    </div>
+    ${tabs}
+    <div class="tab-panel active" id="panel-ui">${uiPanel}</div>
+    <div class="tab-panel" id="panel-flow">${flowPanel}</div>
+    <div class="tab-panel" id="panel-story">${storyPanel}</div>
+    <div class="tab-panel" id="panel-integ">${integPanel}</div>
+  `;
+}
+
+function renderIndustry(key){
+  const d=EHB_DATA.industries[key];
+  if(!d) return '<div class="empty-note">Industry not found.</div>';
+
+  const subServices=`<div class="card-meta" style="margin:10px 0">`+
+    d.subServices.map(s=>`<span class="chip">${s}</span>`).join('')+`</div>`;
+  const aiList=`<div class="info-box"><b>&#129302; AI Integration:</b> `+
+    (d.ai||[]).join(' &middot; ')+`</div>`;
+
+  const tabs=`
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'ui')">UI / Screens</div>
+      <div class="tab" onclick="switchTab(this,'flow')">User Flow</div>
+      <div class="tab" onclick="switchTab(this,'story')">User Stories</div>
+      <div class="tab" onclick="switchTab(this,'integ')">Integration Map</div>
+    </div>`;
+
+  let uiPanel='';
+  if(d.uiCards && d.uiCards.length){
+    uiPanel=`<div class="card-grid">`+d.uiCards.map(card=>`
+      <div class="card">
+        <div class="card-status ${statusClass(card.status)}"></div>
+        <div class="card-icon">${card.icon}</div>
+        <div class="card-title">${card.title}</div>
+        <div class="card-desc">${card.desc}</div>
+      </div>`).join('')+`</div>`;
+    if(d.uiCards.some(c=>c.status!=='done')) uiPanel+=promptBox(d.name+' screens');
+  } else {
+    uiPanel=`<div class="empty-note">No UI screens designed yet for this industry.</div>`+promptBox(d.name+' UI screens');
+  }
+
+  let flowPanel = (d.userFlow && d.userFlow.length)
+    ? d.userFlow.map((s,i)=>`<div class="flow-step"><div class="flow-num">${i+1}</div><div>${s}</div></div>`).join('')
+    : `<div class="empty-note">No user flow defined yet.</div>`+promptBox(d.name+' user flow');
+
+  let storyPanel = (d.userStories && d.userStories.length)
+    ? d.userStories.map(s=>`<div class="story-card"><div class="story-id">${s.id}</div><div class="story-text">${s.text}</div><div class="story-ac"><b>AC:</b> ${s.ac}</div></div>`).join('')
+    : `<div class="empty-note">No user stories defined yet.</div>`+promptBox(d.name+' user stories');
+
+  let integPanel = (d.integrations && d.integrations.length)
+    ? `<div class="integ-grid">`+d.integrations.map(i=>`<div class="integ-node"><span class="integ-arrow">&#8644;</span> ${i}</div>`).join('')+`</div>`
+    : `<div class="empty-note">No integration map yet.</div>`+promptBox(d.name+' integration map');
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">${d.icon} ${d.name}</div>
+        <div class="page-subtitle">${d.desc}</div>
+      </div>
+      ${statusBadge(d.status)}
+    </div>
+    <span class="chip" style="background:var(--primary);color:#fff;padding:5px 12px">${d.phase}</span>
+    ${subServices}
+    ${aiList}
+    ${tabs}
+    <div class="tab-panel active" id="panel-ui">${uiPanel}</div>
+    <div class="tab-panel" id="panel-flow">${flowPanel}</div>
+    <div class="tab-panel" id="panel-story">${storyPanel}</div>
+    <div class="tab-panel" id="panel-integ">${integPanel}</div>
+  `;
+}
+
+function renderIndustriesGrid(){
+  let cards=PHASE3_INDUSTRIES.map(ind=>`
+    <div class="card">
+      <div class="card-status st-partial"></div>
+      <div class="card-icon">${ind.icon}</div>
+      <div class="card-title">${ind.code} — ${ind.name}</div>
+      <div class="card-desc">Phase 3+ · Catalog-ready · activates via config (0 code changes)</div>
+    </div>`).join('');
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">&#128202; Phase 3+ Industries (30 more)</div>
+        <div class="page-subtitle">All catalogued · template-ready · activate via industry registry config when phase begins</div>
+      </div>
+      <span class="badge badge-partial">&#9898; Catalog Ready</span>
+    </div>
+    <div class="info-box">
+      These 30 industries are documented at template level in
+      <code>00-ALL-38-INDUSTRIES-DEEP-SPEC.md</code>.
+      Each activates with <b>zero code changes</b> via the <code>ehb-industry-onboarder</code> skill.
+      To build the deep UI/UX for any one, click below and prompt your agent.
+    </div>
+    <div class="card-grid">${cards}</div>
+    ${promptBox('Phase 3 industry deep spec (pick one industry code)')}
+  `;
+}
+
+function renderFranchise(){
+  let cards='';
+  for(const k in EHB_DATA.franchise){
+    const f=EHB_DATA.franchise[k];
+    cards+=`<div class="card">
+      <div class="card-status ${statusClass(f.status)}"></div>
+      <div class="card-icon">${f.icon}</div>
+      <div class="card-title">${f.name}</div>
+      <div class="card-meta" style="margin-top:10px">
+        <span class="chip">Capital: ${f.capital}</span>
+        <span class="chip">Territory: ${f.territory}</span>
+        <span class="chip">Earning: ${f.earning}</span>
+      </div>
+    </div>`;
+  }
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">&#127970; 5+1 Franchise Model</div>
+        <div class="page-subtitle">Revenue split LOCKED: HQ 50% · Sub 20% · Master 10% · Agent 10% · Reserve 10%</div>
+      </div>
+      <span class="badge badge-done">&#10003; Locked</span>
+    </div>
+    <div class="info-box">
+      <b>Sub Internal Split (LOCKED):</b> Owner 40% · Sales 25% · Support 15% · Office 10% · Tax 10%<br>
+      <b>Anti-MLM §7 Compliant:</b> Revenue only from real transactions · never from recruitment.
+    </div>
+    <div class="card-grid">${cards}</div>
+    <div class="section-title">Franchise Revenue Split (per PKR 1,000 transaction)</div>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">&#127963;</div><div class="card-title">HQ — PKR 500</div><div class="card-desc">50% · Country / EHB Core</div></div>
+      <div class="card"><div class="card-icon">&#127970;</div><div class="card-title">Sub — PKR 200</div><div class="card-desc">20% · City franchise</div></div>
+      <div class="card"><div class="card-icon">&#127757;</div><div class="card-title">Master — PKR 100</div><div class="card-desc">10% · Province franchise</div></div>
+      <div class="card"><div class="card-icon">&#128241;</div><div class="card-title">Agent — PKR 100</div><div class="card-desc">10% · Online OF / tehsil</div></div>
+      <div class="card"><div class="card-icon">&#128176;</div><div class="card-title">Reserve — PKR 100</div><div class="card-desc">10% · Insurance + buyback fund</div></div>
+    </div>
+  `;
+}
+
+function renderProjectFiles(){
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">&#128193; Project Files</div>
+        <div class="page-subtitle">Drop project files in the workspace folder — they get linked into this prototype</div>
+      </div>
+    </div>
+    <div class="info-box">
+      <b>How this works:</b> When you place a project file (HTML mockup · Figma export · screenshot · spec doc)
+      in <code>D:\\ehb_2026_4\\</code>, prompt your AI agent:<br><br>
+      <i>"Add [filename] to EHB-UIUX-PROTOTYPE.html — link it into the relevant department/industry page
+      and update the UI cards / user flow / user stories accordingly."</i><br><br>
+      The agent will register the file in the EHB_DATA model and create a card linking to it.
+    </div>
+    <div class="dropzone">
+      &#128228; Project files you add to <code>D:\\ehb_2026_4\\</code> will appear here once registered by an agent.
+      <br><br>
+      <span style="font-size:12px">Currently linked files: <b>none yet</b> — add your first one!</span>
+    </div>
+    ${promptBox('Project File registration (name the file you added)')}
+  `;
+}
+
+function renderHowToUse(){
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">&#10067; How To Use This Prototype</div>
+        <div class="page-subtitle">The agent-prompt workflow that grows this prototype over time</div>
+      </div>
+    </div>
+
+    <div class="section-title">&#127919; What This File Does</div>
+    <div class="info-box">
+      This is a <b>living UI/UX prototype hub</b>. It's a single HTML file that:
+      <br>&bull; Shows the EHB home page with clickable navigation
+      <br>&bull; Has a page for every department (11), Phase 1 &amp; 2 industry (8), Phase 3+ grid (30), and franchise tier
+      <br>&bull; Each page has 4 tabs: <b>UI Screens · User Flow · User Stories · Integration Map</b>
+      <br>&bull; Incomplete sections show a <b>copy-able agent prompt</b>
+      <br>&bull; 3 EHB themes switchable from the header (Public / Franchise / Internal)
+    </div>
+
+    <div class="section-title">&#128221; The Workflow (5 steps)</div>
+    <div class="story-card">
+      <div class="story-id">Step 1</div>
+      <div class="story-text">Open this file in your browser. Click any card on the Home page.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-id">Step 2</div>
+      <div class="story-text">On any department/industry page, look at the 4 tabs. Yellow/red status dots mean that section needs building.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-id">Step 3</div>
+      <div class="story-text">Click the "Copy Prompt" button in the yellow prompt box. This gives you a ready-made instruction for your AI agent.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-id">Step 4</div>
+      <div class="story-text">Paste the prompt to your AI agent (in Cowork). The agent edits the EHB_DATA object in this file — adding UI cards, user flow steps, user stories, and integration mapping all at once.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-id">Step 5</div>
+      <div class="story-text">Refresh this file. The section is now complete (green dot). Repeat for every incomplete section until the whole prototype is 100%.</div>
+    </div>
+
+    <div class="section-title">&#127759; The Compound Effect (what you get)</div>
+    <div class="info-box">
+      Every time you prompt the agent to complete one section, <b>4 things happen at once</b>:
+      <br>&bull; <b>UI/UX</b> gets designed (the cards/screens)
+      <br>&bull; <b>User flow</b> gets written (the journey steps)
+      <br>&bull; <b>User stories</b> get written (with acceptance criteria)
+      <br>&bull; <b>Integration mapping</b> gets done (department / franchise / industry connections)
+      <br><br>
+      So this single HTML file becomes your <b>master UI/UX + flow + story + mapping document</b> — all in one,
+      always in sync, always clickable.
+    </div>
+
+    <div class="section-title">&#128193; Adding Your Own Project Files</div>
+    <div class="info-box">
+      Put any file (mockup, screenshot, spec) in <code>D:\\ehb_2026_4\\</code> and ask the agent to
+      "register it into the prototype". It will link the file into the relevant page.
+    </div>
+
+    <div class="section-title">&#128274; Founder Locks (the agent always respects these)</div>
+    <div class="info-box">
+      &bull; Profile button: <b>always top-right</b>
+      <br>&bull; AI chat float: <b>always bottom-right</b>
+      <br>&bull; Logo: <b>always top-left</b>
+      <br>&bull; 3 themes only: MS Fluent (public) · iOS Diamond (franchise) · Dark Glass (internal)
+      <br>&bull; Accessibility-first: voice · icon-first · multilingual · always
+      <br>&bull; AI integration: <b>mandatory on every screen</b> (EHB AI Ocean principle)
+    </div>
+  `;
+}
+
+/* ===== INTERACTIONS ===== */
+function switchTab(el,which){
+  el.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  const map={ui:'panel-ui',flow:'panel-flow',story:'panel-story',integ:'panel-integ'};
+  document.getElementById(map[which]).classList.add('active');
+}
+
+function copyPrompt(id){
+  const txt=document.getElementById(id).innerText;
+  navigator.clipboard.writeText(txt).then(()=>{
+    event.target.innerText='&#10003; Copied!';
+    event.target.innerHTML='&#10003; Copied!';
+    setTimeout(()=>{ event.target.innerHTML='&#128203; Copy Prompt'; },1800);
+  }).catch(()=>{
+    // fallback select
+    const r=document.createRange(); r.selectNode(document.getElementById(id));
+    window.getSelection().removeAllRanges(); window.getSelection().addRange(r);
+  });
+}
+
+function setTheme(t,btn){
+  document.body.setAttribute('data-theme',t);
+  document.querySelectorAll('.theme-opt').forEach(o=>o.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function toggleAI(){
+  document.getElementById('aiPanel').classList.toggle('open');
+}
+
+function toggleLang(){
+  currentLang = currentLang==='en'?'ur':'en';
+  // In production this swaps all UI strings. Prototype keeps English structure.
+  alert(currentLang==='ur'
+    ? 'Urdu mode: Production mein pori UI Urdu mein switch hogi (RTL). Yeh prototype structure dikhata hai.'
+    : 'English mode active.');
+}
+
+/* ===== INIT ===== */
+buildSidebar();
+navigate('home');
+</script>
+</body>
+</html>
