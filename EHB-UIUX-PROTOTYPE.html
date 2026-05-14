@@ -12,6 +12,7 @@
      ============================================================ */
 
   :root {
+    color-scheme: light;
     /* MS Fluent Theme (default · public pages) */
     --primary: #1A237E;
     --primary-light: #283593;
@@ -777,7 +778,58 @@ const EHB_DATA = {
         industries: ["All 38 reachable via Browse all → drill-down", "Phase 1 deep: HPS · GSM · OBS · ELS", "Phase 2: WMS · LAW · TPS · AGR", "Phase 3+: 30 more (catalog)"]
       }
     }
-    /* AGENTS: add UF02 (PSS Verification Ladder), etc. here following same structure — each MUST include adminPanel[] and crossLinks{} per Rule 11 */
+    UF02: {
+      name: "UF-02 — PSS Verification Ladder (L1 → L10)", icon: "&#129521;", status: "done",
+      desc: "The trust journey. After phone OTP (PSS L1 from UF-01), the user climbs L1→L10 — each level unlocks more of EHB and needs more identity proof. User climbs only as high as they need.",
+      entry: "PSS L1 achieved (from UF-01 Screen 2 — phone OTP verified)",
+      screens: [
+        { n:"1", title:"PSS Ladder Overview (the map)", icon:"&#129521;", status:"done",
+          sees:"'Your Trust Journey' — current level shown, L1-L10 progress ladder, next level card (what it needs + what it unlocks + time), shortcuts to see what L3/L5/L7 unlock, 'Continue to Home Dashboard' (can leave anytime).",
+          buttons:["Progress ladder dot - tap any level to see requirements + unlocks","Start L2 verification - SCREEN 2 (CNIC + NADRA)","L3 sell services link - SCREEN 3 preview","L5 franchise link - SCREEN 5 preview","L7 DMO officer link - SCREEN 7 preview","Continue to Home Dashboard with L1 - exit to UF-03 anytime","AI float - explains the ladder in simple Roman Urdu"] },
+        { n:"2", title:"L2 — CNIC + NADRA verification", icon:"&#127991;", status:"done",
+          sees:"Scan CNIC front + back, AI OCR checks (number readable, not expired), 'Verify with NADRA' button. Voice option to read CNIC number out loud. Data-encrypted note.",
+          buttons:["Scan CNIC front - camera, AI OCR extracts number","Scan CNIC back - camera, AI reads back","Voice 'read it out' - speak CNIC number, AI fills","Verify with NADRA - NADRA API cross-check","Match >=85% - L2 ACHIEVED, back to ladder","Match <85% - human PSS officer 24h","CNIC already linked - fraud check, DMO Tier 2"] },
+        { n:"3", title:"L3 — Selfie + AI liveness", icon:"&#128100;", status:"done",
+          sees:"Camera preview with liveness prompts (blink, turn head), AI checks (1 face, lighting, live, matches CNIC photo), Submit selfie. Unlocks: you can now SELL services on EHB.",
+          buttons:["Camera preview - live AI overlay (pass/fail signals)","Submit selfie - AI liveness + CNIC face match","Live + face match - L3 ACHIEVED (can SELL), back to ladder","Not live (photo-of-photo) - retry","Face mismatch CNIC - fraud flag, DMO Tier 2, account frozen"] },
+        { n:"4", title:"L4 — Address + utility bill", icon:"&#127968;", status:"done",
+          sees:"Upload utility bill (electricity/gas/water/internet, last 3 months), drop GPS location pin. AI cross-checks bill address vs CNIC address vs GPS pin. Unlocks: home-service selling (ELS), teaching (HPS).",
+          buttons:["Upload bill - file picker, AI OCR extracts address","Drop pin / use my GPS - map, location captured","Submit - AI cross-checks bill vs CNIC vs GPS","All match - L4 ACHIEVED, back to ladder","Addresses don't match - explain prompt","No utility bill (renter) - rent agreement OR landlord-witness option"] },
+        { n:"5", title:"L5 — Video KYC", icon:"&#127909;", status:"done",
+          sees:"15-min video call with a PSS officer. Pick a time slot, 'prefer a woman officer' checkbox (purdah-friendly), language selector. Unlocks: franchise application, doctor/lawyer listing.",
+          buttons:["Slot radio buttons - select a time","Woman officer checkbox - routes to woman PSS officer","Language dropdown - officer speaks user's language","Book my video KYC - confirmed, calendar reminder, then video call","Officer verifies - L5 ACHIEVED, back to ladder","No slots - waitlist + SMS when free","No internet - audio-only fallback OR in-person at franchise office"] },
+        { n:"6", title:"L6 — Reference verification", icon:"&#128101;", status:"done",
+          sees:"Add 2 people who can vouch for you (each must be an EHB user at PSS L3+). Phone + relationship for each. AI checks each reference's PSS level. Unlocks: DMO junior officer, high-value transactions.",
+          buttons:["Phone inputs - validated, checked if EHB user PSS L3+","Relationship dropdowns - family/colleague/neighbor","Send reference requests - both get confirm request","Both confirm - L6 ACHIEVED, back to ladder","Reference not EHB user - pick another OR they join first","No EHB contacts - franchise agent acts as institutional reference"] },
+        { n:"7", title:"L7-L10 — Advanced verification", icon:"&#128081;", status:"partial",
+          sees:"Cards for L7 (Background check — NADRA criminal + social scan → DMO senior officer), L8 (KYB — SECP/FBR docs → corporate franchise), L9 (AML audit — bank statements + source of funds → country head), L10 (Trusted Network — Founder Council approval only).",
+          buttons:["Start L7 - criminal record + social scan flow","Start L8 - KYB document upload (SECP/FBR)","Start L9 - AML audit (bank statements + source declaration)","Request L10 consideration - Founder Council review queue","L7-L9 - always human-reviewed, never full AI-auto","L10 - only Founder + 2 council members approve, audit-logged"] }
+      ],
+      userStories: [
+        { id:"PSS-L-001", text:"As a new user, I want to see my trust journey clearly so I know how far to climb.", ac:"Ladder shows L1-L10 · current position · what each unlocks · sequential." },
+        { id:"PSS-L-002", text:"As a buyer, I want to reach L2 fast so I can start using the marketplace.", ac:"L2 (CNIC+NADRA) completes in ~2 min · auto-pass at >=85% NADRA match." },
+        { id:"PSS-L-003", text:"As a future seller, I want L3 so I can list my services.", ac:"L3 (selfie+liveness) · AI face-matches to CNIC · L3 unlocks selling." },
+        { id:"PSS-L-004", text:"As a user, I want to leave the ladder anytime and still use EHB at my current level.", ac:"'Continue to Home Dashboard' available on every ladder screen." },
+        { id:"PSS-L-005", text:"As a woman in purdah, I want a woman officer for video KYC so I'm comfortable.", ac:"L5 has 'prefer woman officer' option · routes accordingly." },
+        { id:"PSS-L-007", text:"As a confused user, I want AI to tell me which level I actually need.", ac:"AI float: 'Aap kya karna chahte hain?' → recommends exact target level." }
+      ],
+      integrations: ["CRB (L3 reached → unlocks seller onboarding UF-09)", "Home Dashboard (exit to UF-03 at any level)", "Franchise (L5 reached → franchise application)", "DMO (L6 → junior officer · L7 → senior · fraud cases routed here)", "Wallet (higher PSS = higher transaction limits)", "STL (PSS level is an input to STL score)", "AI Marketplace (AI helper explains ladder)", "UF-01 (PSS L1 achieved → enters this ladder)", "UF-03 (any level → Home Dashboard)"],
+      adminPanel: [
+        { section:"PSS Officer Review Queue", desc:"NADRA match <85% · borderline selfies · L5 video bookings", status:"done" },
+        { section:"PSS Override Panel", desc:"DMO officers manually adjust PSS level (audit-logged)", status:"done" },
+        { section:"PSS Level Distribution", desc:"Users at each L1-L10 · funnel drop-off per level", status:"done" },
+        { section:"Video KYC Scheduler Admin", desc:"Officer slot management · woman-officer routing · language matching", status:"partial" },
+        { section:"Reference Fraud Detector", desc:"Flags reference rings · circular vouching patterns", status:"done" },
+        { section:"L7-L10 Approval Console", desc:"Background/KYB/AML review · L10 Founder Council queue", status:"partial" },
+        { section:"PSS Decay Monitor", desc:"Users whose PSS is decaying · refill reminder effectiveness", status:"done" },
+        { section:"NADRA API Health", desc:"API uptime · match-rate stats · fallback usage", status:"done" }
+      ],
+      crossLinks: {
+        departments: ["CRB (L3 gate)", "JPS (PSS gates job posting)", "DMO (officer eligibility + fraud)", "Wallet (transaction limits)", "Franchise (L5 gate)", "AI Marketplace (helper + tiers)", "Admin Panel (officer review)", "STL (score input)", "Blockchain (L-achievement anchored)", "Home Dashboard (exit point)"],
+        industries: ["Every industry has a minimum PSS level", "HPS/OBS teachers need L4", "WMS doctors need L5", "All 38 industries gate on PSS level appropriately"]
+      }
+    }
+    /* AGENTS: add more flows here following same structure — each MUST include adminPanel[] and crossLinks{} per Rule 11 */
   },
 
   /* ---------- 11 DEPARTMENTS ---------- */
