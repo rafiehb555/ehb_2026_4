@@ -626,6 +626,109 @@ const EHB_DATA = {
     ]
   },
 
+  /* ---------- USER FLOWS ---------- */
+  /* AGENTS: each flow has screens[], userStories[], integrations[]. status: done|partial|empty */
+  flows: {
+    UF01: {
+      name: "UF-01 — Public Landing Page (New Visitor)", icon: "&#127757;", status: "done",
+      desc: "The very first screen a brand-new person sees. Entry: opens ehb.app first time. Goal: anonymous visitor → signed-up user OR guest explorer OR returning login.",
+      entry: "User opens https://ehb.app or EHB app for the FIRST time (PSS L0 = anonymous guest)",
+      screens: [
+        { n:"1", title:"Landing Page (Hero)", icon:"&#127968;", status:"done",
+          sees:"Logo top-left · Sign In top-right · Hero headline 'The Trust Layer for Pakistan · One App · 38 Industries · Verified' · 2 CTAs (Get Started / Watch Our Story) · floating PSS/CRB/STL trust cards · AI float bottom-right",
+          buttons:[
+            "EHB Logo → reload/scroll top",
+            "Language Switcher → toggle Urdu/English (RTL flip)",
+            "Notification Bell → 'Sign in to get notifications' nudge",
+            "Sign In → SCREEN 3 (Login)",
+            "Get Started — Free → SCREEN 2 (Sign Up) → PSS flow",
+            "Watch Our Story → SCREEN 5 (Founder Story)",
+            "Floating trust cards → tooltips · 'Sign up to get your PSS badge'",
+            "Scroll down → reveals Problem · Solution · 38 Industries · How It Works · Trust Proof · AI · Founder · FAQ",
+            "AI Chat Float → guest gets 3 free questions"
+          ] },
+        { n:"2", title:"Sign Up — Phone + OTP", icon:"&#128241;", status:"done",
+          sees:"'Create Your EHB Account · Step 1 of 3 · Your Phone Number' · phone input with voice mic option · Send OTP button · Terms/Privacy links · 'Already have account? Sign In'",
+          buttons:[
+            "Phone input → real-time +92 validation",
+            "Voice mic → speak number → AI transcribes",
+            "Send OTP → SCREEN 2B (OTP Entry)",
+            "Terms/Privacy links → modals (no progress lost)",
+            "Sign In link → SCREEN 3 (Login)",
+            "OTP correct → PSS L1 ACHIEVED → continues to UF-02 (PSS ladder)",
+            "Wrong OTP 3× → 15-min lockout",
+            "Already registered → offer SCREEN 3 (Login)"
+          ] },
+        { n:"3", title:"Login — Returning User", icon:"&#128273;", status:"done",
+          sees:"'Welcome Back' · phone input · Continue with OTP (primary) · Login with Password (alt) · Biometric Login (if device supports) · 'New to EHB? Create Account'",
+          buttons:[
+            "Continue with OTP → verify → Home Dashboard (UF-03)",
+            "Login with Password → password screen → Home Dashboard",
+            "Biometric Login → fingerprint/face → Home Dashboard",
+            "Create Account → SCREEN 2 (Sign Up)",
+            "Active account → Home Dashboard · Suspended → DMO status page · Banned → appeal info · PSS expired → refill flow"
+          ] },
+        { n:"4", title:"Explore / Browse (Guest L0)", icon:"&#128270;", status:"done",
+          sees:"Persistent 'Sign Up to Unlock' header · 'Browsing as Guest' banner · 38 Industries grid · See All Industries button. Guests CAN browse/view STL badges/use AI 3×. CANNOT buy/contact/order/complain.",
+          buttons:[
+            "Sign Up to Unlock → SCREEN 2",
+            "Industry card → SCREEN 6 (Industry Detail · still guest)",
+            "See All 38 Industries → full grid",
+            "Buy/Contact on listing → SOFT WALL → SCREEN 2 (context preserved)"
+          ] },
+        { n:"5", title:"Founder Story", icon:"&#127909;", status:"done",
+          sees:"Founder video (Muhammad Rafi · 2 min · Urdu+English captions) · the tutor-scam origin story · Get Started + Back buttons. Low-bandwidth → text fallback.",
+          buttons:[
+            "Play video → 2-min founder story",
+            "Get Started — Free → SCREEN 2 (Sign Up)",
+            "Back → SCREEN 1 (Landing)"
+          ] },
+        { n:"6", title:"Industry Detail (Guest)", icon:"&#127970;", status:"done",
+          sees:"Picked industry (e.g. HPS) · 'What you can do here' sub-services · sample verified providers with STL badges · 'Sign Up to See All Providers'",
+          buttons:[
+            "Back arrow → SCREEN 4 (Explore)",
+            "Provider 'View' → public profile (Sign up to contact)",
+            "Sign Up to Unlock → SCREEN 2",
+            "Sign Up to See All Providers → SCREEN 2"
+          ] },
+        { n:"7", title:"AI Tools Preview (Guest)", icon:"&#129302;", status:"done",
+          sees:"'EHB AI — Try It Free · 3 free questions today' · question input with voice · list of locked AI flagships (Tutor/Lawyer/Resume/Diagnosis/Business Advisor) · Sign Up to Unlock All AI Tools",
+          buttons:[
+            "Question + Send → AI answers (Claude API · L0 guest · 3/day)",
+            "Voice input → speak question → AI answers",
+            "Sign Up — Unlock All AI Tools → SCREEN 2",
+            "After 3 questions → input disabled → sign-up prompt"
+          ] }
+      ],
+      userStories: [
+        { id:"LAND-001", text:"As a first-time visitor, I want to understand what EHB is in 5 seconds so I decide whether to explore.", ac:"Hero headline + subtext convey 'trust layer · 38 industries · verified' · readable in <1.2s on 3G." },
+        { id:"LAND-002", text:"As a curious visitor, I want to browse industries without signing up so I see value before committing.", ac:"Guest mode (PSS L0) allows browsing all 38 industries + listings + STL badges." },
+        { id:"LAND-003", text:"As a ready visitor, I want one-tap 'Get Started' so I can sign up fast.", ac:"Get Started → phone → OTP → PSS L1 in <2 minutes." },
+        { id:"LAND-004", text:"As a returning user, I want quick login so I reach my dashboard fast.", ac:"Sign In → OTP/password/biometric → Home Dashboard in <30s." },
+        { id:"LAND-006", text:"As a low-literacy visitor, I want voice input on the phone field so I can sign up without typing.", ac:"Mic icon on phone input · AI transcribes spoken number." },
+        { id:"LAND-007", text:"As an Urdu speaker, I want the page in Urdu by default so I'm comfortable.", ac:"Browser locale auto-detect → Urdu (RTL) · EN toggle available." },
+        { id:"LAND-009", text:"As a guest who tries to buy, I want a gentle prompt to sign up — not a hard block.", ac:"Soft wall modal · explains WHY · preserves context · returns to product after sign-up." },
+        { id:"LAND-010", text:"As a visitor on slow internet, I want fast load so I don't leave.", ac:"Low-bandwidth mode · text-first · lazy images · FCP <1.2s on 3G." }
+      ],
+      integrations: ["PSS (Get Started → Sign Up → OTP → PSS L1 → UF-02)", "Home Dashboard (Sign In → UF-03)", "AI Marketplace (guest L0 · 3 questions/day)", "All 38 Industries (guest browse → soft wall → Sign Up)", "DMO (suspended/banned login → status page)", "STL (listings show badges even to guests)", "Analytics (full conversion funnel tracking)"],
+      /* RULE 11: parallel Admin Panel sections built alongside this flow */
+      adminPanel: [
+        { section:"Landing Analytics Dashboard", desc:"Conversion funnel · bounce rate · time-on-page · A/B test controls", status:"done" },
+        { section:"Sign-Up Funnel Monitor", desc:"OTP delivery health · abandonment analytics · fraud-flag queue (rapid signups)", status:"done" },
+        { section:"Login Security Monitor", desc:"Failed-attempt lockouts · new-device alerts · suspended-account queue", status:"done" },
+        { section:"Guest-Browse Heatmap", desc:"Most-viewed industries · soft-wall conversion rate · guest-to-signup funnel", status:"done" },
+        { section:"Founder Story Analytics", desc:"Video watch-completion rate · story-to-signup conversion", status:"partial" },
+        { section:"AI Guest-Usage Monitor", desc:"Questions per guest · topic clustering · 3-question-limit hit rate · AI cost per guest", status:"done" }
+      ],
+      /* RULE 11: complete cross-integration — links to ALL departments + industries */
+      crossLinks: {
+        departments: ["PSS (entry)", "Home Dashboard (return)", "AI Marketplace (L0 guest)", "DMO (suspended login)", "STL (badge display)", "Wallet (created post-signup)", "CRB (post-signup for sellers)", "JPS · Franchise · Admin · Blockchain (post-signup paths)"],
+        industries: ["All 38 industries browsable as guest", "Phase 1 deep: HPS · GSM · OBS · ELS", "Phase 2: WMS · LAW · TPS · AGR", "Phase 3+: 30 more (catalog)"]
+      }
+    }
+    /* AGENTS: add UF02 (PSS Verification Ladder), UF03 (Home Dashboard), etc. here following same structure — each MUST include adminPanel[] and crossLinks{} per Rule 11 */
+  },
+
   /* ---------- 11 DEPARTMENTS ---------- */
   departments: {
     PSS: {
@@ -1053,7 +1156,15 @@ function buildSidebar(){
   const sb=document.getElementById('sidebar');
   let html=`<div class="nav-section">Main</div>
     <div class="nav-item ${currentPage==='home'?'active':''}" onclick="navigate('home')">
-      <span class="nav-icon">&#127968;</span> Home Dashboard</div>`;
+      <span class="nav-icon">&#127968;</span> Prototype Home</div>`;
+
+  html+=`<div class="nav-section">User Flows</div>`;
+  for(const k in EHB_DATA.flows){
+    const f=EHB_DATA.flows[k];
+    html+=`<div class="nav-item ${currentPage==='flow-'+k?'active':''}" onclick="navigate('flow-${k}')">
+      <span class="nav-icon">${f.icon}</span> ${f.name.split('—')[0].trim()}
+      <span class="nav-status ${statusClass(f.status)}"></span></div>`;
+  }
 
   html+=`<div class="nav-section">Departments (11)</div>`;
   for(const k in EHB_DATA.departments){
@@ -1093,6 +1204,7 @@ function navigate(page){
   window.scrollTo(0,0);
 
   if(page==='home') c.innerHTML=renderHome();
+  else if(page.startsWith('flow-')) c.innerHTML=renderFlow(page.slice(5));
   else if(page.startsWith('dept-')) c.innerHTML=renderDept(page.slice(5));
   else if(page.startsWith('ind-')) c.innerHTML=renderIndustry(page.slice(4));
   else if(page==='industries-grid') c.innerHTML=renderIndustriesGrid();
@@ -1104,6 +1216,18 @@ function navigate(page){
 function renderHome(){
   const h=EHB_DATA.home;
   let stats=h.stats.map(s=>`<div class="hero-stat"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>`).join('');
+
+  let flowCards='';
+  for(const k in EHB_DATA.flows){
+    const f=EHB_DATA.flows[k];
+    flowCards+=`<div class="card" onclick="navigate('flow-${k}')">
+      <div class="card-status ${statusClass(f.status)}"></div>
+      <div class="card-icon">${f.icon}</div>
+      <div class="card-title">${f.name.split('—')[0].trim()}</div>
+      <div class="card-desc">${f.desc.split('.')[0]}.</div>
+      <div class="card-meta"><span class="chip">${f.screens?f.screens.length:0} screens</span><span class="chip">${f.userStories?f.userStories.length:0} stories</span></div>
+    </div>`;
+  }
 
   let deptCards='';
   for(const k in EHB_DATA.departments){
@@ -1137,6 +1261,9 @@ function renderHome(){
       <div class="hero-stats">${stats}</div>
     </div>
 
+    <div class="section-title">&#127757; User Flows (start here)</div>
+    <div class="card-grid">${flowCards}</div>
+
     <div class="section-title">&#127968; The 11 Departments</div>
     <div class="card-grid">${deptCards}</div>
 
@@ -1166,6 +1293,100 @@ function renderHome(){
         <div class="card-desc">The agent-prompt workflow explained</div>
       </div>
     </div>
+  `;
+}
+
+function renderFlow(key){
+  const f=EHB_DATA.flows[key];
+  if(!f) return '<div class="empty-note">Flow not found.</div>';
+
+  const tabs=`
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'ui')">Screens &amp; Buttons</div>
+      <div class="tab" onclick="switchTab(this,'flow')">Flow Diagram</div>
+      <div class="tab" onclick="switchTab(this,'story')">User Stories</div>
+      <div class="tab" onclick="switchTab(this,'integ')">Integration Map</div>
+      <div class="tab" onclick="switchTab(this,'admin')">Admin Panel</div>
+    </div>`;
+
+  // Screens panel — each screen with what user sees + all buttons
+  let uiPanel='';
+  if(f.screens && f.screens.length){
+    uiPanel = f.screens.map(s=>`
+      <div class="card" style="cursor:default;margin-bottom:14px">
+        <div class="card-status ${statusClass(s.status)}"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <span class="flow-num">${s.n}</span>
+          <span style="font-size:24px">${s.icon}</span>
+          <span class="card-title" style="margin:0">${s.title}</span>
+        </div>
+        <div class="card-desc"><b>User sees:</b> ${s.sees}</div>
+        <div style="margin-top:10px;font-size:12px;font-weight:700;color:var(--primary)">Buttons &amp; where they lead:</div>
+        ${s.buttons.map(b=>`<div class="flow-step" style="padding:6px 0;font-size:13px"><span class="integ-arrow">&#9656;</span><div>${b}</div></div>`).join('')}
+      </div>`).join('');
+    if(f.screens.some(s=>s.status!=='done')) uiPanel+=promptBox(f.name+' screens');
+  } else {
+    uiPanel=`<div class="empty-note">No screens defined yet.</div>`+promptBox(f.name+' screens');
+  }
+
+  // Flow diagram panel — text representation of the screen map
+  let flowPanel=`<div class="info-box"><b>Entry Point:</b> ${f.entry}</div>`;
+  if(f.screens && f.screens.length){
+    flowPanel+=`<div class="section-title">Screen Map</div>`;
+    flowPanel+=f.screens.map((s,i)=>`
+      <div class="flow-step">
+        <div class="flow-num">${s.n}</div>
+        <div>
+          <b>${s.icon} ${s.title}</b> <span class="badge ${s.status==='done'?'badge-done':s.status==='partial'?'badge-partial':'badge-empty'}" style="margin-left:8px">${s.status}</span>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">${s.buttons.length} interactive elements · ${s.buttons.filter(b=>b.includes('SCREEN')||b.includes('→')).length} navigation paths</div>
+        </div>
+      </div>`).join('');
+    flowPanel+=`<div class="info-box" style="margin-top:16px">&#128200; Full Mermaid flow diagram + conversion funnel are in
+      <code>4-flows/USER-FLOW-01-PUBLIC-LANDING-PAGE.md</code></div>`;
+  } else {
+    flowPanel+=`<div class="empty-note">No flow diagram yet.</div>`+promptBox(f.name+' flow diagram');
+  }
+
+  // Stories
+  let storyPanel = (f.userStories && f.userStories.length)
+    ? f.userStories.map(s=>`<div class="story-card"><div class="story-id">${s.id}</div><div class="story-text">${s.text}</div><div class="story-ac"><b>Acceptance Criteria:</b> ${s.ac}</div></div>`).join('')
+    : `<div class="empty-note">No user stories yet.</div>`+promptBox(f.name+' user stories');
+
+  // Integration — Rule 11: complete cross-links to ALL departments + industries
+  let integPanel = '';
+  if(f.integrations && f.integrations.length){
+    integPanel = `<div class="integ-grid">`+f.integrations.map(i=>`<div class="integ-node"><span class="integ-arrow">&#8644;</span> ${i}</div>`).join('')+`</div>`;
+    if(f.crossLinks){
+      integPanel += `<div class="section-title">&#128279; Cross-Links — Departments</div><div class="integ-grid">`+f.crossLinks.departments.map(d=>`<div class="integ-node"><span class="integ-arrow">&#8594;</span> ${d}</div>`).join('')+`</div>`;
+      integPanel += `<div class="section-title">&#127970; Cross-Links — Industries</div><div class="integ-grid">`+f.crossLinks.industries.map(d=>`<div class="integ-node"><span class="integ-arrow">&#8594;</span> ${d}</div>`).join('')+`</div>`;
+    }
+  } else {
+    integPanel = `<div class="empty-note">No integration map yet.</div>`+promptBox(f.name+' integration map');
+  }
+
+  // Admin Panel — Rule 11: parallel admin development built alongside the flow
+  let adminPanel = '';
+  if(f.adminPanel && f.adminPanel.length){
+    adminPanel = `<div class="info-box">&#128274; Rule 11 — every flow's Admin Panel sections are built in parallel, in the same pass as the user-facing screens.</div><div class="card-grid">`+f.adminPanel.map(a=>`<div class="card" style="cursor:default"><div class="card-status ${statusClass(a.status)}"></div><div class="card-icon">&#128736;</div><div class="card-title">${a.section}</div><div class="card-desc">${a.desc}</div></div>`).join('')+`</div>`;
+    if(f.adminPanel.some(a=>a.status!=='done')) adminPanel += promptBox(f.name+' admin panel sections');
+  } else {
+    adminPanel = `<div class="empty-note">No admin panel sections yet.</div>`+promptBox(f.name+' admin panel sections');
+  }
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">${f.icon} ${f.name}</div>
+        <div class="page-subtitle">${f.desc}</div>
+      </div>
+      ${statusBadge(f.status)}
+    </div>
+    ${tabs}
+    <div class="tab-panel active" id="panel-ui">${uiPanel}</div>
+    <div class="tab-panel" id="panel-flow">${flowPanel}</div>
+    <div class="tab-panel" id="panel-story">${storyPanel}</div>
+    <div class="tab-panel" id="panel-integ">${integPanel}</div>
+    <div class="tab-panel" id="panel-admin">${adminPanel}</div>
   `;
 }
 
@@ -1491,8 +1712,9 @@ function switchTab(el,which){
   el.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   el.classList.add('active');
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-  const map={ui:'panel-ui',flow:'panel-flow',story:'panel-story',integ:'panel-integ'};
-  document.getElementById(map[which]).classList.add('active');
+  const map={ui:'panel-ui',flow:'panel-flow',story:'panel-story',integ:'panel-integ',admin:'panel-admin'};
+  const target=document.getElementById(map[which]);
+  if(target) target.classList.add('active');
 }
 
 function copyPrompt(id){
