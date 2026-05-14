@@ -726,7 +726,58 @@ const EHB_DATA = {
         industries: ["All 38 industries browsable as guest", "Phase 1 deep: HPS · GSM · OBS · ELS", "Phase 2: WMS · LAW · TPS · AGR", "Phase 3+: 30 more (catalog)"]
       }
     }
-    /* AGENTS: add UF02 (PSS Verification Ladder), UF03 (Home Dashboard), etc. here following same structure — each MUST include adminPanel[] and crossLinks{} per Rule 11 */
+    UF03: {
+      name: "UF-03 — EHB Home Dashboard (logged-in home page)", icon: "&#127968;", status: "done",
+      desc: "The real home page of EHB — what every logged-in user sees first. Universal hub: providing vs consuming, all 38 industries, AI, wallet. Same layout for every user.",
+      entry: "User logs in (from UF-01) OR completes PSS L1 (from UF-02)",
+      screens: [
+        { n:"1", title:"Home Dashboard (main)", icon:"&#127968;", status:"done",
+          sees:"Header (logo TL · profile TR · LOCKED), welcome strip with PSS+STL+wallet at a glance, 'What I'm Providing' cards (services you sell), 'What I'm Consuming' cards (services you buy), AI Suggested Actions, quick action grid, AI float bottom-right.",
+          buttons:["Notification bell - SCREEN 6 (notifications)","Profile button - SCREEN 7 (settings + profile)","PSS L4 badge - PSS ladder UF-02","STL badge - score breakdown + recovery","Wallet amount - SCREEN 5 (wallet)","Providing card - SCREEN 2 (providing detail)","Add a service card - CRB seller onboarding UF-09","Consuming card - SCREEN 3 (consuming detail)","Browse all 38 industries - SCREEN 4","AI suggestion 'Do it now' - deep-links to exact action","Quick action Pay/Withdraw/Complaint/AI - respective flows","AI chat float - AI Marketplace (user tier)"] },
+        { n:"2", title:"Providing detail (a service you sell)", icon:"&#128228;", status:"done",
+          sees:"Service header with STL+CRB badges, this-month performance (active count + earnings), revenue split transparency panel, list of students/customers, edit/availability/pause buttons, AI growth suggestion.",
+          buttons:["Back - SCREEN 1","STL badge - service STL breakdown","CRB badge - refill schedule","Revenue split panel - full Wallet breakdown","Student row - student detail + messaging","Edit listing - listing editor (CRB-gated)","Add availability - calendar editor","Pause service - confirm modal (DMO logs)","AI suggestion - opens availability editor pre-filled"] },
+        { n:"3", title:"Consuming detail (a service you buy)", icon:"&#128229;", status:"done",
+          sees:"Provider card with PMDC/STL trust badges, next appointment, reschedule/message/cancel, past consultations with receipts, book-another button, AI Diagnosis pre-check offer, file-complaint link.",
+          buttons:["Back - SCREEN 1","Provider badge - full provider profile","Reschedule - calendar picker","Message - in-app chat with provider","Cancel - cancel flow (DMO refund rules)","Past consultation row - receipt + prescription","Book another - booking flow","AI Diagnosis Start - AI Diagnosis module (gated)","File a complaint - DMO form pre-filled"] },
+        { n:"4", title:"Industry drill-down (browse all 38)", icon:"&#128270;", status:"done",
+          sees:"AI-powered search bar with voice, 'Live now' grid of Phase 1 & 2 industries (HPS/GSM/OBS/ELS/WMS/LAW/TPS/AGR), 'Coming soon' Phase 3+ section.",
+          buttons:["Back - SCREEN 1","Search bar - AI STL-weighted results","Voice search - speak then results","Industry card - that industry's main dashboard (same layout)","See all Phase 3+ - full 38-industry grid"] },
+        { n:"5", title:"Wallet view", icon:"&#128176;", status:"done",
+          sees:"Balance with currency switcher, Top-up/Withdraw/Send buttons, recent transactions with AI-categorized icons, AI savings suggestion.",
+          buttons:["Back - SCREEN 1","Currency switcher - PKR/USD/AED/SAR (Phase 2)","Top up - JazzCash/Easypaisa/UBL card/RAAST","Withdraw - withdraw flow (AML check)","Send - send-to-user flow","Transaction row - receipt detail","AI savings suggestion - AI Business Advisor"] },
+        { n:"6", title:"Notification center", icon:"&#128276;", status:"done",
+          sees:"Chronological notifications: new requests, payouts, STL changes, CRB refill due. Each with deep-link action. Urgent DMO notifications pinned top in red.",
+          buttons:["Back - SCREEN 1","Notification View - deep-links to relevant screen","Renew (CRB) - CRB refill flow","Mark all read - clears badges"] },
+        { n:"7", title:"Settings + Profile", icon:"&#9881;", status:"done",
+          sees:"Profile (name, PSS, STL, phone, email), Upgrade PSS button, preferences (language, theme, accessibility toggles, notifications), My Certificates, Help/Support, Log out.",
+          buttons:["Back - SCREEN 1","Upgrade PSS - PSS ladder UF-02","Language dropdown - switches app language live","Theme dropdown - switches theme","Accessibility toggles - apply instantly all screens","My Certificates - blockchain cert gallery","Help/Support - AI support then DMO if escalation","Log out - confirm then UF-01 Public Landing"] }
+      ],
+      userStories: [
+        { id:"HOM-001", text:"As a user, I want one home page showing what I sell AND what I buy so I'm never confused.", ac:"Two clear sections: Providing + Consuming · profile always top-right · same layout always." },
+        { id:"HOM-002", text:"As a seller, I want my service performance at a glance so I know how I'm doing.", ac:"Providing card shows STL · CRB · active count · earnings this month." },
+        { id:"HOM-003", text:"As a buyer, I want to see my upcoming bookings so I don't miss them.", ac:"Consuming card shows next appointment/delivery date prominently." },
+        { id:"HOM-004", text:"As a user, I want AI to suggest my next best action so I improve without guessing.", ac:"AI Suggested Actions card · one clear suggestion · one-tap 'Do it now' deep-link." },
+        { id:"HOM-005", text:"As an illiterate user, I want voice navigation so I can use my home page without reading.", ac:"Voice button present · icon-first mode toggle · minimal-text layout." },
+        { id:"HOM-009", text:"As a user, I want the profile button always in the same place so switching screens never confuses me.", ac:"Profile button top-right on EVERY screen across web + mobile + all themes." },
+        { id:"HOM-010", text:"As a user with a problem, I want to file a complaint in one tap from home.", ac:"'File complaint' in quick actions → DMO form." }
+      ],
+      integrations: ["PSS (badge → ladder UF-02)", "STL (badge → breakdown + recovery)", "CRB (Add service → seller onboarding · refill prompts)", "Wallet (balance widget · quick Pay/Withdraw)", "DMO (File complaint quick action)", "AI Marketplace (AI float · quick action · Suggested Actions)", "All 38 Industries (Browse all → drill-down)", "Franchise (My Franchise section if owner)", "UF-01 (Sign In → here)", "UF-02 (PSS L1 done → here)"],
+      adminPanel: [
+        { section:"Home Dashboard Config Viewer", desc:"View/edit any user's dashboard config — providing/consuming/preferences", status:"done" },
+        { section:"User Activity Monitor", desc:"Logins · DAU/MAU · time-on-dashboard · feature usage", status:"done" },
+        { section:"AI Suggestion Performance", desc:"Which AI suggestions get acted on · conversion rate", status:"done" },
+        { section:"Empty-State Funnel", desc:"New users with 0 services — onboarding nudge effectiveness", status:"partial" },
+        { section:"Accessibility Usage Stats", desc:"How many users use voice-first / icon-first / large-text", status:"done" },
+        { section:"Theme Distribution", desc:"Which themes users pick · per role", status:"done" },
+        { section:"Quick-Action Heatmap", desc:"Which quick actions are tapped most", status:"done" }
+      ],
+      crossLinks: {
+        departments: ["PSS (badge tap)", "STL (badge tap)", "CRB (add service + refill)", "Wallet (balance + quick actions)", "DMO (file complaint)", "AI Marketplace (float + suggestions)", "Franchise (My Franchise section)", "Admin Panel (read sync)", "Blockchain (My Certificates)", "Home Dashboard (self)"],
+        industries: ["All 38 reachable via Browse all → drill-down", "Phase 1 deep: HPS · GSM · OBS · ELS", "Phase 2: WMS · LAW · TPS · AGR", "Phase 3+: 30 more (catalog)"]
+      }
+    }
+    /* AGENTS: add UF02 (PSS Verification Ladder), etc. here following same structure — each MUST include adminPanel[] and crossLinks{} per Rule 11 */
   },
 
   /* ---------- 11 DEPARTMENTS ---------- */
