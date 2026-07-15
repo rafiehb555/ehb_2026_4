@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── staff ─────────────────────────────────────────────────────────────────────
+// EHB internal staff accounts for the backoffice admin panel. Standalone JWT
+// auth — independent of EHB SSO. `admin` can assign franchises; `viewer` is
+// read-only. role is a string union ('admin' | 'viewer') enforced in app code.
+model Staff {
+  id            String   @id @default(uuid()) @db.Uuid
+  email         String   @unique
+  password_hash String
+  full_name     String
+  role          String   @default("viewer")
+  is_active     Boolean  @default(true)
+  token_version Int      @default(0)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  @@map("staff")
+}
+
+// ── backoffice_audit ────────────────────────────────────────────────────────
+// Logs staff actions inside the admin panel (login, view, assign).
+// created_at only (no updated_at — manual-timestamp schema).
+model BackofficeAudit {
+  id         String   @id @default(uuid()) @db.Uuid
+  staff_id   String
+  action     String
+  metadata   Json     @default("{}")
+  created_at DateTime @default(now())
+
+  @@index([staff_id])
+  @@index([created_at])
+  @@map("backoffice_audit")
+}

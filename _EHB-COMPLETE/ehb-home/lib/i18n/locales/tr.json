@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "locale": "tr",
+    "name": "Türkçe",
+    "direction": "ltr",
+    "countries": ["TR"],
+    "currency": "TRY",
+    "version": "1.0.0"
+  },
+  "nav": {
+    "how": "Nasıl çalışır",
+    "gosellr": "GoSellr",
+    "industries": "Sektörler",
+    "franchise": "Bayilik",
+    "ai": "AI Pazaryeri",
+    "affiliate": "İş Ortaklığı",
+    "concepts": "Kavramlar",
+    "login": "Giriş",
+    "start": "Başla"
+  },
+  "home": {
+    "tagline": "Tek platform. 37 sektör. 700+ hizmet. Sınırsız güven.",
+    "hero_cta": "EHB Dev AI'yı ücretsiz dene",
+    "trust_ladder": "Güven merdiveni",
+    "free_l0": "L0 sonsuza kadar ücretsiz",
+    "upgrade": "Yükselt"
+  },
+  "ai": {
+    "ask_anything": "Her şeyi sor…",
+    "voice_input": "Sesli giriş",
+    "trending": "Trendler",
+    "modes": {
+      "assistant": "Asistan",
+      "agent": "Ajan",
+      "robot": "Robot"
+    },
+    "intents": {
+      "find":   "Bul",
+      "ask":    "Sor",
+      "live":   "Canlı",
+      "plan":   "Planla",
+      "fill":   "Doldur",
+      "buy":    "Satın al",
+      "create": "Oluştur",
+      "voice":  "Ses"
+    },
+    "modules": {
+      "wms": "Sağlık ve Teşhis",
+      "ols": "Hukuk",
+      "hps": "Eğitim",
+      "jps": "CV",
+      "gsm": "İş",
+      "frx": "Bayilik"
+    }
+  },
+  "stl": {
+    "label": "Güven seviyesi",
+    "levels": {
+      "1": "ÜCRETSİZ",
+      "2": "TEMEL",
+      "3": "NORMAL",
+      "4": "STANDART",
+      "5": "GELİŞMİŞ",
+      "6": "YÜKSEK",
+      "7": "PRO",
+      "8": "VIP",
+      "9": "ELİT",
+      "10": "EN ÜST"
+    }
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "ok": "Tamam",
+    "search": "Ara",
+    "yes": "Evet",
+    "no": "Hayır"
+  }
+}

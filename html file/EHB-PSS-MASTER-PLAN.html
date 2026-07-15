@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EHB PSS Master Plan v3.0 — SQ→STL Unification</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99; --teal:#00A88E; --gold:#FFB800;
+  --green:#16A34A; --red:#DC2626; --purple:#7C3AED; --orange:#F97316;
+  --bg:#F3F3F3; --surface:#fff; --stroke:#E5E5E5;
+  --text:#1A1A1A; --text-2:#475569; --text-3:#8A8A8A;
+  --code-bg:#0B1220; --code-text:#F1F5F9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--text);font-size:14.5px;line-height:1.6}
+.doc{max-width:1180px;margin:0 auto;padding:24px 22px 60px}
+
+.cover{
+  background:radial-gradient(ellipse at top right,rgba(255,184,0,.25),transparent 50%),
+             linear-gradient(135deg,#0B1220 0%,#1A0F2E 100%);
+  color:#fff;border-radius:18px;padding:44px 50px;margin-bottom:24px;
+  position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.15);
+}
+.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 80%)}
+.cover .mark{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;margin-bottom:16px;position:relative;z-index:1}
+.cover .pill{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,var(--gold),#F59E0B);color:#1A1A1A;font-weight:700;font-size:11px;letter-spacing:.5px;margin-bottom:14px;position:relative;z-index:1}
+.cover h1{font-size:38px;font-weight:800;letter-spacing:-.6px;margin:0 0 10px;line-height:1.1;position:relative;z-index:1}
+.cover .lede{font-size:15.5px;opacity:.92;max-width:780px;margin:0 0 22px;line-height:1.65;position:relative;z-index:1}
+.cover .meta{display:flex;flex-wrap:wrap;gap:24px;font-size:12px;opacity:.85;position:relative;z-index:1}
+.cover .meta b{display:block;font-size:13px;color:var(--gold);font-weight:700;margin-bottom:2px}
+
+.unify-banner{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:1px solid #A78BFA;border-radius:12px;padding:16px 22px;margin-bottom:18px;display:flex;gap:14px;align-items:flex-start}
+.unify-banner .ic{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff;display:grid;place-items:center;font-size:18px;flex-shrink:0;font-weight:800}
+.unify-banner b{color:#3B0764;display:block;font-size:13px;margin-bottom:4px}
+.unify-banner small{font-size:12.5px;color:#3B0764;line-height:1.5}
+.unify-banner code{font-family:Consolas,monospace;background:rgba(76,29,149,.10);color:#3B0764;padding:1px 5px;border-radius:4px;font-size:11.5px}
+
+section{background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:26px 30px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+section h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+section h2 .n{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+section .lede{color:var(--text-2);font-size:14px;margin:0 0 16px;max-width:820px}
+section h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+section h4{font-size:13px;font-weight:700;margin:12px 0 6px}
+section ul{padding-left:22px;margin:6px 0 12px}
+section li{margin-bottom:4px}
+code{font-family:Consolas,monospace;background:rgba(0,102,204,.08);color:var(--blueDk);padding:1px 6px;border-radius:4px;font-size:12px}
+.path{font-family:Consolas,monospace;font-size:11px;color:var(--text-3);word-break:break-all}
+
+/* Before/after diff */
+.diff{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 18px;
+}
+.diff-col{
+  border-radius:10px;overflow:hidden;border:1px solid var(--stroke);
+}
+.diff-col .h{padding:10px 14px;font-weight:800;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+.diff-col .b{padding:14px 16px;font-family:Consolas,monospace;font-size:12px;background:#fafafa;color:var(--text);line-height:1.7}
+.diff-before .h{background:linear-gradient(135deg,#FEE2E2,#FCA5A5);color:#7F1D1D}
+.diff-before .b{background:#FEF2F2}
+.diff-before .b s{color:#DC2626;text-decoration:line-through;text-decoration-thickness:2px}
+.diff-after .h{background:linear-gradient(135deg,#D1FAE5,#A7F3D0);color:#065F46}
+.diff-after .b{background:#ECFDF5}
+.diff-after .b b{color:#15803D;font-weight:800}
+
+/* STL ladder */
+.stl-ladder{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:14px 0}
+.stl-c{border-radius:10px;padding:14px 6px;text-align:center;color:#fff;position:relative;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.stl-c .b{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1}
+.stl-c .n{font-size:9.5px;font-weight:700;opacity:.95;margin-top:4px;line-height:1.2}
+.stl-c .s{font-size:8px;opacity:.8;font-weight:600;margin-top:auto}
+.stl-c .new::after{content:"NEW";position:absolute;top:6px;right:6px;background:#FFB800;color:#1A1A1A;font-size:8px;font-weight:800;padding:1px 4px;border-radius:3px;letter-spacing:.3px}
+.stl0{background:repeating-linear-gradient(45deg,#9CA3AF,#9CA3AF 6px,#6B7280 6px,#6B7280 12px);border:2px dashed #FCA5A5}
+.stl0 .b{font-size:14px}
+.stl1{background:linear-gradient(135deg,#94A3B8,#475569)}
+.stl2{background:linear-gradient(135deg,#6B7280,#374151);position:relative}
+.stl3{background:linear-gradient(135deg,#D97706,#B45309)}
+.stl4{background:linear-gradient(135deg,#F59E0B,#A16207);position:relative}
+.stl5{background:linear-gradient(135deg,#0891B2,#0E7490)}
+.stl6{background:linear-gradient(135deg,#06B6D4,#0E7490);position:relative}
+.stl7{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.stl8{background:linear-gradient(135deg,#0066CC,#004C99);position:relative}
+.stl9{background:linear-gradient(135deg,#7C3AED,#5B21B6);position:relative}
+.stl10{background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A}
+.stl10 .n,.stl10 .s{color:#1A1A1A}
+.stl-c.is-new::after{content:"NEW";position:absolute;top:6px;right:6px;background:#FFB800;color:#1A1A1A;font-size:8px;font-weight:800;padding:1px 4px;border-radius:3px;letter-spacing:.3px}
+
+table.data{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 18px;background:#fff;border:1px solid var(--stroke);border-radius:10px;overflow:hidden}
+table.data th{text-align:left;padding:9px 12px;background:#F0F4F8;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700;color:var(--text-2)}
+table.data td{padding:9px 12px;border-top:1px solid var(--stroke);vertical-align:top}
+table.data td.mono{font-family:Consolas,monospace;color:var(--blue);font-size:11.5px}
+table.data .new-row{background:rgba(255,184,0,.06)}
+table.data .lvl{font-weight:800;color:var(--blue);width:50px}
+table.data .new-pill{display:inline-block;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:800;background:var(--gold);color:#1A1A1A;letter-spacing:.3px;margin-left:6px}
+
+.codeblock{background:var(--code-bg);color:var(--code-text);padding:14px 16px;border-radius:8px;font-family:Consolas,monospace;font-size:11.5px;line-height:1.65;margin:8px 0 14px;overflow-x:auto}
+.codeblock .key{color:#7DD3FC}.codeblock .str{color:#86EFAC}.codeblock .num{color:#FBBF24}.codeblock .com{color:#94A3B8;font-style:italic}.codeblock .b{color:#F472B6}.codeblock .old{color:#FCA5A5;text-decoration:line-through}.codeblock .new{color:#86EFAC;font-weight:700}
+
+.migration-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.mf{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:14px 12px;position:relative;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.mf .n{position:absolute;top:-10px;left:12px;width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;font-size:11px}
+.mf .ic{font-size:28px;margin:4px 0 6px;text-align:center}
+.mf h4{margin:0;font-size:13px;font-weight:700;text-align:center}
+.mf small{font-size:11px;color:var(--text-3);line-height:1.4;display:block;margin-top:4px;text-align:center}
+
+.locked{display:flex;gap:12px;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FCD34D;margin:6px 0}
+.locked .lk{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),#B45309);color:#1A1A1A;display:grid;place-items:center;flex-shrink:0;font-weight:800;font-size:11.5px}
+.locked div{font-size:12.5px;color:#78350F;line-height:1.5}
+.locked div b{color:#5B2D03}
+
+@media(max-width:880px){
+  .diff{grid-template-columns:1fr}
+  .stl-ladder{grid-template-columns:repeat(6,1fr)}
+  .migration-flow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+<div class="cover">
+  <div class="mark">P</div>
+  <span class="pill">PSS MASTER PLAN · v3.0 · UNIFIED WITH STL</span>
+  <h1>Personal Security Score<br/>— One scale. Ten levels.</h1>
+  <p class="lede">PSS v3.0 unifies the existing code with the locked STL architecture. <b>SQ levels are renamed to STL levels.</b> The 6-level scale (1, 2, 3, 5, 7, 10) is expanded to the full 10-level scale (1–10) + Free. Code migration plan, new in-between level definitions, and updated formula included.</p>
+  <div class="meta">
+    <div><b>Founder</b>Muhammad Rafi</div>
+    <div><b>Doc version</b>v3.0 · unified · May 22, 2026</div>
+    <div><b>Replaces</b>v1.0 (L0-L10 draft) · v2.0 (SQ-aligned)</div>
+    <div><b>Status</b>Founder-locked · code refactor required</div>
+  </div>
+</div>
+
+<div class="unify-banner">
+  <div class="ic">⚡</div>
+  <div>
+    <b>The unification — what's changing in v3.0</b>
+    <small>
+      (1) <code>SQ</code> renamed to <code>STL</code> throughout the PSS codebase (DB fields, types, modules, events, frontend pages).
+      (2) Scale expanded from 6 levels (1, 2, 3, 5, 7, 10) to 10 levels (1–10) + Free state — 4 new levels defined: 2, 4, 6, 8, 9 (level 2 redefined).
+      (3) PSS now uses the same scale as the rest of the platform — no more mental translation between SQ↔STL.
+      (4) Existing data migrated: SQ1→STL1, SQ2→STL3, SQ3→STL5, SQ5→STL7, SQ7→STL9, SQ10→STL10 (see §3 migration table).
+    </small>
+  </div>
+</div>
+
+<!-- ============== 1. WHY UNIFY ============== -->
+<section>
+  <h2><span class="n">1</span>Why unify?</h2>
+  <p class="lede">Founder decision: the platform needs <b>one trust scale</b>, not two. Earlier the code used "SQ Level" (6 grades) while the broader architecture talks about "STL Level" (10 grades). This caused friction in every conversation, doc, and integration. Unifying solves it permanently.</p>
+
+  <h3>What we gain</h3>
+  <ul>
+    <li><b>Single mental model.</b> Buyer sees "STL 7" on a product, and the seller's PSS dashboard shows "STL 7" — same number, same meaning.</li>
+    <li><b>Cleaner buyer-facing UI.</b> No more translating SQ→STL for display; the STL badge and the PSS grade are literally the same.</li>
+    <li><b>Easier rule engine logic.</b> Conditions like "score_gte: 7" map directly to STL 7 across all modules.</li>
+    <li><b>Reuse of STL Master Plan assets.</b> Color palette, badges, drilldown UI, formula transparency — all carry over.</li>
+    <li><b>Investor pitch coherence.</b> Pitch deck shows one scale; engineering uses one scale; founder explains it once.</li>
+  </ul>
+
+  <h3>What we keep</h3>
+  <ul>
+    <li>All existing PSS code stays — modules, schemas, services, routing logic, EDR override authority, audit log.</li>
+    <li>Status state machine: pending → pending_franchise → pending_edr → approved / conditional / rejected (unchanged).</li>
+    <li>Decision authority: auto / franchise / edr (unchanged).</li>
+    <li>Webhook contract shape (unchanged, except field name SQ → STL).</li>
+  </ul>
+</section>
+
+<!-- ============== 2. THE NEW 10-LEVEL SCALE ============== -->
+<section>
+  <h2><span class="n">2</span>The unified 10-level STL scale</h2>
+  <p class="lede">Free STL + STL 1 to STL 10. Used by PSS as identity verification grade, AND used by the broader STL system as the trust display grade. <b>Same scale, used everywhere.</b></p>
+
+  <div class="stl-ladder">
+    <div class="stl-c stl0"><div><div class="b">FREE</div><div class="n">Unverified</div></div><div class="s">RISK</div></div>
+    <div class="stl-c stl1"><div><div class="b">1</div><div class="n">Entry</div></div><div class="s">1–10</div></div>
+    <div class="stl-c stl2 is-new"><div><div class="b">2</div><div class="n">Starter</div></div><div class="s">11–20</div></div>
+    <div class="stl-c stl3"><div><div class="b">3</div><div class="n">Developing</div></div><div class="s">21–30</div></div>
+    <div class="stl-c stl4 is-new"><div><div class="b">4</div><div class="n">Active</div></div><div class="s">31–40</div></div>
+    <div class="stl-c stl5"><div><div class="b">5</div><div class="n">Certified</div></div><div class="s">41–50</div></div>
+    <div class="stl-c stl6 is-new"><div><div class="b">6</div><div class="n">Established</div></div><div class="s">51–60</div></div>
+    <div class="stl-c stl7"><div><div class="b">7</div><div class="n">Bonded</div></div><div class="s">61–70</div></div>
+    <div class="stl-c stl8 is-new"><div><div class="b">8</div><div class="n">Senior</div></div><div class="s">71–80</div></div>
+    <div class="stl-c stl9 is-new"><div><div class="b">9</div><div class="n">Authority</div></div><div class="s">81–95</div></div>
+    <div class="stl-c stl10"><div><div class="b">10</div><div class="n">VIP+ Elite</div></div><div class="s">96–100</div></div>
+  </div>
+
+  <h3>What each level requires — full definition</h3>
+  <table class="data">
+    <thead><tr><th>STL</th><th>Name</th><th>Identity / verification evidence</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="lvl">Free</td><td>Unverified</td><td>None — default state · explicit risk disclaimer shown</td><td>Maps from "no SQ"</td></tr>
+      <tr><td class="lvl">1</td><td>Entry</td><td>CNIC + SMS OTP · basic identity</td><td>Was SQ 1</td></tr>
+      <tr class="new-row"><td class="lvl">2 <span class="new-pill">NEW</span></td><td>Starter</td><td>L1 + verified mobile (SIM owner match)</td><td>NEW · was implicit gap</td></tr>
+      <tr><td class="lvl">3</td><td>Developing</td><td>L2 + NADRA verisys + platform onboarding checklist</td><td>Was SQ 2</td></tr>
+      <tr class="new-row"><td class="lvl">4 <span class="new-pill">NEW</span></td><td>Active</td><td>L3 + address verification (utility bill / GPS pin)</td><td>NEW</td></tr>
+      <tr><td class="lvl">5</td><td>Certified</td><td>L4 + financial validation (bank / NTN / wallet link)</td><td>Was SQ 3</td></tr>
+      <tr class="new-row"><td class="lvl">6 <span class="new-pill">NEW</span></td><td>Established</td><td>L5 + liveness check (selfie video + gestures)</td><td>NEW</td></tr>
+      <tr><td class="lvl">7</td><td>Bonded</td><td>L6 + biometric match + professional credentials (CRB cert)</td><td>Was SQ 5</td></tr>
+      <tr class="new-row"><td class="lvl">8 <span class="new-pill">NEW</span></td><td>Senior</td><td>L7 + video KYC (10-min officer interview)</td><td>NEW</td></tr>
+      <tr class="new-row"><td class="lvl">9 <span class="new-pill">NEW</span></td><td>Authority</td><td>L8 + AML clearance + 12-month clean record + admin endorsement</td><td>NEW · was SQ 7 (partially)</td></tr>
+      <tr><td class="lvl">10</td><td>VIP+ Elite</td><td>L9 + KYB (for companies) + UBO disclosure + bond posted + continuous monitoring</td><td>Was SQ 10</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============== 3. MIGRATION MAP ============== -->
+<section>
+  <h2><span class="n">3</span>Migration map — old SQ → new STL</h2>
+  <p class="lede">Every existing SqRequest in the database needs a one-time migration. Old SQ levels map to new STL levels via this table. Run as a one-shot script on the day of cutover.</p>
+
+  <table class="data">
+    <thead><tr><th>Old SQ Level</th><th>Old name</th><th>→</th><th>New STL Level</th><th>New name</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td class="lvl">SQ 1</td><td>Basic Identity Verified</td><td>→</td><td class="lvl">STL 1</td><td>Entry</td><td>Direct match</td></tr>
+      <tr><td class="lvl">SQ 2</td><td>Identity + Basic Platform Compliance</td><td>→</td><td class="lvl">STL 3</td><td>Developing</td><td>Same evidence depth</td></tr>
+      <tr><td class="lvl">SQ 3</td><td>Identity + Financial Validation</td><td>→</td><td class="lvl">STL 5</td><td>Certified</td><td>Maps cleanly</td></tr>
+      <tr><td class="lvl">SQ 5</td><td>Professional Credentials Verified</td><td>→</td><td class="lvl">STL 7</td><td>Bonded</td><td>Maps cleanly</td></tr>
+      <tr><td class="lvl">SQ 7</td><td>Experienced + Clean Performance</td><td>→</td><td class="lvl">STL 9</td><td>Authority</td><td>Maps cleanly</td></tr>
+      <tr><td class="lvl">SQ 10</td><td>Elite Certified Entity</td><td>→</td><td class="lvl">STL 10</td><td>VIP+ Elite</td><td>Direct match</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Migration script (one-shot)</h3>
+  <div class="codeblock">
+<span class="com">// migrations/2026-05-sq-to-stl.ts</span>
+<span class="b">const</span> SQ_TO_STL = { <span class="num">1</span>: <span class="num">1</span>, <span class="num">2</span>: <span class="num">3</span>, <span class="num">3</span>: <span class="num">5</span>, <span class="num">5</span>: <span class="num">7</span>, <span class="num">7</span>: <span class="num">9</span>, <span class="num">10</span>: <span class="num">10</span> };
+
+<span class="b">async function</span> migrate() {
+  <span class="b">const</span> requests = <span class="b">await</span> db.collection(<span class="str">"sqrequests"</span>).find({ assigned_sq: { $exists: <span class="b">true</span> } }).toArray();
+  <span class="b">for</span> (<span class="b">const</span> req <span class="b">of</span> requests) {
+    <span class="b">await</span> db.collection(<span class="str">"sqrequests"</span>).updateOne(
+      { _id: req._id },
+      {
+        $set: { assigned_stl: SQ_TO_STL[req.assigned_sq], migration_v3: <span class="b">true</span> },
+        $unset: { assigned_sq: <span class="str">""</span> }
+      }
+    );
+  }
+  <span class="com">// Then rename collection to "stlrequests"</span>
+  <span class="b">await</span> db.collection(<span class="str">"sqrequests"</span>).rename(<span class="str">"stlrequests"</span>);
+}
+  </div>
+
+  <div class="locked"><div class="lk">!</div><div><b>Important:</b> Migration is one-shot, irreversible. Run only after all platforms have updated their webhook handlers to receive <code>assigned_stl</code> instead of <code>assigned_sq</code>. Coordinate with all platform owners 7 days before cutover.</div></div>
+</section>
+
+<!-- ============== 4. CODE REFACTOR ============== -->
+<section>
+  <h2><span class="n">4</span>Code refactor — what changes in EHB-V1-001/ehb-pss</h2>
+  <p class="lede">Code-level renaming. SQ → STL across types, schemas, modules, controllers, services, events, frontend pages, RTK Query slices, and tests.</p>
+
+  <h3>Type system</h3>
+  <div class="diff">
+    <div class="diff-col diff-before">
+      <div class="h">Before (v2.0)</div>
+      <div class="b">
+<span>// libs/pss-types/src/sq-level.interface.ts</span><br/>
+<span>enum </span><s>SqLevel</s><span> {</span><br/>
+&nbsp;&nbsp;<s>SQ1</s><span> = 1,</span><br/>
+&nbsp;&nbsp;<s>SQ2</s><span> = 2,</span><br/>
+&nbsp;&nbsp;<s>SQ3</s><span> = 3,</span><br/>
+&nbsp;&nbsp;<s>SQ5</s><span> = 5,</span><br/>
+&nbsp;&nbsp;<s>SQ7</s><span> = 7,</span><br/>
+&nbsp;&nbsp;<s>SQ10</s><span> = 10</span><br/>
+<span>}</span><br/>
+<span>type </span><s>SqLevelType</s><span> = 1|2|3|5|7|10;</span>
+      </div>
+    </div>
+    <div class="diff-col diff-after">
+      <div class="h">After (v3.0)</div>
+      <div class="b">
+<span>// libs/pss-types/src/stl-level.interface.ts</span><br/>
+<span>enum </span><b>StlLevel</b><span> {</span><br/>
+&nbsp;&nbsp;<b>FREE</b><span> = 0,</span><br/>
+&nbsp;&nbsp;<b>STL1</b><span> = 1, </span><b>STL2</b><span> = 2,</span><br/>
+&nbsp;&nbsp;<b>STL3</b><span> = 3, </span><b>STL4</b><span> = 4,</span><br/>
+&nbsp;&nbsp;<b>STL5</b><span> = 5, </span><b>STL6</b><span> = 6,</span><br/>
+&nbsp;&nbsp;<b>STL7</b><span> = 7, </span><b>STL8</b><span> = 8,</span><br/>
+&nbsp;&nbsp;<b>STL9</b><span> = 9, </span><b>STL10</b><span> = 10</span><br/>
+<span>}</span><br/>
+<span>type </span><b>StlLevelType</b><span> = 0|1|2|3|4|5|6|7|8|9|10;</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Schema fields</h3>
+  <div class="codeblock">
+<span class="com">// SqRequest.schema.ts</span>
+<span class="old">assigned_sq: number,           // 1, 2, 3, 5, 7, 10</span>
+<span class="new">assigned_stl: number,          // 0 (Free) – 10</span>
+
+<span class="com">// PlatformRule.schema.ts</span>
+<span class="old">assigned_sq: number,</span>
+<span class="new">assigned_stl: number,</span>
+
+<span class="com">// CriteriaSet.schema.ts (unchanged)</span>
+criteria: [...]
+  </div>
+
+  <h3>Module rename</h3>
+  <table class="data">
+    <thead><tr><th>Old path</th><th>→</th><th>New path</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">modules/sq-engine/</td><td>→</td><td class="mono">modules/stl-engine/</td></tr>
+      <tr><td class="mono">SqEngineService</td><td>→</td><td class="mono">StlEngineService</td></tr>
+      <tr><td class="mono">SqRequest schema</td><td>→</td><td class="mono">StlRequest schema</td></tr>
+      <tr><td class="mono">POST /api/sq/submit</td><td>→</td><td class="mono">POST /api/stl/submit</td></tr>
+      <tr><td class="mono">event "sq.scored"</td><td>→</td><td class="mono">event "stl.scored"</td></tr>
+      <tr><td class="mono">event "sq.approved"</td><td>→</td><td class="mono">event "stl.approved"</td></tr>
+      <tr><td class="mono">event "sq.rejected"</td><td>→</td><td class="mono">event "stl.rejected"</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Frontend rename</h3>
+  <ul>
+    <li><code>app/(dashboard)/sq-requests/</code> → <code>app/(dashboard)/stl-requests/</code></li>
+    <li><code>lib/store/sqApi.ts</code> → <code>lib/store/stlApi.ts</code></li>
+    <li><code>types/pss.types.ts</code>: <code>SqLevel</code> → <code>StlLevel</code>, <code>SqStatus</code> → <code>StlStatus</code></li>
+    <li>UI labels: "SQ Level" → "STL Level" everywhere</li>
+    <li>Sidebar nav: "SQ Requests" → "STL Requests"</li>
+  </ul>
+
+  <h3>Backward compatibility layer (90-day window)</h3>
+  <p>To avoid breaking platform integrations during the rollout, the API serves both field names for 90 days:</p>
+  <div class="codeblock">
+<span class="com">// Response includes BOTH for 90 days post-cutover</span>
+{
+  <span class="key">assigned_stl</span>: <span class="num">7</span>,                  <span class="com">// canonical (use this)</span>
+  <span class="key">assigned_sq</span>:  <span class="num">5</span>,                  <span class="com">// deprecated mirror (will be removed 2026-08-22)</span>
+  <span class="key">_deprecated</span>: [<span class="str">"assigned_sq"</span>]
+}
+  </div>
+</section>
+
+<!-- ============== 5. MIGRATION PHASES ============== -->
+<section>
+  <h2><span class="n">5</span>Migration phases</h2>
+  <p class="lede">Zero-downtime migration. Existing integrations keep working throughout.</p>
+
+  <div class="migration-flow">
+    <div class="mf"><div class="n">1</div><div class="ic">📋</div><h4>Audit</h4><small>List all platforms · their webhook handlers · their SQ→STL dependencies</small></div>
+    <div class="mf"><div class="n">2</div><div class="ic">🔧</div><h4>Code refactor</h4><small>Rename SQ→STL in NestJS + Next.js · add backward-compat layer</small></div>
+    <div class="mf"><div class="n">3</div><div class="ic">📢</div><h4>Notify</h4><small>7-day notice to all platform owners · doc updates · field rename guide</small></div>
+    <div class="mf"><div class="n">4</div><div class="ic">⚙️</div><h4>Data migrate</h4><small>One-shot DB migration script · sq_level → stl_level on every record</small></div>
+    <div class="mf"><div class="n">5</div><div class="ic">✅</div><h4>Sunset SQ</h4><small>90 days later: remove SQ mirror fields · final cleanup</small></div>
+  </div>
+</section>
+
+<!-- ============== 6. UPDATED PSS↔STL RELATIONSHIP ============== -->
+<section>
+  <h2><span class="n">6</span>PSS &amp; STL — clarified relationship</h2>
+  <p class="lede">With unification, the relationship simplifies. PSS = the verification subsystem. STL = the trust grade. PSS produces the STL grade.</p>
+
+  <h3>How they relate now</h3>
+  <ul>
+    <li><b>PSS</b> = Platform Support Services / Personal Security Score — the verification engine (NestJS code, MongoDB schemas, the modules).</li>
+    <li><b>STL</b> = Service Trust Level (1–10 + Free) — the unified output grade.</li>
+    <li><b>PSS produces STL grade for the identity layer.</b> The broader STL system can then use this as one input (alongside CRB · ratings · disputes · refill · franchise endorsement).</li>
+    <li><b>For simple cases</b> (a new buyer who only has identity verification, no CRB cert, no transaction history), the user's overall STL = PSS-issued STL.</li>
+    <li><b>For complex cases</b> (an active seller with CRB cert + ratings + dispute history), the broader STL formula factors in everything — but PSS still caps the ceiling.</li>
+  </ul>
+
+  <h3>PSS-as-STL ceiling (locked)</h3>
+  <p>The PSS-issued STL caps the entity's overall STL displayed anywhere on EHB. Even if the broader formula computes a higher score, the displayed STL never exceeds what PSS has verified.</p>
+  <div class="codeblock">
+DisplayedSTL = MIN(
+   PSS.stl,                            <span class="com">// identity layer</span>
+   STLFormula.computed,                <span class="com">// broader trust composition</span>
+   ChainOfSubEntities.min              <span class="com">// product / shop / company etc.</span>
+)
+  </div>
+
+  <div class="locked"><div class="lk">🔒</div><div><b>Locked:</b> PSS-issued STL is always a lower bound. Cannot be exceeded by any other input. If PSS says STL 5, displayed STL can never be 7 — even if everything else is perfect.</div></div>
+</section>
+
+<!-- ============== 7. EXISTING MODULES — STATUS UNCHANGED ============== -->
+<section>
+  <h2><span class="n">7</span>What stays unchanged in code</h2>
+  <p class="lede">The unification is mostly a rename. The architecture, modules, flows, and integrations stay intact.</p>
+
+  <ul>
+    <li><b>Modules:</b> sq-engine (→ stl-engine), rule-engine, franchise, edr, criteria, platforms, audit, webhook — all stay. Just renamed.</li>
+    <li><b>Event-driven flow:</b> Submit → Score → Rule engine → Franchise/EDR → Webhook (unchanged).</li>
+    <li><b>State machine:</b> pending → pending_franchise → pending_edr → approved/conditional/rejected (unchanged).</li>
+    <li><b>Decision authority:</b> auto / franchise / edr (unchanged).</li>
+    <li><b>Bull queue + Redis</b> for webhook delivery (unchanged).</li>
+    <li><b>Mongoose schemas</b> stay — just field rename + new STL_LEVELS enum.</li>
+    <li><b>NextAuth, RTK Query, shadcn/ui</b> — all unchanged.</li>
+    <li><b>Existing rules</b> in PlatformRule collections — auto-migrated via script.</li>
+  </ul>
+</section>
+
+<!-- ============== 8. LOCKED RULES (v3.0) ============== -->
+<section>
+  <h2><span class="n">8</span>Locked architectural rules — v3.0</h2>
+  <div class="locked"><div class="lk">1</div><div><b>One trust scale across EHB.</b> STL 1–10 + Free. No alternative numbering anywhere.</div></div>
+  <div class="locked"><div class="lk">2</div><div><b>PSS issues STL grades.</b> The identity layer's output is an STL level — not a separate scale.</div></div>
+  <div class="locked"><div class="lk">3</div><div><b>PSS-STL caps everything downstream.</b> Displayed STL ≤ PSS-issued STL.</div></div>
+  <div class="locked"><div class="lk">4</div><div><b>New in-between levels (2, 4, 6, 8, 9) are not skippable.</b> Each requires its specific evidence — no jumping from 3 to 5 without level 4 verification.</div></div>
+  <div class="locked"><div class="lk">5</div><div><b>Migration is one-way.</b> Old SQ data is migrated to STL on cutover. SQ field name kept as deprecated mirror for 90 days, then removed.</div></div>
+  <div class="locked"><div class="lk">6</div><div><b>NADRA is the only identity anchor.</b> CNIC-based verification mandatory from STL 1.</div></div>
+  <div class="locked"><div class="lk">7</div><div><b>One CNIC = one PSS account.</b> Duplicate detection on every submission.</div></div>
+  <div class="locked"><div class="lk">8</div><div><b>STL 8 requires video KYC.</b> Human officer interview · 10 min · recorded.</div></div>
+  <div class="locked"><div class="lk">9</div><div><b>STL 10 requires bond + annual re-verification.</b> Even institutional users prove themselves yearly.</div></div>
+  <div class="locked"><div class="lk">10</div><div><b>All STL changes on-chain from STL 7+.</b> Below STL 7, audit log is enough; STL 7+ is blockchain-anchored.</div></div>
+</section>
+
+<!-- ============== 9. WHAT TO TELL ENGINEERING ============== -->
+<section>
+  <h2><span class="n">9</span>Engineering action list</h2>
+  <p class="lede">Concrete tasks for the team to execute the v3.0 migration in <code>EHB-V1-001/ehb-pss</code>.</p>
+
+  <ol style="font-size:13.5px;line-height:1.8">
+    <li><b>Branch off main:</b> <code>git checkout -b sq-to-stl-unification</code></li>
+    <li><b>Rename type files:</b> <code>libs/pss-types/src/sq-level.interface.ts</code> → <code>stl-level.interface.ts</code>. Update enum values to include 0 (Free) through 10.</li>
+    <li><b>Define new in-between levels</b> (2, 4, 6, 8, 9) with their required-evidence specs in a constants file.</li>
+    <li><b>Rename module folder:</b> <code>backend/apps/pss-api/src/modules/sq-engine/</code> → <code>stl-engine/</code>. Update all imports.</li>
+    <li><b>Rename schema fields:</b> <code>SqRequest.assigned_sq</code> → <code>StlRequest.assigned_stl</code>. Rename collection.</li>
+    <li><b>Update routes:</b> <code>POST /api/sq/*</code> → <code>POST /api/stl/*</code>. Keep <code>/api/sq/*</code> aliases for 90 days returning HTTP 308.</li>
+    <li><b>Update event names:</b> <code>sq.scored</code> → <code>stl.scored</code> etc. Update all listeners.</li>
+    <li><b>Update webhook payloads:</b> include both <code>assigned_stl</code> and <code>assigned_sq</code> for 90 days.</li>
+    <li><b>Write migration script:</b> <code>scripts/migrate-sq-to-stl.ts</code> per §3. Test on dev seed data.</li>
+    <li><b>Frontend:</b> rename folders, RTK Query slices, types, all UI labels.</li>
+    <li><b>Notify platforms:</b> send the field-rename guide to all integrated platforms 7 days before deploy.</li>
+    <li><b>Deploy in 3 phases:</b> code with backward-compat (T+0) → run migration script (T+1 hr) → remove SQ mirror after 90 days (T+90 days).</li>
+    <li><b>Update Swagger docs:</b> regenerated automatically on rebuild.</li>
+    <li><b>Update tests:</b> rename test file references, update fixtures.</li>
+  </ol>
+</section>
+
+<section style="background:linear-gradient(135deg,#0B1220,#1A0F2E);color:#fff;border:none">
+  <h2 style="color:#fff"><span class="n" style="background:linear-gradient(135deg,var(--gold),#B45309);color:#1A1A1A">✓</span>Plan status</h2>
+  <p style="color:rgba(255,255,255,.92)">PSS Master Plan v3.0 is now the canonical document. SQ → STL renaming and 6 → 10 level expansion is the single source of truth. Engineering executes the refactor against <code style="background:rgba(255,255,255,.10);color:#FBBF24;padding:1px 6px;border-radius:4px">EHB-V1-001/ehb-pss</code>.</p>
+  <p style="color:rgba(255,255,255,.92)">After this is shipped, every doc in the EHB universe — STL Master Plan, CRB plan, Franchise plan, Pitch deck, API contract — speaks the same trust language: <b>STL 1–10 + Free</b>.</p>
+  <p style="color:rgba(255,255,255,.6);font-size:11.5px;margin-top:14px">EHB PSS Master Plan v3.0 · unified with STL · Founder: Muhammad Rafi · May 22, 2026</p>
+</section>
+
+</div>
+</body>
+</html>

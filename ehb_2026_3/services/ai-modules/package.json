@@ -1,0 +1,15 @@
+{
+  "name": "@ehb/ai-modules",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EHB Dev AI — 6 industry modules (WMS, OLS, HPS, JPS, GSM, FRX). Each ships as standalone microservice on ports 9101–9106 (Phase 4 split).",
+  "scripts": {
+    "wms": "WMS_PORT=9101 node wms/server.js",
+    "ols": "OLS_PORT=9102 node ols/server.js",
+    "hps": "HPS_PORT=9103 node hps/server.js",
+    "jps": "JPS_PORT=9104 node jps/server.js",
+    "gsm": "GSM_PORT=9105 node gsm/server.js",
+    "frx": "FRX_PORT=9106 node frx/server.js"
+  }
+}

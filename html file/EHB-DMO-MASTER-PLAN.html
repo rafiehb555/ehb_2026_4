@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EHB DMO Master Plan v1.0 — Digital Management Office</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99; --teal:#00A88E; --gold:#FFB800;
+  --green:#16A34A; --red:#DC2626; --redDk:#991B1B; --purple:#7C3AED; --orange:#F97316;
+  --bg:#F3F3F3; --surface:#fff; --stroke:#E5E5E5;
+  --text:#1A1A1A; --text-2:#475569; --text-3:#8A8A8A;
+  --code-bg:#0B1220; --code-text:#F1F5F9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--text);font-size:14.5px;line-height:1.6}
+.doc{max-width:1180px;margin:0 auto;padding:24px 22px 60px}
+
+.cover{
+  background:radial-gradient(ellipse at top right,rgba(220,38,38,.25),transparent 50%),
+             linear-gradient(135deg,#0B1220 0%,#1F0F0F 50%,#1A0F2E 100%);
+  color:#fff;border-radius:18px;padding:44px 50px;margin-bottom:24px;
+  position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.15);
+}
+.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 80%)}
+.cover .mark{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#DC2626,#991B1B);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;margin-bottom:14px;position:relative;z-index:1}
+.cover .pill{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,var(--gold),#F59E0B);color:#1A1A1A;font-weight:700;font-size:11px;letter-spacing:.5px;margin-bottom:14px;position:relative;z-index:1}
+.cover h1{font-size:38px;font-weight:800;letter-spacing:-.6px;margin:0 0 10px;line-height:1.1;position:relative;z-index:1}
+.cover .lede{font-size:15.5px;opacity:.92;max-width:780px;margin:0 0 22px;line-height:1.65;position:relative;z-index:1}
+.cover .meta{display:flex;flex-wrap:wrap;gap:24px;font-size:12px;opacity:.85;position:relative;z-index:1}
+.cover .meta b{display:block;font-size:13px;color:var(--gold);font-weight:700;margin-bottom:2px}
+
+.refs-banner{background:linear-gradient(135deg,#DBEAFE,#BFDBFE);border:1px solid #93C5FD;border-radius:12px;padding:14px 22px;margin-bottom:18px;display:flex;gap:14px;align-items:flex-start}
+.refs-banner .ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blueDk));color:#fff;display:grid;place-items:center;font-size:18px;flex-shrink:0;font-weight:800}
+.refs-banner b{color:#1E3A8A;display:block;font-size:13px;margin-bottom:4px}
+.refs-banner small{font-size:12.5px;color:#1E40AF;line-height:1.5}
+.refs-banner code{font-family:Consolas,monospace;background:rgba(30,58,138,.08);color:#1E3A8A;padding:1px 5px;border-radius:4px;font-size:11px}
+
+section{background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:26px 30px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+section h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+section h2 .n{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#DC2626,#991B1B);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+section .lede{color:var(--text-2);font-size:14px;margin:0 0 16px;max-width:820px}
+section h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+section h4{font-size:13px;font-weight:700;margin:12px 0 6px}
+section ul{padding-left:22px;margin:6px 0 12px}
+section li{margin-bottom:4px}
+code{font-family:Consolas,monospace;background:rgba(220,38,38,.08);color:var(--redDk);padding:1px 6px;border-radius:4px;font-size:12px}
+
+/* 7-tier escalation */
+.tiers{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
+.tier{border-radius:12px;padding:16px 12px;text-align:center;color:#fff;position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.tier .big{font-size:34px;font-weight:900;letter-spacing:-1.5px;line-height:1}
+.tier .name{font-size:11px;font-weight:700;opacity:.95;margin-top:4px;line-height:1.2}
+.tier .desc{font-size:10px;opacity:.85;margin-top:8px;line-height:1.45}
+.tier .auth{font-size:9px;background:rgba(255,255,255,.18);padding:3px 6px;border-radius:5px;margin-top:8px;font-weight:700;letter-spacing:.3px;backdrop-filter:blur(6px)}
+.t1{background:linear-gradient(135deg,#22C55E,#15803D)}
+.t2{background:linear-gradient(135deg,#14B8A6,#0F766E)}
+.t3{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.t4{background:linear-gradient(135deg,#A78BFA,#7C3AED)}
+.t5{background:linear-gradient(135deg,#FB923C,#C2410C)}
+.t6{background:linear-gradient(135deg,#EF4444,#991B1B)}
+.t7{background:linear-gradient(135deg,#FBBF24,#B45309);color:#1A1A1A}
+.t7 .name,.t7 .desc,.t7 .auth{color:#1A1A1A}
+.t7 .auth{background:rgba(0,0,0,.18)}
+
+table.data{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 18px;background:#fff;border:1px solid var(--stroke);border-radius:10px;overflow:hidden}
+table.data th{text-align:left;padding:10px 12px;background:#F0F4F8;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700;color:var(--text-2)}
+table.data td{padding:10px 12px;border-top:1px solid var(--stroke);vertical-align:top}
+table.data .t-cell{font-weight:800;text-align:center;width:60px;border-radius:6px}
+table.data .tc1{background:rgba(34,197,94,.10);color:#15803D}
+table.data .tc2{background:rgba(20,184,166,.10);color:#0F766E}
+table.data .tc3{background:rgba(59,130,246,.10);color:#1D4ED8}
+table.data .tc4{background:rgba(167,139,250,.12);color:#7C3AED}
+table.data .tc5{background:rgba(251,146,60,.12);color:#C2410C}
+table.data .tc6{background:rgba(239,68,68,.12);color:#991B1B}
+table.data .tc7{background:rgba(251,191,36,.15);color:#B45309}
+
+/* Officer hierarchy */
+.officer-rows{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+.officer{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:14px 16px;position:relative}
+.officer .role{font-size:11px;color:var(--text-3);font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.officer h4{margin:4px 0 6px;font-size:14px;font-weight:800;color:var(--text)}
+.officer .resp{font-size:11.5px;color:var(--text-2);line-height:1.55}
+.officer .badge{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;letter-spacing:.3px}
+.officer .badge.ai{background:rgba(124,58,237,.12);color:#7C3AED}
+.officer .badge.h{background:rgba(0,102,204,.12);color:var(--blue)}
+
+/* AI rules */
+.ai-rules{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:1px solid #A78BFA;border-radius:12px;padding:18px 22px;margin:10px 0}
+.ai-rules h3{margin:0 0 10px;color:#5B21B6;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.ai-rules ul{margin:0;padding-left:22px;color:#5B21B6;font-size:12.5px}
+.ai-rules ul li{margin-bottom:4px}
+.ai-rules ul li b{color:#3B0764}
+
+/* Integration grid */
+.integrations{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.intg{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:14px 14px;position:relative}
+.intg .ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;margin-bottom:8px}
+.intg.pss .ic{background:linear-gradient(135deg,#0066CC,#004C99)}
+.intg.crb .ic{background:linear-gradient(135deg,#16A34A,#047857)}
+.intg.stl .ic{background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A}
+.intg.fra .ic{background:linear-gradient(135deg,#F97316,#9A3412)}
+.intg h4{margin:0;font-size:12.5px;font-weight:800;color:var(--text)}
+.intg ul{margin:6px 0 0;padding-left:18px;font-size:11px;color:var(--text-2);line-height:1.5}
+
+.codeblock{background:var(--code-bg);color:var(--code-text);padding:14px 16px;border-radius:8px;font-family:Consolas,monospace;font-size:11.5px;line-height:1.65;margin:8px 0 14px;overflow-x:auto}
+.codeblock .key{color:#7DD3FC}.codeblock .str{color:#86EFAC}.codeblock .num{color:#FBBF24}.codeblock .com{color:#94A3B8;font-style:italic}.codeblock .b{color:#F472B6}
+
+.locked{display:flex;gap:12px;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FCD34D;margin:6px 0}
+.locked .lk{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),#B45309);color:#1A1A1A;display:grid;place-items:center;flex-shrink:0;font-weight:800;font-size:11.5px}
+.locked div{font-size:12.5px;color:#78350F;line-height:1.5}
+.locked div b{color:#5B2D03}
+
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}
+.ph{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:14px 16px}
+.ph .num{font-size:10px;color:var(--red);font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.ph h4{margin:4px 0 6px;font-size:13.5px}
+.ph .time{font-size:11px;color:var(--text-3);margin-bottom:6px}
+.ph ul{margin:0;padding-left:18px;font-size:11.5px;color:var(--text-2)}
+
+@media(max-width:880px){.tiers{grid-template-columns:repeat(3,1fr)}.officer-rows,.integrations,.roadmap{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+<div class="cover">
+  <div class="mark">D</div>
+  <span class="pill">EHB DMO MASTER PLAN · v1.0</span>
+  <h1>Digital Management Office<br/>— The Governance Brain.</h1>
+  <p class="lede">DMO is the trust layer's enforcement arm. 7-tier dispute escalation, automated AI decisions for low-severity, human officers for serious cases, bond slashing matrix, region kill switches, and the immutable blockchain audit trail. The system that keeps every other system honest.</p>
+  <div class="meta">
+    <div><b>Founder</b>Muhammad Rafi</div>
+    <div><b>Doc version</b>v1.0 · May 22, 2026</div>
+    <div><b>Existing</b>DMO dashboard prototype built</div>
+    <div><b>Pair with</b>PSS · CRB · STL · Franchise · Wallet</div>
+  </div>
+</div>
+
+<div class="refs-banner">
+  <div class="ic">📚</div>
+  <div>
+    <b>Data sourced from existing plans</b>
+    <small>This document pulls definitive numbers from: <code>EHB-DMO-DASHBOARD.html</code> (UI prototype) · <code>EHB-STL-MASTER-PLAN.html</code> (downgrade rules) · <code>EHB-TRUST-ARCHITECTURE.html</code> (7-tier impact table). All SLAs, slashing %, STL impacts match those files exactly — single source of truth.</small>
+  </div>
+</div>
+
+<!-- ============== 1. WHAT DMO DOES ============== -->
+<section>
+  <h2><span class="n">1</span>What DMO does</h2>
+  <p class="lede">DMO is the governance brain of EHB. It receives complaint/dispute/fraud signals from all platforms, routes them through 7 escalation tiers, applies STL downgrades + bond slashing, and maintains the immutable audit trail.</p>
+
+  <ul>
+    <li><b>Receives signals from everywhere</b> — buyer complaints, AI fraud detection, regulator alerts, AML hits, refill failures, physical-verification failures, repeat dispute patterns.</li>
+    <li><b>Routes by severity</b> — auto-classifies severity, places in correct tier (T1-T7), assigns to right officer level.</li>
+    <li><b>Decides + enforces</b> — applies STL downgrade, freezes entity, slashes bond, revokes CRB cert, suspends franchise. All actions are recorded.</li>
+    <li><b>Coordinates other systems</b> — emits events that PSS, CRB, STL, Franchise, Wallet all listen to.</li>
+    <li><b>Maintains audit chain</b> — every decision hashed on-chain. Tamper-proof. Public verification possible.</li>
+    <li><b>Operates kill switches</b> — region-level freezes for systemic events (counterfeit ring, AML wave, regulator suspension).</li>
+  </ul>
+</section>
+
+<!-- ============== 2. 7-TIER ESCALATION ============== -->
+<section>
+  <h2><span class="n">2</span>The 7-tier escalation system</h2>
+  <p class="lede">Every signal lands in one of 7 tiers. Lower tiers = AI handles auto. Higher tiers = senior officer or founder/board attention required. Tier determines: officer level, SLA, STL impact, slashing %, communication path.</p>
+
+  <div class="tiers">
+    <div class="tier t1"><div><div class="big">T1</div><div class="name">Soft signal</div></div><div class="desc">1-star review · single complaint</div><div class="auth">AI · auto</div></div>
+    <div class="tier t2"><div><div class="big">T2</div><div class="name">3-strike</div></div><div class="desc">3 minor issues in 14 days</div><div class="auth">AI · auto</div></div>
+    <div class="tier t3"><div><div class="big">T3</div><div class="name">Quality dispute</div></div><div class="desc">CRB-related quality issue</div><div class="auth">T3 officer</div></div>
+    <div class="tier t4"><div><div class="big">T4</div><div class="name">Grade impact</div></div><div class="desc">STL downgrade trigger</div><div class="auth">T4 officer</div></div>
+    <div class="tier t5"><div><div class="big">T5</div><div class="name">Regulator touch</div></div><div class="desc">Failed inspection · cert issue</div><div class="auth">T5 officer</div></div>
+    <div class="tier t6"><div><div class="big">T6</div><div class="name">Fraud / AML</div></div><div class="desc">Counterfeit · identity fraud</div><div class="auth">T6 officer</div></div>
+    <div class="tier t7"><div><div class="big">T7</div><div class="name">Catastrophic</div></div><div class="desc">Multi-victim · region freeze</div><div class="auth">Founder / Board</div></div>
+  </div>
+
+  <h3>Detailed impact per tier (matches Trust Architecture &amp; STL Master Plan)</h3>
+  <table class="data">
+    <thead><tr><th>Tier</th><th>Examples</th><th>STL Impact</th><th>Bond Slash</th><th>Resolution SLA</th></tr></thead>
+    <tbody>
+      <tr><td class="t-cell tc1">T1</td><td>Single 1-star · soft complaint with response</td><td>1 soft strike (no grade change)</td><td>None</td><td>72 hours</td></tr>
+      <tr><td class="t-cell tc2">T2</td><td>3 late deliveries in 14 days · rating dip pattern</td><td>3rd strike → −1 grade after 90-day clean window</td><td>None</td><td>48 hours</td></tr>
+      <tr><td class="t-cell tc3">T3</td><td>Buyer disputes service quality · wrong item delivered</td><td>If proven seller fault → −1 grade</td><td>0–5% if won by buyer</td><td>72 hours</td></tr>
+      <tr><td class="t-cell tc4">T4</td><td>STL downgrade trigger event · cumulative pattern</td><td>−1 to −2 grades</td><td>5–10% if applicable</td><td>96 hours</td></tr>
+      <tr><td class="t-cell tc5">T5</td><td>Failed physical re-inspection · regulator suspension</td><td>−2 grades + CRB cert revoked</td><td>10–15%</td><td>5 days</td></tr>
+      <tr><td class="t-cell tc6">T6</td><td>Counterfeit confirmed · AML signal · identity fraud</td><td>Instant drop to Free STL + freeze</td><td>20–30%</td><td>7 days</td></tr>
+      <tr><td class="t-cell tc7">T7</td><td>Multi-victim ring · cross-region fraud · regulator action</td><td>Permanent ban + entity dissolution</td><td>Up to 100%</td><td>14 days · founder review</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============== 3. OFFICER HIERARCHY ============== -->
+<section>
+  <h2><span class="n">3</span>Officer hierarchy</h2>
+  <p class="lede">Each tier has a corresponding officer role. Officers themselves carry PSS L9+ requirements (or L10 for senior tiers). Step-up authentication required for any action — short-lived signed token from DMO IdP.</p>
+
+  <div class="officer-rows">
+    <div class="officer"><span class="badge ai">AI</span><div class="role">T1 · T2 RESPONDER</div><h4>AI Auto-Responder</h4><p class="resp">Handles 68% of incoming signals. Auto-classifies, auto-strikes, auto-responds to user with reasoning. Escalates anything it's &lt;90% confident about.</p></div>
+    <div class="officer"><span class="badge h">HUMAN</span><div class="role">T3 OFFICER</div><h4>Quality Officer</h4><p class="resp">PSS L9+. Reviews CRB-related disputes. Decides between buyer and seller on quality issues. Authority to issue 1-grade STL drop.</p></div>
+    <div class="officer"><span class="badge h">HUMAN</span><div class="role">T4 OFFICER</div><h4>Senior Officer</h4><p class="resp">PSS L10. Handles STL downgrade-trigger events. Reviews cumulative patterns. Authority for −1 to −2 grade drops + 5-10% bond slash.</p></div>
+    <div class="officer"><span class="badge h">HUMAN</span><div class="role">T5 OFFICER</div><h4>Compliance Officer</h4><p class="resp">PSS L10 + compliance certification. Liaises with regulators. Authority to revoke CRB certs + −2 grade + 10-15% slash.</p></div>
+    <div class="officer"><span class="badge h">HUMAN</span><div class="role">T6 OFFICER</div><h4>Fraud / AML Officer</h4><p class="resp">PSS L10 + AML training. Handles counterfeit, AML, identity fraud cases. Authority to freeze + instant drop to Free STL + 20-30% slash.</p></div>
+    <div class="officer"><span class="badge h">HUMAN</span><div class="role">T7 OFFICER</div><h4>Founder / Board</h4><p class="resp">Founder + 2 board members. Catastrophic events only. Authority to dissolve entity + 100% bond slash + region kill + ban.</p></div>
+  </div>
+
+  <h3>Step-up authentication (locked)</h3>
+  <div class="codeblock">
+<span class="com">// Required headers for any officer action</span>
+Authorization: Bearer &lt;OAuth2 token&gt;
+X-DMO-StepUp: &lt;5-min signed JWT from DMO IdP&gt;
+X-DMO-Officer-Tier: 4
+
+<span class="com">// Server validates:</span>
+1. OAuth token valid
+2. Step-up JWT signed, unexpired, matches officer
+3. Officer's tier &gt;= action's required tier
+4. Officer not on case's entity (conflict-of-interest)
+5. Idempotency-Key not replayed
+  </div>
+</section>
+
+<!-- ============== 4. AI AUTO-DECISION RULES ============== -->
+<section>
+  <h2><span class="n">4</span>AI auto-decision rules</h2>
+  <p class="lede">AI handles 68% of signals at T1-T2. For T3+, AI provides recommendations only — human decides.</p>
+
+  <div class="ai-rules">
+    <h3>🤖 AI auto-handles (no human in loop)</h3>
+    <ul>
+      <li><b>T1 single complaint with seller-response within 24hr:</b> close as resolved, log strike, no STL change.</li>
+      <li><b>T2 third-strike confirmation:</b> after 3 verified strikes in 14 days, auto-apply −1 grade, notify entity.</li>
+      <li><b>Refill-overdue auto:</b> trigger soft strike at 1 day overdue, escalate to T2 at 7 days, T5 at 14 days.</li>
+      <li><b>Rating-pattern auto-drop:</b> if rolling 90-day rating drops below 3.5★, auto-strike (no human).</li>
+      <li><b>Duplicate detection:</b> same CNIC, multiple accounts → freeze all, escalate to T6 for human review.</li>
+    </ul>
+  </div>
+
+  <div class="ai-rules" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-color:#F59E0B">
+    <h3 style="color:#78350F">🧑‍⚖️ AI recommends, human decides (T3-T7)</h3>
+    <ul style="color:#78350F">
+      <li><b>T3:</b> AI shows similar past cases + recommended outcome. Officer reviews evidence, decides.</li>
+      <li><b>T4-T5:</b> AI scores severity (0-100). Above 70 = strong escalation recommendation. Officer still final.</li>
+      <li><b>T6:</b> AI suggests grade impact + slashing %. Officer must explicitly approve each action.</li>
+      <li><b>T7:</b> AI prepares full dossier · founder/board makes call · AI cannot recommend (out of scope).</li>
+    </ul>
+  </div>
+
+  <h3>AI confidence thresholds</h3>
+  <ul>
+    <li><b>Auto-decide (no human):</b> AI confidence ≥95% AND severity ≤T2 AND no novel pattern</li>
+    <li><b>Auto-decide with delayed review:</b> AI confidence ≥98% AND severity ≤T2 (officer reviews within 7 days)</li>
+    <li><b>Recommend to human:</b> AI confidence ≥70% AND severity ≥T3</li>
+    <li><b>Defer to human:</b> AI confidence &lt;70% OR severity ≥T6 OR novel pattern detected</li>
+  </ul>
+</section>
+
+<!-- ============== 5. SLASHING MATRIX ============== -->
+<section>
+  <h2><span class="n">5</span>Bond slashing matrix</h2>
+  <p class="lede">Slashing applies to VIP+ (STL 10) and franchise bonds. Lower tiers don't have bonds posted. Slashed amount distributes to victim pool + DMO ops + franchise commission.</p>
+
+  <h3>Slashing % by tier (matches Trust Architecture)</h3>
+  <table class="data">
+    <thead><tr><th>Tier</th><th>Max slash</th><th>Default distribution</th><th>Approval required</th></tr></thead>
+    <tbody>
+      <tr><td class="t-cell tc1">T1–T2</td><td>0%</td><td>—</td><td>—</td></tr>
+      <tr><td class="t-cell tc3">T3</td><td>5%</td><td>83% victim · 8.5% DMO · 8.5% franchise</td><td>T3 officer + auto-execute</td></tr>
+      <tr><td class="t-cell tc4">T4</td><td>10%</td><td>80% victim · 10% DMO · 10% franchise</td><td>T4 officer</td></tr>
+      <tr><td class="t-cell tc5">T5</td><td>15%</td><td>75% victim · 15% DMO · 10% regulator-fee</td><td>T5 officer + 24-hr appeal window</td></tr>
+      <tr><td class="t-cell tc6">T6</td><td>30%</td><td>70% victim pool · 20% DMO · 10% franchise</td><td>T6 officer + 48-hr appeal window</td></tr>
+      <tr><td class="t-cell tc7">T7</td><td>100%</td><td>90% victim pool · 5% DMO · 5% regulator-fee</td><td>Founder + 2 board members + 7-day appeal</td></tr>
+    </tbody>
+  </table>
+
+  <div class="locked"><div class="lk">🔒</div><div><b>Locked:</b> Slashing is one-way for slashed portion. Forfeit goes to victim pool first, then DMO operations, then franchise. Cannot be reversed once executed and on-chain. Appeal window applies only BEFORE execution.</div></div>
+
+  <h3>Real example (from DMO dashboard prototype)</h3>
+  <div class="codeblock">
+<span class="com">// Case #C-2026-04812 · MobileMart Multan · T7 counterfeit ring</span>
+Total bond posted:           Rs 60,00,000
+Slash %:                     30% (T6 tier, escalated case)
+Slashed amount:              Rs 18,00,000
+
+Distribution:
+  Victim refund pool:        Rs 15,00,000  (83%)
+  DMO operational:           Rs 1,50,000   (8.5%)
+  Franchise commission:      Rs 1,50,000   (8.5%)
+
+Blockchain hash:             0x4f2b..91be
+Block height:                #1,284,902
+  </div>
+</section>
+
+<!-- ============== 6. REGION KILL SWITCHES ============== -->
+<section>
+  <h2><span class="n">6</span>Region kill switches</h2>
+  <p class="lede">For systemic events (counterfeit ring, AML wave, regulator suspension, cross-border breach), DMO can freeze an entire region's activity in one industry. T6+ authority required.</p>
+
+  <h3>Kill switch granularity</h3>
+  <ul>
+    <li><b>By region:</b> tehsil / district / province / country</li>
+    <li><b>By industry:</b> one industry only (e.g., "Multan electronics") or all industries</li>
+    <li><b>By tier:</b> sellers below certain STL freeze first, higher STL maintained</li>
+    <li><b>By function:</b> freeze listings only · or freeze payments only · or freeze both</li>
+    <li><b>Auto-expiry:</b> kill switch defaults to 24 hours, can be extended; needs renewed approval each 24h</li>
+  </ul>
+
+  <h3>Authority + audit</h3>
+  <ul>
+    <li><b>T5:</b> Single-tehsil kill in single industry · 12-hour max · officer + supervisor required</li>
+    <li><b>T6:</b> District/single-province kill · single or multi-industry · 24-hour max</li>
+    <li><b>T7:</b> Province/country-wide kill · founder/board approval · unlimited duration</li>
+    <li><b>All kill switches</b> are blockchain-anchored on activation AND deactivation</li>
+    <li><b>Affected entities</b> receive immediate notification + reason + estimated lift time</li>
+    <li><b>Franchise notification:</b> Local franchise tier informed first (to manage on-ground)</li>
+  </ul>
+</section>
+
+<!-- ============== 7. INTEGRATIONS ============== -->
+<section>
+  <h2><span class="n">7</span>Integration with other systems</h2>
+  <p class="lede">DMO is the central nervous system. Every other module emits signals to DMO; DMO emits decisions back out.</p>
+
+  <div class="integrations">
+    <div class="intg pss"><div class="ic">P</div><h4>PSS</h4><ul><li>Receives: identity fraud signals · duplicate accounts</li><li>Sends: PSS downgrade on T5+ events</li><li>AML feeds T6 directly</li></ul></div>
+    <div class="intg crb"><div class="ic">C</div><h4>CRB</h4><ul><li>Receives: failed inspection · expired refill · cheating signals</li><li>Sends: cert revocation on T5+</li><li>Regulator sync feeds T5</li></ul></div>
+    <div class="intg stl"><div class="ic">S</div><h4>STL</h4><ul><li>Receives: dispute outcomes feed disputeRate input</li><li>Sends: grade recompute trigger on every decision</li><li>Hybrid downgrade rules driven by DMO</li></ul></div>
+    <div class="intg fra"><div class="ic">F</div><h4>Franchise</h4><ul><li>Receives: poor KPIs · slow dispute handling · territory issues</li><li>Sends: franchise suspension at T6+</li><li>Inspector misconduct flagged</li></ul></div>
+  </div>
+
+  <h3>Event contract (DMO emits)</h3>
+  <div class="codeblock">
+<span class="key">dmo.case.opened</span>          <span class="com">// new case in queue</span>
+<span class="key">dmo.case.assigned</span>        <span class="com">// officer claimed</span>
+<span class="key">dmo.tier.changed</span>         <span class="com">// case escalated up/down</span>
+<span class="key">dmo.decision.made</span>        <span class="com">// final outcome</span>
+<span class="key">dmo.stl.downgrade</span>        <span class="com">// triggers STL recompute</span>
+<span class="key">dmo.bond.slashed</span>         <span class="com">// triggers wallet escrow release</span>
+<span class="key">dmo.crb.revoke</span>           <span class="com">// triggers CRB cert revocation</span>
+<span class="key">dmo.entity.frozen</span>        <span class="com">// listings/payments disabled</span>
+<span class="key">dmo.entity.unfrozen</span>      <span class="com">// appeal won · restored</span>
+<span class="key">dmo.region.kill</span>          <span class="com">// region-wide freeze active</span>
+<span class="key">dmo.region.lift</span>          <span class="com">// region freeze lifted</span>
+<span class="key">dmo.chain.anchor</span>         <span class="com">// audit hashed on-chain</span>
+  </div>
+</section>
+
+<!-- ============== 8. AUDIT TRAIL ============== -->
+<section>
+  <h2><span class="n">8</span>Audit trail (immutable, on-chain)</h2>
+  <p class="lede">Every DMO action — every case open, every tier change, every decision, every slash, every kill switch — is hashed on the EHB blockchain ledger. Append-only. Cannot be edited or deleted. Ever.</p>
+
+  <h3>What's on-chain</h3>
+  <ul>
+    <li><b>Case metadata:</b> ID, opened-at, entity, tier, officer ID, reason code</li>
+    <li><b>Tier transitions:</b> from-tier, to-tier, who escalated, when</li>
+    <li><b>Officer decisions:</b> approve / reject / escalate / dismiss · with reason + evidence IDs</li>
+    <li><b>STL grade changes:</b> from-grade, to-grade, why, when</li>
+    <li><b>Bond movements:</b> slash amount, distribution, recipient addresses</li>
+    <li><b>Kill switch events:</b> activation, deactivation, scope, approver IDs</li>
+  </ul>
+
+  <h3>What's NOT on-chain (privacy)</h3>
+  <ul>
+    <li>Buyer's personal complaint text (only hash + sentiment analysis result)</li>
+    <li>Officer's internal notes (only the final decision + reason code)</li>
+    <li>Seller's response text (only acknowledgment hash)</li>
+    <li>Evidence files (stored in S3 with hash anchored on-chain; files not on-chain themselves)</li>
+  </ul>
+
+  <h3>Public verification</h3>
+  <p>Any user can verify a case's audit trail by hash via <code>verify.ehb.com/dmo/&lt;case-id&gt;</code>. Shows:</p>
+  <ul>
+    <li>Case timeline (open → escalations → decision)</li>
+    <li>Each event's block height + hash</li>
+    <li>Reason codes (in plain language)</li>
+    <li>Final outcome (without personal details)</li>
+  </ul>
+</section>
+
+<!-- ============== 9. LOCKED RULES ============== -->
+<section>
+  <h2><span class="n">9</span>Locked architectural rules</h2>
+  <div class="locked"><div class="lk">1</div><div><b>DMO has 7 escalation tiers — no more, no fewer.</b> T1-T2 auto, T3-T6 officer, T7 founder/board.</div></div>
+  <div class="locked"><div class="lk">2</div><div><b>Every officer action requires step-up authentication.</b> 5-min signed JWT from DMO IdP.</div></div>
+  <div class="locked"><div class="lk">3</div><div><b>Conflict-of-interest is enforced automatically.</b> Officer cannot decide on entity they have business / family ties with.</div></div>
+  <div class="locked"><div class="lk">4</div><div><b>Audit log is append-only on-chain.</b> No edit, no delete, no exceptions.</div></div>
+  <div class="locked"><div class="lk">5</div><div><b>Appeal windows are tier-dependent.</b> T5: 24-hr · T6: 48-hr · T7: 7-day. After window closes, decision is final.</div></div>
+  <div class="locked"><div class="lk">6</div><div><b>Slashing distribution is fixed by policy.</b> Officer cannot redistribute; founder approval required to change defaults.</div></div>
+  <div class="locked"><div class="lk">7</div><div><b>Kill switches default to 24-hour expiry.</b> Each renewal requires re-approval.</div></div>
+  <div class="locked"><div class="lk">8</div><div><b>T7 requires founder + 2 board members minimum.</b> Single-signature actions impossible at T7.</div></div>
+  <div class="locked"><div class="lk">9</div><div><b>AI confidence threshold for auto-decision is 95%.</b> Below that, AI recommends only.</div></div>
+  <div class="locked"><div class="lk">10</div><div><b>Every DMO decision can be appealed once.</b> Subsequent appeals require new evidence.</div></div>
+</section>
+
+<!-- ============== 10. ROADMAP ============== -->
+<section>
+  <h2><span class="n">10</span>Implementation roadmap</h2>
+  <div class="roadmap">
+    <div class="ph"><div class="num">Phase 1</div><h4>Core DMO</h4><div class="time">Q3 2026</div><ul><li>NestJS dmo-engine module</li><li>7-tier classifier</li><li>Officer dashboard (live)</li><li>Audit log (initial · DB only)</li><li>T1-T3 fully active</li></ul></div>
+    <div class="ph"><div class="num">Phase 2</div><h4>Severity ops</h4><div class="time">Q4 2026</div><ul><li>T4-T6 officer workflows</li><li>Bond slashing module</li><li>AI auto-decision (T1-T2)</li><li>Step-up auth · DMO IdP</li><li>Conflict-of-interest detector</li></ul></div>
+    <div class="ph"><div class="num">Phase 3</div><h4>Blockchain + kill</h4><div class="time">Q1 2027</div><ul><li>Audit anchor on-chain</li><li>Public verification site</li><li>Region kill switches</li><li>T7 founder workflow</li><li>Appeal system</li></ul></div>
+    <div class="ph"><div class="num">Phase 4</div><h4>Scale + AI</h4><div class="time">Q2 2027+</div><ul><li>AI confidence tuning</li><li>Cross-border (GCC) compliance</li><li>Regulator API liaison</li><li>Public dashboards</li><li>DMO-as-API for partners</li></ul></div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,#0B1220,#1F0F0F);color:#fff;border:none">
+  <h2 style="color:#fff"><span class="n" style="background:linear-gradient(135deg,var(--gold),#B45309);color:#1A1A1A">✓</span>Plan status</h2>
+  <p style="color:rgba(255,255,255,.92)">DMO is the governance brain — completes the trust quartet (PSS · CRB · DMO · STL). Existing DMO dashboard prototype shows the UI; this plan defines the back-end + governance model. Engineering target: build at <code style="background:rgba(255,255,255,.10);color:#FBBF24;padding:1px 6px;border-radius:4px">EHB-V1-001/ehb-dmo/</code> following ehb-pss patterns.</p>
+  <p style="color:rgba(255,255,255,.6);font-size:11.5px;margin-top:14px">EHB DMO Master Plan v1.0 · Founder: Muhammad Rafi · May 22, 2026</p>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "@ehb/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared EHB contracts: entity codes (Vol 3), API + event types (Vol 5).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPS — Job &amp; Professional System · UI/UX Flow Prototype</title>
+<style>
+:root{
+  --bg:#0C0E1A; --card:#13162A; --nested:#1A1D33; --stroke:rgba(255,255,255,.08);
+  --purple:#7B6EF6; --teal:#2BBFA0; --amber:#F0A030; --pink:#EC4899; --cyan:#06B6D4;
+  --text:#EAF0FA; --muted:#A7B2C4; --dim:#6B7590;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#171A2E,#0C0E1A 55%);color:var(--text);
+  font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:26px 20px 80px}
+a{color:inherit}
+.kick{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--purple)}
+h1{font-size:34px;margin:10px 0 6px;letter-spacing:-.5px;line-height:1.1}
+h2{font-size:22px;margin:0}
+.sub{color:var(--muted);font-size:15px;max-width:780px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid var(--stroke);background:rgba(255,255,255,.04);color:var(--muted)}
+.section{margin-top:44px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head .t{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.section-head h2{margin-top:3px}
+.card{background:linear-gradient(180deg,var(--card),#101326);border:1px solid var(--stroke);border-radius:16px;padding:18px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#12183a 0%,#1a1340 45%,#2a1140 100%);border:1px solid rgba(123,110,246,.25);
+  border-radius:22px;padding:34px 30px;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.hero::after{content:"";position:absolute;right:-80px;top:-70px;width:340px;height:340px;
+  background:radial-gradient(circle,rgba(123,110,246,.35),transparent 70%);pointer-events:none}
+.hero .logo{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:32px;
+  background:linear-gradient(155deg,var(--purple),var(--teal));box-shadow:0 8px 24px rgba(123,110,246,.5)}
+.layerchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.layerchip{font-size:12px;font-weight:700;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--stroke)}
+
+/* layer cards */
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.layer{border-radius:16px;padding:18px;color:#fff;position:relative;overflow:hidden;min-height:170px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.layer .ln{font-size:11px;font-weight:800;opacity:.8;letter-spacing:1px}
+.layer h3{margin:6px 0 8px;font-size:17px}
+.layer ul{margin:0;padding-left:16px;font-size:11.5px;opacity:.92;line-height:1.7}
+.l1{background:linear-gradient(160deg,#3B2F8A,#1b1440)}
+.l2{background:linear-gradient(160deg,#0E7490,#0b3a4a)}
+.l3{background:linear-gradient(160deg,#1F5A3E,#0f3325)}
+.l4{background:linear-gradient(160deg,#7A1F50,#3a0f28)}
+
+/* journey stepper */
+.journey{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.jsteps{display:flex;flex-direction:column;gap:5px;max-height:560px;overflow-y:auto;padding-right:6px}
+.jstep{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;cursor:pointer;border:1px solid transparent;transition:.15s;background:rgba(255,255,255,.02)}
+.jstep:hover{background:rgba(255,255,255,.05)}
+.jstep.active{background:linear-gradient(90deg,rgba(123,110,246,.25),rgba(43,191,160,.08));border-color:rgba(123,110,246,.45)}
+.jstep .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(255,255,255,.08);flex-shrink:0}
+.jstep.active .n{background:linear-gradient(135deg,var(--purple),var(--teal));color:#fff}
+.jstep .jl{font-size:12.5px;font-weight:700}
+.jstep .je{font-size:9.5px;color:var(--dim)}
+.jdetail{background:linear-gradient(180deg,var(--card),#101326);border:1px solid var(--stroke);border-radius:16px;padding:22px;min-height:400px}
+.jdetail .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--teal);background:rgba(43,191,160,.12);padding:3px 9px;border-radius:20px}
+.jdetail h3{margin:10px 0 4px;font-size:22px}
+.jdetail .layer-tag{font-size:11px;color:var(--muted);font-weight:700}
+.jgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.jbox .bt{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.jbox.does .bt{color:var(--teal)} .jbox.screens .bt{color:var(--purple)}
+.jbox.ai .bt{color:var(--cyan)} .jbox.dept .bt{color:var(--amber)}
+.jbox ul{margin:0;padding-left:16px;font-size:12px;color:var(--muted);line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--nested);border:1px solid var(--stroke);color:var(--muted)}
+
+/* mini flows */
+.flowrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fnode{background:var(--nested);border:1px solid var(--stroke);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700}
+.farrow{color:var(--dim);font-weight:900}
+.miniflows{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.miniflow .mf-t{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%}
+
+/* screen mockups */
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.screen{background:var(--card);border:1px solid var(--stroke);border-radius:14px;overflow:hidden}
+.screen .sbar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--stroke);background:var(--nested)}
+.screen .sbar .d{width:9px;height:9px;border-radius:50%}
+.screen .sbody{padding:14px}
+.screen .st{font-size:13px;font-weight:800;margin-bottom:4px}
+.screen .ss{font-size:11px;color:var(--muted);margin-bottom:10px}
+.mkline{height:9px;border-radius:5px;background:var(--nested);margin-bottom:7px}
+.mkline.w70{width:70%} .mkline.w50{width:50%} .mkline.w85{width:85%}
+.mkrow{display:flex;gap:7px;margin-bottom:9px}
+.mkbox{flex:1;height:44px;border-radius:8px;background:linear-gradient(135deg,rgba(123,110,246,.25),rgba(43,191,160,.12));border:1px solid var(--stroke)}
+.mkbtn{display:inline-block;font-size:10px;font-weight:800;padding:5px 10px;border-radius:7px;background:linear-gradient(135deg,var(--purple),var(--teal));color:#fff}
+
+/* locks */
+.locks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.lock{display:flex;gap:12px;background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:14px}
+.lock .li{font-size:22px}
+.lock .lt{font-size:13px;font-weight:800}
+.lock .ld{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--stroke);font-size:12px;color:var(--dim)}
+@media(max-width:900px){.layers{grid-template-columns:1fr 1fr}.journey{grid-template-columns:1fr}.jsteps{max-height:none;flex-direction:row;overflow-x:auto}.jgrid,.miniflows,.locks{grid-template-columns:1fr}.screens{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div style="display:flex;align-items:flex-start;gap:18px;position:relative;z-index:1;flex-wrap:wrap">
+      <div class="logo">💼</div>
+      <div style="flex:1;min-width:260px">
+        <div class="kick">JPS · Founder-Locked Canon</div>
+        <h1>Job &amp; Professional System</h1>
+        <div class="sub"><b>Professional Life Operating System (PLOS)</b> of EHB — one lifelong professional identity: join → verify → learn → certify → work → promote → lead → research → retire → alumni. <i>Human governance is final authority; AI advises only.</i></div>
+        <div style="margin-top:10px" class="pill">🏷️ "One Professional Identity for Lifetime"</div>
+        <div class="layerchips">
+          <span class="layerchip" style="border-color:rgba(123,110,246,.5)">Layer 1 · Public Professional Platform</span>
+          <span class="layerchip" style="border-color:rgba(6,182,212,.5)">Layer 2 · Enterprise Workforce OS</span>
+          <span class="layerchip" style="border-color:rgba(43,191,160,.5)">Layer 3 · Professional Learning</span>
+          <span class="layerchip" style="border-color:rgba(236,72,153,.5)">Layer 4 · AI Workforce</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 LAYERS -->
+  <div class="section">
+    <div class="section-head"><div><div class="t">One ecosystem</div><h2>The 4 JPS layers</h2></div></div>
+    <div class="layers">
+      <div class="layer l1"><div class="ln">LAYER 1</div><h3>Public Professional Platform</h3><ul><li>Professional Profile</li><li>AI Resume · Skills</li><li>Jobs · Freelancing</li><li>Contracts · Portfolio</li><li>Certifications</li><li>Professional Passport</li></ul></div>
+      <div class="layer l2"><div class="ln">LAYER 2</div><h3>Enterprise Workforce OS</h3><ul><li>HR · Attendance · Payroll</li><li>Performance · Promotions</li><li>Office Operations · Meetings</li><li>Learning · KPIs · SOPs</li></ul></div>
+      <div class="layer l3"><div class="ln">LAYER 3</div><h3>Professional Learning</h3><ul><li>Learning University</li><li>Courses · Exams</li><li>Certifications</li><li>Research · Mentorship</li></ul></div>
+      <div class="layer l4"><div class="ln">LAYER 4</div><h3>AI Workforce</h3><ul><li>AI Coach · Mentor</li><li>AI HR · Recruiter</li><li>AI Knowledge Assistant</li><li>AI Career Advisor</li><li><i>Advises — never decides</i></li></ul></div>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL LIFE JOURNEY (main flow) -->
+  <div class="section">
+    <div class="section-head"><div><div class="t">Core user flow · with content</div><h2>Professional Life Journey — 18 stages</h2></div>
+      <span class="pill">Click a stage → full detail</span></div>
+    <div class="journey">
+      <div class="jsteps" id="jsteps"></div>
+      <div class="jdetail" id="jdetail"></div>
+    </div>
+  </div>
+
+  <!-- OTHER FLOWS -->
+  <div class="section">
+    <div class="section-head"><div><div class="t">Supporting flows</div><h2>Hiring · Learning · Payroll · Screens</h2></div></div>
+    <div class="miniflows">
+      <div class="card miniflow">
+        <div class="mf-t"><span class="dot" style="background:var(--amber)"></span>Employer Hiring Flow</div>
+        <div class="flowrow" id="flowHire"></div>
+      </div>
+      <div class="card miniflow">
+        <div class="mf-t"><span class="dot" style="background:var(--teal)"></span>Learning → Certification Flow</div>
+        <div class="flowrow" id="flowLearn"></div>
+      </div>
+      <div class="card miniflow">
+        <div class="mf-t"><span class="dot" style="background:var(--purple)"></span>Payroll (Wallet-first)</div>
+        <div class="flowrow" id="flowPay"></div>
+      </div>
+      <div class="card miniflow">
+        <div class="mf-t"><span class="dot" style="background:var(--cyan)"></span>Primary Screen Navigation</div>
+        <div class="flowrow" id="flowNav"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN MOCKUPS -->
+  <div class="section">
+    <div class="section-head"><div><div class="t">UI/UX</div><h2>Key screens (mockups)</h2></div></div>
+    <div class="screens">
+      <div class="screen"><div class="sbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span></div>
+        <div class="sbody"><div class="st">👤 Professional Passport</div><div class="ss">Lifelong · employee-owned · role-based views</div>
+          <div class="mkrow"><div class="mkbox"></div><div class="mkbox"></div></div>
+          <div class="mkline w85"></div><div class="mkline w70"></div><div class="mkline w50"></div>
+          <div class="chips" style="margin-top:8px"><span class="chip">Certs ✓</span><span class="chip">Experience ✓</span><span class="chip">STL badge</span></div></div></div>
+      <div class="screen"><div class="sbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span></div>
+        <div class="sbody"><div class="st">🎯 Jobs — AI Matched</div><div class="ss">STL &gt; Skills &gt; CRB &gt; Experience &gt; Location</div>
+          <div class="mkline w85"></div><div class="mkrow"><div class="mkbox"></div></div><div class="mkline w70"></div>
+          <div style="margin-top:8px"><span class="mkbtn">Apply →</span></div></div></div>
+      <div class="screen"><div class="sbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span></div>
+        <div class="sbody"><div class="st">📊 Employee Dashboard</div><div class="ss">Tasks · Learning · KPIs · AI assist</div>
+          <div class="mkrow"><div class="mkbox"></div><div class="mkbox"></div><div class="mkbox"></div></div>
+          <div class="mkline w85"></div><div class="mkline w50"></div></div></div>
+      <div class="screen"><div class="sbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span></div>
+        <div class="sbody"><div class="st">🎓 Learning University</div><div class="ss">Daily → Weekly → Monthly → Certification</div>
+          <div class="mkline w85"></div><div class="mkline w70"></div><div class="mkrow"><div class="mkbox"></div><div class="mkbox"></div></div>
+          <div><span class="mkbtn">Take exam →</span></div></div></div>
+      <div class="screen"><div class="sbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span></div>
+        <div class="sbody"><div class="st">🤖 AI Coach / Mentor</div><div class="ss">Daily learning · career · risk — advisory only</div>
+          <div class="mkline w70"></div><div class="mkline w85"></div><div class="mkline w50"></div>
+          <div class="chips" style="margin-top:8px"><span class="chip">Suggests</span><span class="chip">Human decides</span></div></div></div>
+      <div class="screen"><div class="sbar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span></div>
+        <div class="sbody"><div class="st">💸 Wallet · Payroll</div><div class="ss">Employer → Payroll → Wallet → Withdraw</div>
+          <div class="mkrow"><div class="mkbox"></div></div><div class="mkline w85"></div><div class="mkline w70"></div>
+          <div class="chips" style="margin-top:8px"><span class="chip">Bank</span><span class="chip">JazzCash</span><span class="chip">EasyPaisa</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- CHARTER LOCKS -->
+  <div class="section">
+    <div class="section-head"><div><div class="t">Founder-locked</div><h2>Charter rules</h2></div></div>
+    <div class="locks">
+      <div class="lock"><div class="li">🧬</div><div><div class="lt">Enterprise DNA · Universal UUID</div><div class="ld">Every entity (employee, company, course, cert, contract, AI agent…) carries one immutable UUID — connects AI Ocean · DMO · Wallet · PSS · CRB · STL · GoSellr · EPOS.</div></div></div>
+      <div class="lock"><div class="li">🔐</div><div><div class="lt">Hybrid RBAC + 100% Multi-tenant</div><div class="ld">EHB HQ owns core roles/permissions; each org adds custom roles. Every company/franchise/gov gets an isolated workspace (DMO-approved).</div></div></div>
+      <div class="lock"><div class="li">🪪</div><div><div class="lt">Professional Passport — employee-owned</div><div class="ld">Lifelong, never deleted. Company sees only authorized view (certs/experience ✓; salary/medical/personal ✗).</div></div></div>
+      <div class="lock"><div class="li">⭐</div><div><div class="lt">STL — global + context</div><div class="ld">Global · Professional · Employer · Freelancer · Marketplace STL. One promotion factor among many; AI aggregates.</div></div></div>
+      <div class="lock"><div class="li">💸</div><div><div class="lt">Payroll — platform rails only</div><div class="ld">EHB = engine/rails; employer owns tax/EOBI/provident. Wallet-first (Bank/JazzCash/EasyPaisa/Crypto); future EHBGC.</div></div></div>
+      <div class="lock"><div class="li">🤖</div><div><div class="lt">AI Golden Rule</div><div class="ld">AI never rules — recommends only. Hiring · promotion · salary · legal · governance = humans decide.</div></div></div>
+    </div>
+  </div>
+
+  <div class="foot">JPS UI/UX Flow Prototype · built from founder-locked canon (ehb-info/3-departments/JPS.md · Charter + Volume 1 + Parts 1–200) · 2026-07-03 · No coding until canon complete &amp; approved.</div>
+</div>
+
+<script>
+// ===== 18-stage Professional Life Journey (content from JPS canon) =====
+const JOURNEY = [
+ {n:1,l:'Register & Identity',e:'PSS',layer:'L1 · Public',does:['Sign up (email + phone OTP)','Wallet auto-created','Accept terms'],screens:['Sign-up','OTP verify','Welcome'],ai:['Suggest profile completeness','Fraud/dup-account check'],dept:['PSS L1']},
+ {n:2,l:'PSS Verification',e:'Identity',layer:'L1 · Public',does:['CNIC / Passport (NADRA)','Selfie + liveness','AML & sanctions scan','Address & device trust'],screens:['KYC upload','Liveness','Status'],ai:['OCR extraction','Anomaly/risk scoring'],dept:['PSS L1–L5']},
+ {n:3,l:'Professional Profile',e:'Profile',layer:'L1 · Public',does:['Build profile','AI Resume generator','Add skills & experience','Portfolio'],screens:['Profile editor','AI Resume','Portfolio'],ai:['Auto-write resume','Skill suggestions','Gap detection'],dept:['—']},
+ {n:4,l:'Professional Passport',e:'Passport',layer:'L1 · Public',does:['Lifelong record created','Owned by the person','Role-based views for employers'],screens:['Passport viewer','Share/grant view'],ai:['Summarize passport','Verify claims'],dept:['CRB verify','STL badge']},
+ {n:5,l:'Skill Assessment & Plan',e:'Learning',layer:'L3 · Learning',does:['Assess current skills','AI builds learning roadmap','Weak-area detection'],screens:['Assessment','Skill map','Roadmap'],ai:['Skill-gap analysis','Course recommendations','Career roadmap'],dept:['—']},
+ {n:6,l:'Learning University',e:'Courses',layer:'L3 · Learning',does:['Daily micro-learning','Weekly training','Monthly assessment','Research/innovation'],screens:['Course player','Labs','Progress'],ai:['AI Coach daily plan','Practice plans'],dept:['CRB linked']},
+ {n:7,l:'Certification',e:'CRB',layer:'L3 · Learning',does:['Category exam (theory+practical)','On-chain certificate (QR + hash)','Passport updated'],screens:['Exam','Certificate','Verify'],ai:['AI proctoring assist','Result explanation'],dept:['CRB verify','Passport']},
+ {n:8,l:'Job Match (AI)',e:'Jobs',layer:'L1 · Public',does:['AI matches candidates ↔ jobs','Priority: STL > Skills > CRB > Experience > Location','Freelance or full-time'],screens:['Jobs feed','Job detail','Match score'],ai:['Ranked matching','Fit explanation'],dept:['STL','CRB']},
+ {n:9,l:'Application & Screening',e:'Hiring',layer:'L1/L2',does:['Apply (FREE user: 3/week)','Eligibility check','AI screening'],screens:['Apply','Application status'],ai:['AI screening','Eligibility scoring — human confirms'],dept:['—']},
+ {n:10,l:'Interview & Selection',e:'Hiring',layer:'L2 · Enterprise',does:['Optional AI interview','Human interview & scorecard','Selection decision (human)'],screens:['Interview scheduler','Scorecard'],ai:['AI video interview (scripted)','Response analysis'],dept:['—']},
+ {n:11,l:'Assessment & Background',e:'PSS',layer:'L2 · Enterprise',does:['Candidate assessment','Background verification','Reference checks'],screens:['Assessment','Background status'],ai:['Risk flags','Summary'],dept:['PSS background']},
+ {n:12,l:'Offer & Contract',e:'Contracts',layer:'L1/L2',does:['Offer letter','Contract: full-time / freelance / commission','Wallet-first pay setup'],screens:['Offer','Contract e-sign','Wallet link'],ai:['Draft contract','Explain terms'],dept:['Wallet']},
+ {n:13,l:'Joining & Onboarding',e:'Onboarding',layer:'L2 · Enterprise',does:['Joining compliance checklist','Onboarding tasks','First 90 days plan'],screens:['Onboarding checklist','90-day plan'],ai:['Onboarding assistant','Task reminders'],dept:['—']},
+ {n:14,l:'Probation',e:'Performance',layer:'L2 · Enterprise',does:['90-day evaluation','Manager feedback','Confirm / extend / exit'],screens:['Probation review'],ai:['Progress summary','Risk alert'],dept:['—']},
+ {n:15,l:'Active Work + Learning',e:'Office Ops',layer:'L2 · Enterprise',does:['Daily office cycle (brief → attendance → tasks → focus → review)','Continuous learning','Meetings & collaboration'],screens:['Dashboard','Tasks','Attendance','Meetings'],ai:['Morning brief','Task suggestions','Meeting summary'],dept:['—']},
+ {n:16,l:'Performance',e:'Performance',layer:'L2 · Enterprise',does:['Goals & KPIs','Continuous feedback/coaching','Annual review · PIP if needed'],screens:['Goals','Review','Feedback'],ai:['KPI summaries','Coaching suggestions'],dept:['STL feed']},
+ {n:17,l:'Promotion & Leadership',e:'Growth',layer:'L2 · Enterprise',does:['Promotion = Performance+Learning+Certs+Experience+Reputation+Leadership+Research+Innovation+Attendance+Discipline+Manager review+AI rec+Governance approval','Leadership development · succession'],screens:['Promotion request','Leadership track'],ai:['Readiness score (advisory)'],dept:['STL','Governance']},
+ {n:18,l:'Research → Exit → Alumni',e:'Legacy',layer:'L2/L3',does:['Research & innovation program','Exit / offboarding','Alumni — passport retained lifelong'],screens:['Research hub','Exit checklist','Alumni'],ai:['Knowledge capture','Alumni network suggestions'],dept:['Passport']},
+];
+
+const steps=document.getElementById('jsteps'), det=document.getElementById('jdetail');
+steps.innerHTML=JOURNEY.map(s=>`<div class="jstep${s.n===1?' active':''}" data-n="${s.n}"><span class="n">${s.n}</span><span><span class="jl">${s.l}</span><br><span class="je">${s.layer} · ${s.e}</span></span></div>`).join('');
+function renderStage(s){
+  det.innerHTML=`<span class="badge">Stage ${s.n} / 18 · ${s.e}</span>
+    <h3>${s.l}</h3><div class="layer-tag">${s.layer}</div>
+    <div class="jgrid">
+      <div class="jbox does"><div class="bt">✅ What happens</div><ul>${s.does.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="jbox screens"><div class="bt">🖥 Screens</div><div class="chips">${s.screens.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+        <div class="bt" style="margin-top:14px;color:var(--amber)">🏛 Department hooks</div><div class="chips">${s.dept.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>
+      <div class="jbox ai" style="grid-column:1/-1"><div class="bt">🤖 AI role (advisory — humans decide)</div><ul>${s.ai.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    </div>`;
+}
+renderStage(JOURNEY[0]);
+steps.addEventListener('click',e=>{const b=e.target.closest('.jstep');if(!b)return;
+  steps.querySelectorAll('.jstep').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  renderStage(JOURNEY.find(s=>s.n===+b.dataset.n));});
+
+// mini flows
+function flow(id,arr){const el=document.getElementById(id);el.innerHTML=arr.map((x,i)=>`<span class="fnode">${x}</span>${i<arr.length-1?'<span class="farrow">→</span>':''}`).join('');}
+flow('flowHire',['Workforce plan','Requisition','JD','Screening','Interview','Assessment (PSS)','Offer','Onboard']);
+flow('flowLearn',['Join','Learn','Exam','Certificate','Passport update','CRB verify']);
+flow('flowPay',['Employer','Payroll','EHB Wallet','Employee Wallet','Withdraw']);
+flow('flowNav',['Login','Home','Dashboard','Profile','Learning','Tasks','Performance','Certificates','Reports','Settings']);
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "country": "SA",
+  "name": "Saudi Arabia",
+  "currency": "SAR",
+  "languages": ["ar", "en"],
+  "compliance": {
+    "dataResidency": "SA",
+    "regulator": "SDAIA + SAMA + Ministry of Commerce",
+    "lawApplicable": "PDPL (Personal Data Protection Law) 2023",
+    "kycStandard": "Absher + Nafath"
+  },
+  "modules": {
+    "wms": {
+      "regulator": "Ministry of Health (MoH) + Saudi Health Council",
+      "doctorVerificationApi": "https://www.scfhs.org.sa",
+      "kbSources": [
+        "MoH clinical guidelines 2026",
+        "SCFHS specialty board protocols",
+        "WHO 2024 EM region"
+      ],
+      "highRiskSpecialties": ["psychiatry", "oncology", "obstetrics", "pediatrics"]
+    },
+    "ols": {
+      "regulator": "Ministry of Justice + Saudi Bar Association",
+      "barAssociationApi": "https://sba.gov.sa",
+      "kbSources": [
+        "Saudi Basic Law of Governance",
+        "Sharia-compliant commercial code",
+        "Saudi Labor Law (consolidated)"
+      ],
+      "specialties": ["family", "labor", "commercial", "criminal", "real-estate"]
+    },
+    "fin": {
+      "regulator": "SAMA (Saudi Central Bank) + CMA",
+      "vatRate": 0.15,
+      "corporateTaxRate": 0.20,
+      "kycLevels": ["Nafath", "Absher + national ID", "iqama for residents"]
+    },
+    "frx": {
+      "minSubL4": "SAR 100,000",
+      "minSubL8": "SAR 500,000",
+      "minMaster": "SAR 2,000,000",
+      "regulator": "Ministry of Commerce + Vision 2030 office"
+    }
+  },
+  "payments": {
+    "default": ["mada", "applepay", "card"],
+    "halal": true,
+    "noInterest": true,
+    "cardSchemes": ["mada", "visa", "mastercard"]
+  },
+  "halalFilter": {
+    "enabled": true,
+    "strict": true,
+    "blocked": ["alcohol", "gambling", "interest-bearing-loans", "non-halal-meat", "music-streaming-explicit", "dating"]
+  },
+  "timezone": "Asia/Riyadh",
+  "businessHours": "Sun-Thu 09:00-17:00",
+  "weekendDays": ["Friday", "Saturday"],
+  "stlAdjustments": {
+    "nafathVerified": "+1 STL",
+    "absherActive": "+1 STL",
+    "saudiCitizen": "+0.5 STL"
+  }
+}

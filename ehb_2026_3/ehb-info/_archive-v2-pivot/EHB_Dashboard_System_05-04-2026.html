@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHB Operating Dashboard — Network Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  /* EHB Brand */
+  --navy: #0A1F44;
+  --navy-2: #15305C;
+  --navy-3: #1E3F75;
+  --gold: #B8941F;
+  --gold-2: #D4A93C;
+  --gold-soft: #F5EDD7;
+
+  /* Pillar colors */
+  --red: #C53030;
+  --red-soft: #FCE8E8;
+  --amber: #C97A1A;
+  --amber-soft: #FCEFD9;
+  --teal: #1F7A6E;
+  --teal-soft: #DAF0EC;
+
+  /* Surface */
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface-2: #F4F2EC;
+  --border: #E8E5DD;
+  --border-2: #D6D2C7;
+
+  /* Text */
+  --text: #14181F;
+  --text-2: #4A5160;
+  --text-3: #8E94A1;
+  --text-4: #B5BAC4;
+
+  /* Semantic */
+  --success: #15803D;
+  --success-soft: #DCFCE7;
+  --warning: #B45309;
+  --warning-soft: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-soft: #FEE2E2;
+
+  --shadow-sm: 0 1px 2px rgba(10,31,68,0.04);
+  --shadow-md: 0 2px 8px rgba(10,31,68,0.06), 0 1px 2px rgba(10,31,68,0.04);
+  --shadow-lg: 0 8px 24px rgba(10,31,68,0.08), 0 2px 6px rgba(10,31,68,0.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Manrope',-apple-system,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:-0.005em;
+}
+.serif{font-family:'Fraunces',Georgia,serif;letter-spacing:-0.02em}
+.mono{font-family:'JetBrains Mono',monospace;font-feature-settings:"tnum"}
+
+/* ========== APP SHELL ========== */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+
+/* ========== SIDEBAR ========== */
+.sidebar{
+  background:var(--navy);
+  color:#fff;
+  padding:24px 0;
+  position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;
+  border-right:1px solid #000;
+}
+.brand{
+  padding:0 24px 28px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  margin-bottom:16px;
+}
+.brand-mark{
+  display:flex;align-items:center;gap:10px;margin-bottom:4px;
+}
+.brand-logo{
+  width:32px;height:32px;
+  background:var(--gold);
+  border-radius:8px;
+  display:grid;place-items:center;
+  font-family:'Fraunces',serif;font-weight:700;font-size:18px;color:var(--navy);
+  position:relative;
+}
+.brand-logo::after{
+  content:'';position:absolute;top:6px;right:6px;
+  width:6px;height:6px;background:var(--navy);border-radius:50%;
+}
+.brand-text{font-family:'Fraunces',serif;font-weight:600;font-size:18px;letter-spacing:0.5px;color:#fff}
+.brand-tagline{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:1.5px;text-transform:uppercase;margin-left:42px;margin-top:-4px}
+
+.nav-section{padding:0 12px;margin-bottom:24px}
+.nav-label{
+  font-size:10px;color:rgba(255,255,255,0.4);
+  letter-spacing:1.8px;text-transform:uppercase;font-weight:600;
+  padding:0 12px 8px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:6px;
+  color:rgba(255,255,255,0.72);
+  cursor:pointer;font-size:13px;font-weight:500;
+  transition:all 0.15s;
+  border:none;background:transparent;
+  width:100%;text-align:left;
+  margin-bottom:2px;
+}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#fff}
+.nav-item.active{
+  background:rgba(184,148,31,0.15);
+  color:#fff;
+  box-shadow:inset 2px 0 0 var(--gold);
+}
+.nav-icon{width:16px;height:16px;flex-shrink:0;opacity:0.85}
+.nav-badge{
+  margin-left:auto;font-size:10px;font-weight:600;
+  background:var(--gold);color:var(--navy);
+  padding:2px 6px;border-radius:10px;
+}
+
+.sidebar-footer{
+  margin-top:auto;padding:16px 24px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  font-size:11px;color:rgba(255,255,255,0.4);
+}
+.system-status{
+  display:flex;align-items:center;gap:6px;margin-bottom:6px;
+  color:rgba(255,255,255,0.7);font-size:12px;
+}
+.dot-pulse{
+  width:6px;height:6px;background:#22C55E;border-radius:50%;
+  box-shadow:0 0 0 0 rgba(34,197,94,0.5);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,0.5)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+/* ========== TOP BAR ========== */
+.topbar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:14px 32px;
+  display:flex;align-items:center;gap:24px;
+  position:sticky;top:0;z-index:10;
+}
+.role-switcher{
+  display:flex;gap:6px;
+  background:var(--surface-2);
+  padding:4px;border-radius:8px;
+}
+.role-btn{
+  padding:6px 14px;border:none;background:transparent;
+  font-family:inherit;font-size:12px;font-weight:600;
+  color:var(--text-2);cursor:pointer;border-radius:6px;
+  display:flex;align-items:center;gap:6px;
+  transition:all 0.15s;
+  letter-spacing:0.2px;
+}
+.role-btn:hover{color:var(--text)}
+.role-btn.active{background:var(--surface);color:var(--navy);box-shadow:var(--shadow-sm)}
+.role-btn .role-dot{width:6px;height:6px;border-radius:50%}
+
+.topbar-spacer{flex:1}
+
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface-2);
+  padding:7px 14px;border-radius:8px;
+  width:280px;font-size:13px;color:var(--text-3);
+  border:1px solid transparent;cursor:text;
+}
+.search-box:focus-within{border-color:var(--border-2);background:var(--surface)}
+.search-box svg{width:14px;height:14px;flex-shrink:0}
+.search-box input{
+  border:none;background:transparent;outline:none;
+  font-family:inherit;font-size:13px;color:var(--text);width:100%;
+}
+.kbd{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:2px 6px;background:var(--surface);
+  border:1px solid var(--border);border-radius:4px;
+  color:var(--text-3);
+}
+
+.icon-btn{
+  width:34px;height:34px;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;
+  position:relative;color:var(--text-2);
+  transition:all 0.15s;
+}
+.icon-btn:hover{border-color:var(--border-2);color:var(--text)}
+.icon-btn .notif-dot{
+  position:absolute;top:7px;right:7px;
+  width:7px;height:7px;background:var(--red);border-radius:50%;
+  border:2px solid var(--surface);
+}
+
+.user-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:4px 14px 4px 4px;
+  border:1px solid var(--border);border-radius:24px;
+  cursor:pointer;
+}
+.avatar{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--navy-3));
+  display:grid;place-items:center;
+  color:#fff;font-weight:700;font-size:11px;
+  font-family:'Fraunces',serif;
+}
+.user-name{font-size:13px;font-weight:600;color:var(--text)}
+.user-role{font-size:11px;color:var(--text-3);font-weight:500}
+
+/* ========== MAIN CONTENT ========== */
+.main{padding:28px 32px 64px;max-width:1500px}
+
+.page-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:28px;gap:24px;
+}
+.page-title-block{flex:1}
+.breadcrumb{
+  font-size:11px;color:var(--text-3);
+  letter-spacing:1.2px;text-transform:uppercase;font-weight:600;
+  margin-bottom:8px;display:flex;align-items:center;gap:8px;
+}
+.breadcrumb-sep{color:var(--text-4)}
+.page-title{
+  font-family:'Fraunces',serif;
+  font-size:38px;font-weight:600;
+  color:var(--navy);letter-spacing:-0.025em;
+  line-height:1.1;margin-bottom:6px;
+}
+.page-subtitle{font-size:14px;color:var(--text-2);font-weight:400}
+
+.page-actions{display:flex;gap:8px;align-items:center}
+.btn{
+  padding:9px 16px;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface);
+  font-family:inherit;font-size:13px;font-weight:600;color:var(--text);
+  cursor:pointer;transition:all 0.15s;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.btn:hover{border-color:var(--border-2);box-shadow:var(--shadow-sm)}
+.btn-primary{
+  background:var(--navy);color:#fff;border-color:var(--navy);
+}
+.btn-primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.btn-gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.btn-gold:hover{background:var(--gold-2);border-color:var(--gold-2)}
+
+/* ========== KPI CARDS ========== */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;margin-bottom:28px;
+}
+.kpi{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;padding:18px 20px;
+  position:relative;overflow:hidden;
+}
+.kpi-label{
+  font-size:11px;color:var(--text-3);
+  letter-spacing:1px;text-transform:uppercase;font-weight:600;
+  margin-bottom:10px;display:flex;align-items:center;gap:6px;
+}
+.kpi-icon{
+  width:14px;height:14px;color:var(--text-3);opacity:0.7;
+}
+.kpi-value{
+  font-family:'Fraunces',serif;font-weight:600;
+  font-size:30px;color:var(--navy);
+  line-height:1.05;letter-spacing:-0.02em;margin-bottom:6px;
+}
+.kpi-sub{
+  font-size:11px;color:var(--text-2);font-weight:500;
+  display:flex;align-items:center;gap:6px;
+}
+.kpi-trend{
+  display:inline-flex;align-items:center;gap:3px;
+  font-weight:700;
+}
+.kpi-trend.up{color:var(--success)}
+.kpi-trend.down{color:var(--danger)}
+.kpi-accent{
+  position:absolute;top:0;left:0;height:3px;width:32px;
+  background:var(--gold);
+}
+.kpi.red .kpi-accent{background:var(--red)}
+.kpi.amber .kpi-accent{background:var(--amber)}
+.kpi.teal .kpi-accent{background:var(--teal)}
+.kpi.gold .kpi-accent{background:var(--gold)}
+
+/* ========== CARD ========== */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:20px;
+}
+.card-header{
+  padding:18px 22px 14px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+}
+.card-title{
+  font-family:'Fraunces',serif;font-size:17px;font-weight:600;
+  color:var(--navy);letter-spacing:-0.01em;
+}
+.card-subtitle{font-size:12px;color:var(--text-2);margin-top:2px;font-weight:500}
+.card-action{
+  font-size:12px;color:var(--text-2);font-weight:600;
+  cursor:pointer;display:flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:6px;
+}
+.card-action:hover{background:var(--surface-2);color:var(--navy)}
+.card-body{padding:18px 22px}
+.card-body.flush{padding:0}
+
+/* ========== GRID LAYOUTS ========== */
+.row-2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:20px}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px}
+.row-23{display:grid;grid-template-columns:2fr 3fr;gap:16px;margin-bottom:20px}
+
+/* ========== CHART CONTAINER ========== */
+.chart-wrap{position:relative;height:280px;padding:8px 0 0}
+.chart-wrap.tall{height:340px}
+.chart-wrap.short{height:200px}
+
+/* ========== BADGE / PILL ========== */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:12px;
+  font-size:11px;font-weight:700;letter-spacing:0.2px;
+}
+.badge.success{background:var(--success-soft);color:var(--success)}
+.badge.warning{background:var(--warning-soft);color:var(--warning)}
+.badge.danger{background:var(--danger-soft);color:var(--danger)}
+.badge.info{background:#DBEAFE;color:#1E40AF}
+.badge.neutral{background:var(--surface-2);color:var(--text-2)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.teal{background:var(--teal-soft);color:var(--teal)}
+.badge.gold{background:var(--gold-soft);color:var(--gold)}
+.badge .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* ========== TABLE ========== */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{
+  text-align:left;font-size:10px;font-weight:600;
+  color:var(--text-3);letter-spacing:1.2px;text-transform:uppercase;
+  padding:14px 22px;border-bottom:1px solid var(--border);
+  background:var(--surface-2);
+}
+.tbl td{
+  padding:14px 22px;border-bottom:1px solid var(--border);
+  font-size:13px;color:var(--text);vertical-align:middle;
+}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--surface-2)}
+.tbl .num{font-family:'JetBrains Mono',monospace;font-weight:600;font-feature-settings:"tnum"}
+.tbl .order-id{color:var(--text-2);font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:500}
+.cell-flex{display:flex;align-items:center;gap:10px}
+.mini-avatar{
+  width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:700;font-size:11px;color:#fff;flex-shrink:0;
+  font-family:'Fraunces',serif;
+}
+.mini-name{font-weight:600;color:var(--text);font-size:13px;line-height:1.3}
+.mini-meta{font-size:11px;color:var(--text-3);font-weight:500;margin-top:1px}
+
+/* ========== PERFORMANCE GAUGE ========== */
+.gauge-block{display:flex;gap:24px;align-items:center}
+.gauge{
+  position:relative;width:140px;height:140px;flex-shrink:0;
+}
+.gauge svg{transform:rotate(-90deg);width:100%;height:100%}
+.gauge-track{fill:none;stroke:var(--surface-2);stroke-width:12}
+.gauge-fill{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 0.6s}
+.gauge-text{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.gauge-num{font-family:'Fraunces',serif;font-size:36px;font-weight:600;color:var(--navy);line-height:1}
+.gauge-lbl{font-size:10px;color:var(--text-3);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-top:4px}
+.score-breakdown{flex:1;display:grid;grid-template-columns:1fr;gap:12px}
+.score-row{display:flex;align-items:center;gap:12px}
+.score-label{font-size:12px;color:var(--text-2);font-weight:600;width:90px;flex-shrink:0}
+.score-bar-wrap{flex:1;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:3px;transition:width 0.6s}
+.score-pct{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:12px;color:var(--text);width:36px;text-align:right}
+
+/* ========== AI PANEL ========== */
+.ai-panel{
+  background:linear-gradient(135deg,#0F2655 0%,#0A1F44 100%);
+  color:#fff;border-radius:12px;padding:20px 22px;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.ai-panel::before{
+  content:'';position:absolute;top:-30%;right:-10%;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(184,148,31,0.18),transparent 60%);
+}
+.ai-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative}
+.ai-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(184,148,31,0.18);
+  display:grid;place-items:center;color:var(--gold-2);
+}
+.ai-title{font-family:'Fraunces',serif;font-size:15px;font-weight:600}
+.ai-tag{font-size:10px;letter-spacing:1.5px;color:var(--gold-2);font-weight:700;text-transform:uppercase;margin-bottom:2px}
+.ai-list{position:relative;display:grid;gap:10px}
+.ai-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;border-radius:8px;
+  background:rgba(255,255,255,0.04);
+  border-left:2px solid var(--gold);
+  font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.92);
+}
+.ai-item strong{color:var(--gold-2);font-weight:700}
+
+/* ========== ORDER ITEM (for vertical lists) ========== */
+.list-row{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 22px;border-bottom:1px solid var(--border);
+}
+.list-row:last-child{border-bottom:none}
+.list-row:hover{background:var(--surface-2)}
+.list-icon{
+  width:36px;height:36px;border-radius:8px;
+  display:grid;place-items:center;flex-shrink:0;font-weight:700;
+}
+.list-body{flex:1;min-width:0}
+.list-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.list-sub{font-size:11px;color:var(--text-3);font-weight:500}
+.list-meta{text-align:right;flex-shrink:0}
+.list-amount{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--navy)}
+.list-time{font-size:11px;color:var(--text-3);margin-top:2px}
+
+/* ========== CAPACITY METER ========== */
+.capacity-block{display:flex;align-items:center;gap:24px}
+.cap-info{flex:1}
+.cap-current{font-family:'Fraunces',serif;font-size:36px;font-weight:600;color:var(--navy);line-height:1}
+.cap-current .cap-of{font-size:18px;color:var(--text-3);font-weight:400;margin-left:4px}
+.cap-label{font-size:11px;color:var(--text-3);letter-spacing:1.2px;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.cap-meter{width:100%;height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin-top:14px}
+.cap-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:4px;transition:width 0.6s}
+.cap-status{font-size:12px;color:var(--text-2);font-weight:600;margin-top:8px;display:flex;align-items:center;gap:8px}
+
+/* ========== SLA TIMER ========== */
+.sla-list{display:grid;gap:10px}
+.sla-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;border-radius:8px;background:var(--surface-2);
+}
+.sla-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:grid;place-items:center;flex-shrink:0;
+  font-family:'Fraunces',serif;font-weight:700;font-size:13px;
+}
+.sla-body{flex:1;min-width:0}
+.sla-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.sla-meta{font-size:11px;color:var(--text-3);font-weight:500}
+.sla-time{
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;
+  padding:4px 10px;border-radius:6px;
+}
+.sla-time.ok{background:var(--success-soft);color:var(--success)}
+.sla-time.warn{background:var(--warning-soft);color:var(--warning)}
+.sla-time.late{background:var(--danger-soft);color:var(--danger)}
+
+/* ========== PIE LEGEND ========== */
+.pie-wrap{display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:center}
+.pie-legend{display:grid;gap:10px}
+.legend-row{display:flex;align-items:center;gap:10px}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend-label{font-size:12.5px;font-weight:600;color:var(--text);flex:1}
+.legend-val{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:12px;color:var(--text-2)}
+
+/* ========== AGENT LEVEL ========== */
+.level-card{
+  background:linear-gradient(135deg,#15305C,#0A1F44);
+  color:#fff;padding:24px;border-radius:12px;position:relative;overflow:hidden;
+}
+.level-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,148,31,0.2),transparent 70%);
+}
+.level-tag{font-size:10px;color:var(--gold-2);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.level-name{font-family:'Fraunces',serif;font-size:32px;font-weight:600;margin-bottom:4px}
+.level-progress-label{font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:6px;display:flex;justify-content:space-between}
+.level-progress-track{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.level-progress-fill{height:100%;background:var(--gold);border-radius:3px}
+.level-foot{font-size:11px;color:rgba(255,255,255,0.6);margin-top:8px}
+
+/* ========== DASHBOARD CONTAINERS (toggle) ========== */
+.dashboard{display:none}
+.dashboard.active{display:block}
+
+/* ========== EMPTY STATE & UTILS ========== */
+.muted{color:var(--text-3)}
+.right{text-align:right}
+.flex-row{display:flex;align-items:center;gap:8px}
+
+/* Fade-in animation for tab switching */
+.dashboard.active{animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Tier color tags */
+.tier-co{background:var(--navy);color:#fff}
+.tier-mas{background:var(--amber);color:#fff}
+.tier-sub{background:var(--teal);color:#fff}
+.tier-agt{background:var(--red);color:#fff}
+
+/* Pillar tags */
+.pillar-edu{background:var(--red-soft);color:var(--red)}
+.pillar-hlt{background:var(--amber-soft);color:var(--amber)}
+.pillar-biz{background:var(--teal-soft);color:var(--teal)}
+
+@media (max-width:1100px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .row-2,.row-3,.row-23{grid-template-columns:1fr}
+  .app{grid-template-columns:64px 1fr}
+  .brand-text,.brand-tagline,.nav-label,.nav-item span,.nav-badge,.sidebar-footer{display:none}
+  .nav-item{justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <div class="brand-logo">∞</div>
+        <div>
+          <div class="brand-text">EHB</div>
+        </div>
+      </div>
+      <div class="brand-tagline">Operating System</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span>Orders</span>
+        <span class="nav-badge">142</span>
+      </button>
+      <button class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Franchises</span>
+      </button>
+      <button class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        <span>Wallet</span>
+      </button>
+      <button class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Performance</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">EHB AI OS</div>
+      <button class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v1a3 3 0 003 3 3 3 0 003-3V5a3 3 0 00-3-3zM5 9v3a7 7 0 0014 0V9"/><path d="M12 22v-4"/></svg>
+        <span>Smart Routing</span>
+      </button>
+      <button class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>SLA Monitor</span>
+      </button>
+      <button class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Fraud Shield</span>
+      </button>
+      <button class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H2a2 2 0 110-4h.09A1.65 1.65 0 004.6 8a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V2a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H22a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="system-status">
+        <span class="dot-pulse"></span>
+        All systems operational
+      </div>
+      <div>v1.0 · build 2026.05.04</div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <div>
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="role-switcher">
+        <button class="role-btn active" data-role="admin"><span class="role-dot" style="background:var(--navy)"></span>Head Office</button>
+        <button class="role-btn" data-role="master"><span class="role-dot" style="background:var(--amber)"></span>Master</button>
+        <button class="role-btn" data-role="sub"><span class="role-dot" style="background:var(--teal)"></span>Sub Franchise</button>
+        <button class="role-btn" data-role="agent"><span class="role-dot" style="background:var(--red)"></span>Agent</button>
+      </div>
+
+      <div class="topbar-spacer"></div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input placeholder="Search orders, franchises, customers..." />
+        <span class="kbd">⌘K</span>
+      </div>
+
+      <button class="icon-btn" title="Notifications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="notif-dot"></span>
+      </button>
+
+      <div class="user-chip">
+        <div class="avatar">RA</div>
+        <div>
+          <div class="user-name" id="userName">Rafi Ahmed</div>
+          <div class="user-role" id="userRole">Founder · Head Office</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Dashboards inserted by JS -->
+      <div id="dashboard-admin"  class="dashboard active"></div>
+      <div id="dashboard-master" class="dashboard"></div>
+      <div id="dashboard-sub"    class="dashboard"></div>
+      <div id="dashboard-agent"  class="dashboard"></div>
+    </main>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+// EHB Dashboard JS - Renders all 4 dashboards + handles tab switching
+// =====================================================================
+const COLORS = {
+  navy: '#0A1F44', navy2: '#15305C',
+  gold: '#B8941F', gold2: '#D4A93C',
+  red: '#C53030', amber: '#C97A1A', teal: '#1F7A6E',
+  text:'#14181F', text2:'#4A5160', text3:'#8E94A1',
+  border:'#E8E5DD', bg:'#FAFAF7'
+};
+
+// Common Chart.js config (with guard for environments where CDN failed)
+if (typeof Chart !== 'undefined') {
+  Chart.defaults.font.family = "'Manrope', sans-serif";
+  Chart.defaults.color = COLORS.text2;
+  Chart.defaults.borderColor = COLORS.border;
+}
+
+// Safe chart wrapper
+function safeChart(id, config) {
+  if (typeof Chart === 'undefined') {
+    const el = document.getElementById(id);
+    if (el) el.parentElement.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-3);font-size:11px">Chart loading...</div>';
+    return;
+  }
+  const el = document.getElementById(id);
+  if (el) new Chart(el, config);
+}
+
+// Format helpers
+const fmtPKR = (n) => 'PKR ' + n.toLocaleString('en-PK');
+const fmtPKR_K = (n) => n >= 100000 ? 'PKR ' + (n/100000).toFixed(1).replace(/\.0$/,'') + 'L' : 'PKR ' + (n/1000).toFixed(0) + 'K';
+
+// =====================================================================
+// DASHBOARD 1: ADMIN (Head Office)
+// =====================================================================
+function renderAdmin(){
+  const root = document.getElementById('dashboard-admin');
+  root.innerHTML = `
+    <div class="page-header">
+      <div class="page-title-block">
+        <div class="breadcrumb">EHB Operating System <span class="breadcrumb-sep">/</span> Network Control</div>
+        <h1 class="page-title">Network Control Center</h1>
+        <p class="page-subtitle">Live view across all franchises, services, and stakeholders. Period: May 2026 (MTD)</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Export</button>
+        <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Quick Action</button>
+      </div>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi gold">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>NETWORK REVENUE (MTD)</div>
+        <div class="kpi-value">PKR <span class="serif">2.84</span> Cr</div>
+        <div class="kpi-sub"><span class="kpi-trend up">▲ 18.4%</span> vs last month</div>
+      </div>
+      <div class="kpi teal">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>ORDERS PROCESSED</div>
+        <div class="kpi-value">2,847</div>
+        <div class="kpi-sub"><span class="kpi-trend up">▲ 22.1%</span> · 94% on-time delivery</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>ACTIVE FRANCHISES</div>
+        <div class="kpi-value">128</div>
+        <div class="kpi-sub">12 Masters · 84 Subs · 32 Agents</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>NETWORK RATING</div>
+        <div class="kpi-value">4.62 <span style="font-size:18px;color:var(--text-3)">/5</span></div>
+        <div class="kpi-sub">From 2,134 customer reviews</div>
+      </div>
+    </div>
+
+    <!-- Revenue + Pillar split -->
+    <div class="row-23">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Revenue Trend — Last 30 Days</div>
+            <div class="card-subtitle">Daily transaction volume across all pillars</div>
+          </div>
+          <div class="card-action">View detailed report →</div>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap"><canvas id="adminRevChart"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Revenue by Pillar</div>
+            <div class="card-subtitle">May 2026 mix</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="pie-wrap">
+            <div class="chart-wrap short" style="height:160px"><canvas id="adminPillarChart"></canvas></div>
+            <div class="pie-legend">
+              <div class="legend-row"><span class="legend-dot" style="background:var(--red)"></span><span class="legend-label">Education</span><span class="legend-val">52%</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--teal)"></span><span class="legend-label">Business</span><span class="legend-val">36%</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--amber)"></span><span class="legend-label">Health</span><span class="legend-val">12%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Insights -->
+    <div class="ai-panel">
+      <div class="ai-header">
+        <div class="ai-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <div>
+          <div class="ai-tag">EHB AI OS · Live</div>
+          <div class="ai-title">Insights & Recommendations</div>
+        </div>
+      </div>
+      <div class="ai-list">
+        <div class="ai-item"><strong>Lahore Master is overloaded:</strong> capacity at 94%. Recommend onboarding 2 more Subs before May 18 to maintain SLA. Estimated revenue uplift: PKR 18L/month.</div>
+        <div class="ai-item"><strong>Sub franchise &ldquo;Education Hub Karachi&rdquo;</strong> just crossed 4.9★ rating with 142 orders this month — recommend featuring as case study + offering Master upgrade path.</div>
+        <div class="ai-item"><strong>3 Agents flagged for fraud review:</strong> same device fingerprint detected across multiple referrals. Suspended pending verification (auto-restored if false positive within 7 days).</div>
+      </div>
+    </div>
+
+    <!-- Performance + Top Performers -->
+    <div class="row-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Top Performing Franchises</div>
+            <div class="card-subtitle">Ranked by performance score · This month</div>
+          </div>
+          <div class="card-action">See all →</div>
+        </div>
+        <div class="card-body flush">
+          <table class="tbl">
+            <thead>
+              <tr><th>Franchise</th><th>Tier</th><th>Orders</th><th>Rating</th><th class="right">Score</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--teal)">EH</div><div><div class="mini-name">Education Hub Karachi</div><div class="mini-meta">DHA Phase 5 · since Jan 2026</div></div></div></td>
+                <td><span class="badge teal"><span class="dot"></span>SUB</span></td>
+                <td class="num">142</td>
+                <td class="num">★ 4.92</td>
+                <td class="right num" style="color:var(--success)">96.4</td>
+              </tr>
+              <tr>
+                <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--amber)">LM</div><div><div class="mini-name">Lahore Master</div><div class="mini-meta">12 Subs · regional HQ</div></div></div></td>
+                <td><span class="badge amber"><span class="dot"></span>MASTER</span></td>
+                <td class="num">897</td>
+                <td class="num">★ 4.78</td>
+                <td class="right num" style="color:var(--success)">93.1</td>
+              </tr>
+              <tr>
+                <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--teal)">BS</div><div><div class="mini-name">Business Solutions Pindi</div><div class="mini-meta">Saddar · LLC specialist</div></div></div></td>
+                <td><span class="badge teal"><span class="dot"></span>SUB</span></td>
+                <td class="num">118</td>
+                <td class="num">★ 4.85</td>
+                <td class="right num" style="color:var(--success)">91.7</td>
+              </tr>
+              <tr>
+                <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--red)">SK</div><div><div class="mini-name">Saira Khan</div><div class="mini-meta">Agent · Level 2</div></div></div></td>
+                <td><span class="badge red"><span class="dot"></span>AGENT</span></td>
+                <td class="num">84</td>
+                <td class="num">★ 4.71</td>
+                <td class="right num" style="color:var(--success)">88.9</td>
+              </tr>
+              <tr>
+                <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--teal)">HC</div><div><div class="mini-name">Health Connect Islamabad</div><div class="mini-meta">F-7 · telemedicine</div></div></div></td>
+                <td><span class="badge teal"><span class="dot"></span>SUB</span></td>
+                <td class="num">96</td>
+                <td class="num">★ 4.66</td>
+                <td class="right num" style="color:var(--success)">86.2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Reserve Fund Allocation</div>
+              <div class="card-subtitle">10% of network revenue · auto-managed</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div style="margin-bottom:14px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:11px;color:var(--text-3);font-weight:600;letter-spacing:1px;text-transform:uppercase">TOTAL POOL (MTD)</span></div>
+              <div class="cap-current">PKR 28.4 <span class="cap-of">L</span></div>
+            </div>
+            <div class="score-breakdown" style="gap:10px">
+              <div class="score-row"><span class="score-label">Marketing</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:50%;background:var(--red)"></div></div><span class="score-pct">50%</span></div>
+              <div class="score-row"><span class="score-label">Tech/AI</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:30%;background:var(--navy)"></div></div><span class="score-pct">30%</span></div>
+              <div class="score-row"><span class="score-label">Emergency</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:20%;background:var(--gold)"></div></div><span class="score-pct">20%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Active Now</div>
+              <div class="card-subtitle">Live network activity</div>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0">
+            <div class="list-row">
+              <div class="list-icon" style="background:var(--success-soft);color:var(--success)">●</div>
+              <div class="list-body">
+                <div class="list-title">Orders in delivery</div>
+                <div class="list-sub">Across 84 Sub franchises</div>
+              </div>
+              <div class="list-meta"><div class="list-amount">347</div></div>
+            </div>
+            <div class="list-row">
+              <div class="list-icon" style="background:var(--gold-soft);color:var(--gold)">⏱</div>
+              <div class="list-body">
+                <div class="list-title">Awaiting confirmation</div>
+                <div class="list-sub">Customer review pending</div>
+              </div>
+              <div class="list-meta"><div class="list-amount">89</div></div>
+            </div>
+            <div class="list-row">
+              <div class="list-icon" style="background:var(--danger-soft);color:var(--danger)">!</div>
+              <div class="list-body">
+                <div class="list-title">SLA breaches</div>
+                <div class="list-sub">Auto-penalty triggered</div>
+              </div>
+              <div class="list-meta"><div class="list-amount" style="color:var(--danger)">7</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Charts
+  setTimeout(() => {
+    safeChart('adminRevChart', {
+      type: 'line',
+      data: {
+        labels: Array.from({length:30},(_,i)=>`Apr ${i+5}`),
+        datasets: [{
+          label:'Revenue',
+          data:[820,910,780,1020,1140,990,1180,1240,1090,1340,1410,1280,1520,1650,1590,1820,1760,1940,2080,1980,2210,2340,2280,2520,2680,2580,2810,2940,2890,3120].map(v=>v*1000),
+          borderColor: COLORS.navy,
+          backgroundColor: ctx => {
+            const g = ctx.chart.ctx.createLinearGradient(0,0,0,300);
+            g.addColorStop(0,'rgba(10,31,68,0.18)');
+            g.addColorStop(1,'rgba(10,31,68,0)');
+            return g;
+          },
+          fill: true, tension: 0.4, borderWidth: 2.5,
+          pointRadius: 0, pointHoverRadius: 6, pointHoverBackgroundColor: COLORS.gold, pointHoverBorderColor:'#fff', pointHoverBorderWidth:2
+        }]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{
+          x:{grid:{display:false},ticks:{color:COLORS.text3,font:{size:10},maxRotation:0,autoSkip:true,maxTicksLimit:8}},
+          y:{grid:{color:COLORS.border,drawBorder:false},ticks:{color:COLORS.text3,font:{size:10},callback:v=>(v/100000).toFixed(1)+'L'}}
+        }
+      }
+    });
+
+    safeChart('adminPillarChart', {
+      type:'doughnut',
+      data:{
+        labels:['Education','Business','Health'],
+        datasets:[{data:[52,36,12],backgroundColor:[COLORS.red,COLORS.teal,COLORS.amber],borderWidth:0,cutout:'68%'}]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+    });
+  }, 100);
+}
+
+// =====================================================================
+// DASHBOARD 2: MASTER FRANCHISE
+// =====================================================================
+function renderMaster(){
+  const root = document.getElementById('dashboard-master');
+  root.innerHTML = `
+    <div class="page-header">
+      <div class="page-title-block">
+        <div class="breadcrumb">Master Franchise <span class="breadcrumb-sep">/</span> Lahore Region</div>
+        <h1 class="page-title">Lahore Master Console</h1>
+        <p class="page-subtitle">Manage 12 Sub franchises · 47 Agents · territory PKR 4.2 Cr/month</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Activity log</button>
+        <button class="btn btn-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Onboard new Sub</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi amber">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>YOUR INCOME (MTD)</div>
+        <div class="kpi-value">PKR <span class="serif">4.2</span> L</div>
+        <div class="kpi-sub"><span class="kpi-trend up">▲ 12.8%</span> · 10% of city revenue</div>
+      </div>
+      <div class="kpi teal">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>CITY ORDERS</div>
+        <div class="kpi-value">897</div>
+        <div class="kpi-sub">Across 12 Subs · 95% on-time</div>
+      </div>
+      <div class="kpi gold">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>CAPACITY USED</div>
+        <div class="kpi-value">94<span style="font-size:18px">%</span></div>
+        <div class="kpi-sub" style="color:var(--warning)">⚠ Recommend onboarding 2 more Subs</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>CITY RATING</div>
+        <div class="kpi-value">4.78 <span style="font-size:18px;color:var(--text-3)">/5</span></div>
+        <div class="kpi-sub">Top 3 city in network</div>
+      </div>
+    </div>
+
+    <!-- Performance score + Earnings split -->
+    <div class="row-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Master Performance Score</div>
+            <div class="card-subtitle">Composite of 4 weighted factors · updates every 24 hours</div>
+          </div>
+          <span class="badge success"><span class="dot"></span>EXCELLENT</span>
+        </div>
+        <div class="card-body">
+          <div class="gauge-block">
+            <div class="gauge">
+              <svg viewBox="0 0 120 120">
+                <circle class="gauge-track" cx="60" cy="60" r="50"/>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" stroke="${COLORS.teal}" stroke-dasharray="${2*Math.PI*50}" stroke-dashoffset="${2*Math.PI*50*(1-0.931)}"/>
+              </svg>
+              <div class="gauge-text"><div class="gauge-num">93.1</div><div class="gauge-lbl">SCORE</div></div>
+            </div>
+            <div class="score-breakdown">
+              <div class="score-row"><span class="score-label">Rating (30%)</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:96%;background:var(--teal)"></div></div><span class="score-pct">96</span></div>
+              <div class="score-row"><span class="score-label">Speed (25%)</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:91%;background:var(--gold)"></div></div><span class="score-pct">91</span></div>
+              <div class="score-row"><span class="score-label">Completion (25%)</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:94%;background:var(--amber)"></div></div><span class="score-pct">94</span></div>
+              <div class="score-row"><span class="score-label">Complaints (20%)</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:90%;background:var(--red)"></div></div><span class="score-pct">90</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Your 10% Income — How It Splits</div>
+            <div class="card-subtitle">Master internal allocation</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="pie-wrap">
+            <div class="chart-wrap short" style="height:160px"><canvas id="masterSplitChart"></canvas></div>
+            <div class="pie-legend">
+              <div class="legend-row"><span class="legend-dot" style="background:var(--navy)"></span><span class="legend-label">Owner Profit</span><span class="legend-val">50% · 2.1L</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--red)"></span><span class="legend-label">Marketing</span><span class="legend-val">20% · 84K</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--amber)"></span><span class="legend-label">Support team</span><span class="legend-val">20% · 84K</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--text-3)"></span><span class="legend-label">Reserve</span><span class="legend-val">10% · 42K</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subs under master table -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Your Sub Franchises (12)</div>
+          <div class="card-subtitle">Live status · capacity · performance</div>
+        </div>
+        <div class="card-action">Manage all →</div>
+      </div>
+      <div class="card-body flush">
+        <table class="tbl">
+          <thead>
+            <tr><th>Sub Franchise</th><th>Pillar</th><th>Capacity</th><th>Orders (MTD)</th><th>Rating</th><th>Score</th><th class="right">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--teal)">EH</div><div><div class="mini-name">Education Hub Gulberg</div><div class="mini-meta">Gulberg III · 3 staff</div></div></div></td>
+              <td><span class="badge pillar-edu">Education</span></td>
+              <td><div style="width:90px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden"><div style="height:100%;width:88%;background:var(--gold)"></div></div><div style="font-size:10px;color:var(--text-3);margin-top:3px">88% · 18/20</div></td>
+              <td class="num">142</td>
+              <td class="num">★ 4.92</td>
+              <td class="num" style="color:var(--success)">96.4</td>
+              <td class="right"><span class="badge success"><span class="dot"></span>ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--amber)">HL</div><div><div class="mini-name">Health Line DHA</div><div class="mini-meta">DHA Phase 4 · 4 staff</div></div></div></td>
+              <td><span class="badge pillar-hlt">Health</span></td>
+              <td><div style="width:90px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden"><div style="height:100%;width:65%;background:var(--teal)"></div></div><div style="font-size:10px;color:var(--text-3);margin-top:3px">65% · 13/20</div></td>
+              <td class="num">96</td>
+              <td class="num">★ 4.66</td>
+              <td class="num" style="color:var(--success)">86.2</td>
+              <td class="right"><span class="badge success"><span class="dot"></span>ACTIVE</span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--teal)">BS</div><div><div class="mini-name">Business Solutions Johar</div><div class="mini-meta">Johar Town · 5 staff</div></div></div></td>
+              <td><span class="badge pillar-biz">Business</span></td>
+              <td><div style="width:90px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden"><div style="height:100%;width:95%;background:var(--red)"></div></div><div style="font-size:10px;color:var(--text-3);margin-top:3px">95% · 19/20</div></td>
+              <td class="num">118</td>
+              <td class="num">★ 4.85</td>
+              <td class="num" style="color:var(--success)">91.7</td>
+              <td class="right"><span class="badge warning"><span class="dot"></span>NEAR LIMIT</span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--red)">LA</div><div><div class="mini-name">LearnAI Bahria</div><div class="mini-meta">Bahria Town · 2 staff</div></div></div></td>
+              <td><span class="badge pillar-edu">Education</span></td>
+              <td><div style="width:90px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden"><div style="height:100%;width:42%;background:var(--teal)"></div></div><div style="font-size:10px;color:var(--text-3);margin-top:3px">42% · 8/20</div></td>
+              <td class="num">76</td>
+              <td class="num">★ 4.51</td>
+              <td class="num" style="color:var(--warning)">79.3</td>
+              <td class="right"><span class="badge info"><span class="dot"></span>RAMPING</span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--amber)">SC</div><div><div class="mini-name">Skill Center Model Town</div><div class="mini-meta">Model Town · 3 staff</div></div></div></td>
+              <td><span class="badge pillar-edu">Education</span></td>
+              <td><div style="width:90px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden"><div style="height:100%;width:34%;background:var(--danger)"></div></div><div style="font-size:10px;color:var(--text-3);margin-top:3px">34% · 5/15</div></td>
+              <td class="num">52</td>
+              <td class="num">★ 3.82</td>
+              <td class="num" style="color:var(--danger)">68.4</td>
+              <td class="right"><span class="badge danger"><span class="dot"></span>WARNING</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Marketing campaigns + AI insights -->
+    <div class="row-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Active Marketing Campaigns</div>
+            <div class="card-subtitle">Funded from your 20% marketing allocation · PKR 84,000 this month</div>
+          </div>
+          <button class="btn" style="padding:6px 12px;font-size:12px">+ New campaign</button>
+        </div>
+        <div class="card-body flush">
+          <div class="list-row">
+            <div class="list-icon" style="background:var(--red-soft);color:var(--red)">FB</div>
+            <div class="list-body">
+              <div class="list-title">Facebook · LLC Formation Lahore</div>
+              <div class="list-sub">CTR 3.4% · 27 conversions · 8.2x ROAS</div>
+            </div>
+            <div class="list-meta"><div class="list-amount">PKR 32,000</div><div class="list-time">Running · 14 days left</div></div>
+          </div>
+          <div class="list-row">
+            <div class="list-icon" style="background:var(--gold-soft);color:var(--gold)">IG</div>
+            <div class="list-body">
+              <div class="list-title">Instagram · Skill Bootcamp</div>
+              <div class="list-sub">CTR 2.8% · 18 conversions · 5.4x ROAS</div>
+            </div>
+            <div class="list-meta"><div class="list-amount">PKR 28,000</div><div class="list-time">Running · 9 days left</div></div>
+          </div>
+          <div class="list-row">
+            <div class="list-icon" style="background:var(--teal-soft);color:var(--teal)">G</div>
+            <div class="list-body">
+              <div class="list-title">Google Search · Digital Services</div>
+              <div class="list-sub">CTR 4.1% · 24 conversions · 9.7x ROAS</div>
+            </div>
+            <div class="list-meta"><div class="list-amount">PKR 24,000</div><div class="list-time">Running · 21 days left</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-panel">
+        <div class="ai-header">
+          <div class="ai-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          </div>
+          <div>
+            <div class="ai-tag">AI · For You</div>
+            <div class="ai-title">Master-Level Insights</div>
+          </div>
+        </div>
+        <div class="ai-list">
+          <div class="ai-item"><strong>Skill Center Model Town</strong> rating dropped to 3.82★. Recommend a coaching call this week — 2 more weeks below 4.0 triggers warning.</div>
+          <div class="ai-item">Lahore demand for <strong>LLC formation +47%</strong> month-over-month. Consider boosting Business pillar marketing budget by PKR 15K.</div>
+          <div class="ai-item">3 strong applications received for new Sub franchise slots. <strong>Ahmed Iqbal (Gulberg)</strong> scored 91/100 in onboarding evaluation — recommend approval.</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    safeChart('masterSplitChart', {
+      type:'doughnut',
+      data:{
+        labels:['Owner Profit','Marketing','Support','Reserve'],
+        datasets:[{data:[50,20,20,10],backgroundColor:[COLORS.navy,COLORS.red,COLORS.amber,COLORS.text3],borderWidth:0,cutout:'68%'}]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+    });
+  }, 100);
+}
+
+
+// =====================================================================
+// DASHBOARD 3: SUB FRANCHISE
+// =====================================================================
+function renderSub(){
+  const root = document.getElementById('dashboard-sub');
+  root.innerHTML = `
+    <div class="page-header">
+      <div class="page-title-block">
+        <div class="breadcrumb">Sub Franchise <span class="breadcrumb-sep">/</span> Education Hub Karachi</div>
+        <h1 class="page-title">Education Hub Karachi</h1>
+        <p class="page-subtitle">DHA Phase 5 · Education pillar · Active since Jan 2026 · 3 staff members</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>Add team member</button>
+        <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Accept new orders</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi teal">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>YOUR INCOME (MTD)</div>
+        <div class="kpi-value">PKR <span class="serif">2.84</span> L</div>
+        <div class="kpi-sub"><span class="kpi-trend up">▲ 8.2%</span> · 20% of orders</div>
+      </div>
+      <div class="kpi gold">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/></svg>ORDERS THIS MONTH</div>
+        <div class="kpi-value">142</div>
+        <div class="kpi-sub">100% completion · 3 in progress</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>YOUR RATING</div>
+        <div class="kpi-value">4.92 <span style="font-size:18px;color:var(--text-3)">/5</span></div>
+        <div class="kpi-sub">Top 1% in network</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>TODAY'S CAPACITY</div>
+        <div class="kpi-value">14<span style="font-size:18px;color:var(--text-3)">/20</span></div>
+        <div class="kpi-sub">6 slots remaining today</div>
+      </div>
+    </div>
+
+    <!-- Performance + Capacity meter -->
+    <div class="row-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Performance Score · 96.4</div>
+            <div class="card-subtitle">Network top performer · qualifies for capacity boost</div>
+          </div>
+          <span class="badge success"><span class="dot"></span>EXCELLENT</span>
+        </div>
+        <div class="card-body">
+          <div class="gauge-block">
+            <div class="gauge">
+              <svg viewBox="0 0 120 120">
+                <circle class="gauge-track" cx="60" cy="60" r="50"/>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" stroke="${COLORS.teal}" stroke-dasharray="${2*Math.PI*50}" stroke-dashoffset="${2*Math.PI*50*(1-0.964)}"/>
+              </svg>
+              <div class="gauge-text"><div class="gauge-num">96</div><div class="gauge-lbl">SCORE</div></div>
+            </div>
+            <div class="score-breakdown">
+              <div class="score-row"><span class="score-label">Rating (30%)</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:98%;background:var(--teal)"></div></div><span class="score-pct">98</span></div>
+              <div class="score-row"><span class="score-label">Speed (25%)</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:96%;background:var(--gold)"></div></div><span class="score-pct">96</span></div>
+              <div class="score-row"><span class="score-label">Completion (25%)</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:100%;background:var(--amber)"></div></div><span class="score-pct">100</span></div>
+              <div class="score-row"><span class="score-label">Complaints (20%)</span><div class="score-bar-wrap"><div class="score-bar-fill" style="width:94%;background:var(--red)"></div></div><span class="score-pct">94</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Daily Capacity</div>
+            <div class="card-subtitle">AI controls order routing based on this</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="capacity-block">
+            <div class="cap-info">
+              <div class="cap-label">UTILIZATION TODAY</div>
+              <div class="cap-current">14<span class="cap-of">/ 20</span></div>
+              <div class="cap-meter"><div class="cap-fill" style="width:70%"></div></div>
+              <div class="cap-status"><span style="width:8px;height:8px;background:var(--success);border-radius:50%"></span>Healthy · accepting new orders</div>
+            </div>
+          </div>
+          <div style="margin-top:18px;padding-top:18px;border-top:1px solid var(--border)">
+            <div style="font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:10px">7-DAY UTILIZATION</div>
+            <div class="chart-wrap short" style="height:90px"><canvas id="capChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLA timer + Active orders -->
+    <div class="row-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Active SLA Timers</div>
+            <div class="card-subtitle">Real-time deadline tracker · breach = auto-penalty</div>
+          </div>
+          <span class="badge success"><span class="dot"></span>3 ON TRACK</span>
+        </div>
+        <div class="card-body">
+          <div class="sla-list">
+            <div class="sla-row">
+              <div class="sla-icon" style="background:var(--teal-soft);color:var(--teal)">EH</div>
+              <div class="sla-body">
+                <div class="sla-title">React Bootcamp · Ali Hassan</div>
+                <div class="sla-meta">Order #ORD-7841 · started 2 days ago</div>
+              </div>
+              <span class="sla-time ok">5d 12h</span>
+            </div>
+            <div class="sla-row">
+              <div class="sla-icon" style="background:var(--gold-soft);color:var(--gold)">SC</div>
+              <div class="sla-body">
+                <div class="sla-title">SEO Course · Maria Khan</div>
+                <div class="sla-meta">Order #ORD-7843 · 5h ago</div>
+              </div>
+              <span class="sla-time ok">2d 8h</span>
+            </div>
+            <div class="sla-row">
+              <div class="sla-icon" style="background:var(--amber-soft);color:var(--amber)">PY</div>
+              <div class="sla-body">
+                <div class="sla-title">Python Fundamentals · Hamza Riaz</div>
+                <div class="sla-meta">Order #ORD-7847 · ⚠️ approaching deadline</div>
+              </div>
+              <span class="sla-time warn">14h 22m</span>
+            </div>
+            <div class="sla-row">
+              <div class="sla-icon" style="background:var(--red-soft);color:var(--red)">DM</div>
+              <div class="sla-body">
+                <div class="sla-title">Digital Marketing · Sarah Ahmed</div>
+                <div class="sla-meta">Order #ORD-7836 · breach risk: 3 hours late</div>
+              </div>
+              <span class="sla-time late">-3h 12m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Income Breakdown — Your 20%</div>
+            <div class="card-subtitle">Where your PKR 2.84L goes (auto-distributed)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="pie-wrap">
+            <div class="chart-wrap short" style="height:160px"><canvas id="subSplitChart"></canvas></div>
+            <div class="pie-legend">
+              <div class="legend-row"><span class="legend-dot" style="background:var(--navy)"></span><span class="legend-label">Owner Profit (you)</span><span class="legend-val">40% · 1.14L</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--red)"></span><span class="legend-label">★ Sales team</span><span class="legend-val">25% · 71K</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--amber)"></span><span class="legend-label">★ Support team</span><span class="legend-val">15% · 43K</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--text-3)"></span><span class="legend-label">Office costs</span><span class="legend-val">10% · 28K</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--gold)"></span><span class="legend-label">Tax + reserve</span><span class="legend-val">10% · 28K</span></div>
+            </div>
+          </div>
+          <div style="margin-top:14px;padding:10px 12px;background:var(--surface-2);border-radius:8px;font-size:11.5px;color:var(--text-2);line-height:1.5">
+            <strong style="color:var(--red)">★ Mandatory items.</strong> Auto-disbursed to team within 7 days. Compliance monitored by EHB Head Office.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team table -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Your Team (3)</div>
+          <div class="card-subtitle">Salaries + this month's commissions</div>
+        </div>
+        <button class="btn" style="padding:6px 12px;font-size:12px">+ Add member</button>
+      </div>
+      <div class="card-body flush">
+        <table class="tbl">
+          <thead>
+            <tr><th>Team Member</th><th>Role</th><th>Base salary</th><th>Orders handled</th><th>Commission</th><th class="right">Total earnings</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--red)">FA</div><div><div class="mini-name">Fatima Ahmed</div><div class="mini-meta">Joined 4 months ago</div></div></div></td>
+              <td><span class="badge red"><span class="dot"></span>SENIOR SALES</span></td>
+              <td class="num">PKR 75,000</td>
+              <td class="num">82 orders</td>
+              <td class="num" style="color:var(--success)">PKR 49,200</td>
+              <td class="right num" style="font-weight:700">PKR 1,24,200</td>
+            </tr>
+            <tr>
+              <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--red)">UM</div><div><div class="mini-name">Usman Malik</div><div class="mini-meta">Joined 2 months ago</div></div></div></td>
+              <td><span class="badge red"><span class="dot"></span>JUNIOR SALES</span></td>
+              <td class="num">PKR 42,000</td>
+              <td class="num">60 orders</td>
+              <td class="num" style="color:var(--success)">PKR 22,000</td>
+              <td class="right num" style="font-weight:700">PKR 64,000</td>
+            </tr>
+            <tr>
+              <td><div class="cell-flex"><div class="mini-avatar" style="background:var(--amber)">ZM</div><div><div class="mini-name">Zainab Maqsood</div><div class="mini-meta">Joined 4 months ago</div></div></div></td>
+              <td><span class="badge amber"><span class="dot"></span>SUPPORT</span></td>
+              <td class="num">PKR 38,000</td>
+              <td class="num">142 supported</td>
+              <td class="num" style="color:var(--success)">PKR 14,200</td>
+              <td class="right num" style="font-weight:700">PKR 52,200</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    safeChart('subSplitChart', {
+      type:'doughnut',
+      data:{
+        labels:['Owner','Sales','Support','Office','Reserve'],
+        datasets:[{data:[40,25,15,10,10],backgroundColor:[COLORS.navy,COLORS.red,COLORS.amber,COLORS.text3,COLORS.gold],borderWidth:0,cutout:'68%'}]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+    });
+
+    safeChart('capChart', {
+      type:'bar',
+      data:{
+        labels:['Apr 28','29','30','May 1','2','3','Today'],
+        datasets:[{
+          data:[16,18,14,17,19,15,14],
+          backgroundColor:[COLORS.teal,COLORS.gold,COLORS.teal,COLORS.gold,COLORS.amber,COLORS.teal,COLORS.teal],
+          borderRadius:4,barThickness:18
+        }]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>c.parsed.y+'/20 orders'}}},
+        scales:{
+          x:{grid:{display:false},ticks:{color:COLORS.text3,font:{size:10}}},
+          y:{display:false,max:20}
+        }
+      }
+    });
+  }, 100);
+}
+
+// =====================================================================
+// DASHBOARD 4: AGENT
+// =====================================================================
+function renderAgent(){
+  const root = document.getElementById('dashboard-agent');
+  root.innerHTML = `
+    <div class="page-header">
+      <div class="page-title-block">
+        <div class="breadcrumb">Agent · Saira Khan <span class="breadcrumb-sep">/</span> Lahore</div>
+        <h1 class="page-title">Agent Console</h1>
+        <p class="page-subtitle">Refer · Earn · Grow · CNIC verified · Member since Feb 2026</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Activity</button>
+        <button class="btn btn-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>Copy referral link</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi gold">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>EARNINGS (MTD)</div>
+        <div class="kpi-value">PKR <span class="serif">84,000</span></div>
+        <div class="kpi-sub"><span class="kpi-trend up">▲ 32%</span> · Level 2 bonus active</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/></svg>ORDERS REFERRED</div>
+        <div class="kpi-value">84</div>
+        <div class="kpi-sub">12 in pipeline · 76% conversion</div>
+      </div>
+      <div class="kpi teal">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>YOUR RATING</div>
+        <div class="kpi-value">4.71 <span style="font-size:18px;color:var(--text-3)">/5</span></div>
+        <div class="kpi-sub">Customers love your service</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-accent"></div>
+        <div class="kpi-label"><svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>NEXT MILESTONE</div>
+        <div class="kpi-value">16 <span style="font-size:14px;color:var(--text-3);font-family:'Manrope';font-weight:600">to L3</span></div>
+        <div class="kpi-sub">Unlock 12% commission rate</div>
+      </div>
+    </div>
+
+    <!-- Level card + Earnings chart -->
+    <div class="row-2">
+      <div class="level-card">
+        <div class="level-tag">CURRENT LEVEL</div>
+        <div class="level-name serif">Level 2 — Verified</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-bottom:18px">10% commission + 1% Level 2 bonus per order</div>
+        <div class="level-progress-label">
+          <span>Progress to Level 3 (Premium)</span>
+          <span style="font-weight:700;color:var(--gold-2)">84 / 100 orders</span>
+        </div>
+        <div class="level-progress-track"><div class="level-progress-fill" style="width:84%"></div></div>
+        <div class="level-foot">Level 3 unlocks 12% commission, priority routing, and dedicated support · 16 orders to go</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Earnings — Last 30 Days</div>
+            <div class="card-subtitle">Daily commission inflow</div>
+          </div>
+          <span class="badge gold"><span class="dot"></span>+32% MoM</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap short" style="height:200px"><canvas id="agentEarnChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent referrals + Lead pipeline -->
+    <div class="row-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recent Successful Referrals</div>
+            <div class="card-subtitle">Settled and credited to your wallet</div>
+          </div>
+        </div>
+        <div class="card-body flush">
+          <div class="list-row">
+            <div class="list-icon" style="background:var(--teal-soft);color:var(--teal)">★</div>
+            <div class="list-body">
+              <div class="list-title">React Bootcamp · Ahmed Ali</div>
+              <div class="list-sub">Education · 1% L2 bonus included</div>
+            </div>
+            <div class="list-meta"><div class="list-amount" style="color:var(--success)">+ PKR 1,100</div><div class="list-time">2 hours ago</div></div>
+          </div>
+          <div class="list-row">
+            <div class="list-icon" style="background:var(--gold-soft);color:var(--gold)">★</div>
+            <div class="list-body">
+              <div class="list-title">LLC Formation · Tariq Sons Pvt Ltd</div>
+              <div class="list-sub">Business · high-value order</div>
+            </div>
+            <div class="list-meta"><div class="list-amount" style="color:var(--success)">+ PKR 5,500</div><div class="list-time">Today, 10:24 AM</div></div>
+          </div>
+          <div class="list-row">
+            <div class="list-icon" style="background:var(--red-soft);color:var(--red)">★</div>
+            <div class="list-body">
+              <div class="list-title">Digital Marketing Course · Sara Khan</div>
+              <div class="list-sub">Education · repeat customer</div>
+            </div>
+            <div class="list-meta"><div class="list-amount" style="color:var(--success)">+ PKR 1,650</div><div class="list-time">Yesterday</div></div>
+          </div>
+          <div class="list-row">
+            <div class="list-icon" style="background:var(--amber-soft);color:var(--amber)">★</div>
+            <div class="list-body">
+              <div class="list-title">Telemedicine Consult · Hassan F.</div>
+              <div class="list-sub">Health · first-time customer</div>
+            </div>
+            <div class="list-meta"><div class="list-amount" style="color:var(--success)">+ PKR 330</div><div class="list-time">Yesterday</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Pipeline (12 leads)</div>
+            <div class="card-subtitle">Click → Engaged → Converted</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
+            <div style="padding:14px;background:var(--surface-2);border-radius:8px">
+              <div style="font-size:10px;letter-spacing:1px;color:var(--text-3);font-weight:700;margin-bottom:6px">CLICKED</div>
+              <div class="serif" style="font-size:28px;font-weight:600;color:var(--text-2)">28</div>
+            </div>
+            <div style="padding:14px;background:var(--gold-soft);border-radius:8px">
+              <div style="font-size:10px;letter-spacing:1px;color:var(--gold);font-weight:700;margin-bottom:6px">ENGAGED</div>
+              <div class="serif" style="font-size:28px;font-weight:600;color:var(--gold)">12</div>
+            </div>
+            <div style="padding:14px;background:var(--success-soft);border-radius:8px">
+              <div style="font-size:10px;letter-spacing:1px;color:var(--success);font-weight:700;margin-bottom:6px">CONVERTED</div>
+              <div class="serif" style="font-size:28px;font-weight:600;color:var(--success)">7</div>
+            </div>
+          </div>
+          <div style="padding:12px 14px;background:linear-gradient(135deg,var(--gold-soft),#fff);border:1px solid var(--gold);border-radius:8px;font-size:12px;color:var(--text-2);line-height:1.5">
+            <strong style="color:var(--navy)">Tip from EHB AI:</strong> Your conversion is 25% — network avg is 18%. Push your link on WhatsApp groups today, you have 12 warm leads ready.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Referral link box -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Your Referral Link</div>
+          <div class="card-subtitle">Every order placed through this link credits you instantly</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="flex:1;padding:12px 16px;background:var(--surface-2);border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text);border:1px solid var(--border)">
+            https://ehb.com/r/<span style="color:var(--gold);font-weight:700">SAIRA-K-A284</span>
+          </div>
+          <button class="btn btn-gold">Copy link</button>
+          <button class="btn">QR code</button>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:24px;font-size:12px;color:var(--text-3)">
+          <div><strong style="color:var(--text)">2,847</strong> total clicks (lifetime)</div>
+          <div><strong style="color:var(--text)">412</strong> conversions (lifetime)</div>
+          <div><strong style="color:var(--text)">PKR 6.4 L</strong> total earned (lifetime)</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    safeChart('agentEarnChart', {
+      type: 'line',
+      data: {
+        labels: Array.from({length:30},(_,i)=>i+1),
+        datasets: [{
+          data:[1200,800,1500,2100,1800,2400,2200,1900,2800,3100,2600,3400,2900,3200,3800,3500,4100,3700,4400,4200,4800,4500,5100,4900,5500,5300,5800,6200,5900,6500].map(v=>v*10),
+          borderColor: COLORS.gold,
+          backgroundColor: ctx => {
+            const g = ctx.chart.ctx.createLinearGradient(0,0,0,200);
+            g.addColorStop(0,'rgba(184,148,31,0.25)');
+            g.addColorStop(1,'rgba(184,148,31,0)');
+            return g;
+          },
+          fill: true, tension: 0.4, borderWidth: 2.5,
+          pointRadius: 0
+        }]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{
+          x:{display:false},
+          y:{display:false}
+        }
+      }
+    });
+  }, 100);
+}
+
+// =====================================================================
+// TAB SWITCHING
+// =====================================================================
+const ROLE_PROFILE = {
+  admin:  { name:'Rafi Ahmed',     role:'Founder · Head Office'    },
+  master: { name:'Imran Sheikh',   role:'Master · Lahore'          },
+  sub:    { name:'Bilal Hussain',  role:'Sub · Education Hub Khi'  },
+  agent:  { name:'Saira Khan',     role:'Agent · Level 2 · Lahore' }
+};
+
+document.querySelectorAll('.role-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const role = btn.dataset.role;
+    document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.dashboard').forEach(d=>d.classList.remove('active'));
+    document.getElementById('dashboard-'+role).classList.add('active');
+    document.getElementById('userName').textContent = ROLE_PROFILE[role].name;
+    document.getElementById('userRole').textContent = ROLE_PROFILE[role].role;
+    // Update avatar initials
+    const avatar = document.querySelector('.user-chip .avatar');
+    avatar.textContent = ROLE_PROFILE[role].name.split(' ').map(n=>n[0]).join('').slice(0,2);
+  });
+});
+
+// Render all dashboards on load
+renderAdmin();
+renderMaster();
+renderSub();
+renderAgent();
+</script>
+</body>
+</html>

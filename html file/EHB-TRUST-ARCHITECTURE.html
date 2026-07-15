@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EHB Trust Architecture — Sab Kuch Asaan Tareeqe Se</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99;
+  --teal:#00A88E; --green:#16A34A; --gold:#FFB800; --goldDk:#B45309;
+  --purple:#7C3AED; --red:#DC2626; --orange:#F97316; --pink:#EC4899;
+  --bg:#F8FAFB; --surface:#fff; --stroke:#E5E5E5;
+  --text:#1A1A1A; --text-2:#475569; --text-3:#8A8A8A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--text);font-size:15.5px;line-height:1.7}
+.doc{max-width:1240px;margin:0 auto;padding:24px 22px 60px}
+
+/* ============ HERO ============ */
+.cover{
+  background:radial-gradient(ellipse at top right,rgba(255,184,0,.22),transparent 50%),
+             radial-gradient(ellipse at bottom left,rgba(124,58,237,.18),transparent 50%),
+             linear-gradient(135deg,#0B1220 0%,#1A0F2E 100%);
+  color:#fff;border-radius:20px;padding:48px 52px;margin-bottom:22px;
+  position:relative;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.15);
+}
+.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 80%)}
+.cover .mark{width:60px;height:60px;border-radius:15px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-weight:800;font-size:28px;margin-bottom:16px;position:relative;z-index:1;box-shadow:0 6px 16px rgba(0,102,204,.35)}
+.cover .pill{display:inline-block;padding:6px 16px;border-radius:999px;background:linear-gradient(90deg,var(--gold),#F59E0B);color:#1A1A1A;font-weight:800;font-size:12px;letter-spacing:.5px;margin-bottom:16px;position:relative;z-index:1}
+.cover h1{font-size:46px;font-weight:900;letter-spacing:-.8px;margin:0 0 12px;line-height:1.05;position:relative;z-index:1}
+.cover h1 .accent{background:linear-gradient(90deg,var(--gold),#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cover .lede{font-size:17px;opacity:.94;max-width:780px;margin:0 0 22px;line-height:1.65;position:relative;z-index:1}
+.cover .stats{display:flex;flex-wrap:wrap;gap:30px;font-size:12.5px;opacity:.88;position:relative;z-index:1}
+.cover .stats b{display:block;font-size:24px;color:var(--gold);font-weight:900;margin-bottom:2px;letter-spacing:-.4px;
+  background:linear-gradient(90deg,var(--gold),#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ============ INTRO BANNER ============ */
+.intro-banner{
+  background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:2px solid #FCD34D;border-radius:14px;
+  padding:18px 24px;margin-bottom:22px;display:flex;gap:16px;align-items:flex-start;
+}
+.intro-banner .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A;display:grid;place-items:center;font-size:22px;flex-shrink:0;font-weight:800}
+.intro-banner b{color:#78350F;font-size:15px;display:block;margin-bottom:4px;font-weight:800}
+.intro-banner p{margin:0;font-size:14px;color:#92400E;line-height:1.65}
+
+/* ============ ANALOGY CARDS ============ */
+.analogy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.analogy{
+  background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:22px 24px;
+  position:relative;overflow:hidden;
+}
+.analogy::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.analogy.pss{--c:linear-gradient(180deg,#0066CC,#004C99)}
+.analogy.crb{--c:linear-gradient(180deg,#16A34A,#047857)}
+.analogy.dmo{--c:linear-gradient(180deg,#DC2626,#991B1B)}
+.analogy.stl{--c:linear-gradient(180deg,#FFB800,#B45309)}
+.analogy.wallet{--c:linear-gradient(180deg,#F97316,#9A3412)}
+.analogy.franchise{--c:linear-gradient(180deg,#7C3AED,#5B21B6)}
+.analogy.ai{--c:linear-gradient(180deg,#A78BFA,#5B21B6)}
+.analogy .lbl{font-size:11px;color:var(--text-3);font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.analogy h3{margin:0 0 6px;font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}
+.analogy h3 .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800}
+.analogy.pss h3 .ic{background:linear-gradient(135deg,#0066CC,#004C99)}
+.analogy.crb h3 .ic{background:linear-gradient(135deg,#16A34A,#047857)}
+.analogy.dmo h3 .ic{background:linear-gradient(135deg,#DC2626,#991B1B)}
+.analogy.stl h3 .ic{background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A}
+.analogy.wallet h3 .ic{background:linear-gradient(135deg,#F97316,#9A3412)}
+.analogy.franchise h3 .ic{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
+.analogy.ai h3 .ic{background:linear-gradient(135deg,#A78BFA,#5B21B6)}
+.analogy .urdu-line{
+  background:linear-gradient(135deg,#FFFBEB,#FEF3C7);
+  border-left:3px solid var(--gold);border-radius:0 6px 6px 0;
+  padding:10px 14px;margin:10px 0;font-size:14px;color:#78350F;line-height:1.6;
+}
+.analogy .urdu-line b{color:#5B2D03;font-weight:800}
+.analogy p.simple{margin:8px 0;font-size:14px;color:var(--text-2);line-height:1.65}
+.analogy p.simple b{color:var(--text)}
+.analogy .example{
+  background:rgba(0,102,204,.05);border-radius:8px;padding:10px 14px;margin-top:10px;
+  font-size:13px;color:var(--text-2);line-height:1.55;
+}
+.analogy .example b{color:var(--text)}
+
+/* Big visuals for sections */
+section.big{
+  background:var(--surface);border:1px solid var(--stroke);border-radius:16px;
+  padding:30px 36px;margin-bottom:18px;
+}
+section.big h2{
+  font-size:28px;font-weight:900;margin:0 0 8px;letter-spacing:-.4px;
+  display:flex;align-items:center;gap:12px;
+}
+section.big h2 .ic{
+  width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--goldDk));
+  color:#1A1A1A;display:grid;place-items:center;font-size:20px;font-weight:800;
+}
+section.big .lede{font-size:15.5px;color:var(--text-2);margin:0 0 18px;max-width:880px;line-height:1.7}
+section.big h3{font-size:18px;font-weight:800;margin:22px 0 10px;letter-spacing:-.2px}
+
+/* Story example */
+.story{
+  background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:1px solid #93C5FD;border-radius:14px;
+  padding:18px 22px;margin:12px 0;
+}
+.story h4{margin:0 0 8px;color:#1E3A8A;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.story p{margin:6px 0;font-size:14px;color:#1E40AF;line-height:1.7}
+.story p b{color:#1E3A8A}
+
+/* 10-grade ladder simple */
+.ladder{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:18px 0}
+.gc{border-radius:10px;padding:14px 6px;text-align:center;color:#fff;position:relative;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.gc .b{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1}
+.gc .n{font-size:9.5px;font-weight:700;opacity:.95;margin-top:4px;line-height:1.2}
+.gc .s{font-size:8.5px;opacity:.8;font-weight:600;margin-top:auto}
+.gc0{background:repeating-linear-gradient(45deg,#9CA3AF,#9CA3AF 6px,#6B7280 6px,#6B7280 12px);border:2px dashed #FCA5A5}
+.gc0 .b{font-size:14px}
+.gc1{background:linear-gradient(135deg,#94A3B8,#475569)}
+.gc2{background:linear-gradient(135deg,#6B7280,#374151)}
+.gc3{background:linear-gradient(135deg,#D97706,#B45309)}
+.gc4{background:linear-gradient(135deg,#F59E0B,#A16207)}
+.gc5{background:linear-gradient(135deg,#0891B2,#0E7490)}
+.gc6{background:linear-gradient(135deg,#06B6D4,#0E7490)}
+.gc7{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.gc8{background:linear-gradient(135deg,#0066CC,#004C99)}
+.gc9{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
+.gc10{background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A}
+
+/* Flow */
+.flow-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0}
+.fl-step{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:12px;padding:18px 16px;text-align:center;position:relative}
+.fl-step .n{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A;display:grid;place-items:center;font-weight:800;font-size:13px;box-shadow:0 4px 10px rgba(0,0,0,.10)}
+.fl-step .ico{font-size:36px;margin:14px 0 8px}
+.fl-step b{font-size:14px;display:block;margin-bottom:4px;font-weight:800}
+.fl-step small{font-size:11.5px;color:var(--text-3);line-height:1.5;display:block}
+
+/* Question-answer style */
+.qa{
+  background:var(--surface);border:1px solid var(--stroke);border-radius:12px;
+  padding:18px 22px;margin:12px 0;
+}
+.qa .q{
+  font-size:16px;font-weight:800;color:var(--blueDk);
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.qa .q .ic{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--blueDk));color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.qa .a{font-size:14.5px;color:var(--text);line-height:1.75;padding-left:36px}
+.qa .a b{color:var(--text);font-weight:800}
+.qa .a .urdu-inline{color:var(--text-2);font-style:italic;font-size:14px}
+
+/* 7-tier DMO */
+.tiers{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}
+.tier{border-radius:10px;padding:14px 8px;text-align:center;color:#fff;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.tier .big{font-size:24px;font-weight:900;letter-spacing:-1px;line-height:1}
+.tier .name{font-size:10.5px;font-weight:800;opacity:.95;margin-top:4px}
+.tier .ex{font-size:9.5px;opacity:.85;margin-top:6px;line-height:1.4}
+.t1{background:linear-gradient(135deg,#22C55E,#15803D)}
+.t2{background:linear-gradient(135deg,#14B8A6,#0F766E)}
+.t3{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.t4{background:linear-gradient(135deg,#A78BFA,#7C3AED)}
+.t5{background:linear-gradient(135deg,#FB923C,#C2410C)}
+.t6{background:linear-gradient(135deg,#EF4444,#991B1B)}
+.t7{background:linear-gradient(135deg,#FBBF24,#B45309);color:#1A1A1A}
+
+/* Hub cards (link to other docs) */
+.hub-section{margin:28px 0 16px}
+.hub-section h2{font-size:24px;font-weight:900;margin:0 0 14px;letter-spacing:-.4px}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hub-card{
+  background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:18px 20px;
+  text-decoration:none;color:inherit;transition:all .2s;
+  display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;
+}
+.hub-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.hub-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.10)}
+.hub-card .badge{font-size:10px;font-weight:800;color:var(--c2);letter-spacing:.4px;text-transform:uppercase}
+.hub-card h4{margin:0;font-size:16px;font-weight:800}
+.hub-card p{margin:0;font-size:13px;color:var(--text-2);line-height:1.55;flex:1}
+.hub-card .meta{font-size:11px;color:var(--text-3);padding-top:8px;border-top:1px solid var(--stroke);display:flex;justify-content:space-between;align-items:center}
+.hub-card .open{color:var(--c2);font-weight:800;font-size:12px}
+
+/* Hub color variants */
+.hub-card.stl{--c:#FFB800;--c2:#B45309}
+.hub-card.pss{--c:#0066CC;--c2:#0066CC}
+.hub-card.crb{--c:#16A34A;--c2:#16A34A}
+.hub-card.dmo{--c:#DC2626;--c2:#DC2626}
+.hub-card.wallet{--c:#F97316;--c2:#9A3412}
+.hub-card.franchise{--c:#7C3AED;--c2:#5B21B6}
+.hub-card.ai{--c:#A78BFA;--c2:#5B21B6}
+.hub-card.investor{--c:#FBBF24;--c2:#B45309}
+.hub-card.proto{--c:#06B6D4;--c2:#0E7490}
+.hub-card.verify{--c:#22C55E;--c2:#15803D}
+
+/* Update banner */
+.update-banner{
+  background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:1px solid #A78BFA;border-radius:14px;
+  padding:18px 24px;margin:24px 0;display:flex;gap:14px;align-items:center;
+}
+.update-banner .ic{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800;flex-shrink:0}
+.update-banner b{display:block;color:#3B0764;font-size:14px;font-weight:800;margin-bottom:3px}
+.update-banner p{margin:0;font-size:13px;color:#5B21B6;line-height:1.6}
+
+@media(max-width:900px){
+  .analogy-grid,.hub-grid{grid-template-columns:1fr}
+  .ladder{grid-template-columns:repeat(6,1fr)}
+  .flow-row{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:repeat(3,1fr)}
+  .cover{padding:32px 28px}
+  .cover h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="mark">E</div>
+  <span class="pill">★ EHB TRUST ARCHITECTURE — SAB KUCH EK PAGE PAR</span>
+  <h1>Yeh page sab kuch<br/><span class="accent">asaan tareeqe se</span> samjhata hai.</h1>
+  <p class="lede">EHB ke saare systems — PSS · CRB · DMO · STL · Wallet · Franchise · AI — kya hain, kaise kaam karte hain, ek dusre se kaise judey hain. Roman Urdu mein. Real-world examples ke saath. Non-technical readers ke liye.</p>
+  <div class="stats">
+    <div><b>7</b>Main systems</div>
+    <div><b>10</b>STL trust grades</div>
+    <div><b>38</b>Industries cover</div>
+    <div><b>240M+</b>Pakistanis target</div>
+  </div>
+</div>
+
+<!-- ============ INTRO BANNER ============ -->
+<div class="intro-banner">
+  <div class="ic">📌</div>
+  <div>
+    <b>Yeh page hamesha update hota rahega</b>
+    <p>Jab bhi EHB mein koi naya kaam ya naya plan banta hai, yahan bhi update kiya jaata hai. Aap bus yahi page check karke pura system samajh sakte hain — bina kisi tech background ke. Saare detailed plans ke links neeche cards mein hain.</p>
+  </div>
+</div>
+
+<!-- ============ THE BIG IDEA ============ -->
+<section class="big">
+  <h2><span class="ic">💡</span>Pehle aap simple analogy se samjhain</h2>
+  <p class="lede">EHB Technologies ek bohot bara platform hai — 38 industries (education, health, business, mobiles, food, services, sab kuch). Yeh sab kuch ek hi platform pe karta hai. Lekin online dealings mein <b>sabse bara masla "trust" hai</b> — koi nahi jaanta saamne wala seller asli hai ya nakli, product asli hai ya jhoota.</p>
+
+  <p class="lede">EHB ne ek aisa system banaya hai jismein har banda, har dukan, har product, har company — sab ki <b>trust grade</b> hoti hai. Bilkul school ke report card ki tarah — koi A grade hota hai, koi B, koi C. Lekin yeh report card automatic hai — kaam karke earn karte hain.</p>
+
+  <h3>Saath mein chaaron systems kaam karte hain:</h3>
+
+  <div class="analogy-grid">
+
+    <div class="analogy pss">
+      <div class="lbl">LAYER 1 · IDENTITY</div>
+      <h3><span class="ic">P</span>PSS</h3>
+      <p class="simple"><b>PSS = "Aap kaun hain?"</b> Yeh check karta hai aap ki shanaakhti (CNIC). Bilkul school mein admission ke time identity check karte hain — bilkul waisa.</p>
+      <div class="urdu-line"><b>Asaan misaal:</b> Jab aap pehli baar mosque ya school jaate hain, aap ka introduction karwaya jaata hai. PSS bhi yahi karta hai — EHB ko aap ki pehchaan deta hai.</div>
+      <p class="simple"><b>Kya check hota hai:</b> CNIC, mobile, NADRA verisys, address, biometric (thumbprint), video call, etc. 10 levels hain — har level mein zyada cheezen check hoti hain.</p>
+      <div class="example"><b>Misaal:</b> Bilal sahab ne CNIC + OTP diya → PSS Level 1. Phir NADRA match + address → Level 3. Phir biometric + video call → Level 7.</div>
+    </div>
+
+    <div class="analogy crb">
+      <div class="lbl">LAYER 2 · COMPETENCE</div>
+      <h3><span class="ic">C</span>CRB</h3>
+      <p class="simple"><b>CRB = "Aap kya kar sakte hain?"</b> Yeh check karta hai aap ki skill (kaam ki training). Bilkul ML/MBBS degree ki tarah — sirf naam kafi nahi, asli skill bhi prove karni hoti hai.</p>
+      <div class="urdu-line"><b>Asaan misaal:</b> Doctor ban'ne ke liye sirf naam likhwa lena kafi nahi — exam pass karna padta hai, license lena padta hai, har saal renew karwana padta hai. CRB exactly yahi karta hai har industry ke liye.</div>
+      <p class="simple"><b>Kya check hota hai:</b> Industry-specific exam, certificate (QR code + blockchain wala), refill cycle (6 mahine ya 1 saal mein dobara exam), inspector ka physical visit shop/clinic par.</p>
+      <div class="example"><b>Misaal:</b> Doctor ko 6 mahine baad PMDC se license renew karwana padta hai. Mobile dealer ko 12 mahine mein PTA + IMEI check. Food shop ko 3 mahine mein hygiene check.</div>
+    </div>
+
+    <div class="analogy dmo">
+      <div class="lbl">LAYER 3 · GOVERNANCE</div>
+      <h3><span class="ic">D</span>DMO</h3>
+      <p class="simple"><b>DMO = "Disputes aur problems handle karta hai."</b> Bilkul thaane ya court ki tarah — agar koi problem ho, complaint ho, koi cheating ho, to DMO investigate karke faisla karta hai.</p>
+      <div class="urdu-line"><b>Asaan misaal:</b> Mohalla committee ki tarah jo chote chote masle solve karte hain (Tier 1-2), aur SP / high court ki tarah jo serious cases dekhte hain (Tier 6-7). 7 levels hain severity ke hisaab se.</div>
+      <p class="simple"><b>Kaise kaam karta hai:</b> Choti complaint? AI khud handle kar leta hai (1-star rating, late delivery). Bari complaint? Insaan officer dekhte hain. Catastrophic (counterfeit ring, AML)? Founder + board level pe jaata hai.</p>
+      <div class="example"><b>Misaal:</b> Buyer ko fake mobile mila → DMO investigate kare ga → seller ka STL gir jaye ga + uska bond (deposit) cut hoga + victim ko refund mile ga.</div>
+    </div>
+
+    <div class="analogy stl">
+      <div class="lbl">LAYER 4 · DISPLAYED TRUST</div>
+      <h3><span class="ic">S</span>STL</h3>
+      <p class="simple"><b>STL = Aap ka "trust grade" jo sab dekhte hain.</b> 1 se 10 tak ka number + Free state. Bilkul school result ya restaurant rating ki tarah — buyer pehle yeh dekh ke decide karta hai trust kare ya na kare.</p>
+      <div class="urdu-line"><b>Asaan misaal:</b> Restaurant pe star rating dekh kar log decide karte hain khaayen ya nahi. Driver pe rating dekh kar Careem book karte hain. STL bhi yahi kaam karta hai — har banda, har dukan, har product pe.</div>
+      <p class="simple"><b>Calculate kaise hota hai:</b> PSS + CRB + customer rating + complaints (DMO) + refill compliance + franchise endorsement — sab milkar score banta hai. Har industry ke liye formula thoda different hai.</p>
+      <div class="example"><b>Misaal:</b> Mobile dealer ka STL 7 hua → buyer ko nila badge dikhta hai → national selling allowed → 4.5% commission. Agar STL 10 (VIP+) ho jaaye → gold badge → always featured → 3.5% commission.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ THE 10 GRADES — VISUAL ============ -->
+<section class="big">
+  <h2><span class="ic">⭐</span>STL ke 10 grades — yeh aap ko har jagah dikhe ga</h2>
+  <p class="lede">STL grade <b>Free se shuru hota hai</b> (jab koi naya signup kare). Phir aap kaam karke aage badhte hain — 1, 2, 3... 10. Har grade ka apna badge color hai. Buyer pehle yahi dekhta hai.</p>
+
+  <div class="ladder">
+    <div class="gc gc0"><div class="b">FREE</div><div class="n">Unverified</div><div class="s">RISK</div></div>
+    <div class="gc gc1"><div class="b">1</div><div class="n">Entry</div><div class="s">Naya</div></div>
+    <div class="gc gc2"><div class="b">2</div><div class="n">Starter</div><div class="s">Basic</div></div>
+    <div class="gc gc3"><div class="b">3</div><div class="n">Developing</div><div class="s">Local</div></div>
+    <div class="gc gc4"><div class="b">4</div><div class="n">Active</div><div class="s">Pata ✓</div></div>
+    <div class="gc gc5"><div class="b">5</div><div class="n">Certified</div><div class="s">Bank ✓</div></div>
+    <div class="gc gc6"><div class="b">6</div><div class="n">Established</div><div class="s">Live ✓</div></div>
+    <div class="gc gc7"><div class="b">7</div><div class="n">Bonded</div><div class="s">Cert ✓</div></div>
+    <div class="gc gc8"><div class="b">8</div><div class="n">Senior</div><div class="s">Video ✓</div></div>
+    <div class="gc gc9"><div class="b">9</div><div class="n">Authority</div><div class="s">AML ✓</div></div>
+    <div class="gc gc10"><div class="b">10</div><div class="n">VIP+</div><div class="s">Best</div></div>
+  </div>
+
+  <h3>Roman Urdu mein samjhain:</h3>
+  <ul style="padding-left:22px;font-size:14.5px;line-height:1.85">
+    <li><b>FREE (laal banner):</b> Naya banda hai, kuch verify nahi hua. EHB ka kehna: "iski hum zimmedar nahi — apni zimmedari par deal karain." Risky.</li>
+    <li><b>STL 1-3:</b> Basic identity check ho gayi (CNIC, mobile, NADRA). Bilkul beginner level. Local cheezen sell kar sakte hain.</li>
+    <li><b>STL 4-6:</b> Address verified, bank account linked, selfie + video se confirm. Middle level. Regional reach.</li>
+    <li><b>STL 7-8:</b> Biometric thumbprint + industry CRB exam pass + video KYC. Senior level. National visibility.</li>
+    <li><b>STL 9:</b> AML clear + 12 mahine clean record + admin endorsement. Authority. Cross-region selling.</li>
+    <li><b>STL 10 (VIP+ Elite):</b> KYB (company verified) + bond posted (deposit) + continuous monitoring. Top tier. Always featured. Cross-border ready.</li>
+  </ul>
+</section>
+
+<!-- ============ FLOW: HOW IT ALL WORKS TOGETHER ============ -->
+<section class="big">
+  <h2><span class="ic">🔄</span>Yeh sab cheezen aapas mein kaise judi hain?</h2>
+  <p class="lede">5 stage hain. Har deal in 5 stages se guzarta hai. Niche dekhain — example ke saath samjhayenge.</p>
+
+  <div class="flow-row">
+    <div class="fl-step"><span class="n">1</span><div class="ic">🛡️</div><b>PSS</b><small>Pehchaan check<br/>CNIC + biometric</small></div>
+    <div class="fl-step"><span class="n">2</span><div class="ic">📜</div><b>CRB</b><small>Skill check<br/>Exam + cert</small></div>
+    <div class="fl-step"><span class="n">3</span><div class="ic">⭐</div><b>STL</b><small>Trust grade<br/>1-10 + Free</small></div>
+    <div class="fl-step"><span class="n">4</span><div class="ic">⚖️</div><b>DMO</b><small>Dispute handle<br/>7 tiers</small></div>
+    <div class="fl-step"><span class="n">5</span><div class="ic">💰</div><b>Wallet</b><small>Paisay settle<br/>Escrow + tax</small></div>
+  </div>
+
+  <div class="story">
+    <h4>📖 Asal example: "Bilal ka mobile sell karna"</h4>
+    <p><b>Bilal Mobile Dealer banta hai:</b> EHB pe signup kiya → Free STL (laal banner) → CNIC diya + NADRA match (PSS 3) → bank account linked (PSS 5) → selfie + biometric (PSS 7) → PTA mobile dealer exam diya (CRB cert) → STL 7 ho gaya.</p>
+    <p><b>Buyer Sara aati hai:</b> "iPhone 15" search kiya → Bilal ka product dikha + nila "STL 7" badge → trust kiya → buy now dabaya → wallet escrow open (paise EHB ke paas safe).</p>
+    <p><b>Order complete:</b> Mobile pohanchi → Sara ne confirm kiya → wallet ne paise release kiye Bilal ko → 4.5% commission EHB ne rakha + 1% local Sub-Franchise ko gaya.</p>
+    <p><b>Agar problem hoti:</b> Sara ko fake mobile milta → DMO complaint → AI ne T6 (fraud) classify kiya → Bilal ka STL gir gaya 7 se Free → bond cut + Sara ko refund. Sab kuch <b>blockchain pe save</b> hota hai — koi tampering nahi kar sakta.</p>
+  </div>
+</section>
+
+<!-- ============ DMO 7 TIERS ============ -->
+<section class="big">
+  <h2><span class="ic">⚖️</span>DMO complaints kaise handle karta hai — 7 levels</h2>
+  <p class="lede">Complaint ki severity ke hisaab se 7 tiers hain. Choti complaint AI handle karta hai. Bari complaints insaan officer dekhte hain. Sabse serious cases founder/board pe jaate hain.</p>
+
+  <div class="tiers">
+    <div class="tier t1"><div><div class="big">T1</div><div class="name">Soft signal</div></div><div class="ex">Single 1-star · AI auto</div></div>
+    <div class="tier t2"><div><div class="big">T2</div><div class="name">3-strike</div></div><div class="ex">3 late deliveries · AI auto</div></div>
+    <div class="tier t3"><div><div class="big">T3</div><div class="name">Quality</div></div><div class="ex">Disputed item · officer</div></div>
+    <div class="tier t4"><div><div class="big">T4</div><div class="name">Grade drop</div></div><div class="ex">−1 to −2 grades</div></div>
+    <div class="tier t5"><div><div class="big">T5</div><div class="name">Regulator</div></div><div class="ex">Failed inspection · cert revoke</div></div>
+    <div class="tier t6"><div><div class="big">T6</div><div class="name">Fraud/AML</div></div><div class="ex">Free STL drop + freeze</div></div>
+    <div class="tier t7"><div><div class="big">T7</div><div class="name">Catastrophic</div></div><div class="ex">Founder/Board · ban + 100% bond slash</div></div>
+  </div>
+</section>
+
+<!-- ============ COMMON QUESTIONS ============ -->
+<section class="big">
+  <h2><span class="ic">❓</span>Common sawaalat (FAQ)</h2>
+  <p class="lede">Aam logon ke sawaalat aur unke jawaab — bilkul plain Urdu mein.</p>
+
+  <div class="qa">
+    <div class="q"><span class="ic">?</span>Free STL ka kya matlab hai?</div>
+    <div class="a">Jab koi banda ya seller naya signup karta hai, uska kuch bhi verify nahi hua hota. EHB usay <b>"Free STL"</b> kehta hai. Iska matlab: <b>EHB ne usay verify nahi kiya hai. Agar aap is se deal karenge, EHB zimmedar nahi.</b> Risk apne sar par. Buyer ko laal banner dikhta hai — popup atta hai — sirf khud accept karne ke baad deal aage badhta hai.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="ic">?</span>STL number kaise badhta hai?</div>
+    <div class="a">Jaise jaise aap apni identity verify karte jaate hain — CNIC, NADRA match, address, biometric, video KYC — aapka STL barhta jaata hai. Phir industry ka exam pass karna, customers ki achi rating, kam complaints, time pe refill — sab milke STL aage jaata hai. <b>Kaam karke earn karte hain.</b></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="ic">?</span>VIP+ (STL 10) ka kya benefit hai?</div>
+    <div class="a">STL 10 sabse top tier hai. Benefits: <b>sabse kam commission (3.5% sirf), same-day payouts, hamesha featured search results mein, blockchain anchored cert, cross-border (UAE/GCC) selling eligible, priority dispute support (24-hour SLA).</b> Lekin yeh easy nahi — 3 gates clear karne padte hain: auto-score 96+, admin endorsement, aur refundable bond deposit (GMV ka 10%).</div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="ic">?</span>Agar koi cheating kare to kya hota hai?</div>
+    <div class="a">Choti gehlti (1-2 dafa late delivery, ek bad review) — soft strike. <b>3 strikes 90 din mein = 1 grade kam.</b> Lekin agar bari cheating (fake product, identity fraud, AML signal) — instant <b>Free STL pe drop + freeze + bond slash (up to 30%) + ban path.</b> Sab kuch <b>blockchain pe record</b> ho jaata hai — koi tampering nahi.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="ic">?</span>Yeh sab cheezen ek hi page se kaise samajhoon?</div>
+    <div class="a">Bilkul yeh page — Trust Architecture — wo central jagah hai jahaan sab kuch ek saath dikhta hai. <b>Aage jo bhi naya kaam ho — naye industries, naye features, naye plans — yahaan bhi update hota rahega.</b> Aap bus yahi page check karte rahain. Detailed plans ke links neeche cards mein hain.</div>
+  </div>
+</section>
+
+<!-- ============ UPDATE BANNER ============ -->
+<div class="update-banner">
+  <div class="ic">🔄</div>
+  <div>
+    <b>Yeh page hamesha updated rahega</b>
+    <p>EHB mein jo bhi nayi development ho — naya system, naye plans, naye features — yahaan bhi summary add hoti rahegi. Aap sirf yahi check karke pura platform samajh sakte hain. Detailed plans neeche cards mein.</p>
+  </div>
+</div>
+
+<!-- ============ HUB CARDS — DETAILED PLANS ============ -->
+<div class="hub-section">
+  <h2>Detailed plans — har system ki poori file</h2>
+  <p style="font-size:14px;color:var(--text-2);margin:0 0 14px">Yeh upper sab simple tha. Agar aap detail mein dekhna chahte hain (engineering, formulas, code spec) — yeh files mein hain.</p>
+
+  <div class="hub-grid">
+
+    <a class="hub-card stl" href="EHB-STL-LEVEL.html">
+      <span class="badge">★ STL · COMPLETE REFERENCE</span>
+      <h4>EHB STL Level — Consolidated</h4>
+      <p>STL ki poori detail ek file mein. 6 parts: Foundation, Calculation (formulas + 38 industries), Composition (10 entities), UX (badges + prototypes), Engineering (API), Governance.</p>
+      <div class="meta"><span>v1.0 · founder-locked</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card pss" href="EHB-PSS-MASTER-PLAN.html">
+      <span class="badge">PSS · IDENTITY LAYER</span>
+      <h4>PSS Master Plan v3.0</h4>
+      <p>Identity verification system. STL 1-10 levels mapped. SQ → STL unification kiya. Existing code (EHB-V1-001/ehb-pss) ke saath aligned. Migration plan.</p>
+      <div class="meta"><span>v3.0 · code-aligned</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card crb" href="EHB-CRB-MASTER-PLAN.html">
+      <span class="badge">CRB · COMPETENCE LAYER</span>
+      <h4>CRB Master Plan</h4>
+      <p>Credential &amp; Refill Bureau. Industry exams (16 industries detailed), certificate with QR + blockchain, refill cycles, inspector routing, regulator sync.</p>
+      <div class="meta"><span>v1.0 · to build</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card dmo" href="EHB-DMO-MASTER-PLAN.html">
+      <span class="badge">DMO · GOVERNANCE</span>
+      <h4>DMO Master Plan</h4>
+      <p>7-tier escalation system. Officer hierarchy, AI auto-decision rules, bond slashing matrix, region kill switches, blockchain audit trail.</p>
+      <div class="meta"><span>v1.0 · dashboard exists</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card wallet" href="EHB-WALLET-MASTER-PLAN.html">
+      <span class="badge">WALLET · MONEY LAYER</span>
+      <h4>Wallet + EHBGC Plan</h4>
+      <p>Multi-currency wallet, escrow, payment rails (JazzCash/Easypaisa/Raast/Bank), Shariah-compliant Murabaha yield, EHBGC tokenomics, bond escrow.</p>
+      <div class="meta"><span>v1.0 · to build</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card franchise" href="EHB-FRANCHISE-MASTER-PLAN.html">
+      <span class="badge">FRANCHISE · REVENUE ENGINE</span>
+      <h4>Franchise Master Plan</h4>
+      <p>4-tier hierarchy (Sub → Master → Corporate → Global). 6-stage onboarding, bond tiers, commission cascade, KPI thresholds, inspector pool.</p>
+      <div class="meta"><span>v1.0 · stub exists in PSS</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card ai" href="EHB-AI-MARKETPLACE-MASTER-PLAN.html">
+      <span class="badge">AI · INTELLIGENCE LAYER</span>
+      <h4>AI Marketplace Plan</h4>
+      <p>1000+ specialized agents. 8 categories: Industry, Department, Consumer, Language/Voice, Operations, Specialist, Creative, Developer/3rd party.</p>
+      <div class="meta"><span>v1.0 · to build</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card proto" href="EHB-PSS-CONSUMER-FLOW.html">
+      <span class="badge">PROTOTYPE · MOBILE UX</span>
+      <h4>PSS Consumer Flow (12 screens)</h4>
+      <p>Mobile-first verification journey. End user STL 1 → STL 10 progression. Multi-language (Urdu/English/regional), voice mode for illiterate users.</p>
+      <div class="meta"><span>v1.0 · interactive</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card proto" href="EHB-MULTI-ENTITY-ONBOARDING.html">
+      <span class="badge">PROTOTYPE · 4 FLOWS</span>
+      <h4>Multi-Entity Onboarding</h4>
+      <p>4 flows: Becoming a Seller, Opening a Shop, Registering Company (KYB), Applying for Franchise. 17 mobile screens, tab-based navigation.</p>
+      <div class="meta"><span>v1.0 · 17 screens</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card verify" href="EHB-VERIFY-PUBLIC.html">
+      <span class="badge">PUBLIC · VERIFICATION SITE</span>
+      <h4>verify.ehb.com Prototype</h4>
+      <p>Anyone (buyer, regulator, journalist) can verify any STL grade or cert. Browser mockup with 5 views including tamper detection.</p>
+      <div class="meta"><span>v1.0 · public</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card dmo" href="EHB-DMO-DASHBOARD.html">
+      <span class="badge">ADMIN UI · DMO CONSOLE</span>
+      <h4>DMO Officer Console</h4>
+      <p>Compliance officer dashboard. 7-tier complaint queue, KPIs, AI suggestions, slashing matrix, audit trail, region kill switches.</p>
+      <div class="meta"><span>v1.0 · dark glass theme</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card investor" href="EHB-Investor-Pitch.pptx">
+      <span class="badge">BUSINESS · INVESTOR DECK</span>
+      <h4>Investor Pitch (12 slides)</h4>
+      <p>VC presentation. Problem · solution · 38 industries · STL moat · franchise · $48B TAM · revenue · roadmap · $15M Series A ask.</p>
+      <div class="meta"><span>v1.0 · PPTX</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card investor" href="EHB-HOME.html">
+      <span class="badge">PUBLIC · WEB HOME</span>
+      <h4>EHB Home Page (web)</h4>
+      <p>Microsoft Store-style landing page. 38 industries grid, departments, STL levels, franchise pyramid, investor section, services, collections.</p>
+      <div class="meta"><span>v1.0 · public-facing</span><span class="open">Open →</span></div>
+    </a>
+
+    <a class="hub-card stl" href="EHB-MASTER-HUB.html">
+      <span class="badge">★ MASTER HUB</span>
+      <h4>EHB Master Hub</h4>
+      <p>All deliverables organized by layer (Trust · Money · UI/UX · Engineering · Business). Premium dark theme. Quick navigation entry point.</p>
+      <div class="meta"><span>v1.0 · dark theme</span><span class="open">Open →</span></div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<div style="text-align:center;padding:30px 0 0;font-size:12px;color:var(--text-3);border-top:1px solid var(--stroke);margin-top:30px">
+  <b style="color:#78350F;font-weight:800">EHB Technologies (Pvt.) Ltd.</b> · Trust Architecture · Founder: Muhammad Rafi · May 22, 2026<br/>
+  <span style="opacity:.6">Education · Health · Business — Sab ke liye, sab ke saath.</span>
+</div>
+
+</div>
+</body>
+</html>

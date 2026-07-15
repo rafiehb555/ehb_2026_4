@@ -1,0 +1,255 @@
+FINISH START Thu 07/02/2026 16:03:22.32 
+== create ehb_user == 
+CREATE ROLE
+== create databases == 
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+== prisma migrate deploy (6 backends) == 
+-- ehb-main-be -- 
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "ehb_main_db", schema "public" at "localhost:5433"
+
+1 migration found in prisma/migrations
+
+Applying migration `20260617151224_init`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.3 -> 7.8.0                       │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260617151224_init/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+-- ehb-pss-be -- 
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "ehb_pss_db", schema "public" at "localhost:5433"
+
+6 migrations found in prisma/migrations
+
+Applying migration `20260617173759_init`
+Applying migration `20260619_add_sq_level_assigned_to_sq_requests`
+Applying migration `20260619153734_webhook_updated_at_auto`
+Applying migration `20260621160000_add_entity_subtype`
+Applying migration `20260622120000_add_verification_apps`
+Applying migration `20260623120000_add_changes_requested`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260617173759_init/
+    └─ migration.sql
+  └─ 20260619_add_sq_level_assigned_to_sq_requests/
+    └─ migration.sql
+  └─ 20260619153734_webhook_updated_at_auto/
+    └─ migration.sql
+  └─ 20260621160000_add_entity_subtype/
+    └─ migration.sql
+  └─ 20260622120000_add_verification_apps/
+    └─ migration.sql
+  └─ 20260623120000_add_changes_requested/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+-- ehb-gosellr-be -- 
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "ehb_gosellr_db", schema "public" at "localhost:5433"
+
+2 migrations found in prisma/migrations
+
+Applying migration `20260617173840_init`
+Applying migration `20260623124000_add_product_resubmit_items`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260617173840_init/
+    └─ migration.sql
+  └─ 20260623124000_add_product_resubmit_items/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+-- ehb-jps-be -- 
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "ehb_jps_db", schema "public" at "localhost:5433"
+
+3 migrations found in prisma/migrations
+
+Applying migration `20260617173919_init`
+Applying migration `20260623123000_add_profile_resubmit`
+Applying migration `20260623160000_add_profile_verifications`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260617173919_init/
+    └─ migration.sql
+  └─ 20260623123000_add_profile_resubmit/
+    └─ migration.sql
+  └─ 20260623160000_add_profile_verifications/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+-- ehb-franchises-be -- 
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "ehb_franchises_db", schema "public" at "localhost:5433"
+
+2 migrations found in prisma/migrations
+
+Applying migration `20260617173957_init`
+Applying migration `20260629000000_add_franchise_country`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260617173957_init/
+    └─ migration.sql
+  └─ 20260629000000_add_franchise_country/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+-- ehb-backoffice-be -- 
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "ehb_backoffice_db", schema "public" at "localhost:5433"
+
+1 migration found in prisma/migrations
+
+Applying migration `20260617174037_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260617174037_init/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+== kill old node == 
+SUCCESS: The process with PID 47868 (child process of PID 33484) has been terminated.
+SUCCESS: The process with PID 45208 (child process of PID 33484) has been terminated.
+SUCCESS: The process with PID 48596 (child process of PID 33484) has been terminated.
+SUCCESS: The process with PID 46424 (child process of PID 50700) has been terminated.
+SUCCESS: The process with PID 51432 (child process of PID 50700) has been terminated.
+SUCCESS: The process with PID 47944 (child process of PID 31676) has been terminated.
+SUCCESS: The process with PID 46412 (child process of PID 31676) has been terminated.
+SUCCESS: The process with PID 46552 (child process of PID 30896) has been terminated.
+SUCCESS: The process with PID 50740 (child process of PID 30896) has been terminated.
+SUCCESS: The process with PID 52200 (child process of PID 46116) has been terminated.
+SUCCESS: The process with PID 51108 (child process of PID 46116) has been terminated.
+SUCCESS: The process with PID 46960 (child process of PID 49432) has been terminated.
+SUCCESS: The process with PID 7488 (child process of PID 49432) has been terminated.
+SUCCESS: The process with PID 51672 (child process of PID 45440) has been terminated.
+SUCCESS: The process with PID 28648 (child process of PID 45440) has been terminated.
+SUCCESS: The process with PID 51944 (child process of PID 50700) has been terminated.
+SUCCESS: The process with PID 31740 (child process of PID 49432) has been terminated.
+SUCCESS: The process with PID 42144 (child process of PID 30896) has been terminated.
+SUCCESS: The process with PID 42008 (child process of PID 46116) has been terminated.
+SUCCESS: The process with PID 49792 (child process of PID 31676) has been terminated.
+SUCCESS: The process with PID 48900 (child process of PID 45440) has been terminated.
+SUCCESS: The process with PID 48444 (child process of PID 47296) has been terminated.
+SUCCESS: The process with PID 50700 (child process of PID 47296) has been terminated.
+SUCCESS: The process with PID 33484 (child process of PID 38520) has been terminated.
+SUCCESS: The process with PID 24768 (child process of PID 40564) has been terminated.
+SUCCESS: The process with PID 39984 (child process of PID 49948) has been terminated.
+SUCCESS: The process with PID 50880 (child process of PID 34208) has been terminated.
+SUCCESS: The process with PID 47876 (child process of PID 40572) has been terminated.
+SUCCESS: The process with PID 31676 (child process of PID 40564) has been terminated.
+SUCCESS: The process with PID 30896 (child process of PID 49948) has been terminated.
+SUCCESS: The process with PID 46116 (child process of PID 34208) has been terminated.
+SUCCESS: The process with PID 45440 (child process of PID 38520) has been terminated.
+SUCCESS: The process with PID 49432 (child process of PID 40572) has been terminated.
+SUCCESS: The process with PID 40744 (child process of PID 49656) has been terminated.
+SUCCESS: The process with PID 52680 (child process of PID 52752) has been terminated.
+SUCCESS: The process with PID 52992 (child process of PID 53040) has been terminated.
+SUCCESS: The process with PID 53352 (child process of PID 53220) has been terminated.
+SUCCESS: The process with PID 53428 (child process of PID 47488) has been terminated.
+SUCCESS: The process with PID 53584 (child process of PID 52420) has been terminated.
+SUCCESS: The process with PID 53644 (child process of PID 53240) has been terminated.
+SUCCESS: The process with PID 47296 (child process of PID 37508) has been terminated.
+SUCCESS: The process with PID 38520 (child process of PID 40900) has been terminated.
+SUCCESS: The process with PID 40564 (child process of PID 40892) has been terminated.
+SUCCESS: The process with PID 49948 (child process of PID 40464) has been terminated.
+SUCCESS: The process with PID 34208 (child process of PID 50264) has been terminated.
+SUCCESS: The process with PID 40572 (child process of PID 40524) has been terminated.
+ERROR: The process with PID 49656 (child process of PID 50908) could not be terminated.
+Reason: There is no running instance of the task.
+SUCCESS: The process with PID 52752 (child process of PID 52636) has been terminated.
+SUCCESS: The process with PID 53040 (child process of PID 52936) has been terminated.
+SUCCESS: The process with PID 53220 (child process of PID 53176) has been terminated.
+SUCCESS: The process with PID 47488 (child process of PID 52284) has been terminated.
+SUCCESS: The process with PID 52420 (child process of PID 52428) has been terminated.
+SUCCESS: The process with PID 53240 (child process of PID 53088) has been terminated.
+ERROR: The process with PID 37508 (child process of PID 50684) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 40900 (child process of PID 52036) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 40892 (child process of PID 49356) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 40464 (child process of PID 27204) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 50264 (child process of PID 32720) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 40524 (child process of PID 49324) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 50908 (child process of PID 45216) could not be terminated.
+Reason: There is no running instance of the task.
+ERROR: The process with PID 52636 (child process of PID 40692) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 52936 (child process of PID 52292) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 53176 (child process of PID 52508) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 52284 (child process of PID 52776) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 52428 (child process of PID 53064) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 53088 (child process of PID 52244) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 50684 (child process of PID 42284) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 52036 (child process of PID 47612) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 49356 (child process of PID 42260) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 27204 (child process of PID 48872) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 32720 (child process of PID 48936) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 49324 (child process of PID 49296) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 45216 (child process of PID 48132) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 40692 (child process of PID 50348) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 52292 (child process of PID 45008) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 52508 (child process of PID 39428) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 52776 (child process of PID 49480) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 53064 (child process of PID 41980) could not be terminated.
+Reason: The operation attempted is not supported.
+ERROR: The process with PID 52244 (child process of PID 4104) could not be terminated.
+Reason: There is no running instance of the task.
+SUCCESS: The process with PID 56736 (child process of PID 56892) has been terminated.
+== start backends == 
+== start frontends == 
+FINISH-DONE 

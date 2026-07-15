@@ -1,0 +1,23 @@
+EHB localhost:3100 - COMPLETE FLOW (Frontend + API + AI)
+========================================================
+Folders:
+  ehb-home/      -> Frontend (Next.js)          http://localhost:3100
+  services-api/  -> Backend API (Express+Mongo)  http://localhost:5100
+  services-ai/   -> AI service (Express+OpenAI)  http://localhost:8081
+
+Requirements: Node.js 20+ (https://nodejs.org). MongoDB optional (API without it bhi
+chalta hai, sirf DB features degrade).
+
+ AASAAN RUN:
+  1) Zip extract karein.
+  2) START-ALL.bat double-click -> teeno auto (npm install + start), phir browser khulega.
+
+MANUAL RUN (3 alag terminals):
+  cd services-api  && npm install && npm start     (5100)
+  cd services-ai   && npm install && npm start     (8081)
+  cd ehb-home      && npm install && npm run dev    (3100)
+  Browser: http://localhost:3100/
+
+NOTE: Sidebar ke "Live Apps" (GoSellr :4002, PSS :4001, JPS :4006, Franchises :4010,
+Admin :4011) alag V1-001 projects hain - is zip mein sirf 3100 ka core flow hai
+(WEB + API + AI). Woh apps chahiye to alag se batayein.

@@ -1,0 +1,17 @@
+{
+  "name": "ehb-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EHB Core foundation monorepo (Volumes 0-6) — platform + 10 Universal Engines.",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  }
+}

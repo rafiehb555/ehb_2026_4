@@ -1,0 +1,310 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── audit_logs ────────────────────────────────────────────────────────────────
+// Immutable append-only audit trail. created_at only (no updated_at).
+model AuditLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  sq_request_id String
+  entity_id    String
+  entity_type  String
+  user_id      String
+  platform_id  String
+  action       String
+  reason       String
+  performed_by String
+  metadata     Json?
+  created_at   DateTime @default(now())
+
+  @@index([sq_request_id, created_at])
+  @@index([entity_id, platform_id, created_at])
+  @@index([user_id, platform_id, created_at])
+  @@index([platform_id, action, created_at])
+  @@index([action, performed_by, created_at])
+  @@index([created_at])
+  @@map("audit_logs")
+}
+
+// ── criteria_sets ───────────────────────────────────────────────────────────
+model CriteriaSet {
+  id             String   @id @default(uuid()) @db.Uuid
+  platform_id    String
+  entity_type    String
+  entity_subtype String   @default("*") // "*" = base set shared by all subtypes; a real value = overlay
+  criteria       Json     @default("[]")
+  active         Boolean  @default(true)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  @@unique([platform_id, entity_type, entity_subtype])
+  @@index([platform_id, active])
+  @@map("criteria_sets")
+}
+
+// ── edr_reviews ─────────────────────────────────────────────────────────────
+// sq_request_id is intentionally NOT unique — override records create
+// additional rows for the same sq_request_id (partial uniqueness enforced in app).
+model EdrReview {
+  id                  String    @id @default(uuid()) @db.Uuid
+  sq_request_id       String
+  franchise_review_id String?
+  platform_id         String
+  entity_id           String
+  entity_type         String
+  user_id             String
+  source              String
+  decision            String    @default("pending")
+  sq_level_assigned   Int?
+  rejection_reason    String?
+  requested_items     String[]  @default([])
+  edited_entity_data  Json?
+  override_notes      String?
+  reviewed_by         String?
+  reviewed_at         DateTime?
+  created_at          DateTime  @default(now())
+  updated_at          DateTime  @updatedAt
+
+  @@index([sq_request_id])
+  @@index([decision, created_at])
+  @@index([platform_id, decision, created_at])
+  @@map("edr_reviews")
+}
+
+// ── franchises ──────────────────────────────────────────────────────────────
+model Franchise {
+  id                     String   @id @default(uuid()) @db.Uuid
+  platform_id            String
+  area                   String
+  franchise_name         String?
+  contact_email          String?
+  contact_phone          String?
+  active                 Boolean  @default(true)
+  pending_review_count   Int      @default(0)
+  total_reviews_assigned Int      @default(0)
+  created_at             DateTime @default(now())
+  updated_at             DateTime @updatedAt
+
+  @@unique([platform_id, area])
+  @@index([platform_id, active])
+  @@map("franchises")
+}
+
+// ── franchise_reviews ─────────────────────────────────────────────────────────
+model FranchiseReview {
+  id                  String    @id @default(uuid()) @db.Uuid
+  sq_request_id       String    @unique
+  franchise_id        String
+  entity_id           String
+  entity_type         String
+  platform_id         String
+  user_id             String
+  sq_level_calculated Int?
+  criteria_met        Int       @default(0)
+  total_criteria      Int       @default(0)
+  status              String    @default("pending")
+  decision            String?
+  sq_level_assigned   Int?
+  rejection_reason    String?
+  reviewer_notes      String?
+  reviewed_by         String?
+  decided_at          DateTime?
+  created_at          DateTime  @default(now())
+  updated_at          DateTime  @updatedAt
+
+  @@index([franchise_id, status, created_at])
+  @@index([platform_id, status])
+  @@map("franchise_reviews")
+}
+
+// ── platforms ──────────────────────────────────────────────────────────────
+model Platform {
+  id             String   @id @default(uuid()) @db.Uuid
+  platform_id    String   @unique
+  platform_name  String
+  api_key        String   @unique
+  webhook_url    String
+  webhook_secret String
+  entity_types   String[]
+  contact_email  String
+  status         String   @default("pending")
+  registered_at  DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  @@index([platform_id, api_key])
+  @@index([status])
+  @@map("platforms")
+}
+
+// ── platform_rules ────────────────────────────────────────────────────────────
+model PlatformRule {
+  id                 String   @id @default(uuid()) @db.Uuid
+  platform_id        String
+  entity_type        String? // NULL = applies to any entity_type (wildcard)
+  entity_subtype     String? // NULL = applies to any subtype (wildcard)
+  rule_name          String
+  criteria_threshold Int
+  operator           String
+  threshold_max      Int?
+  action             String
+  sq_level_assigned  Int?
+  rejection_reason   String?
+  priority           Int      @default(100)
+  active             Boolean  @default(true)
+  created_at         DateTime @default(now())
+  updated_at         DateTime @updatedAt
+
+  @@index([platform_id, active, priority])
+  @@index([platform_id, priority])
+  @@index([platform_id, active, entity_type, entity_subtype, priority], map: "platform_rules_scope_idx")
+  @@map("platform_rules")
+}
+
+// ── sq_records ──────────────────────────────────────────────────────────────
+model SqRecord {
+  id               String    @id @default(uuid()) @db.Uuid
+  entity_id        String
+  entity_type      String
+  entity_subtype   String    @default("*")
+  user_id          String
+  platform_id      String
+  sq_level         Int?
+  status           String    @default("pending")
+  badge_label      String?
+  approved_at      DateTime?
+  expires_at       DateTime?
+  rejection_reason String?
+  rejected_at      DateTime?
+  can_resubmit     Boolean   @default(true)
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+
+  @@unique([entity_id, platform_id])
+  @@index([user_id, platform_id])
+  @@map("sq_records")
+}
+
+// ── sq_requests ───────────────────────────────────────────────────────────────
+model SqRequest {
+  id                   String    @id @default(uuid()) @db.Uuid
+  entity_id            String
+  entity_type          String
+  entity_subtype       String    @default("*")
+  user_id              String
+  platform_id          String
+  entity_data          Json
+  criteria_met         Int       @default(0)
+  total_criteria       Int       @default(0)
+  sq_score             Int       @default(0)
+  sq_level_calculated  Int?
+  sq_level_assigned    Int?
+  status               String    @default("pending")
+  decided_by           String?
+  rejection_reason     String?
+  review_message       String?
+  requested_items      String[]  @default([])
+  decided_at           DateTime?
+  assigned_franchise_id String?
+  created_at           DateTime  @default(now())
+  updated_at           DateTime  @updatedAt
+
+  @@index([entity_id, platform_id])
+  @@index([platform_id, status])
+  @@index([user_id, platform_id, status])
+  @@map("sq_requests")
+}
+
+// ── webhook_deliveries ──────────────────────────────────────────────────────
+model WebhookDelivery {
+  id              String    @id @default(uuid()) @db.Uuid
+  sq_request_id   String    @unique
+  platform_id     String
+  payload         Json
+  webhook_url     String
+  status          String    @default("pending")
+  attempts        Int       @default(0)
+  last_attempt_at DateTime?
+  delivered_at    DateTime?
+  failed_at       DateTime?
+  error_message   String?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  @@index([platform_id, created_at])
+  @@index([status, created_at])
+  @@map("webhook_deliveries")
+}
+
+// ── verification_apps ─────────────────────────────────────────────────────────
+// Registry of pluggable verification methods. Drives the criteria-builder dropdown.
+model VerificationApp {
+  id            String   @id @default(uuid()) @db.Uuid
+  app_id        String   @unique
+  name          String
+  description   String?
+  category      String   @default("identity")
+  engine        String   @default("manual_review")
+  config        Json     @default("{}")
+  capture_spec  Json     @default("{}")
+  validity_days Int?
+  reusable      Boolean  @default(true)
+  active        Boolean  @default(true)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  @@index([active])
+  @@map("verification_apps")
+}
+
+// ── user_verifications ────────────────────────────────────────────────────────
+// THE VERIFICATION VAULT. One current result per (user, app) -> the reuse key.
+model UserVerification {
+  id              String    @id @default(uuid()) @db.Uuid
+  user_id         String
+  app_id          String
+  status          String    @default("pending")
+  proof_ref       String?
+  match_score     Float?
+  engine          String?
+  reviewed_by     String?
+  result_meta     Json?
+  verified_at     DateTime?
+  expires_at      DateTime?
+  last_request_id String?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  @@unique([user_id, app_id])
+  @@index([user_id])
+  @@index([app_id, status])
+  @@map("user_verifications")
+}
+
+// ── verification_requests ─────────────────────────────────────────────────────
+// Per-attempt log AND the admin review queue.
+model VerificationRequest {
+  id            String    @id @default(uuid()) @db.Uuid
+  user_id       String
+  app_id        String
+  platform_id   String
+  origin_entity String?
+  status        String    @default("pending")
+  proof_ref     String?
+  cnic_ref      String?
+  match_score   Float?
+  engine        String
+  decision_by   String?
+  notes         String?
+  created_at    DateTime  @default(now())
+  decided_at    DateTime?
+
+  @@index([app_id, status, created_at])
+  @@index([user_id, app_id, created_at])
+  @@index([status, created_at])
+  @@map("verification_requests")
+}

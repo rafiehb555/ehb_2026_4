@@ -1,0 +1,208 @@
+# EHB production stack — Phase 4
+# 4 app services + Mongo replica set (3 nodes) + Redis Sentinel HA
+# Run: docker compose -f docker-compose.prod.yml up -d
+# Scale: docker compose -f docker-compose.prod.yml up -d --scale api=3 --scale worker=2
+
+x-common-env: &common-env
+  NODE_ENV: production
+  TZ: Asia/Karachi
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  # ============================ APP SERVICES ============================
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: ehb/web:latest
+    <<: *restart
+    environment:
+      <<: *common-env
+      PORT: 3000
+      NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://localhost:5000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    networks: [ehb]
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 512M }
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    image: ehb/api:latest
+    <<: *restart
+    environment:
+      <<: *common-env
+      API_PORT: 5000
+      MONGODB_URI: mongodb://mongo-1:27017,mongo-2:27017,mongo-3:27017/ehb?replicaSet=rs0&readPreference=secondaryPreferred
+      REDIS_URL: redis://redis-master:6379
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      JAZZCASH_MERCHANT_ID: ${JAZZCASH_MERCHANT_ID}
+      JWT_SECRET: ${JWT_SECRET:?required}
+      FOUNDER_EMAILS: ${FOUNDER_EMAILS:-ehb.rafi.mr@gmail.com}
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo-1
+      - redis-master
+    networks: [ehb]
+    deploy:
+      resources:
+        limits: { cpus: '2.0', memory: 1G }
+      replicas: 2
+
+  ai-core:
+    build:
+      context: .
+      dockerfile: services/ai-core/Dockerfile
+    image: ehb/ai-core:latest
+    <<: *restart
+    environment:
+      <<: *common-env
+      AI_CORE_PORT: 8080
+      MONGODB_URI: mongodb://mongo-1:27017,mongo-2:27017,mongo-3:27017/ehb?replicaSet=rs0
+      REDIS_URL: redis://redis-master:6379
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?required}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongo-1
+      - redis-master
+    networks: [ehb]
+    deploy:
+      resources:
+        limits: { cpus: '2.0', memory: 2G }
+
+  worker:
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+    image: ehb/worker:latest
+    <<: *restart
+    environment:
+      <<: *common-env
+      MONGODB_URI: mongodb://mongo-1:27017,mongo-2:27017,mongo-3:27017/ehb?replicaSet=rs0
+      REDIS_URL: redis://redis-master:6379
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    depends_on:
+      - mongo-1
+      - redis-master
+    networks: [ehb]
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 1G }
+      replicas: 2
+
+  # =========================== MONGO REPLICA SET ===========================
+
+  mongo-1:
+    image: mongo:7
+    <<: *restart
+    command: mongod --replSet rs0 --bind_ip_all --port 27017 --wiredTigerCacheSizeGB 0.5
+    volumes:
+      - mongo-1-data:/data/db
+    networks: [ehb]
+    healthcheck:
+      test: |
+        echo 'try { rs.status() } catch(e) {
+          rs.initiate({_id:"rs0",members:[
+            {_id:0,host:"mongo-1:27017",priority:2},
+            {_id:1,host:"mongo-2:27017",priority:1},
+            {_id:2,host:"mongo-3:27017",priority:1}
+          ]})
+        }' | mongosh --quiet
+      interval: 15s
+      timeout: 10s
+      start_period: 30s
+      retries: 10
+
+  mongo-2:
+    image: mongo:7
+    <<: *restart
+    command: mongod --replSet rs0 --bind_ip_all --port 27017 --wiredTigerCacheSizeGB 0.5
+    volumes:
+      - mongo-2-data:/data/db
+    networks: [ehb]
+
+  mongo-3:
+    image: mongo:7
+    <<: *restart
+    command: mongod --replSet rs0 --bind_ip_all --port 27017 --wiredTigerCacheSizeGB 0.5
+    volumes:
+      - mongo-3-data:/data/db
+    networks: [ehb]
+
+  # ============================ REDIS SENTINEL HA ==========================
+
+  redis-master:
+    image: redis:7-alpine
+    <<: *restart
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis-master-data:/data
+    networks: [ehb]
+
+  redis-replica:
+    image: redis:7-alpine
+    <<: *restart
+    command: redis-server --replicaof redis-master 6379 --appendonly yes
+    volumes:
+      - redis-replica-data:/data
+    networks: [ehb]
+    depends_on: [redis-master]
+
+  redis-sentinel:
+    image: redis:7-alpine
+    <<: *restart
+    entrypoint: |
+      sh -c 'echo "
+      port 26379
+      sentinel monitor mymaster redis-master 6379 1
+      sentinel down-after-milliseconds mymaster 5000
+      sentinel failover-timeout mymaster 30000
+      sentinel parallel-syncs mymaster 1
+      " > /etc/redis-sentinel.conf && redis-sentinel /etc/redis-sentinel.conf'
+    networks: [ehb]
+    depends_on: [redis-master, redis-replica]
+
+  # ============================== MONITORING ===============================
+
+  prometheus:
+    image: prom/prometheus:latest
+    <<: *restart
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    networks: [ehb]
+
+  grafana:
+    image: grafana/grafana:latest
+    <<: *restart
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3001:3000"
+    networks: [ehb]
+
+networks:
+  ehb:
+    driver: bridge
+
+volumes:
+  mongo-1-data:
+  mongo-2-data:
+  mongo-3-data:
+  redis-master-data:
+  redis-replica-data:
+  grafana-data:

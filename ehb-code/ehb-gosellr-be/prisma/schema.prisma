@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── users ─────────────────────────────────────────────────────────────────────
+model User {
+  id                String    @id @default(uuid()) @db.Uuid
+  email             String    @unique
+  password          String    @default("")
+  full_name         String
+  role              String
+  is_active         Boolean   @default(true)
+  phone             String?
+  otp_code          String?
+  otp_expires_at    DateTime?
+  is_email_verified Boolean   @default(false)
+  pss_user_id       String?
+  ehb_user_id       String?
+  token_version     Int       @default(0)
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+
+  @@index([ehb_user_id])
+  @@map("users")
+}
+
+// ── products ────────────────────────────────────────────────────────────────
+model Product {
+  id                  String    @id @default(uuid()) @db.Uuid
+/// Owner's user id (users.id). DB column kept as "seller_id" via @map.
+  owner_user_id           String @map("seller_id")
+  title               String
+  description         String
+  price               Float
+  category            String
+  images              String[]  @default([])
+  stock               Int       @default(0)
+  is_active           Boolean   @default(true)
+  sq_level            Int?
+  sq_status           String    @default("not_submitted")
+  sq_request_id       String?
+  sq_decided_at       DateTime?
+  sq_rejection_reason String?
+  sq_resubmit_items   String[]  @default([])
+  sq_badge_label      String?
+  created_at          DateTime  @default(now())
+  updated_at          DateTime  @updatedAt
+
+  @@index([owner_user_id], map: "products_seller_id_idx")
+  @@index([sq_status, is_active])
+  @@index([owner_user_id, created_at], map: "products_seller_id_created_at_idx")
+  @@index([price])
+  @@map("products")
+}
+
+// ── carts ─────────────────────────────────────────────────────────────────────
+model Cart {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String   @unique
+  items      Json     @default("[]")
+  total      Float    @default(0)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("carts")
+}
+
+// ── orders ────────────────────────────────────────────────────────────────────
+model Order {
+  id               String   @id @default(uuid()) @db.Uuid
+  buyer_id         String
+/// Owner's user id (users.id). DB column kept as "seller_id" via @map.
+  owner_user_id        String @map("seller_id")
+  rider_id         String?
+  items            Json
+  subtotal         Float
+  delivery_fee     Float    @default(0)
+  total            Float
+  status           String   @default("pending")
+  status_history   Json     @default("[]")
+  delivery_address Json
+  buyer_notes      String?
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  @@index([buyer_id])
+  @@index([owner_user_id], map: "orders_seller_id_idx")
+  @@index([rider_id])
+  @@index([status])
+  @@map("orders")
+}
+
+// ── sellers ───────────────────────────────────────────────────────────────────
+/// A Seller row IS the store (one per user via user_id @unique): it holds every
+/// store_* field, the SQ badge, and the JPS link. Franchises reference this row
+/// by its id as `store_id`. "Seller" (the account/role) and "store" are the same entity.
+model Store {
+  id                    String    @id @default(uuid()) @db.Uuid
+  user_id               String    @unique
+  business_name         String
+  business_type         String
+  business_category     String
+  store_description      String   @default("")
+  store_location        Json?
+  store_logo_url        String?
+  bank_info             Json?
+  document_urls         String[]  @default([])
+  sq_level              Int?
+  sq_status             String    @default("not_submitted")
+  sq_request_id         String?
+  sq_decided_at         DateTime?
+  sq_rejection_reason   String?
+  sq_badge_label        String?
+  is_active             Boolean   @default(true)
+  jps_profile_id        String?
+  jps_profile_linked_at DateTime?
+  created_at            DateTime  @default(now())
+  updated_at            DateTime  @updatedAt
+
+  @@index([jps_profile_id])
+  @@map("sellers")
+}
+
+// ── riders ────────────────────────────────────────────────────────────────────
+model Rider {
+  id                    String    @id @default(uuid()) @db.Uuid
+  user_id               String    @unique
+  cnic                  String
+  cnic_front_url        String?
+  cnic_back_url         String?
+  vehicle_type          String
+  license_plate         String
+  vehicle_photo_url     String?
+  driving_license_url   String?
+  availability_zone     String
+  document_urls         String[]  @default([])
+  availability          String    @default("offline")
+  sq_level              Int?
+  sq_status             String    @default("not_submitted")
+  sq_request_id         String?
+  sq_decided_at         DateTime?
+  sq_rejection_reason   String?
+  sq_badge_label        String?
+  is_active             Boolean   @default(true)
+  jps_profile_id        String?
+  jps_profile_linked_at DateTime?
+  created_at            DateTime  @default(now())
+  updated_at            DateTime  @updatedAt
+
+  @@index([jps_profile_id])
+  @@map("riders")
+}
+
+// ── delivery_requests ───────────────────────────────────────────────────────
+model DeliveryRequest {
+  id                   String    @id @default(uuid()) @db.Uuid
+  order_id             String
+/// Owner's user id (users.id). DB column kept as "seller_id" via @map.
+  owner_user_id            String @map("seller_id")
+  rider_user_id        String
+  rider_jps_profile_id String
+  rider_display_name   String    @default("")
+  status               String    @default("pending")
+  requested_at         DateTime  @default(now())
+  expires_at           DateTime
+  responded_at         DateTime?
+  reject_reason        String?
+  delivery_fee         Float     @default(0)
+  created_at           DateTime  @default(now())
+  updated_at           DateTime  @updatedAt
+
+  @@index([order_id])
+  @@index([owner_user_id], map: "delivery_requests_seller_id_idx")
+  @@index([rider_user_id])
+  @@index([order_id, status])
+  @@index([rider_user_id, status, requested_at])
+  @@map("delivery_requests")
+}
+
+// ── notifications ─────────────────────────────────────────────────────────────
+model Notification {
+  id         String    @id @default(uuid()) @db.Uuid
+  user_id    String
+  type       String
+  title      String
+  message    String    @default("")
+  link       String?
+  metadata   Json      @default("{}")
+  read       Boolean   @default(false)
+  read_at    DateTime?
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+
+  @@index([user_id])
+  @@index([read])
+  @@index([user_id, created_at])
+  @@index([user_id, read])
+  @@map("notifications")
+}
+
+// ── wishlist_items ────────────────────────────────────────────────────────────
+model WishlistItem {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String
+  product_id String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([user_id, product_id])
+  @@index([user_id])
+  @@index([product_id])
+  @@map("wishlist_items")
+}

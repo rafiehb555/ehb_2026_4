@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EHB UI/UX Prototype — Live</title>
+<style>
+  :root { color-scheme: light; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Segoe UI",system-ui,-apple-system,sans-serif; background:#F5F5F5; color:#212121; line-height:1.5; }
+
+  /* themes applied to .app-shell */
+  .app-shell[data-theme="fluent"] { --primary:#1A237E; --accent:#FFB300; --bg:#F5F5F5; --paper:#FFFFFF; --text:#212121; --muted:#616161; --border:#E0E0E0; --radius:8px; }
+  .app-shell[data-theme="diamond"] { --primary:#007AFF; --accent:#FFD700; --bg:#F2F2F7; --paper:#FFFFFF; --text:#1C1C1E; --muted:#8E8E93; --border:#D1D1D6; --radius:14px; }
+  .app-shell[data-theme="dark"] { --primary:#3A3A5C; --accent:#FFD54F; --bg:#1A1A2E; --paper:#24243C; --text:#ECEFF1; --muted:#90A4AE; --border:#3A3A55; --radius:10px; }
+
+  .app-shell { background:var(--bg); color:var(--text); min-height:100vh; }
+
+  header { background:var(--primary); color:#fff; height:56px; display:flex; align-items:center; justify-content:space-between; padding:0 18px; position:sticky; top:0; z-index:50; }
+  .logo { display:flex; align-items:center; gap:8px; font-size:18px; font-weight:800; cursor:pointer; }
+  .logo-mark { width:30px; height:30px; background:var(--accent); color:var(--primary); border-radius:7px; display:grid; place-items:center; font-weight:900; }
+  .hdr-right { display:flex; align-items:center; gap:10px; }
+  .theme-switch { display:flex; gap:3px; background:rgba(255,255,255,0.15); border-radius:18px; padding:3px; }
+  .theme-opt { border:none; background:transparent; color:rgba(255,255,255,0.75); padding:5px 11px; border-radius:15px; cursor:pointer; font-size:11px; font-weight:600; }
+  .theme-opt.on { background:#fff; color:var(--primary); }
+  .hdr-btn { background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 10px; border-radius:14px; cursor:pointer; font-size:12px; }
+  .profile { width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--primary); display:grid; place-items:center; font-weight:800; font-size:13px; border:2px solid #fff; }
+
+  .body-wrap { display:flex; }
+  .sidebar { width:230px; background:var(--paper); border-right:1px solid var(--border); min-height:calc(100vh - 56px); padding:12px 0; flex-shrink:0; }
+  .nav-sec { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.7px; padding:13px 18px 5px; }
+  .nav-item { padding:8px 18px; cursor:pointer; font-size:13px; display:flex; align-items:center; gap:8px; border-left:3px solid transparent; }
+  .nav-item:hover { background:var(--bg); }
+  .nav-item.on { background:var(--bg); border-left-color:var(--primary); color:var(--primary); font-weight:600; }
+  .nav-dot { margin-left:auto; width:8px; height:8px; border-radius:50%; }
+  .d-done { background:#2E7D32; } .d-part { background:#F57F17; } .d-empty { background:#C62828; }
+
+  .content { flex:1; padding:24px 30px; }
+  .page-title { font-size:24px; font-weight:800; display:flex; align-items:center; gap:10px; }
+  .page-sub { color:var(--muted); font-size:13px; margin:5px 0 18px; }
+  .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 11px; border-radius:16px; font-size:11px; font-weight:700; }
+  .b-done { background:#E8F5E9; color:#2E7D32; } .b-part { background:#FFF8E1; color:#F57F17; } .b-empty { background:#FFEBEE; color:#C62828; }
+
+  .hero { background:var(--primary); color:#fff; border-radius:var(--radius); padding:28px; margin-bottom:22px; }
+  .hero h1 { font-size:25px; margin-bottom:7px; }
+  .hero p { opacity:0.9; font-size:14px; max-width:620px; }
+  .hero-stats { display:flex; gap:24px; margin-top:18px; flex-wrap:wrap; }
+  .hstat .n { font-size:22px; font-weight:800; }
+  .hstat .l { font-size:11px; opacity:0.8; }
+
+  .sec-title { font-size:16px; font-weight:700; margin:22px 0 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:var(--radius); padding:16px; cursor:pointer; position:relative; }
+  .card:hover { border-color:var(--primary); }
+  .card-ic { font-size:24px; margin-bottom:8px; }
+  .card-t { font-size:14px; font-weight:700; margin-bottom:4px; }
+  .card-d { font-size:12px; color:var(--muted); }
+  .card-dot { position:absolute; top:14px; right:14px; width:10px; height:10px; border-radius:50%; }
+  .card-meta { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .chip { background:var(--bg); padding:3px 8px; border-radius:11px; font-size:10px; color:var(--muted); font-weight:600; }
+
+  .tabs { display:flex; gap:3px; border-bottom:2px solid var(--border); margin-bottom:18px; flex-wrap:wrap; }
+  .tab { padding:9px 15px; cursor:pointer; font-size:13px; font-weight:600; color:var(--muted); border-bottom:3px solid transparent; margin-bottom:-2px; }
+  .tab.on { color:var(--primary); border-bottom-color:var(--primary); }
+  .pane { display:none; } .pane.on { display:block; }
+
+  .screen-card { background:var(--paper); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:12px; }
+  .screen-head { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+  .screen-num { width:25px; height:25px; border-radius:50%; background:var(--primary); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:700; }
+  .screen-t { font-size:15px; font-weight:700; }
+  .screen-sees { font-size:12px; color:var(--muted); margin-bottom:9px; }
+  .btn-row { display:flex; gap:8px; padding:6px 0; border-top:1px solid var(--border); font-size:12px; }
+  .btn-row:first-of-type { border-top:none; }
+  .arrow { color:var(--primary); font-weight:700; flex-shrink:0; }
+  .flow-step { display:flex; gap:11px; padding:9px 0; border-bottom:1px solid var(--border); }
+  .flow-num { width:24px; height:24px; border-radius:50%; background:var(--primary); color:#fff; display:grid; place-items:center; font-size:11px; font-weight:700; flex-shrink:0; }
+  .story { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:var(--radius); padding:14px; margin-bottom:10px; }
+  .story-id { font-size:11px; font-weight:700; color:var(--primary); }
+  .story-t { font-size:13px; margin:5px 0; }
+  .story-ac { font-size:11px; color:var(--muted); background:var(--bg); padding:7px 9px; border-radius:6px; margin-top:6px; }
+  .integ-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:9px; }
+  .integ-node { background:var(--paper); border:1px solid var(--border); border-radius:var(--radius); padding:10px; font-size:12px; display:flex; gap:7px; }
+
+  .prompt-box { background:#FFFDF0; border:2px dashed #F57F17; border-radius:var(--radius); padding:16px; margin:14px 0; }
+  .prompt-box h4 { color:#F57F17; font-size:13px; margin-bottom:6px; }
+  .prompt-box .pt { font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .prompt-code { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:11px; font-family:Consolas,monospace; font-size:11px; white-space:pre-wrap; user-select:all; }
+
+  .info-box { background:var(--bg); border-radius:var(--radius); padding:14px; font-size:12px; margin:10px 0; }
+  .empty-note { color:var(--muted); font-size:13px; font-style:italic; padding:18px; text-align:center; }
+  .ai-float { position:fixed; bottom:20px; right:20px; width:54px; height:54px; background:var(--primary); color:#fff; border-radius:50%; display:grid; place-items:center; font-size:24px; cursor:pointer; border:3px solid var(--accent); z-index:60; }
+  @media (max-width:760px){ .sidebar{display:none;} .content{padding:16px;} }
+</style>
+</head>
+<body>
+<div class="app-shell" data-theme="fluent" id="shell">
+  <header>
+    <div class="logo" onclick="EHB.go('home')"><span class="logo-mark">E</span><span>EHB</span></div>
+    <div class="hdr-right">
+      <div class="theme-switch">
+        <button class="theme-opt on" onclick="EHB.theme('fluent',this)">Public</button>
+        <button class="theme-opt" onclick="EHB.theme('diamond',this)">Franchise</button>
+        <button class="theme-opt" onclick="EHB.theme('dark',this)">Internal</button>
+      </div>
+      <button class="hdr-btn" onclick="alert('Urdu/English toggle — production mein poori UI switch hogi (RTL).')">اردو / EN</button>
+      <button class="hdr-btn" title="Notifications">&#128276;</button>
+      <div class="profile" title="Profile — always top-right">MR</div>
+    </div>
+  </header>
+  <div class="body-wrap">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="content" id="content"></main>
+  </div>
+  <div class="ai-float" onclick="alert('EHB AI Helper — present on every screen (founder lock). In production: Claude API across 11 subscription tiers.')" title="AI Helper">&#129302;</div>
+</div>
+
+<script>
+"use strict";
+
+var EHB_DATA = {
+  home: {
+    stats: [
+      { n:"3", l:"User Flows" },
+      { n:"11", l:"Departments" },
+      { n:"38", l:"Industries" },
+      { n:"5+1", l:"Franchise Tiers" },
+      { n:"700+", l:"AI Integration Points" }
+    ]
+  },
+
+  flows: {
+    UF01: {
+      name:"UF-01 — Public Landing Page", icon:"&#127757;", status:"done",
+      desc:"The first screen a brand-new visitor sees. Goal: anonymous visitor becomes signed-up user, guest explorer, or returning login.",
+      screens: [
+        { n:1, t:"Landing page (hero)", sees:"Logo top-left, Sign In top-right, hero headline 'The trust layer for Pakistan', 2 CTAs, floating PSS/CRB/STL trust cards, AI float bottom-right.",
+          btns:["EHB logo - reload / scroll top","Language switcher - toggle Urdu/English","Sign In - Screen 3 (login)","Get started free - Screen 2 (sign up)","Watch our story - Screen 5 (founder story)","Explore as guest - Screen 4","AI float - 3 free guest questions"] },
+        { n:2, t:"Sign up - phone + OTP", sees:"'Create your EHB account, step 1 of 3' - phone input with voice mic, Send OTP button, Terms/Privacy links.",
+          btns:["Phone input - real-time +92 validation","Voice mic - speak number, AI transcribes","Send OTP - Screen 2B (OTP entry)","OTP correct - PSS L1 achieved, continues to UF-02","Already registered - offer Screen 3 (login)"] },
+        { n:3, t:"Login - returning user", sees:"'Welcome back' - phone input, Continue with OTP, Login with password, Biometric login.",
+          btns:["Continue with OTP - verify, Home Dashboard UF-03","Login with password - Home Dashboard","Biometric login - fingerprint/face","Create account - Screen 2","Suspended account - DMO status page"] },
+        { n:4, t:"Explore / browse (guest L0)", sees:"'Sign up to unlock' header, 'browsing as guest' banner, 38 industries grid. Guests browse + see STL badges, cannot buy.",
+          btns:["Sign up to unlock - Screen 2","Industry card - Screen 6 (industry detail)","Buy/contact - soft wall - Screen 2"] },
+        { n:5, t:"Founder story", sees:"Founder video (Muhammad Rafi, 2 min, Urdu+English captions) - the tutor-scam origin story.",
+          btns:["Play video - 2-min founder story","Get started free - Screen 2","Back - Screen 1"] },
+        { n:6, t:"Industry detail (guest)", sees:"Picked industry, 'what you can do here' sub-services, sample verified providers with STL badges.",
+          btns:["Back - Screen 4","Provider view - public profile","Sign up to see all providers - Screen 2"] },
+        { n:7, t:"AI tools preview (guest)", sees:"'EHB AI - try it free, 3 free questions today', question input with voice, locked AI flagships list.",
+          btns:["Question + send - AI answers (L0 guest, 3/day)","Voice input - speak question","Sign up - unlock all AI tools - Screen 2"] }
+      ],
+      flow: [
+        "Visitor opens ehb.app for the first time (PSS L0 anonymous guest)",
+        "Reads hero, decides in ~3 seconds",
+        "Path A: Get started - Sign Up - phone OTP - PSS L1 - continues to UF-02",
+        "Path B: Explore as guest - browse 38 industries - soft wall on buy - Sign Up",
+        "Path C: Watch founder story - trust built - Sign Up",
+        "Path D: Already a user - Sign In - Home Dashboard (UF-03)"
+      ],
+      stories: [
+        { id:"LAND-001", t:"As a first-time visitor, I want to understand what EHB is in 5 seconds so I decide whether to explore.", ac:"Hero conveys 'trust layer, 38 industries, verified', readable in under 1.2s on 3G." },
+        { id:"LAND-002", t:"As a curious visitor, I want to browse industries without signing up so I see value before committing.", ac:"Guest mode (PSS L0) allows browsing all 38 industries plus STL badges." },
+        { id:"LAND-003", t:"As a ready visitor, I want one-tap get started so I can sign up fast.", ac:"Get started, phone, OTP, PSS L1 in under 2 minutes." },
+        { id:"LAND-006", t:"As a low-literacy visitor, I want voice input on the phone field so I can sign up without typing.", ac:"Mic icon on phone input, AI transcribes spoken number." }
+      ],
+      integ: ["PSS (Get started - Sign Up - OTP - PSS L1 - UF-02)","Home Dashboard (Sign In - UF-03)","AI Marketplace (guest L0, 3 questions/day)","All 38 Industries (guest browse - soft wall - Sign Up)","DMO (suspended/banned login - status page)","STL (listings show badges to guests)"],
+      admin: ["Landing analytics dashboard - conversion funnel, bounce rate, A/B tests","Sign-up funnel monitor - OTP health, abandonment, fraud-flag queue","Login security monitor - lockouts, new-device alerts","Guest-browse heatmap - most-viewed industries, soft-wall conversion","AI guest-usage monitor - questions per guest, 3-limit hit rate"]
+    },
+
+    UF02: {
+      name:"UF-02 — PSS Verification Ladder (L1 to L10)", icon:"&#129521;", status:"done",
+      desc:"The trust journey. After phone OTP (PSS L1), the user climbs L1 to L10 - each level unlocks more of EHB and needs more identity proof. User climbs only as high as they need.",
+      screens: [
+        { n:1, t:"PSS Ladder Overview (the map)", sees:"'Your Trust Journey' - current level, L1-L10 progress ladder, next level card (needs + unlocks + time), 'Continue to Home Dashboard' to leave anytime.",
+          btns:["Ladder dot - tap any level to see requirements + unlocks","Start L2 verification - Screen 2","Continue to Home Dashboard with L1 - exit to UF-03 anytime","AI float - explains ladder in simple Roman Urdu"] },
+        { n:2, t:"L2 - CNIC + NADRA", sees:"Scan CNIC front + back, AI OCR checks (readable, not expired), Verify with NADRA. Voice option to read CNIC out loud.",
+          btns:["Scan CNIC front - camera, AI OCR","Scan CNIC back - AI reads back","Voice 'read it out' - speak number, AI fills","Verify with NADRA - match >=85% L2 achieved","Match <85% - human PSS officer 24h","CNIC already linked - fraud check, DMO Tier 2"] },
+        { n:3, t:"L3 - Selfie + AI liveness", sees:"Camera preview with liveness prompts (blink, turn head), AI checks (1 face, lighting, live, matches CNIC). Unlocks: you can now SELL on EHB.",
+          btns:["Camera preview - live AI pass/fail overlay","Submit selfie - AI liveness + CNIC face match","Live + match - L3 achieved (can SELL)","Face mismatch - fraud flag, DMO Tier 2, account frozen"] },
+        { n:4, t:"L4 - Address + utility bill", sees:"Upload utility bill (last 3 months), drop GPS pin. AI cross-checks bill vs CNIC vs GPS. Unlocks: home-service (ELS), teaching (HPS).",
+          btns:["Upload bill - file picker, AI OCR address","Drop pin / use GPS - location captured","Submit - AI cross-checks all three","All match - L4 achieved","No bill (renter) - rent agreement or landlord-witness"] },
+        { n:5, t:"L5 - Video KYC", sees:"15-min video call with a PSS officer. Pick a slot, 'prefer woman officer' checkbox (purdah-friendly), language selector. Unlocks: franchise, doctor/lawyer listing.",
+          btns:["Slot radio - select a time","Woman officer checkbox - routes to woman officer","Language dropdown - officer speaks user's language","Book my video KYC - confirmed, then call","Officer verifies - L5 achieved"] },
+        { n:6, t:"L6 - Reference verification", sees:"Add 2 people who vouch for you (each must be EHB user PSS L3+). Phone + relationship. Unlocks: DMO junior officer, high-value transactions.",
+          btns:["Phone inputs - checked if EHB user PSS L3+","Relationship dropdowns - family/colleague/neighbor","Send reference requests - both get confirm request","Both confirm - L6 achieved","No EHB contacts - franchise agent as institutional reference"] },
+        { n:7, t:"L7-L10 - Advanced verification", sees:"Cards for L7 (background check - DMO senior officer), L8 (KYB - corporate franchise), L9 (AML audit - country head), L10 (Trusted Network - Founder Council only).",
+          btns:["Start L7 - criminal record + social scan","Start L8 - KYB upload (SECP/FBR)","Start L9 - AML audit (bank statements)","Request L10 - Founder Council review queue","L7-L9 - always human-reviewed","L10 - only Founder + 2 council members, audit-logged"] }
+      ],
+      flow: [
+        "PSS L1 achieved (from UF-01) - user enters the ladder",
+        "Screen 1 shows the map: where you are, what each level unlocks",
+        "User climbs only as high as needed: L2 to buy, L3 to sell, L5 for franchise, L7 for DMO officer",
+        "Each level: specific evidence (CNIC, selfie, address, video, references, background)",
+        "User can exit to Home Dashboard (UF-03) at any level",
+        "L3 reached - unlocks CRB seller onboarding (UF-09)"
+      ],
+      stories: [
+        { id:"PSS-L-001", t:"As a new user, I want to see my trust journey clearly so I know how far to climb.", ac:"Ladder shows L1-L10, current position, what each unlocks, sequential." },
+        { id:"PSS-L-002", t:"As a buyer, I want to reach L2 fast so I can start using the marketplace.", ac:"L2 (CNIC+NADRA) completes in ~2 min, auto-pass at >=85% NADRA match." },
+        { id:"PSS-L-003", t:"As a future seller, I want L3 so I can list my services.", ac:"L3 (selfie+liveness), AI face-matches to CNIC, L3 unlocks selling." },
+        { id:"PSS-L-005", t:"As a woman in purdah, I want a woman officer for video KYC so I'm comfortable.", ac:"L5 has 'prefer woman officer' option, routes accordingly." }
+      ],
+      integ: ["CRB (L3 reached - unlocks seller onboarding UF-09)","Home Dashboard (exit to UF-03 at any level)","Franchise (L5 reached - franchise application)","DMO (L6 - junior officer, L7 - senior, fraud cases)","Wallet (higher PSS = higher transaction limits)","STL (PSS level is an input to STL score)","UF-01 (PSS L1 achieved - enters this ladder)"],
+      admin: ["PSS Officer Review Queue - NADRA <85%, borderline selfies, L5 bookings","PSS Override Panel - DMO officers adjust level (audit-logged)","PSS Level Distribution - users at each L1-L10, funnel drop-off","Video KYC Scheduler - slot management, woman-officer routing","Reference Fraud Detector - flags reference rings","L7-L10 Approval Console - background/KYB/AML review","NADRA API Health - uptime, match-rate stats"]
+    },
+
+    UF03: {
+      name:"UF-03 — EHB Home Dashboard (logged-in home page)", icon:"&#127968;", status:"done",
+      desc:"The real home page of EHB - what every logged-in user sees first. Universal hub: what you provide, what you consume, all 38 industries, AI, wallet. Same layout for every user.",
+      screens: [
+        { n:1, t:"Home Dashboard (main)", sees:"Header (logo TL, profile TR), welcome strip with PSS+STL+wallet at a glance, 'What I'm Providing' cards, 'What I'm Consuming' cards, AI Suggested Actions, quick action grid.",
+          btns:["Notification bell - Screen 6","Profile button - Screen 7 (settings)","PSS/STL badges - detail pages","Wallet amount - Screen 5","Providing card - Screen 2","Add a service - CRB seller onboarding","Consuming card - Screen 3","Browse all 38 - Screen 4","AI suggestion 'Do it now' - deep-links to action","Quick actions - Pay/Withdraw/Complaint/AI"] },
+        { n:2, t:"Providing detail (a service you sell)", sees:"Service header with STL+CRB badges, this-month performance, revenue split transparency panel, list of students/customers, AI growth tip.",
+          btns:["Back - Screen 1","STL/CRB badge - detail","Revenue split panel - full Wallet breakdown","Edit listing - listing editor (CRB-gated)","Add availability - calendar editor","Pause service - confirm modal (DMO logs)"] },
+        { n:3, t:"Consuming detail (a service you buy)", sees:"Provider card with PMDC/STL trust badges, next appointment, reschedule/message/cancel, past consultations, AI Diagnosis pre-check.",
+          btns:["Back - Screen 1","Reschedule - calendar picker","Message - in-app chat","Cancel - cancel flow (DMO refund rules)","Book another - booking flow","AI Diagnosis Start - AI module (gated)","File a complaint - DMO form pre-filled"] },
+        { n:4, t:"Industry drill-down (browse all 38)", sees:"AI-powered search with voice, 'Live now' grid of Phase 1 & 2 industries, 'Coming soon' Phase 3+.",
+          btns:["Back - Screen 1","Search bar - AI STL-weighted results","Voice search - speak then results","Industry card - that industry's main dashboard","See all Phase 3+ - full 38-industry grid"] },
+        { n:5, t:"Wallet view", sees:"Balance with currency switcher, Top-up/Withdraw/Send, recent transactions with AI-categorized icons, AI savings tip.",
+          btns:["Back - Screen 1","Top up - JazzCash/Easypaisa/UBL card/RAAST","Withdraw - withdraw flow (AML check)","Send - send-to-user flow","Transaction row - receipt detail"] },
+        { n:6, t:"Notification center", sees:"Chronological notifications: new requests, payouts, STL changes, CRB refill due. Each with deep-link. Urgent DMO pinned top red.",
+          btns:["Back - Screen 1","Notification View - deep-links to screen","Renew (CRB) - CRB refill flow","Mark all read - clears badges"] },
+        { n:7, t:"Settings + Profile", sees:"Profile (name, PSS, STL, phone, email), Upgrade PSS button, preferences (language, theme, accessibility toggles), My Certificates, Help, Log out.",
+          btns:["Back - Screen 1","Upgrade PSS - PSS ladder UF-02","Language dropdown - switches app language","Theme dropdown - switches theme","Accessibility toggles - apply instantly","My Certificates - blockchain cert gallery","Log out - confirm then UF-01"] }
+      ],
+      flow: [
+        "User logs in (UF-01) or completes PSS L1 (UF-02) - lands on Home Dashboard",
+        "Profile always top-right, AI float bottom-right, logo top-left (founder locks)",
+        "'What I'm Providing' shows services the user sells with STL badges",
+        "'What I'm Consuming' shows services the user buys with next-dates",
+        "AI suggests the next best action - one-tap deep-link",
+        "Tap any industry - drill into that industry's dashboard (same layout)"
+      ],
+      stories: [
+        { id:"HOM-001", t:"As a user, I want one home page showing what I sell AND what I buy so I'm never confused.", ac:"Two clear sections: Providing + Consuming, profile always top-right, same layout always." },
+        { id:"HOM-002", t:"As a seller, I want my service performance at a glance so I know how I'm doing.", ac:"Providing card shows STL, CRB, active count, earnings this month." },
+        { id:"HOM-004", t:"As a user, I want AI to suggest my next best action so I improve without guessing.", ac:"AI Suggested Actions card, one clear suggestion, one-tap 'Do it now' deep-link." },
+        { id:"HOM-009", t:"As a user, I want the profile button always in the same place so switching screens never confuses me.", ac:"Profile button top-right on EVERY screen across web, mobile, all themes." }
+      ],
+      integ: ["PSS (badge - ladder UF-02)","STL (badge - breakdown + recovery)","CRB (Add service - seller onboarding, refill prompts)","Wallet (balance widget, quick Pay/Withdraw)","DMO (File complaint quick action)","AI Marketplace (AI float, quick action, Suggested Actions)","All 38 Industries (Browse all - drill-down)","Franchise (My Franchise section if owner)","UF-01 (Sign In - here)","UF-02 (PSS L1 done - here)"],
+      admin: ["Home Dashboard Config Viewer - view/edit any user's dashboard config","User Activity Monitor - logins, DAU/MAU, time-on-dashboard","AI Suggestion Performance - which suggestions get acted on","Empty-State Funnel - new users with 0 services onboarding","Accessibility Usage Stats - voice-first / icon-first / large-text use","Quick-Action Heatmap - which quick actions tapped most"]
+    }
+  },
+
+  departments: {
+    PSS: {
+      name:"PSS — Personal Security Score", icon:"&#128272;", status:"done",
+      desc:"Identity + security verification backbone of EHB. 10-level ladder (L0-L10), 27 verification features in 5 categories. Feeds a 0-40 point component into the STL formula. Every user passes PSS gates before accessing features.",
+      source:"ehb-info/3-departments/PSS.md (canonical v3.1) + EHB-PSS-MASTER-PLAN.md + ehb-pss-auto-architect skill",
+      screens: [
+        { n:1, t:"PSS Verification Hub (user home)", sees:"User's current PSS level (L0-L10), a progress ladder, the 27 verification features grouped in 5 categories, 'what unlocks next' card, STL contribution shown (PSS x 0.4).",
+          btns:["Level badge - tap to see all 10 levels + requirements","Verify next - opens the next required verification screen","27 features view - expand each category (Identity / Financial / Business / Behavioral / Compliance)","Continue with current level - exit to Home Dashboard","AI float - 'Aap ko kitna upar jana hai?' recommends target level"] },
+        { n:2, t:"L3 ID Verification (CNIC / Passport)", sees:"Scan CNIC/Passport front + back, AI OCR extracts data, NADRA cross-check, AML screening (OFAC/UN/EU lists for L3+). Government identity confirmed = basic KYC.",
+          btns:["Scan ID front/back - camera + AI OCR","Voice read-out - speak ID number for low-literacy","Verify with NADRA - cross-check","AML screening auto-runs - sanctions/PEP lists","Match pass - L3 achieved","Match fail - human PSS officer queue (Screen 6)"] },
+        { n:3, t:"L4 Face + L6 Liveness", sees:"Face match with the ID document (anti-spoof), then live motion challenge (blink/smile/head turn). AI checks: 1 face, real person, matches ID photo.",
+          btns:["Camera preview - live AI pass/fail overlay","Submit face match - AI compares to ID document","Liveness challenge - blink/smile/head-turn realtime","Pass - L4 then L6 achieved","Spoof detected - fraud flag - DMO Tier 2 - account frozen"] },
+        { n:4, t:"L5 Address Verification", sees:"Upload utility bill or bank statement, AI OCR extracts address, optional CRB physical verification by a franchise field agent, postal verification. Physical location confirmed.",
+          btns:["Upload address proof - AI OCR","Drop GPS pin - location captured","Request CRB physical check - franchise field agent visits","Submit - AI cross-checks proof vs ID vs GPS","All match - L5 achieved"] },
+        { n:5, t:"L8 Video KYC", sees:"Full video call with a PSS agent or AI. Slot booking, 'prefer woman officer' option (purdah-friendly), language selector. Highest manual verification level.",
+          btns:["Pick a slot - officer calendar","Woman officer checkbox - routes accordingly","Language selector - officer speaks user's language","Book video KYC - confirmed + reminder","Officer verifies live - L8 achieved","Suspicious - escalate to DMO Tier 3"] },
+        { n:6, t:"PSS Officer Review Console (internal)", sees:"Officer-facing: queue of cases where NADRA match <85%, borderline face matches, AML hits, L8 bookings. AI recommendation shown next to each case. Officer approves / rejects / escalates.",
+          btns:["Case card - open full evidence + AI recommendation","Approve - level granted, audit-logged","Reject - reason required, user notified","Escalate - to DMO Tier 2-3","Override panel - manual PSS level adjust (audit-logged)"] },
+        { n:7, t:"PSS Settings & Re-verification", sees:"User's verification history, expiry alerts (L9 continuous monitoring), device binding (max 2 accounts/device), re-verification prompts when STL drops or anomalies detected.",
+          btns:["View verification history - all 27 features status","Re-verify - reopens a specific verification","Device list - see/remove bound devices (max 2)","Expiry alerts - renew before PSS decay","Continuous monitoring toggle (L9) - on for verified users"] }
+      ],
+      flow: [
+        "User signs up - starts at L0 (FREE, email only, browse-only, outside PSS)",
+        "L1 Email Verified + L2 Phone Verified - basic account, can list with unverified badge",
+        "L3 ID Verified (CNIC/Passport + NADRA + AML screening) - basic KYC, can transact",
+        "L4 Face Verified + L6 Liveness - biometric match, higher trust",
+        "L5 Address Verified - physical location confirmed (sellers/riders/franchise)",
+        "L7 Device Binding - fingerprint lock, max 2 accounts per device, impossible-travel detection",
+        "L8 Video KYC - live verification by PSS agent or AI",
+        "L9 Continuous Monitoring - ongoing behavior + fraud tracking + periodic re-verification",
+        "L10 Full Verified - all checks + clean 90-day history + zero fraud flags - supreme level",
+        "PSS feeds a 0-40 point component into STL: STL = (PSS x 0.4) + (CRB x 0.3) + (DMO x 0.3)"
+      ],
+      stories: [
+        { id:"PSS-001", t:"As a new user, I want to verify my identity step by step so I unlock more of EHB as I prove who I am.", ac:"10-level ladder L0-L10, each level shows requirement + what it unlocks, sequential climbing." },
+        { id:"PSS-002", t:"As a user, I want my CNIC checked against NADRA so my government identity is confirmed (L3).", ac:"CNIC/Passport OCR + NADRA cross-check + AML screening, auto-pass at high confidence, else officer review." },
+        { id:"PSS-003", t:"As EHB, I want device binding so one person cannot run many fake accounts.", ac:"L7 device fingerprint, max 2 accounts per device, emulator/root detection, impossible-travel flags." },
+        { id:"PSS-004", t:"As a PSS officer, I want a review queue with AI recommendations so I decide fast and fairly.", ac:"Officer console shows borderline cases + AI recommendation, approve/reject/escalate, all audit-logged." },
+        { id:"PSS-005", t:"As a woman user, I want a woman officer for video KYC so I am comfortable.", ac:"L8 Video KYC has 'prefer woman officer' option, routes to a woman PSS agent." }
+      ],
+      integ: ["STL (PSS feeds 0-40 points: STL = PSS x 0.4 + CRB x 0.3 + DMO x 0.3)","CRB (PSS L3+ required before CRB certification ladder)","DMO (fraud flags route to DMO, DMO can force re-verification)","Wallet (Face Auth 2FA for withdrawals >10K, escrow release)","JPS (PSS gates job posting + applying)","Franchise (KYB / L8 required for Master & Corporate franchise)","Blockchain (PSS level achievements can be anchored)","Admin Panel (PSS Officer Review Console lives here)","All 38 Industries (every industry has a minimum PSS level gate)","UF-01 (signup starts PSS L0-L1)","UF-02 (the PSS ladder user journey)"],
+      admin: ["PSS Officer Review Queue - NADRA <85%, borderline face, AML hits, L8 bookings + AI recommendation","PSS Override Panel - manual level adjust, audit-logged","PSS Level Distribution - users at each L0-L10, funnel drop-off per level","27-Feature Status Board - which verification features are active/pending per user","Video KYC Scheduler - officer slots, woman-officer routing, language matching","Device Intelligence Console - multi-account detection, emulator/root flags","AML Screening Dashboard - sanctions/PEP hits, review queue","NADRA + PTA API Health - uptime, match-rate, SIM-swap detection stats","PSS Decay Monitor - expiry alerts, re-verification effectiveness"]
+    },
+    CRB: {
+      name:"CRB — Certification, Refill & Background", icon:"&#127891;", status:"done",
+      desc:"The verification + activity validation engine. Proves WHAT someone can do (skills, services, product legitimacy) and enforces ongoing activity via 6-month refills. 4 components, 10-level ladder, franchise physical verification cascade.",
+      source:"ehb-info/3-departments/CRB.md (canonical v2.2) + ehb-crb-auto-architect skill",
+      screens: [
+        { n:1, t:"CRB Verification Hub (seller home)", sees:"Seller's CRB level (L1-L10), the 4 components (Verification, Exams, Refill, Multimedia proof), refill countdown, 'verify next' CTA. CRB answers 'are you still delivering what you promised'.",
+          btns:["Level badge - see all 10 levels + STL points (4-40)","Component cards - Verification / Exams / Refill / Multimedia proof status","Start next level - opens practical exam or verification","Refill reminder - Refill Center (Screen 5)","AI float - explains CRB in simple Roman Urdu"] },
+        { n:2, t:"Document Upload + AI Validation", sees:"Digital verification - upload trade license, diploma, business registration. AI pre-screens for forgery, duplicates, metadata tampering, reverse image search.",
+          btns:["Upload trade license - AI OCR + forgery check","Upload diploma/certification - AI validation","Upload business registration - cross-check","Submit for verification - AI pre-screen then human if flagged"] },
+        { n:3, t:"Industry Exam", sees:"Category-based exam: theory MCQ + practical task. Pass threshold 70% (L1-L7) or 100% (L8-L10). Fail = 7-day cooldown, repeated fails escalate cooldown.",
+          btns:["Answer MCQ - theory section","Submit practical task - video demo upload","Pass >=70% - proceed to physical verification","Fail - 7-day cooldown before retake"] },
+        { n:4, t:"Physical Verification Booking", sees:"The franchise cascade finds the in-person verifier (Sub L8+ in area - nearest CRB-tree city - Master - Country). Practical work days per level (L1=3 to L10=90). $10 base fee.",
+          btns:["System auto-finds nearest franchise verifier (same field)","Confirm & book verifier - practical work scheduled","Verification fee $10 base - split 45% verifier / 37% EHB / rest","User must attend in person for the practical days"] },
+        { n:5, t:"Refill Center", sees:"The 6-month refill cycle. 1 semester = 4-6 books, then a refill exam. Fast-track option (1 semester/week, 3-day gap). Miss the window = CRB level drops.",
+          btns:["Start a book - 70% pass (L1-L7) or 100% (L8-L10)","Fast-track - 1 semester per week","Take refill exam - within the 6-month window","Miss window - downgrade + DMO review"] },
+        { n:6, t:"CRB Officer Console (internal)", sees:"Officer review queue - verifications, exams, refills, flagged multimedia. CRB officers have EDIT authority (fix typos in submitted data before deciding). Every edit + decision signed + audit-logged.",
+          btns:["Case card - open evidence + AI recommendation","Edit submitted data - fix typos without forcing resubmission","Approve - level granted, audit-logged with officer ID","Reject - reason required","Escalate - to DMO"] },
+        { n:7, t:"Certificate Gallery", sees:"Seller's CRB certificates - each with QR code + blockchain hash. Multi-industry verification gives +5% rating boost (no cap, unlimited stacking, permanent while refilled).",
+          btns:["Certificate card - view QR + blockchain hash","Scan QR - public authenticity verification","Verify in more industries - +5% rating boost each","Share to profile - shows on public listing"] }
+      ],
+      flow: [
+        "Seller reaches PSS L3 (identity verified) - then enters CRB",
+        "L1 Basic Docs - document upload + digital cross-check (4 STL points)",
+        "L2 Compliance Verified - compliance fields validated",
+        "L3 Financially Verified - financial records + business registration",
+        "L4 Category Verified - category-specific exam + video proof",
+        "L5 Professional Verified - practical exam + proof submission (20 practical days)",
+        "L6 Franchise Endorsed - physical verification by franchise + checklist",
+        "L7-L10 - expert audit, full certification, continuous validation (up to 40 STL points)",
+        "Every 6 months: refill cycle (1 semester, 4-6 books, refill exam) keeps the level",
+        "CRB feeds a 0-40 point component into STL: STL = PSS x 0.4 + CRB x 0.3 + DMO x 0.3"
+      ],
+      stories: [
+        { id:"CRB-001", t:"As a seller, I want my documents AI-checked instantly so I get verified fast without waiting.", ac:"AI pre-screen for forgery/duplicates/metadata, human reviewer only if flagged." },
+        { id:"CRB-002", t:"As a seller, I want a category exam so my actual skill is proven, not just my documents.", ac:"Theory MCQ + practical task, 70% pass (L1-L7) / 100% (L8-L10), 7-day cooldown on fail." },
+        { id:"CRB-003", t:"As a seller, I want the system to find my nearest franchise verifier so physical verification is easy.", ac:"Auto-cascade: Sub L8+ in area, nearest CRB-tree city, Master, Country. Same field required." },
+        { id:"CRB-004", t:"As a seller, I want a clear refill schedule so I never accidentally lose my level.", ac:"6-month cycle, refill countdown visible, fast-track option, reminders before window closes." },
+        { id:"CRB-005", t:"As a CRB officer, I want edit authority so I can fix a typo instead of rejecting good work.", ac:"Officer can edit submitted entity data before deciding, all edits audit-logged with officer ID + timestamp." }
+      ],
+      integ: ["PSS (CRB requires PSS L3+ first - identity before capability)","STL (CRB feeds 0-40 points: STL = PSS x 0.4 + CRB x 0.3 + DMO x 0.3)","DMO (failed verification / missed refill / fraud flag routes to DMO)","Franchise (physical verification cascade - franchise is the verifier + host)","Wallet (verification fee $10 base, split across franchise tiers + EHB)","Blockchain (certificates anchored with QR + hash)","JPS (CRB level gates which jobs a provider can take)","Admin Panel (CRB Officer Console lives here)","All 38 Industries (each industry has its own exam set + physical-verification rules)","UF-02 (PSS L3 reached - unlocks CRB seller onboarding)"],
+      admin: ["CRB Officer Review Console - verifications/exams/refills/flagged multimedia + AI recommendation + EDIT authority","Exam Library Manager - category exam sets per industry x specialisation","Refill Compliance Monitor - who is due, who missed, downgrade queue","Franchise Verifier Capacity - reviews per franchise per day, SLA tracking, trusty-wallet lock status","Physical Verification Scheduler - cascade routing, practical-days tracking","Multimedia Fraud Queue - AI-flagged proofs for human review","Verification Fee Ledger - $10 base, split distribution audit","Reviewer QA Audit - weekly audit of every officer's approve/reject decisions","Product Verification Console - separate 6-month product cycle, buy-cost reimbursement"]
+    },
+    JPS: { name:"JPS — Jobs Platform & Skills", icon:"&#128188;", status:"done", desc:"Job posting, AI matching, contract, work tracking, payment.", source:"ehb-info/3-departments/JPS.md + ehb-jps-auto-architect skill" },
+    DMO: { name:"DMO — Digital Management Office", icon:"&#9878;", status:"done", desc:"Governance brain. 7-tier escalation, slashing matrix, AI-first triage, kill switches.", source:"ehb-info/3-departments/DMO.md + ehb-dmo-auto-architect skill" },
+    Wallet: { name:"Wallet & Finance", icon:"&#128176;", status:"done", desc:"JazzCash + Easypaisa + UBL. Revenue split engine. AML. Escrow. Reserve fund.", source:"ehb-info/3-departments/Wallet.md + ehb-wallet-auto-architect skill" },
+    Franchise: { name:"Franchise — 5+1 Model", icon:"&#127970;", status:"done", desc:"Online OF, Sub L1-L10, Master, Corporate, Country. Revenue split locked.", source:"ehb-info/3-departments/Franchise.md + ehb-franchise-system-architect skill" },
+    AI: { name:"AI Marketplace", icon:"&#129302;", status:"done", desc:"11 subscription tiers L0-L10. 6 AI Flagships. 3 AI modes (Assistant/Agent/Robot).", source:"ehb-info/10-ai-system/ + ehb-ai-marketplace-auto-architect skill" },
+    Admin: { name:"Admin Panel — Super Admin", icon:"&#128736;", status:"done", desc:"All 9 department control panels. Industry on/off. Founder console (Tier 7).", source:"ehb-info/5-specs/MASTER-ADMIN-PANEL-COMPLETE.md + ehb-admin-panel-auto-architect skill" },
+    HomeDash: { name:"Home Dashboard — User Facing", icon:"&#127968;", status:"done", desc:"Universal layout. Profile always top-right. Providing vs consuming. Accessibility-first.", source:"ehb-home-dashboard-auto-architect skill + UF-03" },
+    STL: { name:"STL — Service Trust Level", icon:"&#11088;", status:"done", desc:"10-color trust ladder. Calculation engine. STL to PSS feedback loop.", source:"ehb-info/3-departments/STL.md" },
+    Blockchain: { name:"Blockchain — BSC Phase 1", icon:"&#128279;", status:"done", desc:"BSC to EHB Mosaic to Polkadot roadmap. Cert issuance with QR. 2-of-3 multi-sig.", source:"ehb-info/3-departments/Blockchain.md + ehb-blockchain-auto-architect skill" }
+  },
+
+  industries: {
+    HPS: { name:"HPS — Human Performance Solution", icon:"&#127891;", phase:"Phase 1", status:"done", desc:"Education + fitness ecosystem. Schools, teachers, tutoring, certifications, fitness training.", source:"ehb-info/3-departments/industries/HPS.md + 00-ALL-38-INDUSTRIES-DEEP-SPEC.md" },
+    GSM: { name:"GSM — Global Service Marketplace", icon:"&#128722;", phase:"Phase 1", status:"done", desc:"Universal verified-seller marketplace for products + services with PSS+CRB+STL trust layer.", source:"ehb-info/3-departments/industries/GSM.md" },
+    OBS: { name:"OBS — Online School", icon:"&#128187;", phase:"Phase 1", status:"done", desc:"Pure digital education. Live classes, recorded courses, AI tutoring. Low-bandwidth, Urdu-native.", source:"ehb-info/3-departments/industries/OBS.md" },
+    ELS: { name:"ELS — E-Local Services", icon:"&#128296;", phase:"Phase 1", status:"done", desc:"GPS-verified local service providers. Electricians, plumbers, cleaners, cooks, drivers.", source:"ehb-info/3-departments/industries/ELS.md" },
+    WMS: { name:"WMS — Wellness & Medical Services", icon:"&#127973;", phase:"Phase 2", status:"partial", desc:"PMDC-verified medical marketplace. Doctors, pharmacies, labs, home nursing. AI Diagnosis routing.", source:"ehb-info/3-departments/industries/HLT-WMS-UNIFIED.md" },
+    LAW: { name:"LAW — Online Legal Services", icon:"&#9878;", phase:"Phase 2", status:"partial", desc:"Bar Council-verified lawyers + AI Lawyer drafting tool.", source:"ehb-info/3-departments/industries/OLS-LAW-UNIFIED.md" },
+    TPS: { name:"TPS — Travel & Pilgrim Services", icon:"&#9992;", phase:"Phase 2", status:"empty", desc:"MORA-approved Hajj/Umrah + domestic tourism + international travel.", source:"ehb-info/1-master/PHASE-2-INDUSTRY-SELECTION-PLAN.md" },
+    AGR: { name:"AGR — Agriculture & Rural Marketplace", icon:"&#127806;", phase:"Phase 2", status:"empty", desc:"Connects farmers to verified inputs, buyers, insurance, credit.", source:"ehb-info/1-master/PHASE-2-INDUSTRY-SELECTION-PLAN.md" }
+  },
+
+  phase3: [
+    {c:"ATS",n:"Auto & Transport",i:"&#128663;"},{c:"RES",n:"Real Estate",i:"&#127968;"},
+    {c:"ITS",n:"IT Services B2B",i:"&#128187;"},{c:"FIN",n:"Finance & Fintech",i:"&#128176;"},
+    {c:"FBS",n:"Food & Beverage",i:"&#127869;"},{c:"EDS",n:"E-Design",i:"&#127912;"},
+    {c:"EFS",n:"Fashion",i:"&#128087;"},{c:"FWS",n:"Fitness/Wellness",i:"&#128170;"},
+    {c:"INS",n:"Insurance",i:"&#128737;"},{c:"TCS",n:"Telecom",i:"&#128225;"},
+    {c:"CMS",n:"Construction",i:"&#127959;"},{c:"CNS",n:"Consulting",i:"&#128202;"},
+    {c:"LSM",n:"Logistics",i:"&#128230;"},{c:"HMS",n:"Hospitality/Hotels",i:"&#127976;"},
+    {c:"MAS",n:"Media & Advertising",i:"&#128226;"},{c:"MFS",n:"Manufacturing",i:"&#127981;"},
+    {c:"SCS",n:"Security & Compliance",i:"&#128274;"},{c:"SOT",n:"Sports & Outdoor",i:"&#9917;"},
+    {c:"RRS",n:"Retail & Resale",i:"&#128717;"},{c:"LDS",n:"Landscaping/Domestic",i:"&#127793;"},
+    {c:"WES",n:"Wedding & Events",i:"&#128141;"},{c:"GES",n:"Government E-Services",i:"&#127963;"},
+    {c:"EAS",n:"Entertainment & Arts",i:"&#127917;"},{c:"EPS",n:"Education Premium",i:"&#127891;"},
+    {c:"ERS",n:"Emergency & Rescue",i:"&#128680;"},{c:"GSS",n:"General SaaS",i:"&#9729;"},
+    {c:"HCS",n:"Healthcare Auxiliary",i:"&#129657;"},{c:"BCS",n:"Beauty & Cosmetics",i:"&#128132;"},
+    {c:"MUSIC",n:"EHB Music Platform",i:"&#127925;"},{c:"TUBE",n:"EHB Video Platform",i:"&#128250;"}
+  ],
+
+  franchise: {
+    OnlineOF: { name:"Online OF (Online Field Officer)", icon:"&#128241;", capital:"PKR 50,000", territory:"1 tehsil", earning:"10% of HQ slice", status:"done" },
+    Sub: { name:"Sub Franchise (L1-L10)", icon:"&#127970;", capital:"PKR 500K - 5M", territory:"1 city", earning:"20% of HQ slice", status:"done" },
+    Master: { name:"Master Franchise", icon:"&#127757;", capital:"PKR 5M", territory:"1 province", earning:"10% of HQ slice", status:"done" },
+    Corporate: { name:"Corporate Franchise", icon:"&#127979;", capital:"PKR 20M+", territory:"National", earning:"Hybrid", status:"partial" },
+    Country: { name:"Country / EHB Core", icon:"&#127963;", capital:"N/A (HQ-owned)", territory:"Entire country", earning:"50% of all transactions", status:"done" }
+  }
+};
+
+/* ============ RENDER ENGINE ============ */
+var EHB = (function(){
+  var current = "home";
+
+  function dotClass(s){ return s==="done"?"d-done":s==="partial"?"d-part":"d-empty"; }
+  function badge(s){
+    if(s==="done") return '<span class="badge b-done">&#10003; Complete</span>';
+    if(s==="partial") return '<span class="badge b-part">&#9898; Partial</span>';
+    return '<span class="badge b-empty">&#9888; Needs Build</span>';
+  }
+
+  function buildSidebar(){
+    var h = '<div class="nav-sec">Main</div>';
+    h += navItem("home","&#127968;","Prototype Home",null);
+    h += '<div class="nav-sec">User Flows</div>';
+    for(var fk in EHB_DATA.flows){
+      var f = EHB_DATA.flows[fk];
+      h += navItem("flow:"+fk, f.icon, f.name.split("—")[0].trim(), f.status);
+    }
+    h += '<div class="nav-sec">Departments (11)</div>';
+    for(var dk in EHB_DATA.departments){
+      var d = EHB_DATA.departments[dk];
+      h += navItem("dept:"+dk, d.icon, d.name.split("—")[0].trim(), d.status);
+    }
+    h += '<div class="nav-sec">Industries — Phase 1 & 2</div>';
+    for(var ik in EHB_DATA.industries){
+      var ind = EHB_DATA.industries[ik];
+      h += navItem("ind:"+ik, ind.icon, ik, ind.status);
+    }
+    h += navItem("phase3","&#128202;","Phase 3+ (30 more)",null);
+    h += '<div class="nav-sec">Franchise</div>';
+    h += navItem("franchise","&#127970;","5+1 Franchise Model",null);
+    h += '<div class="nav-sec">Help</div>';
+    h += navItem("howto","&#10067;","How To Use This",null);
+    document.getElementById("sidebar").innerHTML = h;
+  }
+
+  function navItem(key,icon,label,status){
+    var on = (current===key) ? " on" : "";
+    var dot = status ? '<span class="nav-dot '+dotClass(status)+'"></span>' : "";
+    return '<div class="nav-item'+on+'" onclick="EHB.go(\''+key+'\')"><span>'+icon+'</span><span>'+label+'</span>'+dot+'</div>';
+  }
+
+  function go(key){
+    current = key;
+    buildSidebar();
+    var c = document.getElementById("content");
+    window.scrollTo(0,0);
+    if(key==="home") c.innerHTML = renderHome();
+    else if(key==="phase3") c.innerHTML = renderPhase3();
+    else if(key==="franchise") c.innerHTML = renderFranchise();
+    else if(key==="howto") c.innerHTML = renderHowTo();
+    else if(key.indexOf("flow:")===0) c.innerHTML = renderFlow(key.slice(5));
+    else if(key.indexOf("dept:")===0) c.innerHTML = renderEntity(EHB_DATA.departments[key.slice(5)],"department");
+    else if(key.indexOf("ind:")===0) c.innerHTML = renderEntity(EHB_DATA.industries[key.slice(4)],"industry");
+    else c.innerHTML = '<div class="empty-note">Page not found.</div>';
+  }
+
+  function renderHome(){
+    var s = EHB_DATA.home.stats.map(function(x){
+      return '<div class="hstat"><div class="n">'+x.n+'</div><div class="l">'+x.l+'</div></div>';
+    }).join("");
+
+    var flowCards = "";
+    for(var fk in EHB_DATA.flows){
+      var f = EHB_DATA.flows[fk];
+      flowCards += card("flow:"+fk, f.icon, f.name.split("—")[0].trim(), f.desc.split(".")[0]+".", f.status,
+        [f.screens.length+" screens", f.stories.length+" stories"]);
+    }
+    var deptCards = "";
+    for(var dk in EHB_DATA.departments){
+      var d = EHB_DATA.departments[dk];
+      deptCards += card("dept:"+dk, d.icon, d.name.split("—")[0].trim(), d.desc, d.status, []);
+    }
+    var indCards = "";
+    for(var ik in EHB_DATA.industries){
+      var ind = EHB_DATA.industries[ik];
+      indCards += card("ind:"+ik, ind.icon, ik, ind.desc, ind.status, [ind.phase]);
+    }
+
+    return ''+
+      '<div class="hero"><h1>EHB UI/UX Prototype &#127754;</h1>'+
+      '<p>EHB is an ocean, AI is the water, every department and industry is a ship sailing in it. Click any card to open its screens, user flow, user stories, integration map, and admin panel.</p>'+
+      '<div class="hero-stats">'+s+'</div></div>'+
+      '<div class="sec-title">&#127757; User Flows — start here</div><div class="grid">'+flowCards+'</div>'+
+      '<div class="sec-title">&#127968; The 11 Departments</div><div class="grid">'+deptCards+'</div>'+
+      '<div class="sec-title">&#127970; Phase 1 & 2 Industries</div><div class="grid">'+indCards+'</div>'+
+      '<div class="sec-title">&#128202; More</div><div class="grid">'+
+        card("phase3","&#128203;","Phase 3+ Industries","30 more industries, catalog-ready, activate via config.",null,[])+
+        card("franchise","&#127970;","5+1 Franchise Model","Online OF, Sub, Master, Corporate, Country.",null,[])+
+        card("howto","&#10067;","How To Use This","The agent-prompt workflow explained.",null,[])+
+      '</div>';
+  }
+
+  function card(key,icon,title,desc,status,chips){
+    var dot = status ? '<div class="card-dot '+dotClass(status)+'"></div>' : "";
+    var meta = "";
+    if(chips && chips.length){
+      meta = '<div class="card-meta">'+chips.map(function(ch){return '<span class="chip">'+ch+'</span>';}).join("")+'</div>';
+    }
+    return '<div class="card" onclick="EHB.go(\''+key+'\')">'+dot+
+      '<div class="card-ic">'+icon+'</div><div class="card-t">'+title+'</div>'+
+      '<div class="card-d">'+desc+'</div>'+meta+'</div>';
+  }
+
+  function promptBox(context){
+    var p = "Complete the EHB "+context+" in EHB-PROTOTYPE-LIVE.html.\n"+
+      "Per the ehb-uiux-prototype-auto-builder skill: first read the matching file in the ehb-info folder, "+
+      "then auto-fill any missing data. Provide all 5 layers: screens with buttons, user flow, user stories "+
+      "(id + text + acceptance criteria), integration map, and admin panel sections. Apply the correct theme "+
+      "and premium polish. Re-display the prototype after.";
+    return '<div class="prompt-box"><h4>&#9888; This section needs building</h4>'+
+      '<div class="pt">If a page is not built yet, the agent auto-finds related data from the ehb-info folder and builds it. '+
+      'Copy this prompt and give it to your AI agent:</div>'+
+      '<div class="prompt-code">'+p+'</div></div>';
+  }
+
+  function tabBar(){
+    return '<div class="tabs">'+
+      '<div class="tab on" onclick="EHB.tab(this,0)">Screens & Buttons</div>'+
+      '<div class="tab" onclick="EHB.tab(this,1)">User Flow</div>'+
+      '<div class="tab" onclick="EHB.tab(this,2)">User Stories</div>'+
+      '<div class="tab" onclick="EHB.tab(this,3)">Integration Map</div>'+
+      '<div class="tab" onclick="EHB.tab(this,4)">Admin Panel</div>'+
+    '</div>';
+  }
+
+  function render5Tabs(o){
+    var p0 = o.screens.map(function(sc){
+      var btns = sc.btns.map(function(b){
+        return '<div class="btn-row"><span class="arrow">&#9656;</span><span>'+b+'</span></div>';
+      }).join("");
+      return '<div class="screen-card"><div class="screen-head">'+
+        '<span class="screen-num">'+sc.n+'</span><span class="screen-t">'+sc.t+'</span></div>'+
+        '<div class="screen-sees"><b>User sees:</b> '+sc.sees+'</div>'+
+        '<div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:3px">Buttons & where they lead:</div>'+
+        btns+'</div>';
+    }).join("");
+
+    var p1 = o.flow.map(function(st,i){
+      return '<div class="flow-step"><div class="flow-num">'+(i+1)+'</div><div>'+st+'</div></div>';
+    }).join("");
+
+    var p2 = o.stories.map(function(st){
+      return '<div class="story"><div class="story-id">'+st.id+'</div><div class="story-t">'+st.t+'</div>'+
+        '<div class="story-ac"><b>Acceptance:</b> '+st.ac+'</div></div>';
+    }).join("");
+
+    var p3 = '<div class="integ-grid">'+o.integ.map(function(x){
+      return '<div class="integ-node"><span class="arrow">&#8644;</span><span>'+x+'</span></div>';
+    }).join("")+'</div>';
+
+    var p4 = '<div class="info-box">&#128274; Rule 11 — Admin Panel sections are built in parallel, in the same pass as the user-facing screens.</div>'+
+      '<div class="grid">'+o.admin.map(function(x){
+        return '<div class="card" style="cursor:default"><div class="card-ic">&#128736;</div><div class="card-d">'+x+'</div></div>';
+      }).join("")+'</div>';
+
+    return tabBar()+
+      '<div class="pane on">'+p0+'</div>'+
+      '<div class="pane">'+p1+'</div>'+
+      '<div class="pane">'+p2+'</div>'+
+      '<div class="pane">'+p3+'</div>'+
+      '<div class="pane">'+p4+'</div>';
+  }
+
+  function renderFlow(fk){
+    var f = EHB_DATA.flows[fk];
+    if(!f) return '<div class="empty-note">Flow not found.</div>';
+    return pageHead(f.icon, f.name, f.desc, f.status)+render5Tabs(f);
+  }
+
+  function renderEntity(e,kind){
+    if(!e) return '<div class="empty-note">'+kind+' not found.</div>';
+    var srcNote = e.source ? '<div class="info-box"><b>&#128193; Source data (auto-found from the ehb-info project folder):</b> '+e.source+'</div>' : "";
+    var phaseChip = e.phase ? '<span class="chip" style="background:var(--primary);color:#fff;padding:5px 12px">'+e.phase+'</span>' : "";
+
+    var body;
+    if(e.screens){
+      body = srcNote+render5Tabs(e);
+    } else {
+      body = srcNote+
+        '<div class="info-box">This '+kind+' page is ready to be expanded into a full 5-tab page (Screens, User Flow, '+
+        'User Stories, Integration Map, Admin Panel). The agent auto-builds it from the source file above — just say '+
+        '"'+e.name.split("—")[0].trim()+' ka page banao".</div>'+
+        promptBox(e.name+' (full 5-tab page)');
+    }
+    return pageHead(e.icon, e.name, e.desc, e.status)+phaseChip+body;
+  }
+
+  function pageHead(icon,name,desc,status){
+    return '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:6px">'+
+      '<div><div class="page-title">'+icon+' '+name+'</div><div class="page-sub">'+desc+'</div></div>'+
+      badge(status)+'</div>';
+  }
+
+  function renderPhase3(){
+    var cards = EHB_DATA.phase3.map(function(x){
+      return '<div class="card" style="cursor:default"><div class="card-dot d-part"></div>'+
+        '<div class="card-ic">'+x.i+'</div><div class="card-t">'+x.c+' — '+x.n+'</div>'+
+        '<div class="card-d">Phase 3+ · catalog-ready · activates via config (0 code changes)</div></div>';
+    }).join("");
+    return pageHead("&#128202;","Phase 3+ Industries (30 more)","All catalogued, template-ready, activate via industry registry config when phase begins.","partial")+
+      '<div class="info-box">These 30 industries are documented at template level in <b>00-ALL-38-INDUSTRIES-DEEP-SPEC.md</b>. '+
+      'Each activates with zero code changes. To build the deep UI/UX for any one, ask the agent — it auto-finds the data from the ehb-info folder.</div>'+
+      '<div class="grid">'+cards+'</div>'+promptBox("a Phase 3 industry deep spec (name the industry code)");
+  }
+
+  function renderFranchise(){
+    var cards = "";
+    for(var k in EHB_DATA.franchise){
+      var fr = EHB_DATA.franchise[k];
+      cards += '<div class="card" style="cursor:default"><div class="card-dot '+dotClass(fr.status)+'"></div>'+
+        '<div class="card-ic">'+fr.icon+'</div><div class="card-t">'+fr.name+'</div>'+
+        '<div class="card-meta"><span class="chip">Capital: '+fr.capital+'</span>'+
+        '<span class="chip">Territory: '+fr.territory+'</span><span class="chip">Earning: '+fr.earning+'</span></div></div>';
+    }
+    return pageHead("&#127970;","5+1 Franchise Model","Revenue split LOCKED: HQ 50% · Sub 20% · Master 10% · Agent 10% · Reserve 10%","done")+
+      '<div class="info-box"><b>Sub Internal Split (LOCKED):</b> Owner 40% · Sales 25% · Support 15% · Office 10% · Tax 10%<br>'+
+      '<b>Anti-MLM §7 Compliant:</b> Revenue only from real transactions, never from recruitment.</div>'+
+      '<div class="grid">'+cards+'</div>';
+  }
+
+  function renderHowTo(){
+    return pageHead("&#10067;","How To Use This Prototype","The agent-prompt workflow that grows this prototype over time.",null)+
+      '<div class="info-box"><b>What this is:</b> a living UI/UX prototype. Click any card to open its page. '+
+      'Each page has 5 tabs: Screens & Buttons, User Flow, User Stories, Integration Map, Admin Panel.</div>'+
+      '<div class="sec-title">The workflow</div>'+
+      '<div class="story"><div class="story-id">Step 1</div><div class="story-t">Click any card. Yellow/red dots mean that section needs building.</div></div>'+
+      '<div class="story"><div class="story-id">Step 2</div><div class="story-t">If a page is not built yet, the agent automatically finds the related data from the ehb-info project folder and builds the next page.</div></div>'+
+      '<div class="story"><div class="story-id">Step 3</div><div class="story-t">Tell the agent in simple Roman Urdu: "[X] ka page banao" or "agla page banao" — the ehb-uiux-prototype-auto-builder skill runs the full 13-step pipeline automatically.</div></div>'+
+      '<div class="story"><div class="story-id">Step 4</div><div class="story-t">The agent updates this artifact. Press Reload to see the latest.</div></div>'+
+      '<div class="sec-title">Founder locks (always respected)</div>'+
+      '<div class="info-box">Profile button always top-right · AI float always bottom-right · logo always top-left · '+
+      '3 themes only (MS Fluent / iOS Diamond / Dark Glass) · accessibility-first · AI integration mandatory on every screen.</div>';
+  }
+
+  function tab(el,idx){
+    var tabs = el.parentElement.querySelectorAll(".tab");
+    for(var i=0;i<tabs.length;i++) tabs[i].classList.remove("on");
+    el.classList.add("on");
+    var panes = document.querySelectorAll(".pane");
+    for(var j=0;j<panes.length;j++) panes[j].classList.remove("on");
+    if(panes[idx]) panes[idx].classList.add("on");
+  }
+
+  function theme(t,btn){
+    document.getElementById("shell").setAttribute("data-theme",t);
+    var opts = document.querySelectorAll(".theme-opt");
+    for(var i=0;i<opts.length;i++) opts[i].classList.remove("on");
+    btn.classList.add("on");
+  }
+
+  return { go:go, tab:tab, theme:theme, buildSidebar:buildSidebar };
+})();
+
+EHB.buildSidebar();
+EHB.go("home");
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  }
+  html.dark body {
+    @apply bg-gray-950 text-gray-100;
+  }
+  /* Render native controls (scrollbars, date pickers) dark in dark mode. */
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-gray-100;
+  }
+  .dark .skeleton {
+    @apply bg-gray-800;
+  }
+}
+
+/*
+ * Theme switch crossfade — driven by the View Transition in lib/use-theme.ts.
+ * Only the full-page root snapshot animates (one GPU-composited layer), so
+ * light/dark dissolves cleanly instead of animating border/background colour on
+ * every element (which flashed white borders and janked on heavy pages).
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: ease;
+}
+
+/* Reduced-motion users get the instant switch (JS also skips the transition). */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

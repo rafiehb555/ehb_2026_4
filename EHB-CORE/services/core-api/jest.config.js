@@ -1,0 +1,10 @@
+/** @type {import('jest').Config} */
+module.exports = {
+  preset: 'ts-jest',
+  testEnvironment: 'node',
+  roots: ['<rootDir>/src'],
+  testRegex: '.*\\.spec\\.ts$',
+  moduleNameMapper: {
+    '^@ehb/contracts$': '<rootDir>/../../packages/contracts/src/index.ts',
+  },
+};

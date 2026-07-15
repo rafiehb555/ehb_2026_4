@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EHB Master Hub — All Deliverables in One Place</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99;
+  --teal:#00A88E; --green:#16A34A; --gold:#FFB800; --goldDk:#B45309;
+  --purple:#7C3AED; --red:#DC2626; --orange:#F97316;
+  --bg:#0A0E1A;
+  --surface:rgba(255,255,255,.05);
+  --surface-2:rgba(255,255,255,.07);
+  --stroke:rgba(255,255,255,.10);
+  --stroke-2:rgba(255,255,255,.18);
+  --text:#F1F5F9;
+  --text-2:rgba(241,245,249,.78);
+  --text-3:rgba(241,245,249,.50);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0A0E1A;color:var(--text);
+  font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  font-size:14.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse at 15% 5%,rgba(0,102,204,.18),transparent 50%),
+    radial-gradient(ellipse at 85% 30%,rgba(255,184,0,.14),transparent 50%),
+    radial-gradient(ellipse at 50% 95%,rgba(124,58,237,.18),transparent 50%);
+  background-attachment:fixed;min-height:100vh;
+}
+
+.shell{max-width:1340px;margin:0 auto;padding:24px 22px 60px}
+
+/* ============== HERO ============== */
+.hero{
+  position:relative;border-radius:22px;
+  padding:54px 56px 46px;margin-bottom:30px;
+  background:radial-gradient(ellipse at top right,rgba(255,184,0,.20),transparent 50%),
+             linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  border:1px solid var(--stroke);backdrop-filter:blur(20px);overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;mask-image:radial-gradient(circle at 50% 30%,black 30%,transparent 80%);pointer-events:none;
+}
+.hero .mark-row{display:flex;align-items:center;gap:14px;margin-bottom:24px;position:relative;z-index:1}
+.hero .mark{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px;box-shadow:0 6px 20px rgba(0,102,204,.35)}
+.hero .brand-text small{display:block;font-size:11px;color:#FBBF24;letter-spacing:3px;font-weight:700;margin-top:2px}
+.hero .brand-text b{font-size:15px;font-weight:700;letter-spacing:.3px}
+.hero .pill{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,#FFB800,#F59E0B);color:#1A1A1A;font-weight:800;font-size:11px;letter-spacing:.5px;margin-bottom:14px;position:relative;z-index:1}
+.hero h1{font-size:50px;font-weight:900;letter-spacing:-1.3px;margin:0 0 12px;line-height:1.05;position:relative;z-index:1;
+  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.7) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .gold{background:linear-gradient(90deg,#FFB800,#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lede{font-size:16px;color:var(--text-2);max-width:780px;margin:0 0 24px;line-height:1.6;position:relative;z-index:1}
+.hero-stats{display:flex;flex-wrap:wrap;gap:30px;position:relative;z-index:1}
+.hero-stat strong{display:block;font-size:32px;font-weight:800;letter-spacing:-1px;
+  background:linear-gradient(90deg,#FFB800,#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat span{font-size:11.5px;color:var(--text-3);font-weight:600;letter-spacing:.3px}
+
+/* ============== SECTION HEADER ============== */
+.sec{margin:34px 0 14px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sec-h h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.sec-h h2 .ic{width:30px;height:30px;border-radius:8px;background:var(--c);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.sec-h .lbl{font-size:11px;color:var(--text-3);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.sec.trust h2 .ic{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.sec.money h2 .ic{background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A}
+.sec.uiux h2 .ic{background:linear-gradient(135deg,var(--purple),#5B21B6)}
+.sec.business h2 .ic{background:linear-gradient(135deg,var(--green),#047857)}
+.sec.eng h2 .ic{background:linear-gradient(135deg,var(--red),#991B1B)}
+.sec.start h2 .ic{background:linear-gradient(135deg,#FBBF24,#B45309);color:#1A1A1A}
+
+/* ============== CARD GRID ============== */
+.cards-grid{display:grid;gap:14px}
+.cards-grid.c3{grid-template-columns:repeat(3,1fr)}
+.cards-grid.c2{grid-template-columns:repeat(2,1fr)}
+.cards-grid.c4{grid-template-columns:repeat(4,1fr)}
+
+/* ============== CARD ============== */
+a.card{
+  background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  border:1px solid var(--stroke);border-radius:14px;padding:20px 22px;
+  backdrop-filter:blur(10px);cursor:pointer;transition:all .25s;
+  text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;
+  min-height:180px;
+}
+a.card:hover{transform:translateY(-4px);border-color:var(--accent,#FFB800);box-shadow:0 12px 30px rgba(0,0,0,.30)}
+a.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,#FFB800)}
+
+.card .top{display:flex;align-items:center;justify-content:space-between}
+.card .badge{font-size:9.5px;font-weight:800;letter-spacing:.5px;color:var(--accent,#FFB800);text-transform:uppercase}
+.card .ver{font-size:9.5px;color:var(--text-3);font-family:Consolas,monospace}
+.card h4{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.3;color:#fff}
+.card p{margin:0;font-size:12px;color:var(--text-2);line-height:1.55;flex:1}
+.card .meta{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--stroke);font-size:11px;color:var(--text-3)}
+.card .meta .tag{display:inline-flex;align-items:center;gap:5px}
+.card .meta .open{color:var(--accent,#FFB800);font-weight:800;font-size:11.5px}
+
+/* Status pill */
+.status{
+  display:inline-block;font-size:9.5px;font-weight:800;
+  padding:2px 7px;border-radius:5px;letter-spacing:.3px;
+}
+.s-live{background:rgba(22,163,74,.18);color:#86EFAC}
+.s-built{background:rgba(0,102,204,.18);color:#93C5FD}
+.s-plan{background:rgba(255,184,0,.18);color:#FBBF24}
+.s-proto{background:rgba(124,58,237,.18);color:#C4B5FD}
+.s-spec{background:rgba(220,38,38,.18);color:#FCA5A5}
+
+/* ============== START HERE ============== */
+.start-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.start-card{
+  background:linear-gradient(135deg,rgba(255,184,0,.10),rgba(245,158,11,.05));
+  border:1px solid rgba(255,184,0,.30);border-radius:14px;padding:22px;
+  text-decoration:none;color:inherit;cursor:pointer;transition:all .25s;
+  display:block;
+}
+.start-card:hover{transform:translateY(-3px);border-color:rgba(255,184,0,.6);box-shadow:0 12px 30px rgba(0,0,0,.30)}
+.start-card .role{font-size:10px;color:#FBBF24;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.start-card h4{margin:0 0 6px;font-size:16px;color:#fff;font-weight:800;letter-spacing:-.2px}
+.start-card p{margin:0;font-size:12px;color:var(--text-2);line-height:1.55}
+.start-card .path{margin-top:10px;font-size:10.5px;color:#FBBF24;font-family:Consolas,monospace}
+
+/* ============== FOOTER ============== */
+.foot{text-align:center;padding:36px 0 0;font-size:11.5px;color:var(--text-3);border-top:1px solid var(--stroke);margin-top:40px}
+.foot b{color:#FBBF24;font-weight:700}
+
+@media(max-width:1024px){
+  .cards-grid.c3,.cards-grid.c2,.cards-grid.c4,.start-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .cards-grid.c3,.cards-grid.c2,.cards-grid.c4,.start-cards{grid-template-columns:1fr}
+  .hero{padding:30px 26px}
+  .hero h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="mark-row">
+      <div class="mark">E</div>
+      <div class="brand-text"><b>EHB TECHNOLOGIES</b><small>EDUCATION · HEALTH · BUSINESS</small></div>
+    </div>
+    <span class="pill">★ EHB MASTER HUB · ALL DELIVERABLES</span>
+    <h1>The complete EHB universe.<br/>
+        <span class="gold">17 documents.</span> One platform vision.</h1>
+    <p class="lede">Strategic plans, prototypes, code specs, investor deck — every artifact for EHB Technologies in one place. Organized by layer: Trust · Money · UI/UX · Business · Engineering. Click any card to open.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>17</strong><span>Documents shipped</span></div>
+      <div class="hero-stat"><strong>5</strong><span>Master plans · v1.0</span></div>
+      <div class="hero-stat"><strong>6</strong><span>Interactive prototypes</span></div>
+      <div class="hero-stat"><strong>1</strong><span>Pitch deck (PPTX)</span></div>
+      <div class="hero-stat"><strong>1</strong><span>Engineering spec</span></div>
+    </div>
+  </div>
+
+  <!-- ============ START HERE ============ -->
+  <div class="sec start">
+    <div class="sec-h"><h2><span class="ic">★</span>Start here — choose by role</h2><span class="lbl">RECOMMENDED ENTRY POINTS</span></div>
+    <div class="start-cards">
+
+      <a class="start-card" href="EHB-TRUST-ARCHITECTURE.html">
+        <div class="role">🧠 IF YOU WANT TO UNDERSTAND THE WHOLE SYSTEM</div>
+        <h4>Trust Architecture (unified view)</h4>
+        <p>PSS · CRB · DMO · STL together in one page. All levels, all tiers, all formulas. End-to-end examples for different user types.</p>
+        <div class="path">→ EHB-TRUST-ARCHITECTURE.html</div>
+      </a>
+
+      <a class="start-card" href="EHB-Investor-Pitch.pptx">
+        <div class="role">💼 IF YOU'RE AN INVESTOR</div>
+        <h4>Investor Pitch Deck (12 slides)</h4>
+        <p>Premium PowerPoint covering problem, solution, moat, market size, revenue, roadmap, ask. 18-month $15M Series A. Ready to present.</p>
+        <div class="path">→ EHB-Investor-Pitch.pptx</div>
+      </a>
+
+      <a class="start-card" href="EHB-STL-LEVEL.html">
+        <div class="role">⚙️ IF YOU'RE BUILDING THE PLATFORM</div>
+        <h4>EHB STL Level — Complete Reference</h4>
+        <p>The consolidated STL document. 6 parts: Foundation, Calculation (formulas + 38 industries), Composition (10 entities), UX (badges + prototypes), Engineering (API), Governance. Replaces 5 old STL files.</p>
+        <div class="path">→ EHB-STL-LEVEL.html</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ TRUST LAYER ============ -->
+  <div class="sec trust">
+    <div class="sec-h"><h2><span class="ic">T</span>Trust Layer — PSS · CRB · DMO · STL</h2><span class="lbl">6 PLANS · 1 UNIFIED VIEW</span></div>
+
+    <div class="cards-grid c2">
+
+      <a class="card" href="EHB-STL-LEVEL.html" style="--accent:#FFB800">
+        <div class="top"><span class="badge">★ STL · CONSOLIDATED REFERENCE</span><span class="ver">v1.0</span></div>
+        <h4>EHB STL Level — Complete Reference</h4>
+        <p>Single canonical STL document. 6 parts · 14 sections. Founder decisions, 10-grade scale, all 38 industries refill + formula, hybrid downgrade rules, VIP+ 3-gate, bond, multi-entity composition, UI/UX prototypes summary, API contract, locked rules, roadmap. <b>Replaces 5 older STL files.</b></p>
+        <div class="meta"><span class="tag"><span class="status s-live">CANONICAL · FOUNDER-LOCKED</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-PSS-MASTER-PLAN.html" style="--accent:#0066CC">
+        <div class="top"><span class="badge">MASTER PLAN · IDENTITY</span><span class="ver">v3.0</span></div>
+        <h4>PSS Master Plan (SQ → STL unified)</h4>
+        <p>Personal Security Score plan. SQ renamed to STL throughout existing code. Expanded from 6 to 10 levels. Migration script, code refactor checklist, 90-day backward-compat layer.</p>
+        <div class="meta"><span class="tag"><span class="status s-built">CODE EXISTS · REFACTOR REQUIRED</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-CRB-MASTER-PLAN.html" style="--accent:#16A34A">
+        <div class="top"><span class="badge">MASTER PLAN · COMPETENCE</span><span class="ver">v1.0</span></div>
+        <h4>CRB Master Plan</h4>
+        <p>Credential &amp; Refill Bureau. Industry-specific exams (16 industries detailed), certificates with QR + blockchain, refill scheduler, inspector routing, regulator sync (PMDC/DRAP/HEC/Bar/PEC/PTA).</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">GREENFIELD · TO BUILD</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-DMO-MASTER-PLAN.html" style="--accent:#DC2626">
+        <div class="top"><span class="badge">MASTER PLAN · GOVERNANCE</span><span class="ver">v1.0</span></div>
+        <h4>DMO Master Plan</h4>
+        <p>Digital Management Office. 7-tier escalation, officer hierarchy, AI auto-decision rules, bond slashing matrix, region kill switches, blockchain audit trail. Pulled from existing dashboard.</p>
+        <div class="meta"><span class="tag"><span class="status s-proto">DASHBOARD PROTOTYPE EXISTS</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-FRANCHISE-MASTER-PLAN.html" style="--accent:#F97316">
+        <div class="top"><span class="badge">MASTER PLAN · REVENUE</span><span class="ver">v1.0</span></div>
+        <h4>Franchise Master Plan</h4>
+        <p>4-tier hierarchy (Sub → Master → Corporate → Global). 6-stage onboarding, bond tiers, commission cascade example, KPI thresholds for promotion, inspector pool, territory deed.</p>
+        <div class="meta"><span class="tag"><span class="status s-built">STUB IN PSS · EXTENDS</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-TRUST-ARCHITECTURE.html" style="--accent:#7C3AED">
+        <div class="top"><span class="badge">★ ALWAYS-UPDATED MASTER VIEW</span><span class="ver">v2.0 · simple</span></div>
+        <h4>Trust Architecture — sab kuch ek page par</h4>
+        <p>Non-technical readers ke liye simple Roman Urdu version. PSS · CRB · DMO · STL · Wallet · Franchise · AI — sab ek saath, asaan analogies ke saath. <b>Yeh page hamesha update hota rahega</b> jab bhi koi naya kaam hota hai.</p>
+        <div class="meta"><span class="tag"><span class="status s-live">START HERE FOR EVERYONE</span></span><span class="open">Open →</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ MONEY LAYER ============ -->
+  <div class="sec money">
+    <div class="sec-h"><h2><span class="ic">M</span>Money Layer — Wallet + EHBGC</h2><span class="lbl">1 MASTER PLAN</span></div>
+
+    <div class="cards-grid c2">
+
+      <a class="card" href="EHB-WALLET-MASTER-PLAN.html" style="--accent:#FFB800">
+        <div class="top"><span class="badge">MASTER PLAN · MONEY</span><span class="ver">v1.0</span></div>
+        <h4>Wallet + EHBGC Token Plan</h4>
+        <p>The money layer. Multi-currency wallet, escrow with STL-tied payout cycles, PK payment rails (JazzCash/Easypaisa/Raast/Bank), Shariah compliance, Murabaha bond yield, EHBGC tokenomics.</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">PLAN · TO BUILD</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-STL-LEVEL.html#s9" style="--accent:#16A34A">
+        <div class="top"><span class="badge">REFERENCE · BOND</span><span class="ver">v1.0</span></div>
+        <h4>VIP+ Bond Formula (in STL Level)</h4>
+        <p>Detailed bond formula and lifecycle. <code style="background:rgba(255,184,0,.10);color:#FBBF24;padding:1px 4px;border-radius:3px">MIN(10% × Trailing12mGMV, cap)</code>, Murabaha 7% yield, slashing matrix, examples by entity size.</p>
+        <div class="meta"><span class="tag"><span class="status s-live">FOUNDER-LOCKED</span></span><span class="open">Open §2.5 →</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ UI/UX PROTOTYPES ============ -->
+  <div class="sec uiux">
+    <div class="sec-h"><h2><span class="ic">U</span>UI/UX Prototypes</h2><span class="lbl">6 INTERACTIVE HTML FILES</span></div>
+
+    <div class="cards-grid c3">
+
+      <a class="card" href="EHB-HOME.html" style="--accent:#0066CC">
+        <div class="top"><span class="badge">PROTOTYPE · HOME</span><span class="ver">v1.0</span></div>
+        <h4>EHB Home Page (MS Store style)</h4>
+        <p>Microsoft Store inspired landing. Sidebar nav, hero banner, 38 industries grid, departments, STL levels, franchise pyramid, investor section, services, collections.</p>
+        <div class="meta"><span class="tag"><span class="status s-proto">SINGLE-FILE HTML</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-STL-LEVEL.html#s14" style="--accent:#FFB800">
+        <div class="top"><span class="badge">★ STL PROTOTYPES (merged into STL Level)</span><span class="ver">v1.0</span></div>
+        <h4>STL Prototype Views (6 views)</h4>
+        <p>All STL UI/UX merged into the consolidated STL Level doc — Section 4.2. Marketplace, Product Detail, Seller Profile, Filter by STL, Drilldown (3 views: VIP+/STL 7/Free), Multi-Entity. Earlier 5 separate files now consolidated.</p>
+        <div class="meta"><span class="tag"><span class="status s-live">SEE STL LEVEL §4.2</span></span><span class="open">Open §4.2 →</span></div>
+      </a>
+
+      <a class="card" href="EHB-DMO-DASHBOARD.html" style="--accent:#DC2626">
+        <div class="top"><span class="badge">ADMIN UI · DMO</span><span class="ver">v1.0</span></div>
+        <h4>DMO Officer Console</h4>
+        <p>Compliance officer dashboard. 7-tier complaint queue, KPIs, AI suggestions, slashing matrix, blockchain audit trail, region kill switches. Dark Glass theme.</p>
+        <div class="meta"><span class="tag"><span class="status s-proto">ADMIN UI</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-PSS-CONSUMER-FLOW.html" style="--accent:#16A34A">
+        <div class="top"><span class="badge">PROTOTYPE · CONSUMER</span><span class="ver">v1.0</span></div>
+        <h4>PSS Consumer Flow (12 screens)</h4>
+        <p>Mobile-first verification journey for end users. Multi-language (Urdu/English), voice mode for illiterate users, STL 1 → STL 10 progression, franchise-assisted option.</p>
+        <div class="meta"><span class="tag"><span class="status s-proto">12 MOBILE SCREENS</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-STL-HUB.html" style="--accent:#FBBF24">
+        <div class="top"><span class="badge">LANDING · STL HUB</span><span class="ver">v1.0</span></div>
+        <h4>STL Hub (premium dark)</h4>
+        <p>Single page tying all 6 STL deliverables together. Architecture diagram, 10-grade strip, 10 entity classes, 10 locked rules. Engineering-friendly entry.</p>
+        <div class="meta"><span class="tag"><span class="status s-live">START FOR STL</span></span><span class="open">Open →</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ ENGINEERING ============ -->
+  <div class="sec eng">
+    <div class="sec-h"><h2><span class="ic">E</span>Engineering Specs</h2><span class="lbl">1 API CONTRACT · MORE COMING</span></div>
+
+    <div class="cards-grid c2">
+
+      <a class="card" href="EHB-STL-LEVEL.html#s15" style="--accent:#0066CC">
+        <div class="top"><span class="badge">SPEC · API CONTRACT</span><span class="ver">v1.0</span></div>
+        <h4>STL API Contract</h4>
+        <p>REST + Webhook specification. Auth (OAuth + step-up), data models, read/write endpoints, entity management, refill, VIP+ bond, 12 webhook event types, error catalog, pagination, idempotency.</p>
+        <div class="meta"><span class="tag"><span class="status s-spec">ENGINEERING-READY</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="#" style="--accent:#7C3AED;opacity:.6;cursor:not-allowed">
+        <div class="top"><span class="badge">SPEC · OPENAPI YAML</span><span class="ver">PLANNED</span></div>
+        <h4>OpenAPI 3.1 YAML (next deliverable)</h4>
+        <p>Generated from API contract. Importable into Postman, Insomnia, SwaggerHub. Includes mock server setup.</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">TO BUILD</span></span><span class="open">—</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ BUSINESS ============ -->
+  <div class="sec business">
+    <div class="sec-h"><h2><span class="ic">B</span>Business Materials</h2><span class="lbl">INVESTOR + STAKEHOLDER</span></div>
+
+    <div class="cards-grid c2">
+
+      <a class="card" href="EHB-Investor-Pitch.pptx" style="--accent:#FBBF24">
+        <div class="top"><span class="badge">PITCH DECK · PPTX</span><span class="ver">v1.0</span></div>
+        <h4>Investor Pitch Deck (12 slides)</h4>
+        <p>Cover · Problem · Solution · 38 Industries · STL moat · Franchise · $48B TAM · Revenue model + charts · Roadmap · Why now · $15M Series A ask · Thank you. Premium dark executive design.</p>
+        <div class="meta"><span class="tag"><span class="status s-live">READY TO PRESENT</span></span><span class="open">Open →</span></div>
+      </a>
+
+      <a class="card" href="EHB-HOME.html" style="--accent:#00A88E">
+        <div class="top"><span class="badge">PUBLIC · INVESTOR PAGE</span><span class="ver">v1.0</span></div>
+        <h4>EHB Home Page (with investor section)</h4>
+        <p>The web-facing home page. Includes a premium dark investor panel with $48B TAM, 6-point thesis, revenue mix bars, phase milestones, CTAs for "Download Pitch Deck" and "Book founder call".</p>
+        <div class="meta"><span class="tag"><span class="status s-proto">PUBLIC FACING</span></span><span class="open">Open →</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ ROADMAP / WHAT'S NEXT ============ -->
+  <div class="sec start">
+    <div class="sec-h"><h2><span class="ic">→</span>What's next on the roadmap</h2><span class="lbl">SUGGESTED FOLLOW-ONS</span></div>
+
+    <div class="cards-grid c3">
+
+      <a class="card" href="#" style="--accent:#0066CC;opacity:.65;cursor:not-allowed">
+        <div class="top"><span class="badge">CODE · REFACTOR</span><span class="ver">PLANNED</span></div>
+        <h4>SQ → STL refactor in ehb-pss</h4>
+        <p>Execute the v3.0 PSS migration plan in actual code at <code style="background:rgba(255,184,0,.10);color:#FBBF24;padding:1px 4px;border-radius:3px">EHB-V1-001/ehb-pss</code>. Rename SQ → STL throughout NestJS + Next.js, run DB migration.</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">TO EXECUTE</span></span><span class="open">—</span></div>
+      </a>
+
+      <a class="card" href="#" style="--accent:#16A34A;opacity:.65;cursor:not-allowed">
+        <div class="top"><span class="badge">CODE · SCAFFOLD</span><span class="ver">PLANNED</span></div>
+        <h4>ehb-crb monorepo scaffold</h4>
+        <p>New project skeleton following ehb-pss patterns. NestJS modules: exam-engine, certificate-issuer, refill-scheduler, inspector-routing, regulator-sync.</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">TO BUILD</span></span><span class="open">—</span></div>
+      </a>
+
+      <a class="card" href="#" style="--accent:#F97316;opacity:.65;cursor:not-allowed">
+        <div class="top"><span class="badge">CODE · SCAFFOLD</span><span class="ver">PLANNED</span></div>
+        <h4>ehb-franchise monorepo scaffold</h4>
+        <p>New project for franchise-application, territory-mapper, commission-engine, kpi-aggregator, training-tracker, territory-deed (blockchain).</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">TO BUILD</span></span><span class="open">—</span></div>
+      </a>
+
+      <a class="card" href="#" style="--accent:#DC2626;opacity:.65;cursor:not-allowed">
+        <div class="top"><span class="badge">CODE · SCAFFOLD</span><span class="ver">PLANNED</span></div>
+        <h4>ehb-dmo monorepo scaffold</h4>
+        <p>NestJS-based DMO backend with 7-tier escalation, AI auto-decision engine, slashing module, step-up auth, blockchain anchor.</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">TO BUILD</span></span><span class="open">—</span></div>
+      </a>
+
+      <a class="card" href="#" style="--accent:#FFB800;opacity:.65;cursor:not-allowed">
+        <div class="top"><span class="badge">CODE · SCAFFOLD</span><span class="ver">PLANNED</span></div>
+        <h4>ehb-wallet monorepo scaffold</h4>
+        <p>Wallet + EHBGC token sub-module. PSP integrations (JazzCash/Easypaisa/Raast/Bank), escrow, bond management, Murabaha yield, Shariah compliance.</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">TO BUILD</span></span><span class="open">—</span></div>
+      </a>
+
+      <a class="card" href="#" style="--accent:#7C3AED;opacity:.65;cursor:not-allowed">
+        <div class="top"><span class="badge">PROTOTYPE · CONSUMER</span><span class="ver">PLANNED</span></div>
+        <h4>Multi-entity consumer flow</h4>
+        <p>Consumer flows for becoming a seller, opening a shop, registering a company, applying for franchise — each as mobile-first prototype following PSS consumer flow style.</p>
+        <div class="meta"><span class="tag"><span class="status s-plan">TO BUILD</span></span><span class="open">—</span></div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="foot">
+    <b>EHB Technologies (Pvt.) Ltd.</b> · Master Hub v1.0 · Founder: Muhammad Rafi · May 22, 2026<br/>
+    <span style="opacity:.6">Education · Health · Business — One Platform, 38 Industries, Infinite Trust.</span>
+  </div>
+
+</div>
+
+</body>
+</html>

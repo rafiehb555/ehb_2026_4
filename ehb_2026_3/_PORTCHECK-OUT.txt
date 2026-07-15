@@ -1,0 +1,16 @@
+=== ports === 
+--- 3100 --- 
+  TCP    0.0.0.0:3100           0.0.0.0:0              LISTENING       34584
+  TCP    [::]:3100              [::]:0                 LISTENING       34584
+--- 5100 --- 
+  TCP    0.0.0.0:5100           0.0.0.0:0              LISTENING       52028
+  TCP    127.0.0.1:51000        0.0.0.0:0              LISTENING       22212
+  TCP    [::]:5100              [::]:0                 LISTENING       52028
+--- 8081 --- 
+  TCP    0.0.0.0:8081           0.0.0.0:0              LISTENING       46476
+  TCP    [::]:8081              [::]:0                 LISTENING       46476
+=== API health === 
+api5100 HTTP 404
+ai8081 HTTP 404
+web3100 HTTP 200
+PORTCHECK-DONE 

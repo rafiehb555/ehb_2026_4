@@ -1,0 +1,19 @@
+=== ehb_main tables === 
+               List of relations
+ Schema |        Name        | Type  |  Owner   
+--------+--------------------+-------+----------
+ public | _prisma_migrations | table | postgres
+ public | users              | table | postgres
+(2 rows)
+
+=== users in ehb_main === 
+ERROR:  relation "User" does not exist
+LINE 1: SELECT email, full_name, role, created_at FROM "User" ORDER ...
+                                                       ^
+            email            |   full_name   
+-----------------------------+---------------
+ easy.global.pk+39@gmail.com | Muhammad Rafi
+ test1@gmail.com             | test1
+(2 rows)
+
+DBUSERS-DONE 

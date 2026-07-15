@@ -1,0 +1,62 @@
+{
+  "country": "AE",
+  "name": "United Arab Emirates",
+  "currency": "AED",
+  "languages": ["en", "ar"],
+  "compliance": {
+    "dataResidency": "AE",
+    "regulator": "TDRA + UAE Central Bank",
+    "lawApplicable": "UAE Federal Law No. 1 of 2018 (e-commerce)",
+    "kycStandard": "EID + UAE Pass"
+  },
+  "modules": {
+    "wms": {
+      "regulator": "Ministry of Health (MoHAP) + DHA + DOH",
+      "doctorVerificationApi": "https://services.dha.gov.ae",
+      "kbSources": [
+        "DHA Sahatak guidelines 2026",
+        "MoHAP clinical protocols",
+        "WHO 2024 EM region"
+      ],
+      "highRiskSpecialties": ["psychiatry", "oncology", "obstetrics"]
+    },
+    "ols": {
+      "regulator": "Ministry of Justice + Dubai Courts",
+      "barAssociationApi": "https://www.moj.gov.ae",
+      "kbSources": [
+        "UAE Federal Law (consolidated 2026)",
+        "Dubai International Financial Centre (DIFC) regulations",
+        "ADGM courts"
+      ],
+      "specialties": ["family", "labor", "commercial", "criminal", "real-estate"]
+    },
+    "fin": {
+      "regulator": "UAE Central Bank + Securities Commodities Authority",
+      "vatRate": 0.05,
+      "corporateTaxRate": 0.09,
+      "kycLevels": ["UAE Pass", "Emirates ID + selfie", "passport + visa"]
+    },
+    "frx": {
+      "minSubL4": "AED 50,000",
+      "minSubL8": "AED 250,000",
+      "minMaster": "AED 1,000,000",
+      "regulator": "DED Dubai · ADDED Abu Dhabi"
+    }
+  },
+  "payments": {
+    "default": ["card", "applepay", "sadad"],
+    "halal": true,
+    "cardSchemes": ["visa", "mastercard", "amex"]
+  },
+  "halalFilter": {
+    "enabled": true,
+    "blocked": ["alcohol", "gambling", "interest-bearing-loans", "non-halal-meat"]
+  },
+  "timezone": "Asia/Dubai",
+  "businessHours": "Sun-Thu 09:00-18:00",
+  "weekendDays": ["Friday", "Saturday"],
+  "stlAdjustments": {
+    "uaePassVerified": "+1 STL",
+    "freeZoneCompany": "+1 STL"
+  }
+}

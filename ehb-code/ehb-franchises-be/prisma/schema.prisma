@@ -1,0 +1,144 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── franchises ──────────────────────────────────────────────────────────────
+// The single record carrying BOTH the geographic territory of a franchise AND
+// its place in the Sub -> Corporate -> Master hierarchy. Auto-created by the
+// allocation + hierarchy engines.
+//
+// GEO note: `center` and `polygon` are GeoJSON objects ({ type, coordinates })
+// stored as Json so the existing `.coordinates[lng,lat]` access keeps working.
+// PostGIS comes later; for now distance/$near work is done in app code via
+// haversine helpers. The flat lat/lng values live inside coordinates[].
+model Franchise {
+  id                      String    @id @default(uuid()) @db.Uuid
+  level                   String
+  parent_id               String?
+  child_count             Int       @default(0)
+  code                    String    @unique
+  display_name            String
+  name                    String
+  display_name_updated_at DateTime?
+  region                  String
+  region_label            String
+  country_code            String?
+  center                  Json
+  radius_km               Float     @default(10)
+  polygon                 Json?
+  store_count             Int       @default(0)
+  status                  String    @default("Auto-Created")
+  owner_id                String?
+  owner_email             String?
+  owner_name              String?
+  owner_password_hash     String?
+  owner_must_change_password Boolean @default(false)
+  created_by              String    @default("auto")
+  created_at              DateTime  @default(now())
+  updated_at              DateTime  @updatedAt
+
+  @@index([level])
+  @@index([parent_id])
+  @@index([region, level])
+  @@index([country_code])
+  @@index([country_code, level])
+  @@index([status, level])
+  @@index([owner_id])
+  @@index([owner_email])
+  @@map("franchises")
+}
+
+// ── store_links ───────────────────────────────────────────────────────────
+// Maps an external store (currently only GoSellr sellers) to the franchise
+// that covers its territory.
+model StoreLink {
+  id              String   @id @default(uuid()) @db.Uuid
+  store_id        String
+  store_name      String?
+  source_platform String   @default("gosellr")
+  franchise_id    String
+  store_location  Json
+  active          Boolean  @default(true)
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  @@unique([store_id, source_platform])
+  @@index([franchise_id])
+  @@map("store_links")
+}
+
+// ── assignment_history ──────────────────────────────────────────────────────
+// Append-only log of every assign / reassign / revoke. created_at only.
+model AssignmentHistory {
+  id                String   @id @default(uuid()) @db.Uuid
+  franchise_id      String
+  action            String
+  previous_owner_id String?
+  new_owner_id      String?
+  performed_by      String
+  note              String   @default("")
+  created_at        DateTime @default(now())
+
+  @@index([franchise_id, created_at])
+  @@map("assignment_history")
+}
+
+// ── audit_logs ────────────────────────────────────────────────────────────
+// Immutable append-only audit trail. created_at only (no updated_at).
+model AuditLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  action       String
+  franchise_id String?
+  actor        String
+  reason       String
+  metadata     Json     @default("{}")
+  created_at   DateTime @default(now())
+
+  @@index([action])
+  @@index([franchise_id])
+  @@index([created_at])
+  @@map("audit_logs")
+}
+
+// ── counters ────────────────────────────────────────────────────────────────
+// Atomic sequence counters used by the naming service. One row per
+// (level, region_label) pair, keyed by a string id (e.g. "sub:LHR").
+// No timestamps.
+model Counter {
+  id  String @id
+  seq Int    @default(0)
+
+  @@map("counters")
+}
+
+// ── purchase_requests ───────────────────────────────────────────────────────
+// Created when a visitor clicks "Buy now" on the public franchise detail page.
+model PurchaseRequest {
+  id                     String    @id @default(uuid()) @db.Uuid
+  franchise_id           String
+  franchise_code         String
+  franchise_display_name String
+  franchise_level        String
+  full_name              String
+  email                  String
+  phone                  String?
+  message                String    @default("")
+  status                 String    @default("pending")
+  reviewed_by            String?
+  reviewed_at            DateTime?
+  review_note            String    @default("")
+  temp_password          String?
+  created_at             DateTime  @default(now())
+  updated_at             DateTime  @updatedAt
+
+  @@index([email])
+  @@index([franchise_id])
+  @@index([status, created_at])
+  @@index([franchise_id, status])
+  @@map("purchase_requests")
+}

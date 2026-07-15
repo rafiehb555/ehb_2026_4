@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EHB Franchise Master Plan — 4-tier Network v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99; --teal:#00A88E; --gold:#FFB800;
+  --green:#16A34A; --red:#DC2626; --purple:#7C3AED; --orange:#F97316;
+  --bg:#F3F3F3; --surface:#fff; --stroke:#E5E5E5;
+  --text:#1A1A1A; --text-2:#475569; --text-3:#8A8A8A;
+  --code-bg:#0B1220; --code-text:#F1F5F9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--text);font-size:14.5px;line-height:1.6}
+.doc{max-width:1180px;margin:0 auto;padding:24px 22px 60px}
+
+.cover{
+  background:radial-gradient(ellipse at top right,rgba(249,115,22,.25),transparent 50%),
+             linear-gradient(135deg,#2E1065 0%,#4C1D95 50%,#7C2D12 100%);
+  color:#fff;border-radius:18px;padding:44px 50px;margin-bottom:24px;
+  position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.15);
+}
+.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 80%)}
+.cover .mark{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#F97316,#9A3412);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;margin-bottom:16px;position:relative;z-index:1}
+.cover .pill{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,var(--gold),#F59E0B);color:#1A1A1A;font-weight:700;font-size:11px;letter-spacing:.5px;margin-bottom:14px;position:relative;z-index:1}
+.cover h1{font-size:38px;font-weight:800;letter-spacing:-.6px;margin:0 0 10px;line-height:1.1;position:relative;z-index:1}
+.cover .lede{font-size:15.5px;opacity:.92;max-width:780px;margin:0 0 22px;line-height:1.65;position:relative;z-index:1}
+.cover .meta{display:flex;flex-wrap:wrap;gap:24px;font-size:12px;opacity:.85;position:relative;z-index:1}
+.cover .meta b{display:block;font-size:13px;color:var(--gold);font-weight:700;margin-bottom:2px}
+
+.partial-banner{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:1px solid #F59E0B;border-radius:12px;padding:14px 22px;margin-bottom:18px;display:flex;gap:14px;align-items:center}
+.partial-banner .ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--orange),#9A3412);color:#fff;display:grid;place-items:center;font-size:18px;flex-shrink:0;font-weight:800}
+.partial-banner b{color:#78350F;display:block;font-size:13px;margin-bottom:2px}
+.partial-banner small{font-size:12.5px;color:#78350F;line-height:1.5}
+.partial-banner code{font-family:Consolas,monospace;background:rgba(120,53,15,.10);color:#78350F;padding:1px 5px;border-radius:4px;font-size:11.5px}
+
+section{background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:26px 30px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+section h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+section h2 .n{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#F97316,#9A3412);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+section .lede{color:var(--text-2);font-size:14px;margin:0 0 16px;max-width:820px}
+section h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+section h4{font-size:13px;font-weight:700;margin:12px 0 6px}
+section ul{padding-left:22px;margin:6px 0 12px}
+section li{margin-bottom:4px}
+code{font-family:Consolas,monospace;background:rgba(249,115,22,.08);color:#9A3412;padding:1px 6px;border-radius:4px;font-size:12px}
+
+/* Pyramid */
+.pyramid{display:flex;flex-direction:column-reverse;gap:8px;margin:14px auto 18px;max-width:760px}
+.tier{
+  border-radius:12px;padding:18px 22px;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.10);
+}
+.tier .l{display:flex;align-items:center;gap:14px}
+.tier .l .ic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:18px;backdrop-filter:blur(8px)}
+.tier h4{margin:0;font-size:18px;font-weight:800}
+.tier small{font-size:11.5px;opacity:.92;display:block;margin-top:2px}
+.tier .r{text-align:right;font-size:11px;opacity:.9}
+.tier .r b{display:block;font-size:14px;font-weight:800}
+.t1{background:linear-gradient(135deg,#93C5FD,#60A5FA);width:55%;align-self:center;color:#1A1A1A}
+.t1 .ic{background:rgba(0,0,0,.10)}
+.t2{background:linear-gradient(135deg,#3B82F6,#1D4ED8);width:72%;align-self:center}
+.t3{background:linear-gradient(135deg,#1D4ED8,#1E3A8A);width:88%;align-self:center}
+.t4{background:linear-gradient(135deg,#4C1D95,#2E1065);width:100%;align-self:center}
+
+/* Onboarding flow */
+.onb-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+.ob{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:14px 10px;text-align:center;position:relative;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.ob .n{position:absolute;top:-10px;left:10px;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#F97316,#9A3412);color:#fff;display:grid;place-items:center;font-weight:800;font-size:11px}
+.ob .ic{font-size:26px;margin:4px 0 6px}
+.ob b{font-size:12px;font-weight:700;display:block;margin-bottom:3px}
+.ob small{font-size:10.5px;color:var(--text-3);line-height:1.4;display:block}
+
+/* Tables */
+table.data{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 18px;background:#fff;border:1px solid var(--stroke);border-radius:10px;overflow:hidden}
+table.data th{text-align:left;padding:9px 12px;background:#F0F4F8;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700;color:var(--text-2)}
+table.data td{padding:9px 12px;border-top:1px solid var(--stroke);vertical-align:top}
+table.data .pill{display:inline-block;padding:2px 8px;border-radius:5px;font-size:10.5px;font-weight:700}
+.t-sub{background:rgba(96,165,250,.15);color:#1E40AF}
+.t-mas{background:rgba(59,130,246,.15);color:#1E3A8A}
+.t-cor{background:rgba(29,78,216,.15);color:#1E3A8A}
+.t-glo{background:rgba(76,29,149,.15);color:#4C1D95}
+
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 16px}
+.mod{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:14px 16px;position:relative}
+.mod .tag{font-size:10px;color:var(--text-3);font-weight:700;letter-spacing:.4px;text-transform:uppercase;font-family:Consolas,monospace}
+.mod h4{margin:4px 0 6px;font-size:13.5px;font-weight:800;color:var(--orange)}
+.mod p{margin:0;font-size:11.5px;color:var(--text-2);line-height:1.5}
+.mod.exists::after{content:"✓ STUB EXISTS";position:absolute;top:10px;right:10px;font-size:9px;font-weight:800;color:#92400E;background:rgba(245,158,11,.20);padding:2px 6px;border-radius:5px;letter-spacing:.3px}
+.mod.plan::after{content:"NEW";position:absolute;top:10px;right:10px;font-size:9px;font-weight:800;color:var(--orange);background:rgba(249,115,22,.15);padding:2px 6px;border-radius:5px;letter-spacing:.3px}
+
+/* Commission cascade */
+.cascade{
+  background:linear-gradient(135deg,#FFFBEB,#FEF3C7);
+  border:1px solid #F59E0B;border-radius:12px;padding:18px 22px;margin:14px 0;
+}
+.cascade-row{
+  display:flex;align-items:center;gap:14px;padding:8px 0;
+  border-top:1px dashed #F59E0B;font-size:13px;
+}
+.cascade-row:first-of-type{border-top:none}
+.cascade-row .role{flex:1;color:#78350F;font-weight:600}
+.cascade-row .pct{font-family:Consolas,monospace;font-weight:800;color:#92400E;width:60px;text-align:right;font-size:14px}
+.cascade-row .ex{color:#92400E;font-size:11px;width:120px;text-align:right;font-family:Consolas,monospace}
+
+.codeblock{background:var(--code-bg);color:var(--code-text);padding:14px 16px;border-radius:8px;font-family:Consolas,monospace;font-size:11.5px;line-height:1.65;margin:8px 0 14px;overflow-x:auto}
+.codeblock .key{color:#7DD3FC}.codeblock .str{color:#86EFAC}.codeblock .num{color:#FBBF24}.codeblock .com{color:#94A3B8;font-style:italic}.codeblock .b{color:#F472B6}
+
+.locked{display:flex;gap:12px;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FCD34D;margin:6px 0}
+.locked .lk{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),#B45309);color:#1A1A1A;display:grid;place-items:center;flex-shrink:0;font-weight:800;font-size:11.5px}
+.locked div{font-size:12.5px;color:#78350F;line-height:1.5}
+.locked div b{color:#5B2D03}
+
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}
+.ph{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:14px 16px}
+.ph .num{font-size:10px;color:var(--orange);font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.ph h4{margin:4px 0 6px;font-size:13.5px}
+.ph .time{font-size:11px;color:var(--text-3);margin-bottom:6px}
+.ph ul{margin:0;padding-left:18px;font-size:11.5px;color:var(--text-2)}
+
+@media(max-width:880px){.onb-flow,.modules,.roadmap{grid-template-columns:1fr 1fr}.tier{width:100% !important}}
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+<div class="cover">
+  <div class="mark">F</div>
+  <span class="pill">EHB FRANCHISE MASTER PLAN · v1.0</span>
+  <h1>The 4-tier Franchise Network<br/>— Pakistan to the world, one territory at a time.</h1>
+  <p class="lede">Franchise is EHB's revenue engine and governance reach. A 4-tier hierarchy — Sub · Master · Corporate · Global — where every transaction across all 38 industries triggers a commission cascade. Plus the operations role: physical verification, dispute hearing, regional rule enforcement.</p>
+  <div class="meta">
+    <div><b>Founder</b>Muhammad Rafi</div>
+    <div><b>Doc version</b>v1.0 · May 22, 2026</div>
+    <div><b>Status</b>Stub exists in PSS · full system to build</div>
+    <div><b>Pair with</b>PSS · CRB · STL · DMO · Wallet</div>
+  </div>
+</div>
+
+<div class="partial-banner">
+  <div class="ic">⚙</div>
+  <div>
+    <b>Partial implementation exists in PSS — minimal stub</b>
+    <small>Current code: <code>EHB-V1-001/ehb-pss/backend/.../modules/franchise/</code> has only a review-queue model (franchises auto-created on first routing event, one per platform_id+area). <b>No hierarchy, no onboarding, no commission, no KPIs.</b> This plan extends it into the full 4-tier franchise system, ideally as a new project: <code>EHB-V1-001/ehb-franchise/</code>.</small>
+  </div>
+</div>
+
+<!-- ============== 1. THE 4-TIER PYRAMID ============== -->
+<section>
+  <h2><span class="n">1</span>The 4-tier hierarchy</h2>
+  <p class="lede">Each tier covers a defined geography, supervises the tier below, and reports up. Commission cascades top-down on every transaction. Authority cascades top-down on disputes.</p>
+
+  <div class="pyramid">
+    <div class="tier t1">
+      <div class="l"><div class="ic">🏪</div><div><h4>Sub-Franchise</h4><small>Tehsil · UC · area level</small></div></div>
+      <div class="r"><b>~5,000 target</b>Pakistan-wide</div>
+    </div>
+    <div class="tier t2">
+      <div class="l"><div class="ic">🏬</div><div><h4>Master Franchise</h4><small>District · 5–10 sub-franchises under</small></div></div>
+      <div class="r"><b>~600 target</b>Pakistan-wide</div>
+    </div>
+    <div class="tier t3">
+      <div class="l"><div class="ic">🏢</div><div><h4>Corporate Franchise</h4><small>Province · country level</small></div></div>
+      <div class="r"><b>~40 target</b>4 PK provinces + GCC</div>
+    </div>
+    <div class="tier t4">
+      <div class="l"><div class="ic">🌍</div><div><h4>Global Franchise</h4><small>Multi-country region · continental</small></div></div>
+      <div class="r"><b>~8 target</b>SE Asia · GCC · Africa</div>
+    </div>
+  </div>
+
+  <h3>Authority &amp; responsibility by tier</h3>
+  <table class="data">
+    <thead><tr><th>Tier</th><th>PSS req.</th><th>Bond floor</th><th>Disputes handled</th><th>Inspections</th><th>Commission share</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill t-sub">SUB</span></td><td>SQ 7</td><td>Rs 2,00,000</td><td>Tier 1–2</td><td>Direct visits in area</td><td>0.5%</td></tr>
+      <tr><td><span class="pill t-mas">MASTER</span></td><td>SQ 7</td><td>Rs 25,00,000</td><td>Tier 3–4 + sub escalations</td><td>Cross-area audits</td><td>0.3%</td></tr>
+      <tr><td><span class="pill t-cor">CORPORATE</span></td><td>SQ 10</td><td>Rs 5,00,00,000</td><td>Tier 5 + master escalations</td><td>Province-level audits</td><td>0.2%</td></tr>
+      <tr><td><span class="pill t-glo">GLOBAL</span></td><td>SQ 10</td><td>$5,000,000 USD eq.</td><td>Tier 6 + cross-border</td><td>Region-level audits</td><td>0.15%</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============== 2. ONBOARDING FLOW ============== -->
+<section>
+  <h2><span class="n">2</span>Onboarding flow (any tier)</h2>
+  <p class="lede">From applicant to active franchisee. Same 6 stages for all tiers — depth and rigor scale up by tier.</p>
+
+  <div class="onb-flow">
+    <div class="ob"><div class="n">1</div><div class="ic">📝</div><b>Apply</b><small>Online form · tier · territory request · CV · references</small></div>
+    <div class="ob"><div class="n">2</div><div class="ic">🛡️</div><b>PSS / KYB</b><small>SQ 7+ verified · company KYB if Pvt Ltd</small></div>
+    <div class="ob"><div class="n">3</div><div class="ic">🗺️</div><b>Territory check</b><small>No conflict · viability assessment · revenue model</small></div>
+    <div class="ob"><div class="n">4</div><div class="ic">💰</div><b>Bond posted</b><small>Tier-specific bond escrowed (Murabaha)</small></div>
+    <div class="ob"><div class="n">5</div><div class="ic">🎓</div><b>Training</b><small>90-day curriculum · platform · DMO · CRB · STL · Wallet</small></div>
+    <div class="ob"><div class="n">6</div><div class="ic">✅</div><b>Activated</b><small>Territory deed signed · system access · first sub-franchise route</small></div>
+  </div>
+
+  <h3>Stage details</h3>
+  <ul>
+    <li><b>Apply:</b> 2-page online form. Submits: identity (CNIC), territory preference, qualifications, financial statements (for tiers 3+), references. Auto-routed to nearest existing tier-N+1 franchise for review.</li>
+    <li><b>PSS/KYB:</b> Must already be SQ7 for Sub/Master, SQ10 for Corporate/Global. If applying as a company, full KYB pipeline (SECP + NTN + UBO + AML).</li>
+    <li><b>Territory check:</b> System checks no overlap with existing franchises. Viability score computed from population, GDP per capita, internet penetration, existing seller density.</li>
+    <li><b>Bond:</b> Posted into wallet escrow. Held for tenure. 30% slashable by DMO on misconduct. Refund + Murabaha yield on voluntary exit.</li>
+    <li><b>Training:</b> 90-day program — week 1–2 platform overview, week 3–4 PSS workflows, week 5–6 CRB &amp; STL, week 7–8 DMO dispute handling, week 9–10 Wallet operations, week 11–12 territory-specific. Online + 2 in-person workshops at parent franchise.</li>
+    <li><b>Activation:</b> Territory deed digitally signed + on-chain anchored. Franchise admin dashboard access granted. Auto-onboarding test routing activated.</li>
+  </ul>
+</section>
+
+<!-- ============== 3. MODULES (to build) ============== -->
+<section>
+  <h2><span class="n">3</span>Core modules</h2>
+  <p class="lede">Build pattern follows ehb-pss — NestJS modules + Mongoose + Bull + Next.js admin. Keep <code>ehb-pss/franchise/</code> as the review-routing stub; create the new full franchise system as <code>ehb-franchise/</code>.</p>
+
+  <div class="modules">
+    <div class="mod exists"><span class="tag">backend</span><h4>franchise-registry</h4><p>Already in PSS: stores platform_id, area, contact. Extend with: tier (sub/master/corp/global), parent_id, territory, status, bond_escrow_id.</p></div>
+    <div class="mod plan"><span class="tag">backend</span><h4>franchise-application</h4><p>Application flow · territory check · viability scoring · auto-route to tier-N+1 reviewer.</p></div>
+    <div class="mod plan"><span class="tag">backend</span><h4>territory-mapper</h4><p>GIS-aware. Reverse-geocodes pin → UC → tehsil → district → province. Detects overlaps. Computes coverage.</p></div>
+    <div class="mod plan"><span class="tag">backend</span><h4>bond-escrow-adapter</h4><p>Talks to wallet service. Posts/refunds bond. Listens for slashing events. Murabaha yield accrual.</p></div>
+    <div class="mod plan"><span class="tag">backend</span><h4>training-tracker</h4><p>90-day curriculum progress · quiz scores · workshop attendance · final assessment.</p></div>
+    <div class="mod plan"><span class="tag">backend</span><h4>commission-engine</h4><p>On every transaction event → cascade commission to all tiers in chain · ledger entry · auto-payout.</p></div>
+    <div class="mod plan"><span class="tag">backend</span><h4>kpi-aggregator</h4><p>Per-franchise rolling KPIs: dispute speed · seller count · GMV · STL distribution · refill compliance %.</p></div>
+    <div class="mod plan"><span class="tag">backend</span><h4>inspector-pool</h4><p>Franchise-level inspectors used by CRB · DMO · STL physical verification. GPS routing · scheduling.</p></div>
+    <div class="mod plan"><span class="tag">backend</span><h4>territory-deed</h4><p>Digital franchise agreement · signature capture · blockchain anchor · renewal cycle.</p></div>
+  </div>
+</section>
+
+<!-- ============== 4. EXTENDED DATA MODEL ============== -->
+<section>
+  <h2><span class="n">4</span>Extended data model</h2>
+  <p class="lede">Extending the existing <code>Franchise</code> schema with hierarchy fields, bond linkage, KPIs.</p>
+
+  <div class="codeblock">
+{
+  <span class="key">_id</span>: <span class="key">ObjectId</span>,
+  <span class="key">tier</span>: <span class="str">"sub"</span> | <span class="str">"master"</span> | <span class="str">"corporate"</span> | <span class="str">"global"</span>,
+  <span class="key">parent_id</span>: <span class="key">ObjectId</span>,                  <span class="com">// null for global</span>
+  <span class="key">franchiser_user_id</span>: <span class="key">ObjectId</span>,         <span class="com">// the human who runs it</span>
+
+  <span class="com">// Territory</span>
+  <span class="key">territory</span>: {
+    <span class="key">name</span>: <span class="str">"Gulberg · Lahore"</span>,
+    <span class="key">type</span>: <span class="str">"tehsil"</span> | <span class="str">"district"</span> | <span class="str">"province"</span> | <span class="str">"country"</span> | <span class="str">"region"</span>,
+    <span class="key">codes</span>: { <span class="key">uc</span>: <span class="str">"LHR-12"</span>, <span class="key">district</span>: <span class="str">"LHR"</span>, <span class="key">province</span>: <span class="str">"PUNJAB"</span> },
+    <span class="key">polygon</span>: [ ... ],                <span class="com">// GeoJSON</span>
+    <span class="key">population_est</span>: <span class="num">450000</span>,
+    <span class="key">viability_score</span>: <span class="num">78</span>
+  },
+
+  <span class="com">// Status</span>
+  <span class="key">status</span>: <span class="str">"applied"</span> | <span class="str">"training"</span> | <span class="str">"active"</span> | <span class="str">"suspended"</span> | <span class="str">"terminated"</span>,
+  <span class="key">activated_at</span>: <span class="key">Date</span>,
+  <span class="key">deed_hash</span>: <span class="str">"0x..."</span>,                <span class="com">// blockchain anchor</span>
+
+  <span class="com">// Bond</span>
+  <span class="key">bond</span>: {
+    <span class="key">required_paisa</span>: <span class="num">25000000000</span>,
+    <span class="key">posted_paisa</span>: <span class="num">25000000000</span>,
+    <span class="key">escrow_id</span>: <span class="str">"esc_..."</span>,
+    <span class="key">slashed_total_paisa</span>: <span class="num">0</span>
+  },
+
+  <span class="com">// KPIs (rolling 90d)</span>
+  <span class="key">kpis</span>: {
+    <span class="key">sellers_under</span>: <span class="num">312</span>,
+    <span class="key">gmv_30d_paisa</span>: <span class="num">15400000000</span>,
+    <span class="key">avg_dispute_hours</span>: <span class="num">4.2</span>,
+    <span class="key">refill_compliance_pct</span>: <span class="num">98</span>,
+    <span class="key">stl_avg</span>: <span class="num">6.4</span>
+  },
+
+  <span class="com">// Operations</span>
+  <span class="key">inspectors</span>: [ <span class="str">"user_..."</span>, <span class="str">"user_..."</span> ],
+  <span class="key">contact</span>: { <span class="key">email</span>: <span class="str">"..."</span>, <span class="key">phone</span>: <span class="str">"..."</span> }
+}
+  </div>
+</section>
+
+<!-- ============== 5. COMMISSION CASCADE ============== -->
+<section>
+  <h2><span class="n">5</span>Commission cascade</h2>
+  <p class="lede">Every transaction on any of the 38 industries triggers a commission split. The franchise hierarchy receives a share of EHB's platform commission — not the seller's own revenue.</p>
+
+  <h3>Example: a Rs 10,000 sale on GoSellr</h3>
+  <div class="cascade">
+    <div class="cascade-row"><span class="role">Seller receives</span><span class="pct">95.0%</span><span class="ex">Rs 9,500</span></div>
+    <div class="cascade-row"><span class="role">EHB platform commission (5%)</span><span class="pct">5.0%</span><span class="ex">Rs 500</span></div>
+    <div class="cascade-row" style="padding-left:24px"><span class="role">→ EHB platform retained</span><span class="pct">2.5%</span><span class="ex">Rs 250</span></div>
+    <div class="cascade-row" style="padding-left:24px"><span class="role">→ Sub-Franchise (seller's area)</span><span class="pct">1.0%</span><span class="ex">Rs 100</span></div>
+    <div class="cascade-row" style="padding-left:24px"><span class="role">→ Master Franchise (district)</span><span class="pct">0.8%</span><span class="ex">Rs 80</span></div>
+    <div class="cascade-row" style="padding-left:24px"><span class="role">→ Corporate Franchise (province)</span><span class="pct">0.5%</span><span class="ex">Rs 50</span></div>
+    <div class="cascade-row" style="padding-left:24px"><span class="role">→ Global Franchise</span><span class="pct">0.2%</span><span class="ex">Rs 20</span></div>
+  </div>
+
+  <h3>Mechanics</h3>
+  <ul>
+    <li><b>Cascade is automatic.</b> On every confirmed transaction, commission-engine module computes splits and writes ledger entries.</li>
+    <li><b>Realtime balance.</b> Each franchise sees commission accruing live in their dashboard.</li>
+    <li><b>Monthly payout.</b> 1st of every month, wallet auto-transfers accrued balance to franchise wallet (after deductions: dispute losses, slashing share).</li>
+    <li><b>Cross-tier disputes deduct from offending tier.</b> If Sub mis-handles a dispute and Master corrects it, the cost is borne by Sub.</li>
+    <li><b>Cross-border</b> uses currency at transaction time — locked in PKR/AED/USD per tier's home currency. FX margin retained by EHB.</li>
+    <li><b>STL-of-seller affects cascade.</b> Free STL sales pay 10% (higher commission penalty). VIP+ sales pay 3.5% (lower). Sub-franchise share scales proportionally.</li>
+  </ul>
+</section>
+
+<!-- ============== 6. KPI DASHBOARD ============== -->
+<section>
+  <h2><span class="n">6</span>KPI dashboard (per franchise)</h2>
+  <p class="lede">Every franchise tier sees their performance metrics in real time. Drives quarterly bonuses, promotions to higher tier, and territory expansion eligibility.</p>
+
+  <h3>Tracked metrics</h3>
+  <ul>
+    <li><b>Sellers/providers onboarded</b> — count + delta vs last 30/90 days</li>
+    <li><b>GMV under territory</b> — total transaction volume · monthly trend</li>
+    <li><b>Avg dispute resolution time</b> — target &lt; 24 hr · color-coded</li>
+    <li><b>STL distribution</b> — % at Free/1-2/3-4/5-6/7-8/9-10 of sellers under franchise</li>
+    <li><b>Refill compliance %</b> — % of CRB certs refilled on time</li>
+    <li><b>Inspection backlog</b> — open physical-verification jobs older than 7 days</li>
+    <li><b>Commission earned</b> — monthly accrual + cumulative + payout history</li>
+    <li><b>Soft strikes received</b> — from DMO escalations</li>
+    <li><b>Cross-franchise comparison</b> — percentile rank among same-tier peers</li>
+  </ul>
+
+  <h3>Promotion thresholds</h3>
+  <p>Sub → Master requires: 90 days active · ≥4 sub-franchises under your supervision · GMV ≥ Rs 2cr/month · dispute time &lt; 8 hours · zero open DMO cases.</p>
+  <p>Master → Corporate requires: 12 months active · ≥3 master-franchises matured · province-wide coverage ≥ 60% · STL avg ≥ 5 · SQ10 PSS.</p>
+  <p>Corporate → Global requires: founder approval · 2+ countries operational · proven cross-border compliance · $50M+ annual GMV.</p>
+</section>
+
+<!-- ============== 7. INSPECTOR ROLE ============== -->
+<section>
+  <h2><span class="n">7</span>The inspector role</h2>
+  <p class="lede">Inspectors are the boots on the ground — used by CRB (physical verification), DMO (dispute fact-finding), and STL (shop &amp; production audits). They belong to franchise pools.</p>
+
+  <h3>Inspector certification</h3>
+  <ul>
+    <li>Must be PSS SQ7+ themselves</li>
+    <li>Pass an inspector-specific CRB exam (covering audit ethics, evidence handling, photo standards, blockchain hash submission)</li>
+    <li>Trained by parent franchise · 30-day shadowing program</li>
+    <li>Annual recertification + spot audits of their own work</li>
+    <li>Conflict-of-interest rules enforced (cannot inspect any entity they have business / family ties with)</li>
+  </ul>
+
+  <h3>Inspector mobile app features</h3>
+  <ul>
+    <li>Job queue (auto-routed from CRB/DMO/STL modules)</li>
+    <li>GPS-locked check-in (proves they were on-site)</li>
+    <li>Photo capture with EXIF (timestamp + GPS embedded)</li>
+    <li>Industry-specific checklists (different for pharmacy vs childcare vs mobile dealer)</li>
+    <li>Voice notes for additional observations</li>
+    <li>Signature capture from inspected entity</li>
+    <li>Submit → blockchain hash → triggers downstream cert/decision</li>
+  </ul>
+</section>
+
+<!-- ============== 8. LOCKED RULES ============== -->
+<section>
+  <h2><span class="n">8</span>Locked architectural rules</h2>
+  <div class="locked"><div class="lk">1</div><div><b>No franchise at Free STL.</b> Hard block — franchisers must reach PSS SQ7+ AND have bond posted before any franchise activity.</div></div>
+  <div class="locked"><div class="lk">2</div><div><b>One territory = one franchise per tier.</b> No overlapping coverage. New applications hit territory-mapper conflict check first.</div></div>
+  <div class="locked"><div class="lk">3</div><div><b>Franchise STL ≤ Franchiser STL.</b> The human bonds the unit.</div></div>
+  <div class="locked"><div class="lk">4</div><div><b>Commission cascade is automatic and immutable.</b> No manual overrides. Splits defined by tier hierarchy at transaction time.</div></div>
+  <div class="locked"><div class="lk">5</div><div><b>Inspector cannot self-verify.</b> Conflict-of-interest check on every routing decision.</div></div>
+  <div class="locked"><div class="lk">6</div><div><b>Bond is slashable up to 30% per DMO event.</b> Refundable on voluntary exit after 12 months with no open cases.</div></div>
+  <div class="locked"><div class="lk">7</div><div><b>Promotion to higher tier requires founder approval beyond Master.</b> Corporate and Global tiers carry country-level responsibility.</div></div>
+  <div class="locked"><div class="lk">8</div><div><b>Territory deed is on-chain.</b> Renewal cycle 5 years · re-hashed on each renewal · public verification possible.</div></div>
+  <div class="locked"><div class="lk">9</div><div><b>Franchiser ban cascades.</b> Banned franchiser → franchise unit suspended → sub-franchises temporarily reassigned to peer.</div></div>
+  <div class="locked"><div class="lk">10</div><div><b>Cross-border franchises follow local regulator.</b> Each country's compliance module ships independently; core platform stays one.</div></div>
+</section>
+
+<!-- ============== 9. ROADMAP ============== -->
+<section>
+  <h2><span class="n">9</span>Implementation roadmap</h2>
+  <div class="roadmap">
+    <div class="ph"><div class="num">Phase 1</div><h4>Foundation</h4><div class="time">Q3 2026</div><ul><li>franchise-registry extended</li><li>franchise-application module</li><li>territory-mapper (PK only)</li><li>Basic admin UI</li><li>Sub-Franchise tier live</li></ul></div>
+    <div class="ph"><div class="num">Phase 2</div><h4>Money + ops</h4><div class="time">Q4 2026</div><ul><li>commission-engine</li><li>bond-escrow-adapter</li><li>kpi-aggregator</li><li>inspector-pool</li><li>Master tier live</li></ul></div>
+    <div class="ph"><div class="num">Phase 3</div><h4>Training + deed</h4><div class="time">Q1 2027</div><ul><li>training-tracker</li><li>territory-deed on-chain</li><li>Inspector mobile app</li><li>Corporate tier live</li><li>Cross-tier dispute flow</li></ul></div>
+    <div class="ph"><div class="num">Phase 4</div><h4>Global</h4><div class="time">2027–2028</div><ul><li>Global tier live</li><li>GCC compliance module</li><li>Cross-border commission</li><li>Multi-currency wallet integration</li><li>Region-specific KPIs</li></ul></div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,#2E1065,#7C2D12);color:#fff;border:none">
+  <h2 style="color:#fff"><span class="n" style="background:linear-gradient(135deg,var(--gold),#B45309);color:#1A1A1A">✓</span>Plan status</h2>
+  <p style="color:rgba(255,255,255,.92)">Franchise is the third pillar (after PSS + CRB) of EHB's trust + revenue architecture. Existing stub in <code style="background:rgba(255,255,255,.10);color:#FBBF24;padding:1px 6px;border-radius:4px">ehb-pss/.../franchise/</code> stays for routing; full system builds as new project <code style="background:rgba(255,255,255,.10);color:#FBBF24;padding:1px 6px;border-radius:4px">ehb-franchise/</code>. Same monorepo conventions: NestJS · MongoDB · Bull · Next.js admin.</p>
+  <p style="color:rgba(255,255,255,.6);font-size:11.5px;margin-top:14px">EHB Franchise Master Plan v1.0 · Founder: Muhammad Rafi · May 22, 2026</p>
+</section>
+
+</div>
+</body>
+</html>

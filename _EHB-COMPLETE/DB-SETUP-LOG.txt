@@ -1,0 +1,76 @@
+Starting EHB Docker Postgres... 
+Error response from daemon: No such container: ehb-postgres
+Unable to find image 'postgres:16' locally
+16: Pulling from library/postgres
+1241050b0b0f: Pulling fs layer
+7fc7d55cf27e: Pulling fs layer
+9388bc0a8098: Pulling fs layer
+b45131cbfacd: Pulling fs layer
+6c05417960f5: Pulling fs layer
+61c89bffdf6a: Pulling fs layer
+b181572fe06f: Pulling fs layer
+18b8094b0912: Pulling fs layer
+6b52d0175b81: Pulling fs layer
+71d757e66b8c: Pulling fs layer
+e95a6c7ea7d4: Pulling fs layer
+da037c8341f5: Pulling fs layer
+54771d3c89de: Pulling fs layer
+926efa22a589: Pulling fs layer
+9388bc0a8098: Download complete
+1dcaf96a2d1a: Download complete
+6b52d0175b81: Download complete
+71d757e66b8c: Download complete
+18b8094b0912: Download complete
+6c05417960f5: Download complete
+1241050b0b0f: Download complete
+da037c8341f5: Download complete
+b45131cbfacd: Download complete
+e9d2e44a42e7: Download complete
+926efa22a589: Download complete
+61c89bffdf6a: Download complete
+7fc7d55cf27e: Download complete
+54771d3c89de: Download complete
+e95a6c7ea7d4: Download complete
+da037c8341f5: Pull complete
+e95a6c7ea7d4: Pull complete
+926efa22a589: Pull complete
+54771d3c89de: Pull complete
+61c89bffdf6a: Pull complete
+7fc7d55cf27e: Pull complete
+18b8094b0912: Pull complete
+b45131cbfacd: Pull complete
+b181572fe06f: Download complete
+9388bc0a8098: Pull complete
+6b52d0175b81: Pull complete
+6c05417960f5: Pull complete
+b181572fe06f: Pull complete
+71d757e66b8c: Pull complete
+1241050b0b0f: Pull complete
+Digest: sha256:fe03a7605299a34ddf5e4f285dff78c3d7190a576b3c6b46f2fcff69f4bffd54
+Status: Downloaded newer image for postgres:16
+a650ab0980e9c133cc92d78ec5f814aa9c1a72477dc13162fadd389d882a8eb0
+Waiting for Postgres... 
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+=== DATABASES === 
+                                                         List of databases
+      Name      |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | ICU Locale | ICU Rules |   Access privileges   
+----------------+----------+----------+-----------------+------------+------------+------------+-----------+-----------------------
+ ehb_backoffice | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_franchises | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_gosellr    | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_jps        | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_main       | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_pss        | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ postgres       | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ template0      | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =c/postgres          +
+                |          |          |                 |            |            |            |           | postgres=CTc/postgres
+ template1      | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =c/postgres          +
+                |          |          |                 |            |            |            |           | postgres=CTc/postgres
+(9 rows)
+
+DB-SETUP-DONE 

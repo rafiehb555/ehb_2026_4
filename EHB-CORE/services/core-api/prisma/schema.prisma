@@ -1,0 +1,490 @@
+// EHB Core — F1 UIDE schema (Vol 3 §3.1, §3.2 + serial counter).
+// Postgres per Vol 6 §3 (UIDE = transactional).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum IdentityStatus {
+  active
+  suspended
+  archived
+}
+
+enum RelationshipKind {
+  owns
+  employs
+  issues
+  serves
+  member_of
+  manages
+  parent_of
+}
+
+enum WorkspaceType {
+  company
+  franchise
+  department
+  personal
+}
+
+enum WorkspaceStatus {
+  active
+  suspended
+}
+
+/// Multi-tenant isolation boundary — Vol 3 §3.3. Its id/serial come from a UIDE
+/// identity (type WSP); every workspace-scoped write is stamped with workspaceId.
+model Workspace {
+  id       String          @id // = UIDE identity id (type WSP)
+  serial   String          @unique
+  orgId    String // FK -> identity(ORG) by UUID (no cross-DB FK)
+  region   String
+  type     WorkspaceType   @default(company)
+  parentId String? // franchise/department hierarchy
+  status   WorkspaceStatus @default(active)
+  createdAt DateTime       @default(now())
+
+  @@index([orgId])
+  @@index([parentId])
+}
+
+/// The DNA record for any EHB entity — Vol 3 §3.1.
+model Identity {
+  id        String         @id // UUIDv7 (internal PK)
+  serial    String         @unique // EHB-{TYPE}-{REGION}-{SEQ} (immutable)
+  type      String // entity type code (USR, ORG, ...)
+  region    String // ISO country
+  status    IdentityStatus @default(active)
+  // verification attaches (PSS person / KYB company) — never replaces identity
+  pssLevel   Int?
+  kyb        Boolean?
+  verifiedAt DateTime?
+  createdAt DateTime @default(now())
+
+  edgesFrom Relationship[] @relation("edgeFrom")
+  edgesTo   Relationship[] @relation("edgeTo")
+
+  @@index([type, region])
+  @@index([status])
+}
+
+/// UIDE relationship graph edge — Vol 3 §3.2.
+model Relationship {
+  id        String           @id // UUIDv7
+  fromId    String
+  toId      String
+  kind      RelationshipKind
+  scopeId   String? // workspace when workspace-bound (e.g. employment)
+  active    Boolean          @default(true)
+  createdAt DateTime         @default(now())
+
+  from Identity @relation("edgeFrom", fields: [fromId], references: [id])
+  to   Identity @relation("edgeTo", fields: [toId], references: [id])
+
+  @@index([fromId, kind])
+  @@index([toId, kind])
+}
+
+/// Atomic display-serial counter per (type, region) — Vol 3 §1 / Vol 6 §3.
+model SerialCounter {
+  type   String
+  region String
+  seq    Int    @default(0)
+
+  @@id([type, region])
+}
+
+// ---- E1 · UWE (Universal Work Engine) — Vol 3 §3.7 ----
+
+enum WorkKind {
+  job
+  project
+  task
+  order
+  service
+  consultancy
+  gig
+}
+
+enum WorkState {
+  created
+  assigned
+  accepted
+  in_progress
+  review
+  approved
+  closed
+  disputed
+}
+
+enum EmploymentType {
+  full_time
+  part_time
+  freelancer
+  contract
+  consultant
+  gig
+}
+
+enum EmploymentBranch {
+  full_time_branch
+  freelancer_branch
+}
+
+enum EmploymentStage {
+  profile
+  verification
+  learning
+  interview
+  offer
+  onboarding
+  probation
+  confirmation
+  performance
+  promotion
+  leadership
+  retirement
+  alumni
+}
+
+enum EmploymentStatus {
+  active
+  exited
+  alumni
+}
+
+/// Every unit of work runs one structure — Vol 2 §6, Vol 3 §3.7. Workspace-scoped.
+model WorkItem {
+  id          String    @id // UUIDv7
+  serial      String    @unique
+  kind        WorkKind
+  workspaceId String
+  ownerId     String
+  workerId    String?
+  state       WorkState @default(created)
+  createdAt   DateTime  @default(now())
+
+  @@index([workspaceId, state])
+  @@index([workerId])
+}
+
+/// Employment / engagement — a work specialization. Vol 2 §6.
+model Employment {
+  id          String           @id // UUIDv7
+  serial      String           @unique
+  workerId    String
+  employerId  String
+  workspaceId String
+  type        EmploymentType
+  branch      EmploymentBranch
+  stage       EmploymentStage  @default(profile)
+  status      EmploymentStatus @default(active)
+  startedOn   DateTime? // First Official Working Day → payroll trigger (USE)
+  createdAt   DateTime         @default(now())
+
+  @@index([workerId])
+  @@index([employerId, workspaceId])
+}
+
+// ---- E8 · UAE (Universal Analytics Engine) — Vol 1 §9 read-models ----
+
+/// Read-model counter built ONLY from fact events (Vol 1 §9). UAE never queries
+/// engine stores live — it projects from the Event Bus.
+model MetricCounter {
+  name      String
+  scope     String   @default("global")
+  value     BigInt   @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@id([name, scope])
+}
+
+// ---- E6 · UNE (Universal Notification Engine) — Vol 3 §3.11 ----
+
+enum Channel {
+  email
+  sms
+  push
+  whatsapp
+  in_app
+  announcement
+}
+
+enum NotificationStatus {
+  queued
+  sent
+  delivered
+  failed
+}
+
+enum Priority {
+  low
+  normal
+  high
+  urgent
+}
+
+/// One outbound message + delivery log — Vol 2 §11, Vol 3 §3.11.
+model Notification {
+  id          String             @id // UUIDv7
+  recipientId String
+  channel     Channel
+  templateId  String
+  language    String             @default("en")
+  priority    Priority           @default(normal)
+  status      NotificationStatus @default(queued)
+  eventRef    String?
+  at          DateTime           @default(now())
+
+  @@index([recipientId])
+  @@index([status])
+}
+
+/// Per-user channel preferences — Vol 2 §11.
+model NotificationPrefs {
+  ownerId         String  @id
+  channels        String[] // ordered preference, e.g. [in_app, push, sms]
+  language        String  @default("en")
+  quietHoursStart Int? // 0..23
+  quietHoursEnd   Int? // 0..23
+}
+
+// ---- E5 · UPRE (Universal Professional Reputation Engine) — Vol 3 §3.6 ----
+
+enum SignalSource {
+  performance
+  rating
+  learning
+  research
+  innovation
+  collaboration
+  work_quality
+}
+
+/// One lifelong 0–100 reputation — Vol 2 §4, Vol 3 §3.6.
+model Reputation {
+  ownerId   String   @id
+  score     Int      @default(50)
+  band      String   @default("Professional")
+  updatedAt DateTime @updatedAt
+}
+
+/// Append-only reputation signals (weighted inputs) — Vol 3 §3.6.
+model ReputationSignal {
+  id        String       @id // UUIDv7
+  ownerId   String
+  source    SignalSource
+  weight    Float
+  value     Float // -1..1
+  refId     String?
+  createdAt DateTime     @default(now())
+
+  @@index([ownerId])
+}
+
+// ---- E2 · USE (Universal Settlement Engine) — Vol 3 §3.8 ----
+
+enum SettlementType {
+  monthly
+  hourly
+  milestone
+  per_project
+  per_task
+  retainer
+  commission
+  bonus
+  reward
+  revenue_share
+  royalty
+  grant
+  scholarship
+  refund
+  penalty
+  escrow_release
+}
+
+enum SettlementState {
+  scheduled
+  escrow_held
+  released
+  refunded
+  held
+  failed
+}
+
+/// Settlement ledger — Vol 2 §7, Vol 3 §3.8. Amount in MINOR units (e.g. paisa).
+/// State transitions are audited (UGE) → tamper-evident. Wallet is a read view only.
+model Settlement {
+  id         String          @id // UUIDv7
+  serial     String          @unique
+  subjectId  String // who is paid
+  payerId    String
+  workRef    String? // work_item / employment
+  type       SettlementType
+  amount     Int // minor units
+  currency   String          @default("PKR")
+  state      SettlementState @default(scheduled)
+  gateRef    String? // UGE approval id for release/refund
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@index([subjectId, state])
+  @@index([workRef])
+}
+
+// ---- E3 · UCRE (Universal Case Resolution Engine) — Vol 3 §3.9 ----
+
+enum CaseKind {
+  payroll
+  freelance
+  order
+  refund
+  contract_violation
+  attendance
+  leave
+  promotion_appeal
+  cert_appeal
+  research_appeal
+  wallet
+  escrow_release
+  penalty_review
+}
+
+enum CaseState {
+  open
+  under_review
+  decided
+  appealed
+  closed
+}
+
+enum CaseOutcome {
+  upheld
+  rejected
+  partial
+  refund
+  hold
+  release
+}
+
+enum CollectedBy {
+  ai
+  human
+}
+
+/// Dispute/appeal case — Vol 2 §8, Vol 3 §3.9. Decision is human/DMO (UGE).
+model Case {
+  id           String       @id // UUIDv7
+  serial       String       @unique
+  kind         CaseKind
+  openedBy     String
+  againstId    String?
+  workRef      String?
+  officerId    String?
+  state        CaseState    @default(open)
+  outcome      CaseOutcome?
+  appealStatus String?
+  createdAt    DateTime     @default(now())
+  decidedAt    DateTime?
+
+  evidence CaseEvidence[]
+
+  @@index([state])
+  @@index([workRef])
+}
+
+/// Evidence attached to a case (append-only). AI may collect; humans decide.
+model CaseEvidence {
+  id          String      @id // UUIDv7
+  caseId      String
+  type        String
+  refId       String?
+  collectedBy CollectedBy @default(human)
+  at          DateTime    @default(now())
+
+  case Case @relation(fields: [caseId], references: [id])
+
+  @@index([caseId])
+}
+
+// ---- F3 · UGE (Universal Governance Engine) — Vol 3 §3.10 ----
+
+enum RoleName {
+  founder
+  dmo
+  dept_officer
+  franchise
+  company_admin
+  manager
+  member
+  guest
+  ai_agent
+}
+
+enum ApprovalStatus {
+  pending
+  approved
+  denied
+  escalated
+}
+
+/// RBAC assignment: a principal (UIDE id) holds a role in a scope.
+model RoleAssignment {
+  id          String   @id // UUIDv7
+  principalId String
+  role        RoleName
+  scopeId     String? // workspace/region/global (null = global)
+  createdAt   DateTime @default(now())
+
+  @@index([principalId])
+  @@unique([principalId, role, scopeId])
+}
+
+/// Governance policy — Vol 3 §3.10.
+model Policy {
+  id        String   @id // UUIDv7
+  serial    String   @unique
+  name      String
+  rule      Json
+  region    String?
+  createdAt DateTime @default(now())
+}
+
+/// Approval for a sensitive/human-gated action — Vol 2 §9, Vol 3 §3.10.
+/// decidedBy MUST be a human role (AI can never decide).
+model Approval {
+  id          String         @id // UUIDv7
+  action      String
+  requestedBy String
+  decidedBy   String?
+  status      ApprovalStatus @default(pending)
+  workspaceId String?
+  createdAt   DateTime       @default(now())
+  decidedAt   DateTime?
+
+  @@index([status])
+  @@index([workspaceId])
+}
+
+/// Immutable, append-only audit with hash-chain — Vol 3 §3.10, Vol 6 §3.
+/// Critical records also anchored on-chain via Integration Bus (F5).
+model Audit {
+  id          String   @id // UUIDv7
+  seq         Int      @unique @default(autoincrement()) // chain order
+  actorId     String?
+  action      String
+  targetId    String?
+  workspaceId String?
+  hashPrev    String?
+  hash        String
+  at          DateTime @default(now())
+
+  @@index([targetId])
+  @@index([workspaceId])
+}

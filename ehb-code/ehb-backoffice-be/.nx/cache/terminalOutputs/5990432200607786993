@@ -1,0 +1,101 @@
+[1m[33mOption "isolatedConfig" is deprecated: Automatic configuration of Webpack is deprecated in favor of an explicit 'webpack.config.js' file. This option will be removed in Nx 19. See https://nx.dev/recipes/webpack/webpack-config-setup.[39m[22m
+[1m[33mOption "isolatedConfig" is deprecated: Automatic configuration of Webpack is deprecated in favor of an explicit 'webpack.config.js' file. This option will be removed in Nx 19. See https://nx.dev/recipes/webpack/webpack-config-setup.[39m[22m
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 41.6 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (68419bf02e1f8cc2)
+[1m[31mStarting inspector on localhost:9229 failed: address already in use[39m[22m
+[1m[31m[39m[22m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +74ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTerminusModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFranchisesClientModule dependencies initialized[39m[38;5;3m +125ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseCoreModule dependencies initialized[39m[38;5;3m +36ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +20ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStaffModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuditModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +7ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFranchiseManagementModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/auth}:[39m[38;5;3m +130ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/login, POST} route[39m[38;5;3m +6ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/me, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/logout, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mFranchiseManagementController {/franchises}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/users/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/history, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/assign, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/revoke, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/health}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health/live, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health/ready, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +6ms[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32mEHB Backoffice API running on http://localhost:3011[39m
+[32m[Nest] 18084  - [39m05/18/2026, 10:25:28 PM [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32mSwagger docs: http://localhost:3011/api/docs[39m
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 41.9 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (eb9ffcd94366eab0)
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 42.3 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (0abb291f5fb5fff6)
+[1m[31mStarting inspector on localhost:9229 failed: address already in use[39m[22m
+[1m[31m[39m[22m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +23ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTerminusModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFranchisesClientModule dependencies initialized[39m[38;5;3m +49ms[39m
+[32m[Nest] 28460  - [39m05/19/2026, 11:39:58 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 42.3 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (8507962bce4e5285)
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 42.7 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (dc61e6aef2a5011c)
+[1m[31mStarting inspector on localhost:9229 failed: address already in use[39m[22m
+[1m[31m[39m[22m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +62ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTerminusModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFranchisesClientModule dependencies initialized[39m[38;5;3m +43ms[39m
+[32m[Nest] 25560  - [39m05/19/2026, 11:40:29 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: taskkill /pid 18084 /T /F
+ERROR: This operation returned because the timeout period expired.
+
+[90m    at genericNodeError (node:internal/errors:985:15)[39m
+[90m    at wrappedFn (node:internal/errors:539:14)[39m
+[90m    at ChildProcess.exithandler (node:child_process:417:12)[39m
+[90m    at ChildProcess.emit (node:events:508:28)[39m
+[90m    at maybeClose (node:internal/child_process:1101:16)[39m
+[90m    at ChildProcess._handle.onexit (node:internal/child_process:305:5)[39m {
+  code: [33m1[39m,
+  killed: [33mfalse[39m,
+  signal: [1mnull[22m,
+  cmd: [32m'taskkill /pid 18084 /T /F'[39m
+}
+
+Node.js v24.12.0

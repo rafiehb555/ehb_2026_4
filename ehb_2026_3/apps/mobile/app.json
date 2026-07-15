@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "EHB Dev AI",
+    "slug": "ehb-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "ehb",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0C0E1A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ehb.mobile",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "EHB Dev AI uses your microphone for voice queries.",
+        "NSCameraUsageDescription": "Upload photos for AI diagnosis (e.g. skin / x-ray)."
+      }
+    },
+    "android": {
+      "package": "com.ehb.mobile",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0C0E1A"
+      },
+      "permissions": ["RECORD_AUDIO", "CAMERA", "INTERNET"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "apiBase": "https://ehb-api.fly.dev",
+      "aiCoreBase": "https://ehb-ai-core.fly.dev"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

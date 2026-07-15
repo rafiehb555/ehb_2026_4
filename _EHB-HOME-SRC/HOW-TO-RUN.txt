@@ -1,0 +1,9 @@
+EHB HOME - Next.js project (localhost:3100)
+==============================================
+1) Node.js 20+ install hona chahiye (nodejs.org).
+2) Is folder mein terminal/CMD kholein.
+3) npm install        (pehli baar - deps install)
+4) npm run dev         (server start on http://localhost:3100)
+5) Browser: http://localhost:3100/
+
+Home design: public/EHB-HOME.html  | Pages: app/**  | Components: components/**

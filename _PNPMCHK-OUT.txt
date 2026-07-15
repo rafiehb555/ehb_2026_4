@@ -1,0 +1,11 @@
+=== node === 
+v24.7.0
+=== pnpm === 
+10.33.0
+=== corepack === 
+0.34.0
+=== robocopy === 
+       Simple Usage :: ROBOCOPY source destination /MIR
+    For more usage information run ROBOCOPY /?
+C:\Windows\System32\Robocopy.exe
+PNPMCHK-DONE 

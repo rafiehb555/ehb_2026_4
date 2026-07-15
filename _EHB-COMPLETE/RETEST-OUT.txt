@@ -1,0 +1,24 @@
+====== EHB FULL RETEST ====== 
+ 
+--- FRONTENDS (expect 200) --- 
+Landing  ^(http://localhost:3000^)  HTTP 200  time=0.065504s 
+Main  ^(http://localhost:4000^)  HTTP 200  time=0.374231s 
+PSS  ^(http://localhost:4001^)  HTTP 307  time=0.117791s 
+GoSellr  ^(http://localhost:4002^)  HTTP 200  time=0.089775s 
+JPS  ^(http://localhost:4006^)  HTTP 200  time=0.103029s 
+Franchises  ^(http://localhost:4010^)  HTTP 200  time=0.136711s 
+Backoffice  ^(http://localhost:4011^)  HTTP 200  time=0.176895s 
+ 
+--- BACKENDS (server alive if not 000) --- 
+Main  ^(http://localhost:5000/api^)  HTTP 404 
+PSS  ^(http://localhost:3001/api^)  HTTP 404 
+GoSellr  ^(http://localhost:3002/api^)  HTTP 404 
+JPS  ^(http://localhost:3006/api^)  HTTP 404 
+Franchises  ^(http://localhost:3010/api^)  HTTP 404 
+Backoffice  ^(http://localhost:3011/api^)  HTTP 404 
+ 
+--- DOCKER POSTGRES --- 
+/var/run/postgresql:5432 - accepting connections
+--- REDIS PING --- 
+Error response from daemon: No such container: ehb-redis
+RETEST-DONE 

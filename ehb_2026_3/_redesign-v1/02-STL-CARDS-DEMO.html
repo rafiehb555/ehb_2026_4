@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHB AI · STL Cards Demo · All 7 Types</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: #0C0E1A;
+    color: #F0F2FA;
+    font-family: "DM Sans", system-ui, sans-serif;
+    margin: 0;
+  }
+  .urdu { font-family: "Noto Nastaliq Urdu", serif; }
+
+  .stl-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 2px 6px rgba(0,0,0,0.3);
+    font-size: 11px;
+    height: 24px;
+    position: relative;
+  }
+  .stl-badge.md { font-size: 12px; height: 28px; padding: 5px 12px; }
+  .stl-badge.lg { font-size: 14px; height: 36px; padding: 6px 14px; }
+  .stl-l1 { background: linear-gradient(135deg, #5C6072, #2C2E3A); }
+  .stl-l2 { background: linear-gradient(135deg, #4A7FBC, #1E3A5F); }
+  .stl-l3 { background: linear-gradient(135deg, #4DAB7E, #1F5A3E); }
+  .stl-l4 { background: linear-gradient(135deg, #4DA8B5, #1E5862); }
+  .stl-l5 { background: linear-gradient(135deg, #6F62D6, #3B2F8A); }
+  .stl-l6 { background: linear-gradient(135deg, #8B4DC4, #4F1F7A); }
+  .stl-l7 { background: linear-gradient(135deg, #C44D8B, #7A1F50); }
+  .stl-l8 { background: linear-gradient(135deg, #F0B90B, #7A5A04); }
+  .stl-l9 { background: linear-gradient(135deg, #8B6B3F, #3F2D14); }
+  .stl-l10 { background: linear-gradient(135deg, #5F4D7A, #2F1F4A); }
+  .stl-locked { opacity: 0.55; }
+  .stl-locked::before {
+    content: '🔒'; position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .stl-locked > * { opacity: 0; }
+  .stl-you {
+    position: absolute; top: -6px; right: -8px;
+    background: #F0B90B; color: black; font-size: 8px; font-weight: 700;
+    padding: 2px 6px; border-radius: 100px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+
+  .card {
+    background: #13162A;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+  .card:hover { border-color: rgba(123,110,246,0.35); transform: translateY(-2px); }
+  .card-glow:hover { box-shadow: 0 8px 32px rgba(123,110,246,0.2); }
+
+  .trust-box {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .refill-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 100px;
+    font-size: 10px; font-weight: 500;
+  }
+  .refill-warn { background: rgba(245,158,11,0.2); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
+  .refill-expired { background: rgba(239,68,68,0.2); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+
+  .progress-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #7B6EF6, #2BBFA0); }
+
+  .btn-primary {
+    background: #7B6EF6; color: white; padding: 8px 16px; border-radius: 8px;
+    font-weight: 500; font-size: 13px; transition: all 200ms; cursor: pointer; width: 100%;
+  }
+  .btn-primary:hover { background: #9384FF; }
+  .btn-disabled {
+    background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.3);
+    cursor: not-allowed; padding: 8px 16px; border-radius: 8px;
+    font-weight: 500; font-size: 13px; width: 100%;
+  }
+  .btn-secondary {
+    background: rgba(123,110,246,0.2); color: #B8AFFF; padding: 8px 16px;
+    border-radius: 8px; font-weight: 500; font-size: 13px; cursor: pointer;
+    border: 1px solid rgba(123,110,246,0.4); width: 100%;
+  }
+  .btn-secondary:hover { background: rgba(123,110,246,0.3); }
+
+  .ai-glow { box-shadow: 0 0 24px rgba(123,110,246,0.25); }
+
+  /* Section headers */
+  .section-h {
+    font-size: 22px; font-weight: 700; color: white;
+    margin-bottom: 4px;
+  }
+  .section-sub { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ TOP HEADER ═══════════════════ -->
+<div class="border-b border-white/5 bg-[#13162A]/40 sticky top-0 z-50 backdrop-blur">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#7B6EF6] to-[#2BBFA0] flex items-center justify-center text-xl">🎨</div>
+      <div>
+        <div class="font-bold text-lg">EHB AI · STL Cards Demo</div>
+        <div class="text-xs text-white/50">All 7 card types · STL display rules · Pakistani context</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-sm text-white/60">
+      <span>Founder priority · 2026-05-08</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ INTRO ═══════════════════ -->
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+  <!-- STL Ladder Reference -->
+  <section class="mb-12 p-6 card">
+    <h2 class="section-h">🪜 STL Ladder · 10 Levels (color reference)</h2>
+    <p class="section-sub">Yeh colors har card pe consistent rahenge · L1 gray (entry) → L10 royal (supreme)</p>
+    <div class="flex flex-wrap gap-2">
+      <span class="stl-badge stl-l1"><span>L1</span><span>FREE</span></span>
+      <span class="stl-badge stl-l2"><span>L2</span><span>BASIC</span></span>
+      <span class="stl-badge stl-l3"><span>L3</span><span>NORMAL</span></span>
+      <span class="stl-badge stl-l4"><span>L4</span><span>STANDARD</span></span>
+      <span class="stl-badge stl-l5"><span>L5</span><span>ADVANCED</span></span>
+      <span class="stl-badge stl-l6"><span>L6</span><span>HIGH</span></span>
+      <span class="stl-badge stl-l7"><span>L7</span><span>PRO</span></span>
+      <span class="stl-badge stl-l8"><span>L8</span><span>VIP</span></span>
+      <span class="stl-badge stl-l9"><span>L9</span><span>ELITE</span></span>
+      <span class="stl-badge stl-l10"><span>L10</span><span>SUPREME</span></span>
+    </div>
+    <div class="mt-4 text-sm text-white/60">
+      <strong>MIN-Chain Rule:</strong> Final EHB-STL = MIN(all components on the card). Yeh founder formula hai · 58 gold-master tests pass karte hain.
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 1 · PRODUCT CARD ═══════════════════ -->
+  <section class="mb-12">
+    <h2 class="section-h">1️⃣ Product Card · GoSellr Marketplace</h2>
+    <p class="section-sub">Product STL + Seller STL → Final EHB-STL (MIN-chain) · har item per dikhega</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Card 1: Standard product -->
+      <div class="card card-glow">
+        <div class="relative">
+          <div class="w-full h-40 bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center text-6xl">🎧</div>
+          <div class="absolute top-3 right-3"><span class="stl-badge stl-l4"><span>L4</span><span>STANDARD</span></span></div>
+        </div>
+        <div class="p-4 space-y-3">
+          <h3 class="font-semibold text-sm">Sony WH-CH520 Wireless Headphones</h3>
+          <div class="text-xs text-white/60">⭐ 4.5 (124 reviews)</div>
+          <div class="text-lg font-bold text-amber-400">₨ 8,500</div>
+          <div class="trust-box space-y-1.5 text-xs">
+            <div class="text-[10px] uppercase tracking-wider text-white/40">Trust breakdown</div>
+            <div class="flex justify-between"><span class="text-white/70">Product</span><span class="stl-badge stl-l4 md"><span>L4</span></span></div>
+            <div class="flex justify-between"><span class="text-white/70">Seller · ElectroMart KHI</span><span class="stl-badge stl-l6 md"><span>L6</span></span></div>
+            <div class="flex justify-between pt-1.5 mt-1.5 border-t border-white/10"><span class="font-semibold">Final EHB-STL</span><span class="stl-badge stl-l4 md"><span>L4</span><span>STANDARD</span></span></div>
+            <div class="text-[10px] text-white/40 italic">MIN-chain: lowest wins</div>
+          </div>
+          <button class="btn-primary">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Card 2: High-trust product -->
+      <div class="card card-glow">
+        <div class="relative">
+          <div class="w-full h-40 bg-gradient-to-br from-amber-500/20 to-pink-500/20 flex items-center justify-center text-6xl">⌚</div>
+          <div class="absolute top-3 right-3"><span class="stl-badge stl-l7"><span>L7</span><span>PRO</span></span></div>
+        </div>
+        <div class="p-4 space-y-3">
+          <h3 class="font-semibold text-sm">Apple Watch Series 9 · 45mm</h3>
+          <div class="text-xs text-white/60">⭐ 4.9 (412 reviews)</div>
+          <div class="text-lg font-bold text-amber-400">₨ 145,000</div>
+          <div class="trust-box space-y-1.5 text-xs">
+            <div class="text-[10px] uppercase tracking-wider text-white/40">Trust breakdown</div>
+            <div class="flex justify-between"><span class="text-white/70">Product</span><span class="stl-badge stl-l7 md"><span>L7</span></span></div>
+            <div class="flex justify-between"><span class="text-white/70">Seller · iZone Lahore</span><span class="stl-badge stl-l8 md"><span>L8</span></span></div>
+            <div class="flex justify-between pt-1.5 mt-1.5 border-t border-white/10"><span class="font-semibold">Final EHB-STL</span><span class="stl-badge stl-l7 md"><span>L7</span><span>PRO</span></span></div>
+          </div>
+          <button class="btn-primary">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Card 3: LOCKED for current user (L9) -->
+      <div class="card opacity-90">
+        <div class="relative">
+          <div class="w-full h-40 bg-gradient-to-br from-purple-700/30 to-amber-500/20 flex items-center justify-center text-6xl filter grayscale">💎</div>
+          <div class="absolute top-3 right-3"><span class="stl-badge stl-l9 stl-locked"><span>L9</span><span>ELITE</span></span></div>
+          <div class="absolute inset-0 flex items-center justify-center bg-black/40 text-4xl">🔒</div>
+        </div>
+        <div class="p-4 space-y-3">
+          <h3 class="font-semibold text-sm">Hublot Big Bang · Limited Edition</h3>
+          <div class="text-xs text-white/60">⭐ 5.0 (12 reviews)</div>
+          <div class="text-lg font-bold text-amber-400">₨ 2,400,000</div>
+          <div class="trust-box space-y-1.5 text-xs">
+            <div class="text-[10px] uppercase tracking-wider text-white/40">Trust breakdown</div>
+            <div class="flex justify-between"><span class="text-white/70">Product</span><span class="stl-badge stl-l9 md"><span>L9</span></span></div>
+            <div class="flex justify-between"><span class="text-white/70">Seller · Premium Galaxy</span><span class="stl-badge stl-l9 md"><span>L9</span></span></div>
+            <div class="flex justify-between pt-1.5 mt-1.5 border-t border-white/10"><span class="font-semibold">Final EHB-STL</span><span class="stl-badge stl-l9 md"><span>L9</span><span>ELITE</span></span></div>
+          </div>
+          <button class="btn-disabled">Reach L9 to unlock 🔒</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 2 · SERVICE PROVIDER ═══════════════════ -->
+  <section class="mb-12">
+    <h2 class="section-h">2️⃣ Service Provider · Doctor / Lawyer / Tutor / Rider</h2>
+    <p class="section-sub">Provider STL + CRB cert + PSS + refill warning</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Doctor -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-500 to-blue-500 flex items-center justify-center text-xl font-bold">AK</div>
+          <div class="flex-1">
+            <h3 class="font-semibold">Dr. Ali Khan</h3>
+            <div class="text-xs text-white/60">Cardiologist · DHA Lahore</div>
+            <div class="text-xs text-white/60 mt-1">⭐ 4.9 (87 reviews)</div>
+          </div>
+          <span class="stl-badge stl-l7 lg"><span>L7</span><span>PRO</span></span>
+        </div>
+        <div class="trust-box space-y-1.5 text-xs mb-4">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Trust</div>
+          <div class="flex justify-between"><span class="text-white/70">STL</span><span class="font-medium">L7 PRO</span></div>
+          <div class="flex justify-between"><span class="text-white/70">CRB cert</span><span class="font-medium text-emerald-400">✓ Cardiology · 2026</span></div>
+          <div class="flex justify-between"><span class="text-white/70">PSS</span><span class="font-medium">L8 (verified)</span></div>
+        </div>
+        <button class="btn-primary">Book consultation</button>
+      </div>
+
+      <!-- Tutor (V1 priority) -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-xl font-bold">SA</div>
+          <div class="flex-1">
+            <h3 class="font-semibold">Sir Salman Ahmad</h3>
+            <div class="text-xs text-white/60">Math · Class 5-10 · Islamabad</div>
+            <div class="text-xs text-white/60 mt-1">⭐ 4.8 (52 reviews) · 38 students</div>
+          </div>
+          <span class="stl-badge stl-l6 lg"><span>L6</span><span>HIGH</span></span>
+        </div>
+        <div class="trust-box space-y-1.5 text-xs mb-4">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Trust</div>
+          <div class="flex justify-between"><span class="text-white/70">STL</span><span class="font-medium">L6 HIGH</span></div>
+          <div class="flex justify-between"><span class="text-white/70">CRB cert</span><span class="font-medium text-emerald-400">✓ Math (FBISE) · 2027</span></div>
+          <div class="flex justify-between"><span class="text-white/70">PSS</span><span class="font-medium">L4 (verified)</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Languages</span><span class="font-medium">UR · EN · Roman</span></div>
+        </div>
+        <button class="btn-primary">Book session · ₨ 1,500/hr</button>
+      </div>
+
+      <!-- Lawyer with REFILL WARNING -->
+      <div class="card p-5">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-500 to-red-500 flex items-center justify-center text-xl font-bold">FZ</div>
+          <div class="flex-1">
+            <h3 class="font-semibold">Adv. Fatima Zaidi</h3>
+            <div class="text-xs text-white/60">Family Law · Karachi High Court</div>
+            <div class="text-xs text-white/60 mt-1">⭐ 4.7 (34 reviews)</div>
+          </div>
+          <span class="stl-badge stl-l5 lg" style="border: 1px solid #F59E0B;"><span>L5</span><span>ADV</span></span>
+        </div>
+        <div class="trust-box space-y-1.5 text-xs mb-4">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Trust</div>
+          <div class="flex justify-between"><span class="text-white/70">STL</span><span class="font-medium">L5 ADVANCED</span></div>
+          <div class="flex justify-between"><span class="text-white/70">CRB cert</span><span class="font-medium">✓ Bar Council · 2026</span></div>
+          <div class="flex justify-between"><span class="text-white/70">PSS</span><span class="font-medium">L7 (verified)</span></div>
+          <div class="pt-2 mt-2 border-t border-white/10">
+            <span class="refill-pill refill-warn">🟡 Refill in 5 days</span>
+          </div>
+        </div>
+        <button class="btn-primary">Book consultation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 3 · COURSE CARD (V1 PRIORITY) ═══════════════════ -->
+  <section class="mb-12">
+    <h2 class="section-h">3️⃣ Course / Lesson Card · EHB Education AI (V1 priority)</h2>
+    <p class="section-sub">Course STL + Tutor STL + Institution STL → Final EHB-STL (MIN-chain)</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Math Class 5 -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div class="text-3xl">🧮</div>
+          <span class="stl-badge stl-l5"><span>L5</span><span>ADV</span></span>
+        </div>
+        <div class="text-xs text-white/60 mb-1">Math · Class 5</div>
+        <h3 class="font-semibold mb-3">Fractions Explained</h3>
+        <div class="text-xs text-white/60 mb-3">Last: Chapter 4</div>
+        <div class="trust-box space-y-1.5 text-xs mb-3">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Trust breakdown</div>
+          <div class="flex justify-between"><span class="text-white/70">Course</span><span class="stl-badge stl-l5 md"><span>L5</span></span></div>
+          <div class="flex justify-between"><span class="text-white/70">Tutor · Salman A.</span><span class="stl-badge stl-l6 md"><span>L6</span></span></div>
+          <div class="flex justify-between"><span class="text-white/70">Inst · ABC Academy</span><span class="stl-badge stl-l7 md"><span>L7</span></span></div>
+          <div class="flex justify-between pt-1.5 mt-1.5 border-t border-white/10"><span class="font-semibold">Final EHB-STL</span><span class="stl-badge stl-l5 md"><span>L5</span></span></div>
+        </div>
+        <div class="mb-3">
+          <div class="flex justify-between text-xs text-white/60 mb-1"><span>60% complete</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+        </div>
+        <button class="btn-primary">Resume →</button>
+      </div>
+
+      <!-- Urdu poetry -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div class="text-3xl urdu" style="font-size: 32px;">اردو</div>
+          <span class="stl-badge stl-l4"><span>L4</span><span>STD</span></span>
+        </div>
+        <div class="text-xs text-white/60 mb-1">Urdu · Class 5</div>
+        <h3 class="font-semibold mb-3">Iqbal ki Shayari · Bachon ke Liye</h3>
+        <div class="text-xs text-white/60 mb-3">Not started · 8 lessons</div>
+        <div class="trust-box space-y-1.5 text-xs mb-3">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Trust breakdown</div>
+          <div class="flex justify-between"><span class="text-white/70">Course</span><span class="stl-badge stl-l4 md"><span>L4</span></span></div>
+          <div class="flex justify-between"><span class="text-white/70">FBISE Curriculum</span><span class="stl-badge stl-l8 md"><span>L8</span></span></div>
+          <div class="flex justify-between pt-1.5 mt-1.5 border-t border-white/10"><span class="font-semibold">Final EHB-STL</span><span class="stl-badge stl-l4 md"><span>L4</span></span></div>
+        </div>
+        <button class="btn-primary">Start →</button>
+      </div>
+
+      <!-- Crash course (premium · L7) -->
+      <div class="card card-glow p-5 ai-glow">
+        <div class="flex items-start justify-between mb-3">
+          <div class="text-3xl">⚡</div>
+          <span class="stl-badge stl-l7"><span>L7</span><span>PRO</span></span>
+        </div>
+        <div class="text-xs text-emerald-400 mb-1">⚡ Crash Course · 2 min</div>
+        <h3 class="font-semibold mb-3">Pakistan Studies · Class 5 Pre-Exam Boost</h3>
+        <div class="text-xs text-white/60 mb-3">Top 10 facts · AI-generated · daily refresh</div>
+        <div class="trust-box space-y-1.5 text-xs mb-3">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Trust breakdown</div>
+          <div class="flex justify-between"><span class="text-white/70">Course</span><span class="stl-badge stl-l7 md"><span>L7</span></span></div>
+          <div class="flex justify-between"><span class="text-white/70">AI source · KB</span><span class="stl-badge stl-l8 md"><span>L8</span></span></div>
+          <div class="flex justify-between pt-1.5 mt-1.5 border-t border-white/10"><span class="font-semibold">Final EHB-STL</span><span class="stl-badge stl-l7 md"><span>L7</span></span></div>
+        </div>
+        <button class="btn-primary">Start crash · 2 min ⚡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 4 · JOB CARD ═══════════════════ -->
+  <section class="mb-12">
+    <h2 class="section-h">4️⃣ Job Card · JPS · Career AI</h2>
+    <p class="section-sub">Employer STL + required STL/CRB/PSS gates · "Apply" disabled if user STL < required</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Standard job -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <h3 class="font-semibold text-lg">Software Engineer (Junior)</h3>
+            <div class="text-sm text-white/60">TechCo Pakistan · Karachi</div>
+          </div>
+          <span class="stl-badge stl-l6"><span>L6</span><span>HIGH</span></span>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-white/60 mb-3">
+          <span>📍 Karachi</span><span>·</span><span>Full-time</span><span>·</span>
+          <span class="text-amber-400 font-medium">₨ 80K-120K/mo</span>
+        </div>
+        <div class="trust-box space-y-1.5 text-xs mb-4">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Requirements</div>
+          <div class="flex justify-between"><span class="text-white/70">Min STL</span><span class="font-medium">L4 STANDARD</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Min CRB</span><span class="font-medium">L3 (any cert)</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Min PSS</span><span class="font-medium">L3 (verified)</span></div>
+        </div>
+        <button class="btn-primary">Apply now</button>
+      </div>
+
+      <!-- High-tier job · LOCKED -->
+      <div class="card p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <h3 class="font-semibold text-lg">Senior Backend Engineer</h3>
+            <div class="text-sm text-white/60">FinTech Karachi · Hybrid</div>
+          </div>
+          <span class="stl-badge stl-l8"><span>L8</span><span>VIP</span></span>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-white/60 mb-3">
+          <span>📍 Karachi</span><span>·</span><span>Full-time</span><span>·</span>
+          <span class="text-amber-400 font-medium">₨ 350K-550K/mo</span>
+        </div>
+        <div class="trust-box space-y-1.5 text-xs mb-4">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Requirements</div>
+          <div class="flex justify-between"><span class="text-white/70">Min STL</span><span class="font-medium">L7 PRO</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Min CRB</span><span class="font-medium">L6 (Backend cert)</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Min PSS</span><span class="font-medium">L5 (KYC complete)</span></div>
+        </div>
+        <button class="btn-disabled">Reach L7 to apply 🔒</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 5 · AI TOOL CARD ═══════════════════ -->
+  <section class="mb-12">
+    <h2 class="section-h">5️⃣ AI Tool Card · EHB AI Marketplace</h2>
+    <p class="section-sub">Min STL gate + free quota + paid tier + source STL</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Listing checker -->
+      <div class="card card-glow p-5 ai-glow">
+        <div class="flex items-start justify-between mb-3">
+          <div class="text-4xl">🎯</div>
+          <span class="stl-badge stl-l1"><span>L1+</span></span>
+        </div>
+        <h3 class="font-semibold mb-2">Listing Quality Checker</h3>
+        <p class="text-sm text-white/60 mb-4">AI scores your GoSellr listing 0-100 + 3 suggestions to improve.</p>
+        <div class="trust-box space-y-1.5 text-xs mb-4">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Access</div>
+          <div class="flex justify-between"><span class="text-white/70">Min STL</span><span class="font-medium">L1 FREE</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Free tier</span><span class="font-medium">3 uses/day</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Unlimited</span><span class="font-medium text-amber-400">Pro+</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Source</span><span class="font-medium">KB · L7</span></div>
+        </div>
+        <button class="btn-primary">Try now</button>
+      </div>
+
+      <!-- AI Tutor -->
+      <div class="card card-glow p-5 ai-glow">
+        <div class="flex items-start justify-between mb-3">
+          <div class="text-4xl">🤖</div>
+          <span class="stl-badge stl-l1"><span>L1+</span></span>
+        </div>
+        <h3 class="font-semibold mb-2">EHB AI Tutor (8 modes)</h3>
+        <p class="text-sm text-white/60 mb-4">Explain · ELI5 · Crash · Summary · Quiz · Ask · Weak · Notes</p>
+        <div class="trust-box space-y-1.5 text-xs mb-4">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Access</div>
+          <div class="flex justify-between"><span class="text-white/70">Min STL</span><span class="font-medium">L0/L1</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Free L0</span><span class="font-medium">3 queries/day</span></div>
+          <div class="flex justify-between"><span class="text-white/70">L1+</span><span class="font-medium text-emerald-400">Unlimited</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Source</span><span class="font-medium">FBISE · L8</span></div>
+        </div>
+        <button class="btn-primary">Open Tutor →</button>
+      </div>
+
+      <!-- Resume builder · LOCKED -->
+      <div class="card p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div class="text-4xl filter grayscale">📄</div>
+          <span class="stl-badge stl-l4"><span>L4+</span></span>
+        </div>
+        <h3 class="font-semibold mb-2">AI Resume Builder · Pro</h3>
+        <p class="text-sm text-white/60 mb-4">Generate ATS-optimized resume + cover letter for each job.</p>
+        <div class="trust-box space-y-1.5 text-xs mb-4">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Access</div>
+          <div class="flex justify-between"><span class="text-white/70">Min STL</span><span class="font-medium">L4 STANDARD</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Free tier</span><span class="font-medium">1 use/week</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Unlimited</span><span class="font-medium text-amber-400">Business+</span></div>
+        </div>
+        <button class="btn-disabled">Reach L4 to use 🔒</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 6 · FRANCHISE CARD ═══════════════════ -->
+  <section class="mb-12">
+    <h2 class="section-h">6️⃣ Franchise Card · Sub / Master / Country</h2>
+    <p class="section-sub">Owner STL + Faculty avg + Compliance + Operations → Final Sub STL (capped 80 first 12mo)</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Sub-Academy -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="text-xs text-white/60 mb-1">🌐 Sub-Academy · Education</div>
+            <h3 class="font-semibold">ABC Academy</h3>
+            <div class="text-xs text-white/60">F-7 Markaz · Islamabad</div>
+          </div>
+          <span class="stl-badge stl-l6 lg"><span>L6</span><span>HIGH</span></span>
+        </div>
+        <div class="trust-box space-y-1.5 text-xs mb-3">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Franchise STL breakdown</div>
+          <div class="flex justify-between"><span class="text-white/70">Owner STL</span><span class="font-medium">L8 VIP</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Faculty avg</span><span class="font-medium">L6</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Compliance</span><span class="font-medium">95/100</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Operations</span><span class="font-medium">90/100</span></div>
+          <div class="flex justify-between pt-1.5 mt-1.5 border-t border-white/10"><span class="font-semibold">Final Sub STL</span><span class="stl-badge stl-l6 md"><span>L6</span></span></div>
+        </div>
+        <div class="text-xs text-white/60 mb-3 flex flex-wrap gap-2">
+          <span>12 tutors</span><span>·</span>
+          <span>145 students</span><span>·</span>
+          <span>₨ 8,40,000 MTD</span>
+        </div>
+        <button class="btn-primary">View dashboard</button>
+      </div>
+
+      <!-- Sub-Tutor (single) -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="text-xs text-white/60 mb-1">🌐 Sub-Tutor · Education</div>
+            <h3 class="font-semibold">Sir Salman Ahmad</h3>
+            <div class="text-xs text-white/60">G-9 · Islamabad</div>
+          </div>
+          <span class="stl-badge stl-l5 lg"><span>L5</span><span>ADV</span></span>
+        </div>
+        <div class="trust-box space-y-1.5 text-xs mb-3">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">Franchise STL breakdown</div>
+          <div class="flex justify-between"><span class="text-white/70">Owner STL</span><span class="font-medium">L6 HIGH</span></div>
+          <div class="flex justify-between"><span class="text-white/70">CRB cert</span><span class="font-medium">✓ Math · 2027</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Compliance</span><span class="font-medium">88/100</span></div>
+          <div class="flex justify-between"><span class="text-white/70">Operations</span><span class="font-medium">82/100</span></div>
+          <div class="flex justify-between pt-1.5 mt-1.5 border-t border-white/10"><span class="font-semibold">Final Sub STL</span><span class="stl-badge stl-l5 md"><span>L5</span></span></div>
+        </div>
+        <div class="text-xs text-white/60 mb-3 flex flex-wrap gap-2">
+          <span>1 tutor</span><span>·</span>
+          <span>38 students</span><span>·</span>
+          <span>₨ 1,80,000 MTD</span>
+        </div>
+        <button class="btn-primary">View dashboard</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 7 · USER PROFILE ═══════════════════ -->
+  <section class="mb-12">
+    <h2 class="section-h">7️⃣ User Profile Card · Self View</h2>
+    <p class="section-sub">Final STL + 3-component breakdown + AI Coach button · "★ YOU" marker</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Student profile -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-emerald-500 flex items-center justify-center text-2xl font-bold">SA</div>
+          <div class="flex-1">
+            <h3 class="font-semibold text-lg">Salman Ahmad</h3>
+            <div class="text-xs text-white/60">@salman_a</div>
+            <div class="text-xs text-white/40 mt-1">Member since Apr 2026</div>
+          </div>
+          <span class="stl-badge stl-l4 lg"><span>L4</span><span>STD</span><span class="stl-you">★ YOU</span></span>
+        </div>
+        <div class="trust-box space-y-2 text-xs mb-3">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">My STL</div>
+          <div class="flex justify-between text-base font-semibold">
+            <span class="text-white">Final EHB-STL</span><span>L4 STANDARD</span>
+          </div>
+          <div class="space-y-1.5 pt-2 mt-2 border-t border-white/10">
+            <div class="flex justify-between">
+              <div><div class="text-white/70">PSS</div><div class="text-[10px] text-white/40">CNIC ✓ · address ✓</div></div>
+              <span class="font-medium">L4</span>
+            </div>
+            <div class="flex justify-between">
+              <div><div class="text-white/70">CRB</div><div class="text-[10px] text-white/40">1 cert</div></div>
+              <span class="font-medium">L2</span>
+            </div>
+            <div class="flex justify-between">
+              <div><div class="text-white/70">DMO</div><div class="text-[10px] text-emerald-400">✓ clean record</div></div>
+              <span class="font-medium">L8</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-white/60 mb-3">
+          <span>🔥 7-day streak</span><span>·</span><span>🏆 5/10 badges</span>
+        </div>
+        <button class="btn-secondary">🤖 How to grow my STL?</button>
+      </div>
+
+      <!-- Tutor profile -->
+      <div class="card card-glow p-5">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-purple-500 flex items-center justify-center text-2xl font-bold">FZ</div>
+          <div class="flex-1">
+            <h3 class="font-semibold text-lg">Fatima Zaidi</h3>
+            <div class="text-xs text-white/60">@fatima_z · Tutor (Sub-Tutor)</div>
+            <div class="text-xs text-white/40 mt-1">Member since Jan 2026</div>
+          </div>
+          <span class="stl-badge stl-l7 lg"><span>L7</span><span>PRO</span><span class="stl-you">★ YOU</span></span>
+        </div>
+        <div class="trust-box space-y-2 text-xs mb-3">
+          <div class="text-[10px] uppercase tracking-wider text-white/40">My STL</div>
+          <div class="flex justify-between text-base font-semibold">
+            <span class="text-white">Final EHB-STL</span><span>L7 PRO</span>
+          </div>
+          <div class="space-y-1.5 pt-2 mt-2 border-t border-white/10">
+            <div class="flex justify-between">
+              <div><div class="text-white/70">PSS</div><div class="text-[10px] text-white/40">video KYC · business ✓</div></div>
+              <span class="font-medium">L7</span>
+            </div>
+            <div class="flex justify-between">
+              <div><div class="text-white/70">CRB</div><div class="text-[10px] text-white/40">2 certs (Math · Physics)</div></div>
+              <span class="font-medium">L8</span>
+            </div>
+            <div class="flex justify-between">
+              <div><div class="text-white/70">DMO</div><div class="text-[10px] text-emerald-400">✓ clean record</div></div>
+              <span class="font-medium">L9</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-white/60 mb-3">
+          <span>⭐ 4.9 rating</span><span>·</span><span>52 students</span><span>·</span><span>📚 18 mo teaching</span>
+        </div>
+        <button class="btn-secondary">🤖 How to reach L8?</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER NOTES ═══════════════════ -->
+  <section class="mt-16 p-6 card border-purple-500/30">
+    <h2 class="section-h">📌 Implementation Notes (for dev team)</h2>
+    <ul class="text-sm text-white/70 space-y-2 list-disc pl-6">
+      <li>Yeh demo HTML hai (Tailwind CDN). Production code: <code class="text-amber-400">apps/web/components/stl/StlCards.tsx</code></li>
+      <li>Components TypeScript + React · drop-in ready · sirf <code class="text-amber-400">import</code> + use</li>
+      <li>STL formula: <code class="text-amber-400">apps/web/lib/stl/min-chain.ts</code> · 58 gold-master tests pass</li>
+      <li>Founder rules built-in: MIN-chain math · refill warnings · locked tiers · "★ YOU" markers · color gradients</li>
+      <li>WCAG 2.1 AA contrast tested · multilingual ready (text props) · respects existing theme tokens</li>
+      <li>Sprint S1 task: replace existing static cards with these in <code class="text-amber-400">/education · /gosellr · /seller · /jobs · /ai-marketplace · /franchise · /profile</code></li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>

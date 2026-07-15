@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EHB · JPS — Professional Life Journey (Live Flow)</title>
+<style>
+  :root{ --bg:#0C0E1A; --card:#13162A; --nested:#1A1D33; --sidebar:#0A0C16; --purple:#7B6EF6; --teal:#2BBFA0; --amber:#F0A030; --border:rgba(255,255,255,.07); }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:#cfd2e6; font-family:'DM Sans',system-ui,Segoe UI,sans-serif; }
+  .head{ display:flex; align-items:center; gap:14px; padding:16px 22px; border-bottom:1px solid var(--border); background:linear-gradient(135deg,#13162A,#0C0E1A); position:sticky; top:0; z-index:5; }
+  .emblem{ width:42px; height:42px; border-radius:11px; display:grid; place-items:center; font-weight:800; color:#fff; background:linear-gradient(135deg,#7C3AED,#5B21B6); }
+  .title{ font-size:18px; font-weight:800; color:#fff; }
+  .sub{ font-size:12px; color:#8b90a8; }
+  .wrap{ display:grid; grid-template-columns:300px 1fr 340px; gap:14px; padding:16px 22px; align-items:start; max-width:1500px; margin:0 auto; }
+  .col{ min-width:0; }
+  .steps,.right{ background:var(--sidebar); border:1px solid var(--border); border-radius:14px; padding:14px; }
+  .steps .lbl{ font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:#8b90a8; margin-bottom:10px; }
+  .step{ display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border-radius:9px; font-size:12.5px; color:#aeb2c8; margin-bottom:3px; }
+  .step .num{ width:20px; height:20px; border-radius:6px; flex:none; display:grid; place-items:center; font-size:11px; font-weight:700; background:#1A1D33; color:#8b90a8; }
+  .step.done{ color:#cfe9df; } .step.done .num{ background:var(--teal); color:#04140f; }
+  .step.cur{ background:#151831; color:#fff; box-shadow:inset 0 0 0 1px rgba(123,110,246,.5); } .step.cur .num{ background:var(--purple); color:#fff; }
+  .stage{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .stage h3{ margin:0 0 6px; font-size:19px; color:#fff; }
+  .eng{ display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(123,110,246,.14); color:#b9b1ff; border:1px solid rgba(123,110,246,.3); margin:0 6px 6px 0; }
+  .gchip{ display:inline-block; font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(240,160,48,.14); color:#f0b34a; border:1px solid rgba(240,160,48,.35); }
+  .desc{ color:#aeb2c8; font-size:13px; line-height:1.55; margin:8px 0 12px; }
+  .api{ font-size:11px; color:#5a5f78; margin-bottom:12px; } .api b{ color:#8b90a8; }
+  .btn{ border:none; border-radius:10px; padding:11px 18px; font-weight:700; font-size:13px; cursor:pointer; }
+  .primary{ background:linear-gradient(135deg,#7B6EF6,#5B21B6); color:#fff; }
+  .approve{ background:linear-gradient(135deg,#F0A030,#B4700F); color:#231400; }
+  .ghost{ background:#1A1D33; color:#cfd2e6; border:1px solid rgba(255,255,255,.1); }
+  .btn:disabled{ opacity:.4; cursor:not-allowed; }
+  .gatebox{ padding:12px 14px; border-radius:11px; background:rgba(240,160,48,.08); border:1px solid rgba(240,160,48,.3); color:#f0c184; font-size:12.5px; }
+  .okbox{ margin-top:14px; padding:11px 14px; border-radius:11px; background:rgba(43,191,160,.1); border:1px solid rgba(43,191,160,.35); color:#8fe6cf; font-size:12.5px; }
+  .rcard{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; }
+  .rcard h4{ margin:0 0 8px; font-size:12px; letter-spacing:.4px; text-transform:uppercase; color:#8b90a8; }
+  .kv{ display:flex; justify-content:space-between; font-size:12px; color:#cfd2e6; padding:3px 0; border-bottom:1px dashed rgba(255,255,255,.05); }
+  .repscore{ font-size:30px; font-weight:800; color:#fff; }
+  .repband{ font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(123,110,246,.16); color:#b9b1ff; }
+  .viewtabs{ display:flex; gap:6px; margin-bottom:8px; }
+  .viewtabs button{ flex:1; font-size:10.5px; font-weight:700; padding:5px; border-radius:7px; background:#1A1D33; color:#8b90a8; border:1px solid rgba(255,255,255,.08); cursor:pointer; }
+  .viewtabs button.on{ background:var(--purple); color:#fff; }
+  .psec{ font-size:11.5px; color:#cfd2e6; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,.05); } .psec b{ color:#9fa4c0; font-weight:600; text-transform:capitalize; }
+  .locked{ color:#5a5f78; font-style:italic; }
+  .evlog{ font-family:ui-monospace,Menlo,monospace; font-size:11px; line-height:1.5; color:#9aa0bd; max-height:220px; overflow:auto; }
+  .e-event{ color:#b9b1ff; } .e-engine{ color:#8fe6cf; } .e-gate{ color:#f0b34a; } .e-t{ color:#5a5f78; }
+  @media(max-width:1000px){ .wrap{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="emblem">JPS</div>
+    <div>
+      <div class="title">JPS — Professional Life Journey <span style="font-size:11px;color:#2BBFA0">● live flow</span></div>
+      <div class="sub">Runs on EHB Core engines · UIDE · UPPE · UPRE · UWE · USE · UCRE · UKE · UGE · maps to /api/v1/jps</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="col steps" id="steps"></div>
+    <div class="col"><div class="stage" id="stage"></div></div>
+    <div class="col right" id="right"></div>
+  </div>
+
+<script>
+(function(){
+  var stepsEl=document.getElementById('steps'), stageEl=document.getElementById('stage'), rightEl=document.getElementById('right');
+  var S;
+  function reset(){ S={seq:{},prof:'',emp:'',ws:'',job:'',employment:'',startedOn:'',passport:{},rep:{signals:[],score:50,band:'Professional'},settlements:[],cases:[],approvals:{},events:[],idx:0,view:'public',lastMsg:''}; }
+  function serial(t){ S.seq[t]=(S.seq[t]||0)+1; return 'EHB-'+t+'-PK-'+String(S.seq[t]).padStart(9,'0'); }
+  function push(sec,rec){ (S.passport[sec]=S.passport[sec]||[]).push(rec); }
+  function money(n){ return 'PKR '+n.toLocaleString(); }
+  function ev(m,k){ S.events.unshift({t:new Date().toLocaleTimeString(),m:m,k:k||'engine'}); }
+  function score(sigs){ var d=0; for(var i=0;i<sigs.length;i++) d+=sigs[i].value*sigs[i].weight*10; return Math.max(0,Math.min(100,Math.round(50+d))); }
+  function band(s){ return s<=20?'Beginner':s<=40?'Developing':s<=60?'Professional':s<=80?'Advanced':s<=95?'Expert':'Elite'; }
+  function approveGate(a){ S.approvals[a]={status:'approved'}; ev('UGE ← human approval granted: '+a,'gate'); }
+  function publish(name,payload){ payload=payload||{}; ev('event: '+name,'event');
+    if(name==='work.completed'){
+      S.settlements.push({serial:serial('STL'),type:'per_project',amount:0,state:'scheduled'}); ev('USE ← settlement scheduled');
+      S.rep.signals.push({value:0.4,weight:0.9}); S.rep.score=score(S.rep.signals); S.rep.band=band(S.rep.score); publish('reputation.updated',{});
+      push('projects',{ref:payload.ref||S.job}); ev('UPPE ← passport.projects'); ev('UAE ← analytics counter++'); ev('UNE ← notify professional');
+    } else if(name==='reputation.updated'){ push('reputation',{score:S.rep.score,band:S.rep.band}); }
+    else if(name==='settlement.released'){ push('wallet_summary_view',{amount:payload.amount}); ev('UNE ← notify (payment received)'); ev('UAE ← analytics amount+='+payload.amount); }
+    else if(name==='case.opened'){ ev('UNE ← notify parties · routed to DMO queue'); }
+  }
+  var stages=[
+    {label:'Register Professional',eng:['UIDE','UPPE'],api:'POST /jps/professional',desc:'Mint a lifelong identity (UUID + serial) and initialise the employee-owned Professional Passport.',run:function(){S.prof=serial('USR');push('identity',{name:'Ali Raza'});return 'Professional minted · '+S.prof+' · passport created.';}},
+    {label:'PSS Verification (L5)',eng:['PSS→UIDE','UPPE'],api:'POST /jps/professional/:id/verify',desc:'Identity verification (PSS) attaches to the DNA — it never replaces it.',run:function(){push('pss_status',{pssLevel:5});return 'PSS Level 5 attached to identity.';}},
+    {label:'Learning (TypeScript)',eng:['UKE','UPPE'],api:'POST /jps/professional/:id/learning',desc:'Enroll a course from the Knowledge Engine; the learning record lands in the passport.',run:function(){push('learning',{course:'TypeScript'});return 'Course enrolled · passport.learning updated.';}},
+    {label:'Register Employer + Workspace',eng:['UIDE','Workspace'],api:'POST /jps/employer',desc:'Employer gets its own identity (ORG) and an isolated multi-tenant workspace.',run:function(){S.emp=serial('ORG');S.ws=serial('WSP');return 'Employer '+S.emp+' · workspace '+S.ws+'.';}},
+    {label:'Post Job',eng:['UGE','UWE'],gate:'job_publish',api:'POST /jps/job',desc:'Publishing a job is a governed action — a human/DMO officer must approve before it goes live.',run:function(){S.job=serial('WRK');return 'Job published as work item · '+S.job+'.';}},
+    {label:'Apply (candidate → job)',eng:['UWE'],api:'POST /jps/job/:id/apply',desc:'The candidate is assigned to the job work item (AI-matched in the real product).',run:function(){return 'Candidate '+S.prof+' assigned to job '+S.job+'.';}},
+    {label:'Offer / Hire',eng:['UWE','UGE','UPPE'],gate:'offer',api:'POST /jps/hire',desc:'Employment is created; advancing to OFFER is human-gated. Candidate joins the workspace; passport records employment.',run:function(){S.employment=serial('CTR');push('employment',{employer:S.emp,stage:'offer'});return 'Employment '+S.employment+' → stage: offer · candidate added to workspace.';}},
+    {label:'Onboarding (payroll trigger)',eng:['UWE','UGE'],gate:'joining',api:'POST /jps/employment/:id/onboard',desc:'Joining is human-gated. Onboarding sets the First Official Working Day — payroll becomes active from here.',run:function(){S.startedOn=new Date().toLocaleDateString();return 'Stage: onboarding · startedOn '+S.startedOn+' · payroll ACTIVE.';}},
+    {label:'Run Payroll',eng:['USE','UGE'],gate:'financial',api:'POST /jps/payroll',desc:'Money movement is a human-gated financial action. USE releases the salary; Wallet is just the read view.',run:function(){S.settlements.push({serial:serial('STL'),type:'monthly',amount:500000,state:'released'});publish('settlement.released',{amount:500000});return 'Salary '+money(500000)+' released via USE.';}},
+    {label:'Complete Work → CHAIN',eng:['UWE→USE→UPRE→UPPE→UAE→UNE'],api:'POST /jps/work/:id/complete',desc:'Approving the work fires the canonical chain: settlement scheduled → reputation up → passport project → analytics → notify. Watch the panels + event log.',run:function(){publish('work.completed',{ref:S.job});return 'work.completed → full engine chain fired.';}},
+    {label:'Open Dispute (→ DMO)',eng:['UCRE'],api:'POST /jps/dispute',desc:'A complaint opens a case in the Case Resolution Engine, routed to a DMO officer — humans decide, AI only assists.',run:function(){S.cases.push({serial:serial('CASE'),kind:'payroll',state:'open'});publish('case.opened',{});return 'Case opened · routed to DMO. (Officer decides outcome.)';}}
+  ];
+  var VIEWS=['public','employer','private'], PUBLIC=['identity','pss_status','reputation'], EMPLOYER=['identity','pss_status','reputation','learning','employment'];
+  function visible(sec){ if(S.view==='private')return true; if(S.view==='employer')return EMPLOYER.indexOf(sec)>-1; return PUBLIC.indexOf(sec)>-1; }
+
+  function renderSteps(){
+    stepsEl.innerHTML='<div class="lbl">Professional Life Journey</div>'+stages.map(function(s,i){
+      var cls=i<S.idx?'done':(i===S.idx?'cur':''); var n=i<S.idx?'✓':(i+1);
+      return '<div class="step '+cls+'"><span class="num">'+n+'</span><span>'+s.label+(s.gate?' 🔒':'')+'</span></div>';
+    }).join('');
+  }
+  function renderStage(){
+    if(S.idx>=stages.length){
+      stageEl.innerHTML='<h3>🎉 Journey complete</h3><div class="desc">All stages ran through the EHB Core engines. These same actions wire to <b>/api/v1/jps/*</b> once the backend is live.</div><button class="btn ghost" id="rs">↻ Restart flow</button>';
+      document.getElementById('rs').onclick=function(){reset();renderAll();}; renderSteps(); return;
+    }
+    var s=stages[S.idx]; var gated=s.gate && !S.approvals[s.gate];
+    stageEl.innerHTML='<h3>Stage '+(S.idx+1)+' · '+s.label+'</h3>'+
+      '<div style="margin:10px 0">'+s.eng.map(function(e){return '<span class="eng">'+e+'</span>';}).join('')+(s.gate?'<span class="gchip">🔒 human gate: '+s.gate+'</span>':'')+'</div>'+
+      '<div class="desc">'+s.desc+'</div><div class="api">API · <b>'+s.api+'</b></div>'+
+      (gated
+        ? '<div class="gatebox">⛔ This action needs a <b>human / DMO officer</b> approval before it can run. AI can only recommend — it never decides.</div><div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn approve" id="ap">✔ Approve as DMO officer</button><button class="btn primary" id="run" disabled>Run stage</button></div>'
+        : '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="run">▶ Run this stage</button>'+(S.idx>0?'<button class="btn ghost" id="rs2">↻ Restart</button>':'')+'</div>')+
+      (S.lastMsg?'<div class="okbox">✅ '+S.lastMsg+'</div>':'');
+    var ap=document.getElementById('ap'); if(ap)ap.onclick=function(){approveGate(s.gate);renderAll();};
+    var run=document.getElementById('run'); if(run)run.onclick=function(){S.lastMsg=s.run();S.idx++;renderAll();};
+    var rs2=document.getElementById('rs2'); if(rs2)rs2.onclick=function(){reset();renderAll();};
+  }
+  function renderRight(){
+    var secs=Object.keys(S.passport);
+    var pass=secs.length?secs.map(function(sec){ return visible(sec)?'<div class="psec"><b>'+sec.replace(/_/g,' ')+'</b> · '+S.passport[sec].length+' record(s)</div>':'<div class="psec locked"><b>'+sec.replace(/_/g,' ')+'</b> · hidden in '+S.view+' view</div>'; }).join(''):'<div class="psec locked">No records yet — run stage 1.</div>';
+    var evlog=S.events.length?S.events.slice(0,40).map(function(e){return '<div><span class="e-t">'+e.t+'</span> <span class="e-'+e.k+'">'+e.m+'</span></div>';}).join(''):'<div class="locked">No events yet.</div>';
+    var wallet=S.settlements.filter(function(x){return x.state==='released';}).reduce(function(a,x){return a+x.amount;},0);
+    rightEl.innerHTML=
+      '<div class="rcard"><h4>🧬 Identity</h4><div class="kv"><span>Professional</span><span>'+(S.prof||'—')+'</span></div><div class="kv"><span>Employer</span><span>'+(S.emp||'—')+'</span></div><div class="kv"><span>Workspace</span><span>'+(S.ws||'—')+'</span></div><div class="kv"><span>Employment</span><span>'+(S.employment||'—')+'</span></div></div>'+
+      '<div class="rcard"><h4>⭐ Reputation (UPRE)</h4><div style="display:flex;align-items:center;gap:12px"><span class="repscore">'+S.rep.score+'</span><span class="repband">'+S.rep.band+'</span><span style="font-size:11px;color:#8b90a8">'+S.rep.signals.length+' signal(s)</span></div></div>'+
+      '<div class="rcard"><h4>💳 Wallet view (USE)</h4><div class="kv"><span>Released balance</span><span>'+money(wallet)+'</span></div><div class="kv"><span>Ledger entries</span><span>'+S.settlements.length+'</span></div></div>'+
+      '<div class="rcard"><h4>🛡️ Passport (UPPE)</h4><div class="viewtabs">'+VIEWS.map(function(v){return '<button class="'+(S.view===v?'on':'')+'" data-v="'+v+'">'+v+'</button>';}).join('')+'</div>'+pass+'</div>'+
+      '<div class="rcard"><h4>⚖️ Cases (UCRE)</h4><div class="kv"><span>Open cases</span><span>'+S.cases.length+'</span></div></div>'+
+      '<div class="rcard"><h4>📡 Event log (chain)</h4><div class="evlog">'+evlog+'</div></div>';
+    var tabs=rightEl.querySelectorAll('.viewtabs button');
+    for(var i=0;i<tabs.length;i++){ tabs[i].onclick=(function(b){return function(){S.view=b.getAttribute('data-v');renderRight();};})(tabs[i]); }
+  }
+  function renderAll(){ renderSteps(); renderStage(); renderRight(); }
+  reset(); renderAll();
+})();
+</script>
+</body>
+</html>

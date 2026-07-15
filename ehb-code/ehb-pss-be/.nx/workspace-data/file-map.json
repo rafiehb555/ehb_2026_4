@@ -1,0 +1,749 @@
+{
+  "version": "6.0",
+  "nxVersion": "19.8.14",
+  "deps": {
+    "@nestjs/axios": "^3.0.2",
+    "@nestjs/bull": "^11.0.4",
+    "@nestjs/common": "^10.3.0",
+    "@nestjs/config": "^3.2.0",
+    "@nestjs/core": "^10.3.0",
+    "@nestjs/event-emitter": "^2.0.4",
+    "@nestjs/jwt": "^10.2.0",
+    "@nestjs/passport": "^10.0.3",
+    "@nestjs/platform-express": "^10.3.0",
+    "@nestjs/swagger": "^7.3.0",
+    "@prisma/client": "^6.19.3",
+    "axios": "^1.6.7",
+    "bcrypt": "^5.1.1",
+    "bull": "^4.16.5",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "passport-local": "^1.0.0",
+    "reflect-metadata": "^0.2.1",
+    "rxjs": "^7.8.1",
+    "@nx/eslint": "^19.0.0",
+    "@nx/jest": "^19.0.0",
+    "@nx/js": "^19.0.0",
+    "@nx/nest": "^19.0.0",
+    "@nx/node": "^19.0.0",
+    "@nx/webpack": "^19.0.0",
+    "@types/bcrypt": "^5.0.2",
+    "@types/bull": "^3.15.9",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.0",
+    "@types/passport-jwt": "^4.0.0",
+    "@types/passport-local": "^1.0.38",
+    "jest": "^29.7.0",
+    "nx": "^19.0.0",
+    "prisma": "^6.19.3",
+    "ts-jest": "^29.1.2",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.2"
+  },
+  "pathMappings": {
+    "@ehb-pss/types": [
+      "libs/pss-types/src/index.ts"
+    ],
+    "@ehb-pss/utils": [
+      "libs/pss-utils/src/index.ts"
+    ],
+    "@ehb-pss/dtos": [
+      "libs/pss-dtos/src/index.ts"
+    ]
+  },
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": ".env.example",
+        "hash": "4284216447360933877"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "14879652924490185789"
+      },
+      {
+        "file": "fix-checksum.sql",
+        "hash": "7268501749377556220"
+      },
+      {
+        "file": "nx.json",
+        "hash": "1362166096271780374"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "14639337017331184522"
+      },
+      {
+        "file": "package.json",
+        "hash": "2372522220661182564"
+      },
+      {
+        "file": "prisma/migrations/20260617173759_init/migration.sql",
+        "hash": "1874733289123612691"
+      },
+      {
+        "file": "prisma/migrations/20260619153734_webhook_updated_at_auto/migration.sql",
+        "hash": "1764787912977245318"
+      },
+      {
+        "file": "prisma/migrations/20260619_add_sq_level_assigned_to_sq_requests/migration.sql",
+        "hash": "6370877417063153561"
+      },
+      {
+        "file": "prisma/migrations/20260621160000_add_entity_subtype/migration.sql",
+        "hash": "13451066782582139859"
+      },
+      {
+        "file": "prisma/migrations/20260622120000_add_verification_apps/migration.sql",
+        "hash": "15039918775956493660"
+      },
+      {
+        "file": "prisma/migrations/20260623120000_add_changes_requested/migration.sql",
+        "hash": "9921954853433624946"
+      },
+      {
+        "file": "prisma/migrations/migration_lock.toml",
+        "hash": "872437952673290735"
+      },
+      {
+        "file": "prisma/schema.prisma",
+        "hash": "11553568067879495500"
+      },
+      {
+        "file": "scripts/seed-gosellr-product.sql",
+        "hash": "18169938099668619775"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "9886361304207519790"
+      }
+    ],
+    "projectFileMap": {
+      "pss-utils": [
+        {
+          "file": "libs/pss-utils/project.json",
+          "hash": "5646762947342918164"
+        },
+        {
+          "file": "libs/pss-utils/src/index.ts",
+          "hash": "11239347331646032885"
+        },
+        {
+          "file": "libs/pss-utils/src/platform-key.util.ts",
+          "hash": "8496947533074212052"
+        },
+        {
+          "file": "libs/pss-utils/src/sq-score.util.ts",
+          "hash": "17725289095327494066",
+          "deps": [
+            "pss-types"
+          ]
+        },
+        {
+          "file": "libs/pss-utils/tsconfig.json",
+          "hash": "1922272723822365469"
+        },
+        {
+          "file": "libs/pss-utils/tsconfig.lib.json",
+          "hash": "10342249783091684093"
+        }
+      ],
+      "pss-types": [
+        {
+          "file": "libs/pss-types/project.json",
+          "hash": "15383723851222938563"
+        },
+        {
+          "file": "libs/pss-types/src/entity.interface.ts",
+          "hash": "12838827746428931925"
+        },
+        {
+          "file": "libs/pss-types/src/index.ts",
+          "hash": "16426673895869918119"
+        },
+        {
+          "file": "libs/pss-types/src/platform.interface.ts",
+          "hash": "17175895425348603182"
+        },
+        {
+          "file": "libs/pss-types/src/sq-level.interface.ts",
+          "hash": "9160959885617369613"
+        },
+        {
+          "file": "libs/pss-types/src/sq-request.interface.ts",
+          "hash": "6794822384761769522"
+        },
+        {
+          "file": "libs/pss-types/tsconfig.json",
+          "hash": "1922272723822365469"
+        },
+        {
+          "file": "libs/pss-types/tsconfig.lib.json",
+          "hash": "10342249783091684093"
+        }
+      ],
+      "pss-dtos": [
+        {
+          "file": "libs/pss-dtos/project.json",
+          "hash": "563948787040619740"
+        },
+        {
+          "file": "libs/pss-dtos/src/index.ts",
+          "hash": "10459943509343294888"
+        },
+        {
+          "file": "libs/pss-dtos/src/platform-register.dto.ts",
+          "hash": "9651872168355270794",
+          "deps": [
+            "npm:@nestjs/swagger",
+            "npm:class-validator"
+          ]
+        },
+        {
+          "file": "libs/pss-dtos/src/sq-status.dto.ts",
+          "hash": "5786155868869374728",
+          "deps": [
+            "npm:@nestjs/swagger",
+            "npm:class-validator",
+            "pss-types"
+          ]
+        },
+        {
+          "file": "libs/pss-dtos/src/sq-submit.dto.ts",
+          "hash": "4251559962863180476",
+          "deps": [
+            "npm:@nestjs/swagger",
+            "npm:class-validator"
+          ]
+        },
+        {
+          "file": "libs/pss-dtos/src/user-verify.dto.ts",
+          "hash": "4722652286972263856",
+          "deps": [
+            "npm:@nestjs/swagger",
+            "npm:class-validator"
+          ]
+        },
+        {
+          "file": "libs/pss-dtos/src/webhook-decision.dto.ts",
+          "hash": "16375483081161727398",
+          "deps": [
+            "npm:@nestjs/swagger",
+            "pss-types"
+          ]
+        },
+        {
+          "file": "libs/pss-dtos/tsconfig.json",
+          "hash": "1922272723822365469"
+        },
+        {
+          "file": "libs/pss-dtos/tsconfig.lib.json",
+          "hash": "10342249783091684093"
+        }
+      ],
+      "pss-api": [
+        {
+          "file": "apps/pss-api/jest.config.ts",
+          "hash": "7587937335161773649"
+        },
+        {
+          "file": "apps/pss-api/project.json",
+          "hash": "16230425271546045130"
+        },
+        {
+          "file": "apps/pss-api/src/app.module.ts",
+          "hash": "13515284109547904815",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config",
+            "npm:@nestjs/event-emitter"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/common/prisma-exception.filter.ts",
+          "hash": "2755499222000771322",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/core",
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/main.ts",
+          "hash": "16800902705064413381",
+          "deps": [
+            "npm:@nestjs/core",
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:@nestjs/config"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/audit/audit-log.schema.ts",
+          "hash": "11605705882687092230",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/audit/audit.controller.ts",
+          "hash": "16598820577094617615",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/audit/audit.module.ts",
+          "hash": "17407148208532394203",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/audit/audit.service.ts",
+          "hash": "4502595401975916803",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "npm:@nestjs/event-emitter"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/auth/admin-key.guard.ts",
+          "hash": "15988419906247307014",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/auth/admin-or-service-key.guard.ts",
+          "hash": "7507904603449632595",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/auth/auth.module.ts",
+          "hash": "15457340030773827957",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/auth/ehb-user.guard.ts",
+          "hash": "16982877690931221959",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:express",
+            "npm:axios"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/auth/platform-key.guard.ts",
+          "hash": "2226429760064223223",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:express"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/auth/roles.decorator.ts",
+          "hash": "11243489284822961808",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/criteria/criteria-set.schema.ts",
+          "hash": "15908749507942294542",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/criteria/criteria.controller.ts",
+          "hash": "9883790789565850695",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:class-validator",
+            "npm:class-transformer"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/criteria/criteria.module.ts",
+          "hash": "14250664128092611353",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/criteria/criteria.service.ts",
+          "hash": "6918611067477653385",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/dev-seed/dev-seed.module.ts",
+          "hash": "12804103279559816707",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/dev-seed/dev-seed.service.ts",
+          "hash": "467737193160434109",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/edr/edr-review.schema.ts",
+          "hash": "17388042818204703047",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/edr/edr.controller.ts",
+          "hash": "3578901246934281371",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:class-validator"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/edr/edr.module.ts",
+          "hash": "17157781259887364527",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/edr/edr.service.ts",
+          "hash": "12684970636231710712",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "npm:@nestjs/event-emitter"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/franchise/franchise-review.schema.ts",
+          "hash": "109234885955776190",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/franchise/franchise.controller.ts",
+          "hash": "7622792506433610918",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:class-validator"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/franchise/franchise.module.ts",
+          "hash": "3958032090768437238",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/franchise/franchise.schema.ts",
+          "hash": "1128737811255974681",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/franchise/franchise.service.ts",
+          "hash": "11729684917405640271",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "npm:@nestjs/event-emitter"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/platforms/platform.schema.ts",
+          "hash": "2625038815895712060",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/platforms/platforms.controller.ts",
+          "hash": "9682240825661096034",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:class-validator"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/platforms/platforms.module.ts",
+          "hash": "9865300507574999026",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/platforms/platforms.service.ts",
+          "hash": "5303970178540342008",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "pss-utils"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/rule-engine/platform-rule.schema.ts",
+          "hash": "17351000116904654525",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/rule-engine/rule-engine.controller.ts",
+          "hash": "12794409149525785194",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:class-validator"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/rule-engine/rule-engine.module.ts",
+          "hash": "10269898094438478405",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/rule-engine/rule-engine.service.ts",
+          "hash": "8242100057773137488",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "npm:@nestjs/event-emitter",
+            "pss-types"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/sq-engine/sq-admin.controller.ts",
+          "hash": "4168867055604068103",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/sq-engine/sq-engine.controller.ts",
+          "hash": "6435097126086607084",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "pss-dtos"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/sq-engine/sq-engine.module.ts",
+          "hash": "9154801696335250853",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/sq-engine/sq-engine.service.ts",
+          "hash": "9504315574785944367",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "npm:@nestjs/event-emitter",
+            "pss-types",
+            "pss-dtos",
+            "pss-utils"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/sq-engine/sq-record.schema.ts",
+          "hash": "3798165528324970042",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/sq-engine/sq-request.schema.ts",
+          "hash": "1037061898145332100",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/uploads/dto/presign-request.dto.ts",
+          "hash": "8637138366389878169",
+          "deps": [
+            "npm:@nestjs/swagger",
+            "npm:class-validator"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/uploads/uploads.controller.ts",
+          "hash": "1685613376716458460",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/platform-express",
+            "npm:@nestjs/swagger"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/uploads/uploads.module.ts",
+          "hash": "18155898699978136146",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/uploads/uploads.service.ts",
+          "hash": "13176552328013986990",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/config"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/verification/engines/engine.interface.ts",
+          "hash": "15791756584908790805"
+        },
+        {
+          "file": "apps/pss-api/src/modules/verification/engines/engine.registry.ts",
+          "hash": "7436067776436242671",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/verification/engines/manual-review.engine.ts",
+          "hash": "15780612519785298029",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/verification/vault.service.ts",
+          "hash": "12579278764399423524",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/verification/verification.controller.ts",
+          "hash": "15487676656471467512",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger",
+            "npm:class-validator",
+            "npm:express",
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/verification/verification.module.ts",
+          "hash": "375656415361207421",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/verification/verification.service.ts",
+          "hash": "12468269140848980669",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client",
+            "npm:@nestjs/event-emitter"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/webhook/webhook-delivery.schema.ts",
+          "hash": "3483826993250466957",
+          "deps": [
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/webhook/webhook.controller.ts",
+          "hash": "18008471985219353487",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/swagger"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/webhook/webhook.module.ts",
+          "hash": "9616642933431416915",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/bull",
+            "npm:@nestjs/config",
+            "npm:ioredis"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/modules/webhook/webhook.service.ts",
+          "hash": "14249089644289193600",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/bull",
+            "npm:bull",
+            "npm:@prisma/client",
+            "npm:@nestjs/event-emitter"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/prisma/prisma.module.ts",
+          "hash": "10238961258611182846",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "apps/pss-api/src/prisma/prisma.service.ts",
+          "hash": "4488494652581606473",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@prisma/client"
+          ]
+        },
+        {
+          "file": "apps/pss-api/tsconfig.app.json",
+          "hash": "1344939550324809289"
+        },
+        {
+          "file": "apps/pss-api/tsconfig.json",
+          "hash": "17844214084672627494"
+        },
+        {
+          "file": "apps/pss-api/tsconfig.spec.json",
+          "hash": "11315223393878121684"
+        }
+      ]
+    }
+  }
+}

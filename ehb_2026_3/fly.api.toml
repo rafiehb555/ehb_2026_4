@@ -1,0 +1,51 @@
+# Fly.io config — EHB API service
+# Deploy: fly deploy --config fly.api.toml
+app = "ehb-api"
+primary_region = "khi"        # Karachi, Pakistan
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+
+[build]
+  dockerfile = "services/api/Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  API_PORT = "5000"
+
+[http_service]
+  internal_port = 5000
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 2
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    timeout = "5s"
+    method = "get"
+    path = "/api/health"
+
+[[regions]]
+  primary = ["khi"]
+  fallback = ["dxb", "ams"]   # Dubai then Amsterdam
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
+  size = "shared-cpu-1x"
+
+[deploy]
+  strategy = "rolling"
+  max_unavailable = 0.33
+
+[[metrics]]
+  port = 5000
+  path = "/api/metrics"

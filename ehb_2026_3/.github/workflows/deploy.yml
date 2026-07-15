@@ -1,0 +1,115 @@
+# EHB CI/CD — deploy to Fly.io on main push
+# Each service deploys independently in parallel · only changed services rebuild
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      service:
+        description: 'Specific service to deploy (or "all")'
+        required: false
+        default: 'all'
+        type: choice
+        options: [all, web, api, ai-core, worker]
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false   # Never cancel in-flight deploys
+
+jobs:
+  # -------- detect what changed (skip unchanged services) --------
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      web:     ${{ steps.filter.outputs.web }}
+      api:     ${{ steps.filter.outputs.api }}
+      ai-core: ${{ steps.filter.outputs.ai-core }}
+      worker:  ${{ steps.filter.outputs.worker }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            web:     ['apps/web/**', 'pnpm-lock.yaml']
+            api:     ['services/api/**', 'services/ai-modules/**', 'pnpm-lock.yaml']
+            ai-core: ['services/ai-core/**', 'pnpm-lock.yaml']
+            worker:  ['services/worker/**', 'services/ai-core/**', 'pnpm-lock.yaml']
+
+  # -------- test + lint --------
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v3
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test --if-present
+      - run: pnpm lint --if-present
+
+  # -------- deploy each service in parallel --------
+  deploy-web:
+    needs: [changes, test]
+    if: needs.changes.outputs.web == 'true' || github.event.inputs.service == 'web' || github.event.inputs.service == 'all'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --config fly.web.toml --remote-only --strategy rolling
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+  deploy-api:
+    needs: [changes, test]
+    if: needs.changes.outputs.api == 'true' || github.event.inputs.service == 'api' || github.event.inputs.service == 'all'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --config fly.api.toml --remote-only --strategy rolling
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+  deploy-ai-core:
+    needs: [changes, test]
+    if: needs.changes.outputs.ai-core == 'true' || github.event.inputs.service == 'ai-core' || github.event.inputs.service == 'all'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --config fly.ai-core.toml --remote-only --strategy rolling
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+  deploy-worker:
+    needs: [changes, test]
+    if: needs.changes.outputs.worker == 'true' || github.event.inputs.service == 'worker' || github.event.inputs.service == 'all'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --config fly.worker.toml --remote-only --strategy bluegreen
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+  # -------- post-deploy notifications --------
+  notify:
+    needs: [deploy-web, deploy-api, deploy-ai-core, deploy-worker]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Slack notify
+        if: ${{ env.SLACK_WEBHOOK != '' }}
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_DEPLOY_WEBHOOK }}
+        run: |
+          curl -X POST -H 'Content-Type: application/json' "$SLACK_WEBHOOK" --data "{
+            \"text\": \"EHB deploy ${{ job.status }} · commit ${{ github.sha }} · by ${{ github.actor }}\"
+          }"

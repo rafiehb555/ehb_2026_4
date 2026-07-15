@@ -1,0 +1,13 @@
+=== BACKOFFICE login (admin@ehb.local / changeme-admin-pass) === 
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NzBkZjA1Ni1jODI5LTRmYzQtODdjNS1lNzBiYjBhNWIyMzYiLCJlbWFpbCI6ImFkbWluQGVoYi5sb2NhbCIsInJvbGUiOiJhZG1pbiIsInRva2VuX3ZlcnNpb24iOjAsImlhdCI6MTc4Mjk5MTE4OSwiZXhwIjoxNzgzNTk1OTg5fQ.y4zfknO4oqprfaxBArPyJMpbth6BHAzcInJrON29eIg","staff":{"id":"770df056-c829-4fc4-87c5-e70bb0a5b236","email":"admin@ehb.local","full_name":"EHB Administrator","role":"admin","is_active":true}}
+=HTTP 200=
+ 
+=== MAIN login (freshtest_ehb@gmail.com / Test@12345) === 
+{"ehb_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZTZmOGE2Mi1iMDFkLTQyZDAtYjM3Ny0wOWQwNDE4NWE1YmEiLCJlbWFpbCI6ImZyZXNodGVzdF9laGJAZ21haWwuY29tIiwidG9rZW5fdmVyc2lvbiI6MCwiaWF0IjoxNzgyOTkxMTg5LCJleHAiOjE3ODU1ODMxODl9.-31n-9gtRmTwD21mTIFU1LYYwIA6GfroqDVQmz-5mEo","user":{"ehb_user_id":"6e6f8a62-b01d-42d0-b377-09d04185a5ba","email":"freshtest_ehb@gmail.com","full_name":"Fresh Test","phone":"03001234567","avatar_url":null,"is_active":true,"is_verified":false,"registered_platforms":[]}}
+=HTTP 200=
+ 
+=== PSS admin-key check: GET /api/platforms WITH correct key === 
+with key -> HTTP 200
+=== PSS WITHOUT key (should be 401) === 
+no key -> HTTP 401
+LOGINTEST-DONE 

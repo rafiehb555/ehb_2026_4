@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHB STL — Service Trust Level (v3.0 Prototype)</title>
+<style>
+:root{
+  --bg:#F3F3F3; --surface:#fff; --surface2:#FAFAFA; --stroke:#E5E5E5;
+  --text:#1A1A1A; --text2:#595959; --text3:#8A8A8A;
+  --blue:#0066CC; --purple:#7C3AED; --teal:#00A88E; --green:#16A34A;
+  --gold:#B45309; --red:#DC2626;
+  --shadow:0 2px 6px rgba(0,0,0,.06),0 0 1px rgba(0,0,0,.08);
+  --r:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text)}
+.topbar{background:rgba(255,255,255,.9);border-bottom:1px solid var(--stroke);padding:12px 28px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.mark{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:800;font-size:17px}
+.topbar h1{font-size:17px;font-weight:800}
+.topbar small{display:block;font-size:11px;color:var(--text3);font-weight:400}
+.pill{margin-left:auto;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;background:#dcfce7;color:#15803d}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 70px}
+.card{background:var(--surface);border:1px solid var(--stroke);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+h2{font-size:15px;font-weight:800;margin-bottom:4px}
+.sub{font-size:12px;color:var(--text3);margin-bottom:14px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.row{display:flex;align-items:center;gap:10px}
+.slider-row{margin-bottom:14px}
+.slider-row label{font-size:13px;font-weight:700;min-width:46px;display:inline-block}
+.slider-row input[type=range]{width:calc(100% - 110px);vertical-align:middle}
+.slider-row b{float:right;font-size:15px}
+.gauge{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto}
+.gauge .inner{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.lvl-num{font-size:30px;font-weight:800}
+.lvl-name{font-size:12px;font-weight:700;color:var(--text2)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:10.5px;letter-spacing:1px;color:var(--text3);text-align:left;padding:7px 8px;border-bottom:1px solid var(--stroke)}
+td{padding:7px 8px;border-bottom:1px dashed var(--stroke)}
+tr.hl td{background:#f0e9ff;font-weight:700}
+.lv{font-weight:800;white-space:nowrap}
+.bar{height:7px;border-radius:99px;background:var(--stroke);overflow:hidden}
+.bar i{display:block;height:100%}
+.chain{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:10px 0}
+.chip{padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700;text-align:center;border:2px solid transparent}
+.chip small{display:block;font-weight:400;font-size:10px;opacity:.75}
+.arrow{color:var(--text3);font-weight:800}
+.tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 9px;border-radius:99px;margin:2px 2px 2px 0}
+.list{font-size:13px;line-height:2}
+.list b{color:var(--text)}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--stroke)}
+footer{margin-top:26px;text-align:center;font-size:11px;color:var(--text3)}
+footer a{color:var(--blue)}
+@media (max-width:700px){.slider-row input[type=range]{width:calc(100% - 90px)}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="mark">S</div>
+  <div><h1>EHB STL — Service Trust Level <small>Canonical v3.0 prototype · source: ehb-info/3-departments/STL.md · Engine: port 3004</small></h1></div>
+  <span class="pill" id="engineChip">checking engine…</span>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO: gauge + calculator -->
+  <div class="grid g2">
+    <div class="card">
+      <h2>Live formula calculator</h2>
+      <p class="sub">PSS 0.4 · CRB 0.3 · DMO 0.3 — points = (level/10)×40 · Score = Σ/1.2 · MIN-chain cap</p>
+      <div class="slider-row"><label style="color:#185FA5">PSS</label><input type="range" min="0" max="10" value="7" id="p"><b id="pv">7</b></div>
+      <div class="slider-row"><label style="color:#534AB7">CRB</label><input type="range" min="0" max="10" value="6" id="c"><b id="cv">6</b></div>
+      <div class="slider-row"><label style="color:#0F6E56">DMO</label><input type="range" min="0" max="10" value="5" id="d"><b id="dv">5</b></div>
+      <div class="kv"><span>Score (0–100)</span><b id="score">—</b></div>
+      <div class="kv"><span>Score-band level</span><b id="bandlvl">—</b></div>
+      <div class="kv"><span>MIN-chain cap (weakest + 1)</span><b id="mincap">—</b></div>
+      <div class="kv" style="border-bottom:none"><span>EHB responsibility</span><b id="resp">—</b></div>
+    </div>
+    <div class="card" style="display:grid;place-items:center">
+      <div>
+        <div class="gauge" id="gauge"><div class="inner"><div>
+          <div class="lvl-num" id="lvl">—</div>
+          <div class="lvl-name" id="lvlname">—</div>
+        </div></div></div>
+        <p style="text-align:center;font-size:11.5px;color:var(--text3);margin-top:10px" id="weak"></p>
+        <p style="text-align:center;font-size:11.5px;color:var(--red);font-weight:700" id="manual"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LADDER -->
+  <div class="card" style="margin-top:16px">
+    <h2>Canonical 10-level ladder (v3.0)</h2>
+    <p class="sub">L0 = pre-level (PSS system se bahar, sirf browse) · L1–L10 = STL levels · EHB responsibility = platform guarantee</p>
+    <table id="ladder">
+      <tr><th>LEVEL</th><th>NAME</th><th>SCORE</th><th>ROLE</th><th style="width:130px">EHB RESPONSIBILITY</th></tr>
+    </table>
+  </div>
+
+  <!-- MIN CHAIN -->
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h2>Master anti-fraud rule — MIN chain</h2>
+      <p class="sub">FINAL_EHB_STL = MIN(product, seller, company, owner) — koi bhi layer FREE ho to poori chain FREE</p>
+      <div class="chain">
+        <div class="chip" style="background:#E6F1FB;color:#0C447C">Product<small>STL 7</small></div><span class="arrow">·</span>
+        <div class="chip" style="background:#EEEDFE;color:#26215C;border-color:#7F77DD">Seller<small>STL 3 ⚠ weakest</small></div><span class="arrow">·</span>
+        <div class="chip" style="background:#E1F5EE;color:#04342C">Company<small>STL 8</small></div><span class="arrow">·</span>
+        <div class="chip" style="background:#FAEEDA;color:#412402">Owner<small>STL 9</small></div>
+        <span class="arrow">→</span>
+        <div class="chip" style="background:#26215C;color:#fff">FINAL<small>STL 3 (capped)</small></div>
+      </div>
+      <p style="font-size:12px;color:var(--text2)">Product upgrade se bypass mumkin nahi — kamzor layer poori chain ko neeche rakhti hai. API: <code style="font-size:11px">POST /api/stl/validate-product → { finalStl, blockingLayer }</code></p>
+    </div>
+    <div class="card">
+      <h2>Composite inputs</h2>
+      <p class="sub">5 inputs — 3 scoring + 2 modifiers</p>
+      <div class="kv"><span><span class="tag" style="background:#E6F1FB;color:#0C447C">PSS · weight 0.4</span> Identity / KYC</span><b>0–40 pts</b></div>
+      <div class="kv"><span><span class="tag" style="background:#EEEDFE;color:#26215C">CRB · weight 0.3</span> Certification + refills</span><b>0–40 pts</b></div>
+      <div class="kv"><span><span class="tag" style="background:#E1F5EE;color:#04342C">DMO · weight 0.3</span> Behaviour + activity</span><b>0–40 pts</b></div>
+      <div class="kv"><span><span class="tag" style="background:#FAEEDA;color:#412402">Token lock</span> EHBGC per level (L2+)</span><b>commitment</b></div>
+      <div class="kv" style="border-bottom:none"><span><span class="tag" style="background:#FCEBEB;color:#501313">Complaints</span> 3+ unresolved ≥3 weeks</span><b style="color:var(--red)">−2 levels</b></div>
+    </div>
+  </div>
+
+  <!-- UPGRADE / DOWNGRADE -->
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h2>Upgrade — paancho sharten zaroori (N → N+1)</h2>
+      <div class="list">
+        ✅ PSS trust N+1 floor se upar (stable)<br>
+        ✅ CRB requirements (verification + exam + refill adherence)<br>
+        ✅ DMO activity score N+1 floor se upar<br>
+        ✅ Wallet locked EHBGC ≥ N+1 minimum<br>
+        ✅ Complaints ≤ N+1 cap
+      </div>
+    </div>
+    <div class="card">
+      <h2>Downgrade triggers (DMO confirm karta hai)</h2>
+      <div class="list">
+        ⚠ Complaints level cap se barh jayen<br>
+        ⚠ Locked coins minimum se neeche (15-din grace → −2 levels)<br>
+        ⚠ Activity rolling window floor se neeche<br>
+        ⚠ Refill miss/expire (CRB 6-mahine cycle)<br>
+        ⚠ Up-Guard fraud flag
+      </div>
+    </div>
+  </div>
+
+  <!-- EFFECTS + RECALC -->
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h2>Effects by level</h2>
+      <div class="list">
+        <b>Higher STL</b> → behtar ranking · kam fees · zyada earning cap · tez payout · verified badge<br>
+        <b>Lower STL</b> → kam visibility · capped daily earnings · kam categories · bare orders pe manual review
+      </div>
+    </div>
+    <div class="card">
+      <h2>Recalculation + security invariants</h2>
+      <div class="list">
+        🔄 <b>Event-driven:</b> order complete · complaint · refill · coin lock change · exam pass<br>
+        🌙 <b>Nightly sweep:</b> decay · streak bonus · complaint window rollover<br>
+        🔒 Manual STL edit mumkin NAHI — sab events se derive hota hai<br>
+        📜 Har delta audit-log (+ on-chain anchor, Blockchain.md §3)
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Live Engine UI: <a href="http://localhost:4004">localhost:4004</a> · Swagger: <a href="http://localhost:3004/api/docs">3004/api/docs</a> ·
+    Naming rule: EHB STL Level (CLAUDE.md RULE 4) · L8+ = DMO manual approval
+  </footer>
+</div>
+
+<script>
+var LADDER=[
+ ['L0','FREE (pre-level)','——','Browse/search only — PSS system se bahar',0],
+ ['L1','FREE','0–20','Email verified — heavy restrictions',10],
+ ['L2','BASIC','21–40','Phone/email verified, basic listing',20],
+ ['L3','NORMAL','41–60','KYC verified, standard marketplace',40],
+ ['L4','STANDARD','61–75','CRB basic + activity streak',55],
+ ['L5','ADVANCED','76–85','CRB advanced, regular refills',70],
+ ['L6','HIGH','86–92','CRB professional, low complaints',80],
+ ['L7','PRO','93–96','Verified professional, priority ranking',90],
+ ['L8','VIP','97–98','Top-tier earnings, lower fees',95],
+ ['L9','ELITE','99','DMO invitation / performance',98],
+ ['L10','SUPREME','100','Manual DMO approval + full coin lock',100]
+];
+var COLORS={0:'#8A8A8A',1:'#94a3b8',2:'#64748b',3:'#0891b2',4:'#0284c7',5:'#2563eb',6:'#7c3aed',7:'#9333ea',8:'#d97706',9:'#ea580c',10:'#16a34a'};
+var NAMES={1:'FREE',2:'BASIC',3:'NORMAL',4:'STANDARD',5:'ADVANCED',6:'HIGH',7:'PRO',8:'VIP',9:'ELITE',10:'SUPREME'};
+var RESP={1:10,2:20,3:40,4:55,5:70,6:80,7:90,8:95,9:98,10:100};
+
+var tbl=document.getElementById('ladder');
+LADDER.forEach(function(r,i){
+  var lvl=i===0?0:i;
+  var tr=document.createElement('tr');
+  tr.id='lv'+lvl;
+  tr.innerHTML='<td class="lv" style="color:'+COLORS[lvl]+'">'+r[0]+'</td><td><b>'+r[1]+'</b></td><td>'+r[2]+'</td><td style="color:var(--text2)">'+r[3]+'</td>'+
+    '<td><div class="row"><div class="bar" style="flex:1"><i style="width:'+r[4]+'%;background:'+COLORS[lvl]+'"></i></div><span style="font-size:11px;font-weight:700;min-width:34px;text-align:right">'+r[4]+'%</span></div></td>';
+  tbl.appendChild(tr);
+});
+
+function band(s){if(s>=100)return 10;if(s>=99)return 9;if(s>=97)return 8;if(s>=93)return 7;if(s>=86)return 6;if(s>=76)return 5;if(s>=61)return 4;if(s>=41)return 3;if(s>=21)return 2;return 1;}
+function calc(){
+  var p=+document.getElementById('p').value,c=+document.getElementById('c').value,d=+document.getElementById('d').value;
+  document.getElementById('pv').textContent=p;document.getElementById('cv').textContent=c;document.getElementById('dv').textContent=d;
+  var s120=(p+c+d)/10*40, s100=Math.round(s120/1.2*10)/10;
+  var minL=Math.min(p,c,d), cap=Math.min(10,minL+1);
+  var lv=Math.max(1,Math.min(band(s100),cap));
+  var color=COLORS[lv];
+  document.getElementById('score').textContent=s100.toFixed(1);
+  document.getElementById('bandlvl').textContent='L'+band(s100);
+  document.getElementById('mincap').textContent='L'+cap;
+  document.getElementById('resp').textContent=RESP[lv]+'%';
+  document.getElementById('lvl').textContent='STL '+lv;
+  document.getElementById('lvl').style.color=color;
+  document.getElementById('lvlname').textContent=NAMES[lv];
+  document.getElementById('gauge').style.background='conic-gradient('+color+' '+(s100*3.6)+'deg,#E5E5E5 0deg)';
+  var weak=p<=c&&p<=d?'PSS':(c<=p&&c<=d?'CRB':'DMO');
+  document.getElementById('weak').textContent='Weakest link: '+weak+' — MIN-chain isi se cap hoti hai';
+  document.getElementById('manual').textContent=lv>=8?'L8+ — DMO manual approval required':'';
+  for(var i=0;i<=10;i++){var row=document.getElementById('lv'+i);if(row)row.className=(i===lv?'hl':'');}
+}
+['p','c','d'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+
+fetch('http://localhost:3004/api/stl/levels').then(function(r){return r.json();}).then(function(){
+  document.getElementById('engineChip').textContent='● Engine LIVE (3004)';
+}).catch(function(){
+  var ch=document.getElementById('engineChip');
+  ch.textContent='● Engine offline — formula local chal raha hai';
+  ch.style.background='#FAEEDA';ch.style.color='#854F0B';
+});
+</script>
+</body>
+</html>

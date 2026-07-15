@@ -1,0 +1,8 @@
+test paths 
+http://localhost:5100/ -> 200
+http://localhost:5100/api/health -> 200
+http://localhost:5100/healthz -> 404
+http://localhost:8081/ -> 200
+=== api / body (mongo status) === 
+{"ok":true,"status":"ok","service":"EHB API","time":"2026-07-03T09:38:06.095Z","uptimeSec":173,"db":"connected"} 
+H2-DONE 

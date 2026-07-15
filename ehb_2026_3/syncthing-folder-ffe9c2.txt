@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: fyxyv-3mrja
+created: 2026-05-03T13:47:32+05:00

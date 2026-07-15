@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHB STL — 10 Levels (Game-UI Badges)</title>
+<style>
+:root{--bg:#0E1524;--bg2:#111A2E;--panel:#16213A;--stroke:#243450;--text:#EAF0FA;--text2:#9FB0CC;--gold:#FFC93C;--goldDk:#B45309}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--text);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% 0%,#1c2a49 0,#0b1120 60%) fixed;min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+header{padding:34px 0 6px;text-align:center}
+.kicker{font-size:12px;font-weight:800;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}
+h1{font-size:38px;margin:8px 0 6px;letter-spacing:-.5px;background:linear-gradient(120deg,#FFE9A8,#FFC93C,#E0A400);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--text2);max-width:680px;margin:0 auto;font-size:15px}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px;font-size:12px;color:var(--text2)}
+.legend b{color:var(--text)}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+
+/* progression rail */
+.rail{display:flex;gap:8px;overflow-x:auto;padding:22px 4px 30px;align-items:flex-end;justify-content:flex-start}
+.cell{flex:0 0 auto;text-align:center}
+.cell .lab{margin-top:2px;font-size:12px;font-weight:800}
+.cell .tn{font-size:10px;color:var(--text2);letter-spacing:.5px}
+.cell .chip{font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px;margin-top:5px;display:inline-block}
+.chip.free{background:#22304C;color:#9FB0CC}
+.chip.prem{background:linear-gradient(135deg,#3a2c07,#5b4a12);color:#FFD98A;border:1px solid #6b5514}
+
+/* grid gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:8px 0 40px}
+.badgeCard{background:linear-gradient(180deg,#16223b,#0f1830);border:1px solid var(--stroke);border-radius:18px;padding:16px 12px 14px;text-align:center;position:relative;overflow:hidden}
+.badgeCard .diff{position:absolute;top:10px;right:10px;font-size:9px;font-weight:800;color:#0E1524;background:linear-gradient(135deg,#FFE9A8,#FFC93C);padding:3px 8px;border-radius:20px}
+.badgeCard h3{margin:8px 0 2px;font-size:16px}
+.badgeCard .tn{font-size:11px;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;font-weight:700}
+.badgeCard ul{list-style:none;margin:9px 0 0;padding:0;text-align:left;display:inline-block}
+.badgeCard li{font-size:11px;color:var(--text2);margin:3px 0;display:flex;gap:6px}
+.badgeCard li::before{content:"›";color:var(--gold);font-weight:900}
+.note{background:#13203a;border:1px solid var(--stroke);border-radius:14px;padding:16px 18px;color:var(--text2);font-size:13.5px;margin:6px 0 40px}
+.note b{color:var(--text)}
+h2{font-size:22px;margin:26px 0 2px;text-align:center}
+.h2sub{text-align:center;color:var(--text2);font-size:13px;margin-bottom:6px}
+@media(max-width:960px){.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gal{grid-template-columns:1fr}}
+/* level bars (game health-bar style) */
+#bars{margin:8px 0 26px}
+.lvlbar{display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,#16223b,#0f1830);border:1px solid var(--stroke);border-radius:14px;padding:12px 18px;margin:11px 0}
+.med{width:56px;height:56px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;position:relative;color:#fff;box-shadow:0 4px 12px #0007,inset 0 2px 3px #ffffff55;transform:rotate(45deg);border:2px solid #ffffff40}
+.med>span{transform:rotate(-45deg);display:grid;place-items:center;line-height:1;text-shadow:0 2px 3px #0008}
+.med .st{font-size:11px;color:#fff}
+.med .nn{font-size:19px;font-weight:900}
+.barwrap{flex:1;min-width:0}
+.ratepanel{display:inline-block;background:linear-gradient(180deg,#28344e,#19233a);border:1px solid #3a4a68;border-radius:9px;padding:3px 8px;margin-bottom:7px;box-shadow:inset 0 2px 5px #0007}
+.ratepanel svg{display:block}
+.seg{display:flex;gap:3px;background:linear-gradient(180deg,#241804,#140d02);border:2px solid;border-radius:10px;padding:4px;box-shadow:inset 0 2px 5px #0009}
+.seg i{flex:1;height:17px;border-radius:3px;background:#1c2438}
+.seg i.on{background:linear-gradient(180deg,var(--f1),var(--f2));box-shadow:0 0 7px var(--f2),inset 0 1px 1px #ffffff88}
+.lvlbar .tier{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.6px;color:var(--text2);text-transform:uppercase;min-width:82px;text-align:right}
+.lvlbar .lvn{font-size:10px;color:var(--text2);font-weight:800;letter-spacing:.5px}
+.starcap{margin:8px 0 0;font-size:15px;letter-spacing:1px;line-height:1}
+.starcap .on{color:#FFC93C;text-shadow:0 1px 2px #0007}
+.starcap .off{color:#2f3c58}
+/* design switcher */
+.dsw{display:flex;gap:8px;justify-content:center;margin:16px 0 2px}
+.db{background:#16223b;border:1px solid var(--stroke);color:var(--text2);font-weight:800;font-size:13px;padding:9px 18px;border-radius:11px;cursor:pointer}
+.db.active{background:linear-gradient(135deg,#3a2c07,#5b4a12);color:#FFD98A;border-color:#6b5514}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">EHB · Service Trust Level</div>
+    <h1>EHB STL — 10 Levels</h1>
+    <p class="sub">Game-UI style trust badges. Free se Level 10 tak — har level par <b>kuch na kuch alag</b>: frame ka material, stars ki taadaad, ribbon, gems, glow aur crown badalte hain. Logo dekh kar hi pata chal jaye ke ye level pichle se upar hai.</p>
+    <div class="legend">
+      <span><span class="sw" style="background:#8A94A3"></span><b>Stone</b> Free</span>
+      <span><span class="sw" style="background:#C8813F"></span><b>Bronze</b> 1–3</span>
+      <span><span class="sw" style="background:#CBD5E1"></span><b>Silver</b> 4–5</span>
+      <span><span class="sw" style="background:#FFC93C"></span><b>Gold</b> 6–9</span>
+      <span><span class="sw" style="background:#B98CFF"></span><b>Diamond</b> 10 · VIP+</span>
+    </div>
+  </header>
+
+  <div class="dsw" id="dsw">
+    <button class="db active" data-d="ornate">🏆 Design A · Ornate</button>
+    <button class="db" data-d="shield">🛡️ Design B · Shield</button>
+  </div>
+
+  <h2>Progression — ek nazar mein</h2>
+  <div class="h2sub">left → right = neeche se upar. Har badge pichle se behtar.</div>
+  <div class="rail" id="rail"></div>
+
+  <h2>Saare 10 levels — detail ke sath</h2>
+  <div class="h2sub">Har card batata hai is level mein "naya kya" hai.</div>
+  <div class="gal" id="gallery"></div>
+
+  <h2>STL Level — Progress Bars ⚡</h2>
+  <div class="h2sub">Game-style: left medallion (number + ★) + segmented bar (level/10 bhara hua) + upar N stars (Level 1 = 1★ … Level 10 = 10★).</div>
+  <div id="bars"></div>
+
+  <div class="note">🎮 <b>Branding rule:</b> upar jao to — <b>frame</b> stone→bronze→silver→gold→diamond, <b>stars</b> 0→1→2→3→crown, <b>ribbon</b> gehra hota jaata hai, <b>gems</b> barhte hain, aur Level 10 par <b>laurel + rays + crown</b>. Isi badge ko PSS (neela), CRB (hara), DMO (laal) rang mein bhi bana sakte hain — sirf metal tint badal kar.</div>
+</div>
+
+<script>
+/* ---------------- tier configs ---------------- */
+const T = [
+ {num:'FREE', big:'0', name:'Free Entry', mat:'stone',  ribbon:['#7C8797','#4B5563'], stars:0, sc:'#B8BEC6', gems:0, glow:0,   crown:false, laurel:0, diff:'Muft · basic', perks:['Basic listing','Sirf naam dikhe','Koi fee nahi']},
+ {num:'1',    big:'1', name:'Starter',    mat:'bronze', ribbon:['#C8813F','#8A5216'], stars:1, sc:'#C98A4B', gems:0, glow:0,   crown:false, laurel:0, diff:'Pehla star', perks:['Verified tick','1 bronze star','Wood plaque']},
+ {num:'2',    big:'2', name:'Riser',      mat:'bronze', ribbon:['#CE8A45','#8A5216'], stars:1, sc:'#E0A15A', gems:0, glow:0,   crown:false, laurel:0, diff:'Brighter bronze', perks:['Shine barha','Search list-up','1 star (gold tip)']},
+ {num:'3',    big:'3', name:'Bronze Pro', mat:'bronze', ribbon:['#D9963F','#7A4A15'], stars:1, sc:'#FFC93C', gems:1, glow:.15, crown:false, laurel:0, diff:'+1 gem', perks:['Gold star','1 gem added','Basic analytics']},
+ {num:'4',    big:'4', name:'Silver',     mat:'silver', ribbon:['#8FA0B3','#5A6b7d'], stars:2, sc:'#E8ECF1', gems:1, glow:.2,  crown:false, laurel:0, diff:'Silver frame · 2 stars', perks:['Metal upgrade','2 stars','Priority-ish']},
+ {num:'5',    big:'5', name:'Silver Plus',mat:'silver', ribbon:['#9AB0C6','#4f6274'], stars:2, sc:'#FFFFFF', gems:2, glow:.28, crown:false, laurel:0, diff:'+glow, +gem', perks:['Soft glow','2 gems','Refill unlock']},
+ {num:'6',    big:'6', name:'Gold',       mat:'gold',   ribbon:['#F0A93C','#B45309'], stars:2, sc:'#FFD86B', gems:2, glow:.42, crown:false, laurel:0, diff:'GOLD frame', perks:['Gold trust ring','Priority placement','Inspector visits']},
+ {num:'7',    big:'7', name:'Gold Pro',   mat:'gold',   ribbon:['#F5B733','#A64B00'], stars:3, sc:'#FFDE7A', gems:2, glow:.55, crown:false, laurel:1, diff:'3 stars + laurel', perks:['3 stars','Laurel leaves','Featured cards']},
+ {num:'8',    big:'8', name:'Elite',      mat:'gold',   ribbon:['#FFC02E','#8A3D00'], stars:3, sc:'#FFE79A', gems:3, glow:.68, crown:false, laurel:1, diff:'+gems, stronger glow', perks:['3 gems','Strong glow','Franchise eligible']},
+ {num:'9',    big:'9', name:'Master',     mat:'royal',  ribbon:['#FFC02E','#5B21B6'], stars:3, sc:'#FFE79A', gems:3, glow:.8,  crown:false, laurel:2, diff:'Royal accent', perks:['Purple royal trim','Double laurel','Top of category']},
+ {num:'10',   big:'10',name:'VIP+',       mat:'diamond',ribbon:['#C9A6FF','#5B21B6'], stars:3, sc:'#EAD9FF', gems:3, glow:1,   crown:true,  laurel:2, diff:'👑 Crown + rays', perks:['Diamond frame','Crown + full rays','Max trust, everywhere']}
+];
+
+/* material gradient stops [light,dark,edge] */
+const MAT = {
+ stone:  ['#C3C9D1','#79828F','#4B535E'],
+ bronze: ['#E7A863','#B87333','#7A4A15'],
+ silver: ['#F1F4F8','#AEB9C6','#79848F'],
+ gold:   ['#FFE59A','#F0A93C','#9A5B0A'],
+ royal:  ['#FFE59A','#E0A400','#5B21B6'],
+ diamond:['#F3E8FF','#C9A6FF','#5B21B6']
+};
+const WOOD = {
+ stone:  ['#8A94A3','#565E6B'],
+ bronze: ['#8B5A2B','#5A3818'],
+ silver: ['#5A6472','#39424E'],
+ gold:   ['#7A5326','#4A3116'],
+ royal:  ['#4A3560','#2C1E3F'],
+ diamond:['#3A2C5E','#241640']
+};
+
+function star(cx,cy,r,fill,stroke){
+  let d='';for(let i=0;i<10;i++){const a=(Math.PI/5)*i-Math.PI/2;const rr=i%2?r*.44:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1);}
+  return `<path d="${d}Z" fill="${fill}" stroke="${stroke}" stroke-width="1.4" stroke-linejoin="round"/>`;
+}
+function gem(cx,cy,s,c1,c2){
+  return `<g><path d="M${cx-s},${cy-s*.5} L${cx},${cy-s} L${cx+s},${cy-s*.5} L${cx},${cy+s} Z" fill="${c1}" stroke="${c2}" stroke-width="1"/><path d="M${cx-s},${cy-s*.5} L${cx},${cy-s*.1} L${cx+s},${cy-s*.5}" fill="none" stroke="#fff" stroke-opacity=".5"/></g>`;
+}
+function rivets(id){
+  const pts=[[62,120],[178,120],[52,180],[188,180],[70,240],[170,240]];
+  return pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="url(#${id}riv)" stroke="#00000055" stroke-width=".6"/>`).join('');
+}
+function laurel(side){ // side: -1 left, 1 right
+  const x=side<0?40:200; const flip=side<0?1:-1;
+  let g=`<g transform="translate(${x},188)">`;
+  for(let i=0;i<5;i++){const y=-40+i*20;g+=`<path d="M0,${y} q${18*flip},-6 ${24*flip},-16 q${-14*flip},2 ${-24*flip},16 Z" fill="#3E7D3A" stroke="#2C5C29" stroke-width=".6"/>`;}
+  g+=`<path d="M0,-46 q${6*flip},34 0,74" fill="none" stroke="#2C5C29" stroke-width="2"/></g>`;
+  return g;
+}
+
+function ornate(t){
+  const id='b'+t.num;
+  const m=MAT[t.mat], w=WOOD[t.mat];
+  const isFree=t.num==='FREE';
+  // stars row
+  let starsG='';
+  if(t.stars>0){
+    const total=t.stars, gapX=34, startX=120-((total-1)*gapX)/2;
+    for(let i=0;i<total;i++){const cx=startX+i*gapX; const big=(i===Math.floor(total/2)&&total===3);
+      starsG+=star(cx, big?46:54, big?20:15, t.sc, '#8A5A00');}
+  }
+  const crown = t.crown? `<g transform="translate(120,40)"><path d="M-26,12 L-26,-10 L-12,2 L0,-18 L12,2 L26,-10 L26,12 Z" fill="url(#${id}gold)" stroke="#7A5A00" stroke-width="1.2"/><circle cx="0" cy="-20" r="4" fill="#FF6BD1"/><circle cx="-26" cy="-11" r="3" fill="#6BE1FF"/><circle cx="26" cy="-11" r="3" fill="#6BFF9E"/></g>`:'';
+  // rays for lvl10 / high
+  let rays='';
+  if(t.glow>=.5){let r='';const n=t.crown?18:12;for(let i=0;i<n;i++){const a=(2*Math.PI/n)*i;const x1=120+64*Math.cos(a),y1=180+64*Math.sin(a),x2=120+108*Math.cos(a),y2=180+108*Math.sin(a);r+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${t.crown?'#C9A6FF':m[1]}" stroke-width="${t.crown?3:2}" stroke-opacity="${t.glow*.5}"/>`;}rays=r;}
+  // gems row (bottom of panel)
+  let gemsG='';
+  if(t.gems>0){const gap=22, sx=120-((t.gems-1)*gap)/2;const gc=t.mat==='diamond'?['#E6D3FF','#7C3AED']:t.mat==='silver'?['#CFE8FF','#3B82F6']:['#7BE0FF','#0E7490'];for(let i=0;i<t.gems;i++)gemsG+=gem(sx+i*gap,236,7,gc[0],gc[1]);}
+  // shield body path
+  const shield=`M60,104 Q60,96 72,96 L168,96 Q180,96 180,104 L188,150 Q192,196 168,232 Q150,256 120,264 Q90,256 72,232 Q48,196 52,150 Z`;
+  const innerShield=`M70,112 L170,112 Q178,112 177,126 L182,152 Q185,192 164,224 Q148,246 120,253 Q92,246 76,224 Q55,192 58,152 L63,126 Q62,112 70,112 Z`;
+
+  return `<svg width="230" height="300" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="${id}frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".5" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>
+    <linearGradient id="${id}wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${w[0]}"/><stop offset="1" stop-color="${w[1]}"/></linearGradient>
+    <linearGradient id="${id}gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE59A"/><stop offset="1" stop-color="#E0A400"/></linearGradient>
+    <linearGradient id="${id}rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.ribbon[0]}"/><stop offset="1" stop-color="${t.ribbon[1]}"/></linearGradient>
+    <radialGradient id="${id}riv" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${m[2]}"/></radialGradient>
+    <radialGradient id="${id}glow" cx="50%" cy="50%"><stop offset="0" stop-color="${t.crown?'#C9A6FF':m[0]}" stop-opacity="${t.glow*.55}"/><stop offset="1" stop-color="${t.crown?'#C9A6FF':m[0]}" stop-opacity="0"/></radialGradient>
+    <filter id="${id}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".45"/></filter>
+  </defs>
+  ${t.glow?`<ellipse cx="120" cy="180" rx="110" ry="120" fill="url(#${id}glow)"/>`:''}
+  ${rays}
+  ${t.laurel>=1?laurel(-1):''}${t.laurel>=1?laurel(1):''}
+  ${t.laurel>=2?`<g opacity=".55">${laurel(-1)}${laurel(1)}</g>`:''}
+  ${crown}
+  ${starsG}
+  <!-- top banner -->
+  <g filter="url(#${id}sh)">
+    <path d="M36,74 L204,74 L214,90 L204,106 L36,106 L26,90 Z" fill="url(#${id}rib)" stroke="${t.ribbon[1]}" stroke-width="1"/>
+    <path d="M26,90 L18,84 L18,96 Z M214,90 L222,84 L222,96 Z" fill="${t.ribbon[1]}"/>
+  </g>
+  <text x="120" y="95" text-anchor="middle" font-family="Segoe UI,Arial Black,sans-serif" font-weight="900" font-size="15" letter-spacing="2" fill="#fff">EHB · STL</text>
+  <!-- shield -->
+  <g filter="url(#${id}sh)">
+    <path d="${shield}" fill="url(#${id}frame)" stroke="${m[2]}" stroke-width="2"/>
+    <path d="${innerShield}" fill="url(#${id}wood)" stroke="#00000033" stroke-width="1"/>
+  </g>
+  ${rivets(id)}
+  <!-- big number -->
+  <text x="120" y="${isFree?188:196}" text-anchor="middle" font-family="Segoe UI,Arial Black,sans-serif" font-weight="900" font-size="${isFree?40:(t.big.length>1?58:70)}" fill="#fff" stroke="#00000055" stroke-width="1.2" paint-order="stroke">${t.big}</text>
+  ${!isFree?`<text x="120" y="156" text-anchor="middle" font-family="Segoe UI,sans-serif" font-weight="800" font-size="10" letter-spacing="2.5" fill="#ffffffcc">LEVEL</text>`:''}
+  ${gemsG}
+  <!-- bottom ribbon (tier name) -->
+  <g filter="url(#${id}sh)">
+    <path d="M52,262 L188,262 L180,284 L60,284 Z" fill="url(#${id}rib)" stroke="${t.ribbon[1]}" stroke-width="1"/>
+    <path d="M52,262 L44,272 L60,284 Z M188,262 L196,272 L180,284 Z" fill="${t.ribbon[1]}"/>
+  </g>
+  <text x="120" y="277" text-anchor="middle" font-family="Segoe UI,sans-serif" font-weight="900" font-size="12" letter-spacing="1" fill="#fff">${t.name.toUpperCase()}</text>
+  </svg>`;
+}
+
+/* ---------------- DESIGN B: heraldic shield ---------------- */
+function shield(t){
+  const id='s'+t.num, m=MAT[t.mat], isFree=t.num==='FREE', n=isFree?0:parseInt(t.num,10);
+  let starsG='';
+  if(n>0){const rows=n>5?2:1;for(let row=0;row<rows;row++){const cnt=row===0?Math.min(n,5):n-5;const gap=20,sx=120-((cnt-1)*gap)/2,yy=44+row*17;for(let i=0;i<cnt;i++)starsG+=star(sx+i*gap,yy,7.5,'#FFD24D','#B8860B');}}
+  const crown=t.crown?`<g transform="translate(120,34)"><path d="M-24,10 L-24,-9 L-11,2 L0,-16 L11,2 L24,-9 L24,10 Z" fill="url(#${id}gold)" stroke="#7A5A00" stroke-width="1.2"/><circle cx="0" cy="-18" r="3.4" fill="#FF6BD1"/></g>`:'';
+  let rays='';if(t.glow>=.5){const nn=t.crown?18:12;let r='';for(let i=0;i<nn;i++){const a=(2*Math.PI/nn)*i;r+=`<line x1="${(120+70*Math.cos(a)).toFixed(1)}" y1="${(168+70*Math.sin(a)).toFixed(1)}" x2="${(120+112*Math.cos(a)).toFixed(1)}" y2="${(168+112*Math.sin(a)).toFixed(1)}" stroke="${t.crown?'#C9A6FF':m[1]}" stroke-width="${t.crown?3:2}" stroke-opacity="${t.glow*.5}"/>`;}rays=r;}
+  let gemsG='';if(t.gems>0){const gap=22,sx=120-((t.gems-1)*gap)/2;const gc=t.mat==='diamond'?['#E6D3FF','#7C3AED']:['#7BE0FF','#0E7490'];for(let i=0;i<t.gems;i++)gemsG+=gem(sx+i*gap,212,6.5,gc[0],gc[1]);}
+  const outer='M58,92 Q58,84 68,84 L172,84 Q182,84 182,92 L182,150 Q182,214 120,256 Q58,214 58,150 Z';
+  const inner='M70,96 L170,96 Q175,96 175,105 L175,150 Q175,206 120,242 Q65,206 65,150 L65,105 Q65,96 70,96 Z';
+  return `<svg width="220" height="290" viewBox="0 0 240 290" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="${id}bord" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDF1F5"/><stop offset="1" stop-color="#C3CBD5"/></linearGradient>
+    <linearGradient id="${id}body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".5" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>
+    <linearGradient id="${id}gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE59A"/><stop offset="1" stop-color="#E0A400"/></linearGradient>
+    <linearGradient id="${id}rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.ribbon[0]}"/><stop offset="1" stop-color="${t.ribbon[1]}"/></linearGradient>
+    <radialGradient id="${id}gl" cx="50%" cy="45%"><stop offset="0" stop-color="${t.crown?'#C9A6FF':m[0]}" stop-opacity="${t.glow*.5}"/><stop offset="1" stop-opacity="0"/></radialGradient>
+    <filter id="${id}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-opacity=".5"/></filter>
+   </defs>
+   ${t.glow?`<ellipse cx="120" cy="165" rx="112" ry="122" fill="url(#${id}gl)"/>`:''}
+   ${rays}
+   ${t.laurel>=1?laurel(-1)+laurel(1):''}
+   ${crown}${starsG}
+   <g filter="url(#${id}sh)">
+     <path d="${outer}" fill="url(#${id}bord)" stroke="#AEB6C0" stroke-width="1"/>
+     <path d="${inner}" fill="url(#${id}body)" stroke="${m[2]}" stroke-width="1.5"/>
+   </g>
+   <path d="M74,106 Q120,101 166,106 Q150,122 120,122 Q90,122 74,106 Z" fill="#ffffff" opacity=".18"/>
+   ${!isFree?`<text x="120" y="146" text-anchor="middle" font-family="Segoe UI,sans-serif" font-weight="800" font-size="9.5" letter-spacing="2.5" fill="#ffffffcc">STL LEVEL</text>`:''}
+   <text x="120" y="${isFree?178:186}" text-anchor="middle" font-family="Segoe UI,Arial Black,sans-serif" font-weight="900" font-size="${isFree?34:(t.big.length>1?52:64)}" fill="#fff" stroke="#00000055" stroke-width="1.2" paint-order="stroke">${t.big}</text>
+   ${gemsG}
+   <g filter="url(#${id}sh)">
+     <path d="M56,250 L184,250 L176,270 L64,270 Z" fill="url(#${id}rib)" stroke="${t.ribbon[1]}" stroke-width="1"/>
+     <path d="M56,250 L48,259 L64,270 Z M184,250 L192,259 L176,270 Z" fill="${t.ribbon[1]}"/>
+   </g>
+   <text x="120" y="264" text-anchor="middle" font-family="Segoe UI,sans-serif" font-weight="900" font-size="11.5" letter-spacing="1" fill="#fff">${t.name.toUpperCase()}</text>
+  </svg>`;
+}
+
+/* ---------------- glossy star rating (game style) ---------------- */
+function ratingStars(n,total,cell){
+  total=total||10;cell=cell||24;const w=total*cell,cy=cell*.62,rr=cell*.42;let out='';
+  for(let i=0;i<total;i++){const on=i<n,cx=cell/2+i*cell,id='gs'+i+'_'+n+'_'+total+'_'+Math.random().toString(36).slice(2,5);
+    const g1=on?'#FFEFA6':'#C6D0DC',g2=on?'#F5A800':'#7E8CA0',stc=on?'#A9760A':'#5A6a80';
+    out+=`<defs><radialGradient id="${id}" cx="40%" cy="32%"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></radialGradient></defs>`
+      +star(cx,cy,rr,`url(#${id})`,stc)
+      +`<ellipse cx="${(cx-rr*.22).toFixed(1)}" cy="${(cy-rr*.42).toFixed(1)}" rx="${(rr*.3).toFixed(1)}" ry="${(rr*.18).toFixed(1)}" fill="#fff" opacity="${on?.7:.4}"/>`;}
+  return `<svg width="${w}" height="${cell}" viewBox="0 0 ${w} ${cell}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+/* ---- level number + stars + progress bar (game health-bar style) ---- */
+function levelNum(t){return t.num==='FREE'?0:parseInt(t.num,10);}
+function starsRow(n){let h='';for(let i=1;i<=10;i++)h+=`<span class="s ${i<=n?'':'off'}">★</span>`;return h;}
+function starcap(n){let h='';for(let i=1;i<=10;i++)h+=`<span class="${i<=n?'on':'off'}">★</span>`;return h;}
+function levelBar(t){
+  const n=levelNum(t), m=MAT[t.mat];
+  let segs='';for(let i=1;i<=10;i++)segs+=`<i class="${i<=n?'on':''}"></i>`;
+  return `<div class="lvlbar">
+    <div class="med" style="background:linear-gradient(135deg,${m[0]},${m[2]})"><span><span class="st">★</span><span class="nn">${t.big}</span></span></div>
+    <div class="barwrap">
+      <div class="lvn">${t.num==='FREE'?'FREE · 0 stars':'LEVEL '+t.num+' · '+n+' / 10 stars'}</div>
+      <div class="ratepanel">${ratingStars(n,10,24)}</div>
+      <div class="seg" style="border-color:${m[1]};--f1:${m[0]};--f2:${m[1]}">${segs}</div>
+    </div>
+    <div class="tier">${t.name}</div>
+  </div>`;
+}
+
+/* ---- design switcher (A: ornate, B: shield) ---- */
+let DESIGN='ornate';
+function renderBadge(t){return DESIGN==='shield'?shield(t):ornate(t);}
+function renderDesigns(){
+  document.getElementById('rail').innerHTML = T.map(t=>`
+  <div class="cell">
+    ${renderBadge(t)}
+    <div class="lab">${t.num==='FREE'?'Free':'Level '+t.num}</div>
+    <div class="tn">${t.name}</div>
+    <div class="chip ${t.num==='FREE'?'free':'prem'}">${t.num==='FREE'?'MUFT':'PREMIUM'}</div>
+  </div>`).join('');
+
+  /* render gallery with "what's new" */
+  document.getElementById('gallery').innerHTML = T.map(t=>`
+  <div class="badgeCard">
+    <div class="diff">${t.diff}</div>
+    ${renderBadge(t)}
+    <h3>${t.num==='FREE'?'Free':'Level '+t.num} — ${t.name}</h3>
+    <div class="starcap">${ratingStars(levelNum(t),10,16)}</div>
+    <div class="tn">Service Trust Level · ${levelNum(t)} ★</div>
+    <ul>${t.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
+  </div>`).join('');
+}
+renderDesigns();
+document.querySelectorAll('#dsw .db').forEach(b=>b.onclick=()=>{
+  DESIGN=b.dataset.d;
+  document.querySelectorAll('#dsw .db').forEach(x=>x.classList.toggle('active',x===b));
+  renderDesigns();
+});
+
+/* render level bars */
+document.getElementById('bars').innerHTML = T.map(levelBar).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+=== NODE === 
+v24.7.0
+=== NPM === 
+11.5.1
+=== PSQL VERSION === 
+'psql' is not recognized as an internal or external command,
+operable program or batch file.
+=== POSTGRES SERVICES === 
+SERVICE_NAME: postgresql-x64-17
+DISPLAY_NAME: postgresql-x64-17 - PostgreSQL Server 17
+=== PORT 5432 === 
+  TCP    0.0.0.0:5432           0.0.0.0:0              LISTENING       8428
+  TCP    [::]:5432              [::]:0                 LISTENING       8428
+=== PORT 6379 REDIS === 
+  TCP    0.0.0.0:6379           0.0.0.0:0              LISTENING       34780
+  TCP    [::]:6379              [::]:0                 LISTENING       34780
+  TCP    [::1]:6379             [::]:0                 LISTENING       37976
+=== DOCKER === 
+Docker version 29.3.1, build c2be9cc
+=== DONE === 

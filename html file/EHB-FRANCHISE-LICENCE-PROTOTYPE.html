@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHB Franchise Licence Prototype · All 5 Tiers · Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg-2:#0f1530;
+    --ink:#0a0a0a;
+    --gold:#c9a14a;
+    --gold-2:#f3d77a;
+    --gold-deep:#7a5a1a;
+    --maroon:#6b0f1a;
+    --maroon-2:#8a1828;
+    --royal:#142852;
+    --silver:#c0c5cf;
+    --cyan:#0fd4ff;
+    --emerald:#2a9d8f;
+    --cream:#f7f1de;
+    --paper:#fbf6e7;
+    --paper-2:#f1e9c8;
+    --text:#1a1a1a;
+    --muted:#5d5d5d;
+    --line:rgba(0,0,0,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:radial-gradient(1200px 600px at 20% 0%,#1a2150 0%,transparent 60%),radial-gradient(900px 500px at 90% 100%,#3a1a4a 0%,transparent 60%),var(--bg);color:#e9ecf5;font-family:'Inter',sans-serif;min-height:100vh}
+
+  /* ── TOP NAV ─────────────────────────────── */
+  .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px);background:rgba(10,15,35,.78);border-bottom:1px solid rgba(255,255,255,.08)}
+  .topbar-inner{max-width:1400px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#c9a14a,#f3d77a);display:grid;place-items:center;font-family:'Cinzel',serif;font-weight:900;color:#1a1a1a;font-size:22px;box-shadow:0 6px 20px rgba(201,161,74,.4)}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  .brand-text b{font-family:'Cinzel',serif;font-size:18px;letter-spacing:1px;color:#fff}
+  .brand-text span{font-size:11px;color:#9aa3c0;letter-spacing:.5px}
+  .tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .tab{padding:9px 16px;font-size:13px;font-weight:600;color:#c4cbe3;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .tab:hover{background:rgba(255,255,255,.08);color:#fff}
+  .tab.active{background:linear-gradient(135deg,#c9a14a,#f3d77a);color:#1a1a1a;border-color:transparent;box-shadow:0 4px 16px rgba(201,161,74,.35)}
+  .tab .dot{width:7px;height:7px;border-radius:50%}
+  .toolbar{display:flex;gap:8px}
+  .btn{padding:9px 14px;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{background:rgba(255,255,255,.1)}
+  .btn.primary{background:linear-gradient(135deg,#0fd4ff,#0784c4);border-color:transparent}
+
+  /* ── STAGE ─────────────────────────────── */
+  .stage{max-width:1400px;margin:0 auto;padding:28px 22px 80px}
+  .stage-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:14px}
+  .stage-title{font-family:'Cinzel',serif;font-size:26px;letter-spacing:2px;color:#fff}
+  .stage-sub{color:#9aa3c0;font-size:13px;margin-top:4px}
+  .legend{display:flex;gap:14px;color:#9aa3c0;font-size:12px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend .pill{width:10px;height:10px;border-radius:3px}
+
+  /* ── OVERVIEW GRID ─────────────────────────────── */
+  .overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .ov-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+  .ov-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.06);border-color:rgba(201,161,74,.3)}
+  .ov-card .corner{position:absolute;top:0;right:0;width:60px;height:60px;background:linear-gradient(135deg,transparent 50%,rgba(201,161,74,.15) 50%)}
+  .ov-card h3{font-family:'Cinzel',serif;font-size:18px;color:#fff;margin-bottom:6px;letter-spacing:1px}
+  .ov-card .stars{color:var(--gold-2);margin-bottom:14px;font-size:14px;letter-spacing:2px}
+  .ov-card .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:12px}
+  .ov-card .row:last-child{border:0}
+  .ov-card .row b{color:#fff;font-weight:600}
+  .ov-card .row span{color:#9aa3c0}
+  .ov-card .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;margin-top:10px}
+
+  /* ── CERTIFICATE BASE ─────────────────────────────── */
+  .cert-wrap{display:flex;justify-content:center;perspective:1500px}
+  .cert{width:1080px;max-width:100%;aspect-ratio:1080/760;position:relative;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);transform:rotateX(0)}
+  .cert .paper{position:absolute;inset:0;background:linear-gradient(135deg,#fbf6e7 0%,#f1e9c8 100%)}
+  .cert .guilloche{position:absolute;inset:0;background-image:
+    repeating-radial-gradient(circle at 50% 50%, rgba(201,161,74,.04) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(45deg, rgba(122,90,26,.025) 0 1px, transparent 1px 8px);
+    mix-blend-mode:multiply;pointer-events:none}
+  .cert .ornament{position:absolute;inset:14px;border:2px solid var(--gold);border-radius:4px;pointer-events:none}
+  .cert .ornament-inner{position:absolute;inset:24px;border:1px solid rgba(122,90,26,.6);border-radius:3px;pointer-events:none}
+  .cert .corner-deco{position:absolute;width:74px;height:74px;background-image:radial-gradient(circle at center, var(--gold) 22%, transparent 22%),radial-gradient(circle at center, transparent 38%, var(--gold) 38% 42%, transparent 42%);background-size:18px 18px,40px 40px;background-repeat:no-repeat;background-position:center;opacity:.85;pointer-events:none}
+  .cert .corner-deco.tl{top:14px;left:14px}
+  .cert .corner-deco.tr{top:14px;right:14px}
+  .cert .corner-deco.bl{bottom:14px;left:14px}
+  .cert .corner-deco.br{bottom:14px;right:14px}
+  .cert .watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.06;font-family:'Cinzel',serif;font-weight:900;font-size:128px;letter-spacing:18px;color:#3a2a08;transform:rotate(-12deg)}
+  .cert-inner{position:absolute;inset:46px;display:flex;flex-direction:column;color:var(--text)}
+
+  /* HEADER */
+  .cert-head{display:grid;grid-template-columns:120px 1fr 120px;align-items:center;padding-bottom:8px;border-bottom:1.5px solid var(--gold)}
+  .cert-logo{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .cert-logo .lg{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#142852,#2c4a8a);display:grid;place-items:center;color:#f3d77a;font-family:'Cinzel',serif;font-weight:900;font-size:22px;box-shadow:0 4px 12px rgba(20,40,82,.4)}
+  .cert-logo .lt{font-size:9px;font-weight:700;color:var(--maroon);letter-spacing:.5px;text-align:center;line-height:1.1}
+  .cert-title{text-align:center}
+  .cert-title h1{font-family:'Cinzel Decorative',serif;font-size:42px;font-weight:900;color:var(--maroon);letter-spacing:1px;line-height:1;margin-bottom:6px;text-shadow:0 1px 0 #fff,0 2px 4px rgba(107,15,26,.18)}
+  .cert-title .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--gold-deep);letter-spacing:1px}
+  .cert-title .stars{margin-top:8px;color:var(--gold);font-size:20px;letter-spacing:6px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  .cert-industry{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .cert-industry .ig{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#2a9d8f,#1d6b62);display:grid;place-items:center;color:#fff;font-family:'Cinzel',serif;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(42,157,143,.3)}
+  .cert-industry .it{font-size:9px;font-weight:700;color:var(--maroon);letter-spacing:.5px;text-align:center;line-height:1.1}
+
+  /* BODY */
+  .cert-body{flex:1;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;padding-top:18px}
+  .holder{display:flex;flex-direction:column;gap:9px}
+  .field{display:flex;align-items:end;gap:8px}
+  .field label{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--maroon);text-transform:uppercase;min-width:104px}
+  .field .val{flex:1;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;font-weight:600;color:var(--ink);border-bottom:1px dotted rgba(107,15,26,.45);padding:2px 6px;line-height:1.2}
+
+  .right-col{display:flex;flex-direction:column;gap:12px;align-items:end}
+  .photo-box{width:130px;height:160px;border:2px solid var(--gold);background:linear-gradient(135deg,#f7f1de,#e8dfb8);display:grid;place-items:center;border-radius:3px;position:relative;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
+  .photo-box .ph-label{font-size:10px;color:var(--gold-deep);text-align:center;line-height:1.3;font-weight:700;letter-spacing:.5px}
+  .qr-box{width:130px;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .qr-box canvas,.qr-box img{width:130px !important;height:130px !important;border:2px solid var(--gold-deep);background:#fff;padding:4px;border-radius:3px}
+  .qr-box .qr-label{font-size:9px;color:var(--maroon);font-weight:700;text-align:center;letter-spacing:.5px}
+
+  /* DEPARTMENT BADGES */
+  .depts{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;margin-top:6px}
+  .dept{display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,#fff,#f3eccc);border:1.5px solid var(--gold);padding:4px 10px;border-radius:30px;font-size:10px;font-weight:700;color:var(--maroon);letter-spacing:.5px;box-shadow:0 2px 4px rgba(122,90,26,.18)}
+  .dept .ico{width:14px;height:14px;border-radius:4px;display:grid;place-items:center;font-size:8px;color:#fff;font-weight:900}
+
+  /* FOOTER */
+  .cert-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:18px;padding-top:14px;border-top:1.5px solid var(--gold)}
+  .sig{text-align:center;font-size:10px;color:var(--maroon);font-weight:600;letter-spacing:.5px}
+  .sig .sig-line{height:1px;background:var(--ink);margin-bottom:4px;width:180px}
+  .sig .sig-role{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--gold-deep);margin-bottom:2px;text-transform:none}
+  .seal{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #f3d77a, #c9a14a 60%, #7a5a1a 100%);display:grid;place-items:center;text-align:center;color:#fff;font-family:'Cinzel',serif;font-size:10px;font-weight:900;letter-spacing:1px;line-height:1.2;box-shadow:inset 0 0 0 4px rgba(255,255,255,.4),0 0 0 2px var(--gold-deep),0 6px 18px rgba(122,90,26,.5);transform:rotate(-8deg);position:relative}
+  .seal::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(255,255,255,.6);border-radius:50%}
+  .seal small{font-size:8px;letter-spacing:0;display:block}
+
+  .verify-strip{position:absolute;bottom:8px;left:46px;right:46px;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:var(--maroon);font-weight:600;letter-spacing:.5px}
+  .hologram{position:absolute;bottom:60px;right:50px;width:60px;height:90px;background:linear-gradient(135deg,#c9a14a,#f3d77a,#a3c2ff,#f3d77a,#c9a14a);background-size:200% 200%;border:1.5px solid var(--gold-deep);border-radius:4px;display:grid;place-items:center;color:#1a1a1a;font-family:'Cinzel',serif;font-size:10px;font-weight:900;text-align:center;line-height:1.1;animation:holo 6s linear infinite;box-shadow:0 4px 10px rgba(122,90,26,.4)}
+  @keyframes holo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+  /* ── TIER VARIANTS ─────────────────────────────── */
+  /* COUNTRY — Royal Gold + Royal Blue (most ornate) */
+  .cert.country .paper{background:linear-gradient(135deg,#fff8df 0%,#f0e4b0 50%,#fff8df 100%)}
+  .cert.country{box-shadow:0 30px 80px rgba(122,90,26,.5),0 0 0 6px #c9a14a,0 0 0 8px #7a5a1a}
+  .cert.country .ornament{border:3px double #7a5a1a}
+  .cert.country .cert-title h1{font-size:46px;color:#142852;text-shadow:0 1px 0 #f3d77a,0 3px 8px rgba(20,40,82,.25)}
+  .cert.country .cert-title .sub{color:#7a5a1a}
+  .cert.country .cert-logo .lg{background:linear-gradient(135deg,#7a5a1a,#c9a14a);color:#fff;font-size:24px}
+
+  /* CORPORATE — Silver + Navy */
+  .cert.corporate .paper{background:linear-gradient(135deg,#f4f6fa 0%,#e3e8f1 100%)}
+  .cert.corporate{box-shadow:0 30px 80px rgba(20,40,82,.5),0 0 0 4px #c0c5cf,0 0 0 6px #6b7896}
+  .cert.corporate .ornament{border-color:#6b7896}
+  .cert.corporate .ornament-inner{border-color:rgba(20,40,82,.4)}
+  .cert.corporate .corner-deco{background-image:radial-gradient(circle at center, #6b7896 22%, transparent 22%),radial-gradient(circle at center, transparent 38%, #6b7896 38% 42%, transparent 42%);opacity:.7}
+  .cert.corporate .cert-title h1{font-family:'Cinzel',serif;color:#142852;font-size:40px}
+  .cert.corporate .cert-title .sub{color:#3a4a72}
+  .cert.corporate .cert-title .stars{color:#6b7896}
+  .cert.corporate .field label{color:#142852}
+  .cert.corporate .cert-head,.cert.corporate .cert-foot{border-color:#6b7896}
+  .cert.corporate .dept{background:linear-gradient(135deg,#fff,#e3e8f1);border-color:#6b7896;color:#142852}
+  .cert.corporate .seal{background:radial-gradient(circle at 30% 30%, #e8ecf3, #c0c5cf 60%, #6b7896 100%);color:#142852;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5),0 0 0 2px #6b7896,0 6px 18px rgba(20,40,82,.4)}
+  .cert.corporate .watermark{color:#142852;opacity:.05}
+  .cert.corporate .photo-box{border-color:#6b7896}
+  .cert.corporate .verify-strip{color:#142852}
+
+  /* MASTER — Cream + Maroon + Gold (matches existing template) */
+  /* default styles already match */
+
+  /* SUB — Light Blue + Silver */
+  .cert.sub .paper{background:linear-gradient(135deg,#f0f7fb 0%,#dceaf3 100%)}
+  .cert.sub{box-shadow:0 30px 80px rgba(7,132,196,.4),0 0 0 4px #4ca0c8,0 0 0 6px #235878}
+  .cert.sub .ornament{border-color:#235878}
+  .cert.sub .ornament-inner{border-color:rgba(7,132,196,.4)}
+  .cert.sub .corner-deco{background-image:radial-gradient(circle at center, #4ca0c8 22%, transparent 22%),radial-gradient(circle at center, transparent 38%, #4ca0c8 38% 42%, transparent 42%);opacity:.7}
+  .cert.sub .cert-title h1{font-family:'Playfair Display',serif;color:#0a3c5c;font-size:38px}
+  .cert.sub .cert-title .sub{color:#235878;font-family:'Cormorant Garamond',serif}
+  .cert.sub .cert-title .stars{color:#4ca0c8}
+  .cert.sub .field label{color:#0a3c5c}
+  .cert.sub .cert-head,.cert.sub .cert-foot{border-color:#4ca0c8}
+  .cert.sub .dept{background:linear-gradient(135deg,#fff,#dceaf3);border-color:#4ca0c8;color:#0a3c5c}
+  .cert.sub .seal{background:radial-gradient(circle at 30% 30%, #c4e2f0, #4ca0c8 60%, #0a3c5c 100%);color:#fff;box-shadow:inset 0 0 0 4px rgba(255,255,255,.4),0 0 0 2px #235878,0 6px 18px rgba(7,132,196,.4)}
+  .cert.sub .watermark{color:#0a3c5c;opacity:.05}
+  .cert.sub .photo-box{border-color:#4ca0c8;background:linear-gradient(135deg,#f0f7fb,#c4e2f0)}
+  .cert.sub .verify-strip{color:#0a3c5c}
+
+  /* ONLINE — Dark Glass + Cyan (digital futuristic) */
+  .cert.online .paper{background:linear-gradient(135deg,#0a1530 0%,#162558 50%,#0e1a3d 100%)}
+  .cert.online{box-shadow:0 30px 80px rgba(15,212,255,.35),0 0 0 2px rgba(15,212,255,.4),0 0 0 4px rgba(10,21,48,.9)}
+  .cert.online .guilloche{background-image:
+    repeating-linear-gradient(0deg, rgba(15,212,255,.06) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(15,212,255,.06) 0 1px, transparent 1px 24px),
+    radial-gradient(circle at 80% 20%, rgba(15,212,255,.15), transparent 40%);opacity:.7;mix-blend-mode:screen}
+  .cert.online .ornament{border:1.5px solid rgba(15,212,255,.5);box-shadow:inset 0 0 20px rgba(15,212,255,.1)}
+  .cert.online .ornament-inner{border:1px dashed rgba(15,212,255,.35)}
+  .cert.online .corner-deco{background-image:radial-gradient(circle at center, #0fd4ff 22%, transparent 22%),radial-gradient(circle at center, transparent 38%, #0fd4ff 38% 42%, transparent 42%);opacity:.7;filter:drop-shadow(0 0 6px rgba(15,212,255,.6))}
+  .cert.online .cert-title h1{font-family:'Inter',sans-serif;font-weight:800;color:#fff;font-size:36px;letter-spacing:6px;text-shadow:0 0 20px rgba(15,212,255,.6)}
+  .cert.online .cert-title .sub{color:#7ce4ff;font-family:'Inter',sans-serif;font-style:normal;font-weight:500;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+  .cert.online .cert-title .stars{color:#0fd4ff}
+  .cert.online .cert-logo .lg{background:linear-gradient(135deg,#0fd4ff,#0784c4);color:#fff;box-shadow:0 4px 20px rgba(15,212,255,.5)}
+  .cert.online .cert-logo .lt,.cert.online .cert-industry .it{color:#7ce4ff}
+  .cert.online .cert-industry .ig{background:linear-gradient(135deg,#162558,#0a1530);color:#0fd4ff;border:1px solid #0fd4ff}
+  .cert.online .field label{color:#7ce4ff}
+  .cert.online .field .val{color:#fff;border-color:rgba(15,212,255,.5)}
+  .cert.online .cert-head,.cert.online .cert-foot{border-color:rgba(15,212,255,.4)}
+  .cert.online .dept{background:linear-gradient(135deg,rgba(15,212,255,.15),rgba(15,212,255,.05));border-color:rgba(15,212,255,.5);color:#7ce4ff;backdrop-filter:blur(6px)}
+  .cert.online .seal{background:radial-gradient(circle at 30% 30%, #7ce4ff, #0fd4ff 50%, #0784c4 100%);color:#0a1530;box-shadow:inset 0 0 0 4px rgba(255,255,255,.3),0 0 0 2px #0fd4ff,0 6px 20px rgba(15,212,255,.6)}
+  .cert.online .watermark{color:#0fd4ff;opacity:.05}
+  .cert.online .photo-box{border-color:#0fd4ff;background:linear-gradient(135deg,#0a1530,#162558);box-shadow:inset 0 0 0 4px rgba(15,212,255,.2)}
+  .cert.online .photo-box .ph-label{color:#7ce4ff}
+  .cert.online .qr-box canvas,.cert.online .qr-box img{border-color:#0fd4ff;background:#fff;box-shadow:0 0 12px rgba(15,212,255,.4)}
+  .cert.online .qr-box .qr-label{color:#7ce4ff}
+  .cert.online .sig,.cert.online .verify-strip{color:#7ce4ff}
+  .cert.online .sig .sig-line{background:#0fd4ff}
+  .cert.online .sig .sig-role{color:#fff}
+  .cert.online .hologram{background:linear-gradient(135deg,#0fd4ff,#7ce4ff,#fff,#7ce4ff,#0fd4ff);background-size:200% 200%;color:#0a1530;border-color:#0fd4ff}
+
+  /* ── INFO PANEL ─────────────────────────────── */
+  .info-panel{margin-top:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .info-cell{display:flex;flex-direction:column;gap:3px}
+  .info-cell .k{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#9aa3c0;font-weight:700}
+  .info-cell .v{font-size:14px;color:#fff;font-weight:600}
+
+  /* ── ANIMATIONS ─────────────────────────────── */
+  .page{display:none;animation:fade .35s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ── PRINT ─────────────────────────────── */
+  @media print{
+    .topbar,.stage-head,.info-panel{display:none !important}
+    body{background:#fff}
+    .stage{padding:0}
+    .cert{box-shadow:none;width:100%;max-width:1080px;margin:0 auto}
+    .page{display:none}
+    .page.active{display:block}
+    @page{size:landscape;margin:10mm}
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width:1100px){
+    .cert{transform:scale(.85);transform-origin:top center}
+    .stage{padding-bottom:120px}
+  }
+  @media (max-width:920px){
+    .cert{transform:scale(.7);transform-origin:top center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- TOP BAR                                              -->
+<!-- ═══════════════════════════════════════════════════ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div class="brand-text">
+        <b>EHB FRANCHISE LICENCE</b>
+        <span>Premium Prototype · v2.1 LOCKED · Pakistan First</span>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-page="overview"><span class="dot" style="background:#9aa3c0"></span>Overview</button>
+      <button class="tab" data-page="country"><span class="dot" style="background:#c9a14a"></span>Country</button>
+      <button class="tab" data-page="corporate"><span class="dot" style="background:#6b7896"></span>Corporate</button>
+      <button class="tab" data-page="master"><span class="dot" style="background:#8a1828"></span>Master</button>
+      <button class="tab" data-page="sub"><span class="dot" style="background:#4ca0c8"></span>Sub</button>
+      <button class="tab" data-page="online"><span class="dot" style="background:#0fd4ff"></span>Online</button>
+    </nav>
+    <div class="toolbar">
+      <button class="btn" onclick="window.print()">🖨 Print</button>
+      <button class="btn primary" onclick="alert('In production: regenerates QR + blockchain hash for this licence')">🔐 Re-verify</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- OVERVIEW PAGE                                        -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="page active" id="page-overview">
+  <div class="stage-head">
+    <div>
+      <div class="stage-title">5 FRANCHISE LICENCE TIERS</div>
+      <div class="stage-sub">Click any card to view its full premium licence design · all share the immutable serial format <code style="color:#f3d77a">EHB-{COUNTRY}-{INDUSTRY}-{REGION}-{PHASE}-{TIER}-{SEQ}</code></div>
+    </div>
+    <div class="legend">
+      <span><span class="pill" style="background:#c9a14a"></span>Royal Gold</span>
+      <span><span class="pill" style="background:#6b7896"></span>Silver Navy</span>
+      <span><span class="pill" style="background:#8a1828"></span>Cream Maroon</span>
+      <span><span class="pill" style="background:#4ca0c8"></span>Sky Silver</span>
+      <span><span class="pill" style="background:#0fd4ff"></span>Dark Glass Cyan</span>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    <!-- Country -->
+    <div class="ov-card" onclick="go('country')">
+      <div class="corner"></div>
+      <h3>COUNTRY FRANCHISE</h3>
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <div class="row"><span>Tier code</span><b>L10</b></div>
+      <div class="row"><span>Term</span><b>5 years exclusive</b></div>
+      <div class="row"><span>Quantity</span><b>1 per country</b></div>
+      <div class="row"><span>Revenue share</span><b>10–50%</b></div>
+      <div class="row"><span>Theme</span><b>Royal Gold + Navy</b></div>
+      <span class="badge" style="background:#c9a14a;color:#1a1a1a">HIGHEST AUTHORITY</span>
+    </div>
+    <!-- Corporate -->
+    <div class="ov-card" onclick="go('corporate')">
+      <div class="corner"></div>
+      <h3>CORPORATE FRANCHISE</h3>
+      <div class="stars" style="color:#c0c5cf">★ ★ ★ ★</div>
+      <div class="row"><span>Tier code</span><b>L9</b></div>
+      <div class="row"><span>Term</span><b>5 years</b></div>
+      <div class="row"><span>Manages</span><b>up to 25 Masters</b></div>
+      <div class="row"><span>Scope</span><b>Multi-region</b></div>
+      <div class="row"><span>Theme</span><b>Silver + Navy</b></div>
+      <span class="badge" style="background:#c0c5cf;color:#142852">REGIONAL POWER</span>
+    </div>
+    <!-- Master -->
+    <div class="ov-card" onclick="go('master')">
+      <div class="corner"></div>
+      <h3>MASTER FRANCHISE</h3>
+      <div class="stars">★ ★ ★</div>
+      <div class="row"><span>Tier code</span><b>L8</b></div>
+      <div class="row"><span>Term</span><b>5 yrs · 3-yr renewal</b></div>
+      <div class="row"><span>Investment</span><b>PKR 700,000</b></div>
+      <div class="row"><span>Manages</span><b>up to 25 Subs</b></div>
+      <div class="row"><span>Theme</span><b>Cream + Maroon</b></div>
+      <span class="badge" style="background:#8a1828;color:#fff">CITY EXCLUSIVE</span>
+    </div>
+    <!-- Sub -->
+    <div class="ov-card" onclick="go('sub')">
+      <div class="corner"></div>
+      <h3>SUB FRANCHISE</h3>
+      <div class="stars" style="color:#4ca0c8">★ ★</div>
+      <div class="row"><span>Tier code</span><b>L6</b></div>
+      <div class="row"><span>Term</span><b>3 yrs · 2-yr renewal</b></div>
+      <div class="row"><span>Investment</span><b>PKR 50K / 100K / 200K</b></div>
+      <div class="row"><span>Capacity</span><b>10 / 20 / 30 orders/day</b></div>
+      <div class="row"><span>Theme</span><b>Sky Blue + Silver</b></div>
+      <span class="badge" style="background:#4ca0c8;color:#fff">OPERATIONAL CORE</span>
+    </div>
+    <!-- Online -->
+    <div class="ov-card" onclick="go('online')">
+      <div class="corner"></div>
+      <h3>ONLINE FRANCHISE <span style="font-size:14px">🌐</span></h3>
+      <div class="stars" style="color:#0fd4ff">★ ★ 🌐</div>
+      <div class="row"><span>Tier code</span><b>L7 (digital)</b></div>
+      <div class="row"><span>Term</span><b>TBD · Phase 2</b></div>
+      <div class="row"><span>Office</span><b>No physical req.</b></div>
+      <div class="row"><span>Escrow ceiling</span><b>PKR 50,000</b></div>
+      <div class="row"><span>Theme</span><b>Dark Glass + Cyan</b></div>
+      <span class="badge" style="background:#0fd4ff;color:#0a1530">DIGITAL / REMOTE</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- COUNTRY LICENCE                                      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="page" id="page-country">
+  <div class="stage-head">
+    <div>
+      <div class="stage-title">TIER 1 — COUNTRY FRANCHISE LICENCE</div>
+      <div class="stage-sub">5★ · Exclusive national authority · Auto-renewable 5-year term · Direct EHB HQ liaison</div>
+    </div>
+    <div class="legend"><span><span class="pill" style="background:#c9a14a"></span>Royal Gold + Navy</span></div>
+  </div>
+  <div class="cert-wrap">
+    <div class="cert country">
+      <div class="paper"></div>
+      <div class="guilloche"></div>
+      <div class="watermark">EHB</div>
+      <div class="ornament"></div>
+      <div class="ornament-inner"></div>
+      <div class="corner-deco tl"></div><div class="corner-deco tr"></div>
+      <div class="corner-deco bl"></div><div class="corner-deco br"></div>
+      <div class="cert-inner">
+        <header class="cert-head">
+          <div class="cert-logo">
+            <div class="lg">E</div>
+            <div class="lt">EHB Technologies<br>(Pvt) Ltd</div>
+          </div>
+          <div class="cert-title">
+            <h1>Country Franchise Licence</h1>
+            <div class="sub">Exclusive National Authority Certificate</div>
+            <div class="stars">★ ★ ★ ★ ★</div>
+          </div>
+          <div class="cert-industry">
+            <div class="ig">🇵🇰</div>
+            <div class="it">Pakistan<br>National</div>
+          </div>
+        </header>
+
+        <div class="cert-body">
+          <div class="holder">
+            <div class="field"><label>Country</label><div class="val">Islamic Republic of Pakistan</div></div>
+            <div class="field"><label>Legal Entity</label><div class="val">EHB Technologies (Pvt) Limited</div></div>
+            <div class="field"><label>Director Name</label><div class="val">Muhammad Rafi</div></div>
+            <div class="field"><label>CNIC / Passport</label><div class="val">XXXXX-XXXXXXX-X</div></div>
+            <div class="field"><label>Co-Partners</label><div class="val">— (max 2 allowed)</div></div>
+            <div class="field"><label>Head Office</label><div class="val">Islamabad, Pakistan</div></div>
+            <div class="field"><label>Industries</label><div class="val">Education · Business · Health (Phase 2)</div></div>
+            <div class="field"><label>Investment</label><div class="val">Founder Capital · Phase 1 PKR locked</div></div>
+            <div class="field"><label>Revenue Share</label><div class="val">50% HQ direct (Pakistan Core Origin)</div></div>
+            <div class="field"><label>Booking Date</label><div class="val">20 May 2026</div></div>
+            <div class="field"><label>Activation Date</label><div class="val">05 June 2026</div></div>
+            <div class="field"><label>Expiry Date</label><div class="val">04 June 2031 · auto-renewable</div></div>
+            <div class="depts">
+              <span class="dept"><span class="ico" style="background:#142852">P</span>PSS L9+</span>
+              <span class="dept"><span class="ico" style="background:#7a5a1a">C</span>CRB L8+</span>
+              <span class="dept"><span class="ico" style="background:#2a9d8f">J</span>JPS</span>
+              <span class="dept"><span class="ico" style="background:#8a1828">D</span>DMO</span>
+              <span class="dept"><span class="ico" style="background:#0fd4ff">W</span>Wallet</span>
+              <span class="dept"><span class="ico" style="background:#c9a14a">★</span>Score 95</span>
+              <span class="dept"><span class="ico" style="background:#6b7896">EDR</span>EDR</span>
+              <span class="dept"><span class="ico" style="background:#0784c4">RSS</span>RSS</span>
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="photo-box"><div class="ph-label">DIRECTOR<br>PHOTO<br>+ COMPANY<br>LOGO</div></div>
+            <div class="qr-box">
+              <canvas id="qr-country"></canvas>
+              <div class="qr-label">Scan to verify</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="cert-foot">
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">Founder Office</div>
+            <div>Muhammad Rafi · CEO</div>
+          </div>
+          <div class="seal">EHB<br><small>CORE</small><br>AUTHORITY<br><small>2026</small></div>
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">DMO Council Chair</div>
+            <div>Governance Authority</div>
+          </div>
+        </footer>
+
+        <div class="hologram">EHB<br>★★★★★</div>
+        <div class="verify-strip">
+          <span>SERIAL: <b>EHB-PK-ALL-R0-P1-L10-0001</b></span>
+          <span>VERIFY: ehb.com.co/verify/EHB-PK-ALL-R0-P1-L10-0001</span>
+          <span>BLOCKCHAIN: 0x4a7f...ce92</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info-panel">
+    <div class="info-cell"><span class="k">Authority Scope</span><span class="v">Entire Country (Exclusive)</span></div>
+    <div class="info-cell"><span class="k">Sub-tier Approval</span><span class="v">Corporate · Master · Sub · Online</span></div>
+    <div class="info-cell"><span class="k">National Pricing</span><span class="v">Can adjust per country</span></div>
+    <div class="info-cell"><span class="k">Renewal Cycle</span><span class="v">5 years · auto if Score≥85</span></div>
+    <div class="info-cell"><span class="k">Signatories</span><span class="v">Founder + DMO Council Chair</span></div>
+    <div class="info-cell"><span class="k">Security Layers</span><span class="v">QR · Blockchain · Hologram · 3-D Seal</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CORPORATE LICENCE                                    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="page" id="page-corporate">
+  <div class="stage-head">
+    <div>
+      <div class="stage-title">TIER 2 — CORPORATE FRANCHISE LICENCE</div>
+      <div class="stage-sub">4★ · Multi-region business authority · Manages up to 25 Masters · Industry-specialized</div>
+    </div>
+    <div class="legend"><span><span class="pill" style="background:#6b7896"></span>Silver + Navy</span></div>
+  </div>
+  <div class="cert-wrap">
+    <div class="cert corporate">
+      <div class="paper"></div>
+      <div class="guilloche"></div>
+      <div class="watermark">EHB</div>
+      <div class="ornament"></div>
+      <div class="ornament-inner"></div>
+      <div class="corner-deco tl"></div><div class="corner-deco tr"></div>
+      <div class="corner-deco bl"></div><div class="corner-deco br"></div>
+      <div class="cert-inner">
+        <header class="cert-head">
+          <div class="cert-logo">
+            <div class="lg">E</div>
+            <div class="lt">EHB Technologies<br>(Pvt) Ltd</div>
+          </div>
+          <div class="cert-title">
+            <h1>Corporate Franchise Licence</h1>
+            <div class="sub">Multi-Region Business Authority Certificate</div>
+            <div class="stars">★ ★ ★ ★</div>
+          </div>
+          <div class="cert-industry">
+            <div class="ig">EDU</div>
+            <div class="it">Education<br>Pillar</div>
+          </div>
+        </header>
+
+        <div class="cert-body">
+          <div class="holder">
+            <div class="field"><label>Company Name</label><div class="val">Northern Education Holdings (Pvt) Ltd</div></div>
+            <div class="field"><label>SECP Reg No.</label><div class="val">SECP-PKR-2024-08742</div></div>
+            <div class="field"><label>Director(s)</label><div class="val">Ali Khan · Sara Mahmood · Hassan Raza</div></div>
+            <div class="field"><label>Auth. Signatory</label><div class="val">Ali Khan (CEO)</div></div>
+            <div class="field"><label>CNIC</label><div class="val">35202-XXXXXXX-9</div></div>
+            <div class="field"><label>Head Office</label><div class="val">Plot 142, Blue Area, Islamabad</div></div>
+            <div class="field"><label>Region Covered</label><div class="val">Punjab + KPK (R1 + R3)</div></div>
+            <div class="field"><label>Industry</label><div class="val">Education (EDU) · Single-Pillar Specialist</div></div>
+            <div class="field"><label>Masters Auth.</label><div class="val">Up to 25 (5 currently active)</div></div>
+            <div class="field"><label>Booking Date</label><div class="val">20 May 2026</div></div>
+            <div class="field"><label>Expiry Date</label><div class="val">19 May 2031 · 5-year exclusive</div></div>
+            <div class="field"><label>Score Required</label><div class="val">≥ 85 / 100 for renewal</div></div>
+            <div class="depts">
+              <span class="dept"><span class="ico" style="background:#142852">P</span>PSS L8+</span>
+              <span class="dept"><span class="ico" style="background:#7a5a1a">C</span>CRB L7+</span>
+              <span class="dept"><span class="ico" style="background:#2a9d8f">J</span>JPS</span>
+              <span class="dept"><span class="ico" style="background:#8a1828">D</span>DMO</span>
+              <span class="dept"><span class="ico" style="background:#0fd4ff">W</span>Wallet</span>
+              <span class="dept"><span class="ico" style="background:#c9a14a">★</span>Score 88</span>
+              <span class="dept"><span class="ico" style="background:#6b7896">EDR</span>EDR</span>
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="photo-box"><div class="ph-label">AUTHORIZED<br>SIGNATORY<br>+ COMPANY<br>LOGO</div></div>
+            <div class="qr-box">
+              <canvas id="qr-corporate"></canvas>
+              <div class="qr-label">Scan to verify</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="cert-foot">
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">Country Franchise</div>
+            <div>Muhammad Rafi · PK Core</div>
+          </div>
+          <div class="seal">EHB<br><small>CORPORATE</small><br>AUTHORITY<br><small>2026</small></div>
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">EHB HQ Operations</div>
+            <div>Director Operations</div>
+          </div>
+        </footer>
+
+        <div class="hologram">EHB<br>★★★★</div>
+        <div class="verify-strip">
+          <span>SERIAL: <b>EHB-PK-EDU-R1-P1-L9-0001</b></span>
+          <span>VERIFY: ehb.com.co/verify/EHB-PK-EDU-R1-P1-L9-0001</span>
+          <span>BLOCKCHAIN: 0x9b21...74ad</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info-panel">
+    <div class="info-cell"><span class="k">Authority Scope</span><span class="v">Multi-region (Province / Major Zone)</span></div>
+    <div class="info-cell"><span class="k">Authorized Actions</span><span class="v">Assign Masters · Industry Catalog</span></div>
+    <div class="info-cell"><span class="k">Revenue Share</span><span class="v">TBD · Phase 2 lock</span></div>
+    <div class="info-cell"><span class="k">Renewal Cycle</span><span class="v">5 years · Score ≥85 required</span></div>
+    <div class="info-cell"><span class="k">Signatories</span><span class="v">Country + EHB HQ Ops</span></div>
+    <div class="info-cell"><span class="k">Security</span><span class="v">QR · Blockchain · 3-party seal</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- MASTER LICENCE                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="page" id="page-master">
+  <div class="stage-head">
+    <div>
+      <div class="stage-title">TIER 3 — MASTER FRANCHISE LICENCE</div>
+      <div class="stage-sub">3★ · City exclusive · PKR 700,000 total investment · Manages up to 25 Subs · 5-year term</div>
+    </div>
+    <div class="legend"><span><span class="pill" style="background:#8a1828"></span>Cream + Maroon + Gold</span></div>
+  </div>
+  <div class="cert-wrap">
+    <div class="cert master">
+      <div class="paper"></div>
+      <div class="guilloche"></div>
+      <div class="watermark">EHB</div>
+      <div class="ornament"></div>
+      <div class="ornament-inner"></div>
+      <div class="corner-deco tl"></div><div class="corner-deco tr"></div>
+      <div class="corner-deco bl"></div><div class="corner-deco br"></div>
+      <div class="cert-inner">
+        <header class="cert-head">
+          <div class="cert-logo">
+            <div class="lg">E</div>
+            <div class="lt">EHB Technologies<br>(Pvt) Ltd</div>
+          </div>
+          <div class="cert-title">
+            <h1>Master-Franchise Licence</h1>
+            <div class="sub">GoSellr · City Exclusive Authority</div>
+            <div class="stars">★ ★ ★</div>
+          </div>
+          <div class="cert-industry">
+            <div class="ig">BUS</div>
+            <div class="it">Business<br>Pillar</div>
+          </div>
+        </header>
+
+        <div class="cert-body">
+          <div class="holder">
+            <div class="field"><label>Name</label><div class="val">Hassan Ahmed Khan</div></div>
+            <div class="field"><label>Father / Husband</label><div class="val">Ahmed Khan</div></div>
+            <div class="field"><label>Director Name</label><div class="val">Hassan Ahmed Khan (sole)</div></div>
+            <div class="field"><label>CNIC (NADRA)</label><div class="val">42101-1234567-8</div></div>
+            <div class="field"><label>Phone</label><div class="val">+92 333 1234567</div></div>
+            <div class="field"><label>Franchise Address</label><div class="val">Saddar Road, Rawalpindi, PK</div></div>
+            <div class="field"><label>Territory</label><div class="val">Rawalpindi Metro · Exclusive</div></div>
+            <div class="field"><label>Pillar(s)</label><div class="val">Business (BUS) · Education (EDU)</div></div>
+            <div class="field"><label>Subs Authorized</label><div class="val">Up to 25 (3 active)</div></div>
+            <div class="field"><label>Investment</label><div class="val">PKR 700,000 total · PKR 200,000 licence</div></div>
+            <div class="field"><label>Booking Date</label><div class="val">20 May 2026</div></div>
+            <div class="field"><label>Activation Date</label><div class="val">01 July 2026</div></div>
+            <div class="field"><label>Expiry Date</label><div class="val">30 June 2031 · 3-yr auto-renewal</div></div>
+            <div class="depts">
+              <span class="dept"><span class="ico" style="background:#142852">P</span>PSS L7+</span>
+              <span class="dept"><span class="ico" style="background:#7a5a1a">C</span>CRB L6+</span>
+              <span class="dept"><span class="ico" style="background:#2a9d8f">JPS</span>JPS</span>
+              <span class="dept"><span class="ico" style="background:#8a1828">DMO</span>DMO</span>
+              <span class="dept"><span class="ico" style="background:#0fd4ff">W</span>Wallet</span>
+              <span class="dept"><span class="ico" style="background:#c9a14a">★</span>Score 82</span>
+              <span class="dept"><span class="ico" style="background:#6b7896">EDR</span>EDR</span>
+              <span class="dept"><span class="ico" style="background:#0784c4">RSS</span>RSS</span>
+              <span class="dept"><span class="ico" style="background:#a3318a">SQL</span>SQL Basic</span>
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="photo-box"><div class="ph-label">FRANCHISE<br>OWNER<br>PHOTO<br>(+ OFFICE)</div></div>
+            <div class="qr-box">
+              <canvas id="qr-master"></canvas>
+              <div class="qr-label">Scan to verify</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="cert-foot">
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">Country Franchise</div>
+            <div>Muhammad Rafi · PK Core</div>
+          </div>
+          <div class="seal">EHB<br><small>MASTER</small><br>AUTHORITY<br><small>2026</small></div>
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">EHB HQ Operations</div>
+            <div>Operations Head</div>
+          </div>
+        </footer>
+
+        <div class="hologram">EHB<br>★★★</div>
+        <div class="verify-strip">
+          <span>SERIAL: <b>EHB-PK-BUS-R1-P1-L8-0001</b></span>
+          <span>VERIFY: ehb.com.co/verify/EHB-PK-BUS-R1-P1-L8-0001</span>
+          <span>BLOCKCHAIN: 0x2c5e...91ff</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info-panel">
+    <div class="info-cell"><span class="k">Authority Scope</span><span class="v">1 Metro / City · Exclusive 5-year</span></div>
+    <div class="info-cell"><span class="k">Authorized Actions</span><span class="v">Approve Subs · CRB Physical Verify</span></div>
+    <div class="info-cell"><span class="k">Revenue Share</span><span class="v">10% per order in territory</span></div>
+    <div class="info-cell"><span class="k">Renewal Cycle</span><span class="v">3 yrs auto if Score ≥80 + 25% growth</span></div>
+    <div class="info-cell"><span class="k">Signatories</span><span class="v">Country + EHB HQ</span></div>
+    <div class="info-cell"><span class="k">Security</span><span class="v">QR · Blockchain · Wax Seal · Watermark</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SUB LICENCE                                          -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="page" id="page-sub">
+  <div class="stage-head">
+    <div>
+      <div class="stage-title">TIER 4 — SUB FRANCHISE LICENCE</div>
+      <div class="stage-sub">2★ · Operational core · 3 investment tiers · Direct service delivery · 30-day probation</div>
+    </div>
+    <div class="legend"><span><span class="pill" style="background:#4ca0c8"></span>Sky Blue + Silver</span></div>
+  </div>
+  <div class="cert-wrap">
+    <div class="cert sub">
+      <div class="paper"></div>
+      <div class="guilloche"></div>
+      <div class="watermark">EHB</div>
+      <div class="ornament"></div>
+      <div class="ornament-inner"></div>
+      <div class="corner-deco tl"></div><div class="corner-deco tr"></div>
+      <div class="corner-deco bl"></div><div class="corner-deco br"></div>
+      <div class="cert-inner">
+        <header class="cert-head">
+          <div class="cert-logo">
+            <div class="lg">E</div>
+            <div class="lt">EHB Technologies<br>(Pvt) Ltd</div>
+          </div>
+          <div class="cert-title">
+            <h1>Sub Franchise Licence</h1>
+            <div class="sub">Standard Tier · Operational Authority</div>
+            <div class="stars">★ ★</div>
+          </div>
+          <div class="cert-industry">
+            <div class="ig">BUS</div>
+            <div class="it">Business<br>Pillar</div>
+          </div>
+        </header>
+
+        <div class="cert-body">
+          <div class="holder">
+            <div class="field"><label>Name</label><div class="val">Bilal Ahmed Sheikh</div></div>
+            <div class="field"><label>Father / Husband</label><div class="val">Ahmed Sheikh</div></div>
+            <div class="field"><label>CNIC (NADRA)</label><div class="val">37405-9876543-2</div></div>
+            <div class="field"><label>Phone</label><div class="val">+92 321 9876543</div></div>
+            <div class="field"><label>Sub Address</label><div class="val">Saddar Bazaar, Zone-3, Rawalpindi</div></div>
+            <div class="field"><label>Investment Tier</label><div class="val">STANDARD · PKR 100,000</div></div>
+            <div class="field"><label>Daily Capacity</label><div class="val">20 orders / day</div></div>
+            <div class="field"><label>Pillar(s)</label><div class="val">All pillars (Standard tier benefit)</div></div>
+            <div class="field"><label>Reporting Master</label><div class="val">Hassan Ahmed · L8-0001</div></div>
+            <div class="field"><label>Team Lock</label><div class="val">★Sales 25% · ★Support 15% mandatory</div></div>
+            <div class="field"><label>Booking Date</label><div class="val">20 May 2026</div></div>
+            <div class="field"><label>Activation Date</label><div class="val">10 June 2026 · 30-day probation</div></div>
+            <div class="field"><label>Expiry Date</label><div class="val">09 June 2029 · 2-yr auto-renewal</div></div>
+            <div class="depts">
+              <span class="dept"><span class="ico" style="background:#142852">P</span>PSS L5+</span>
+              <span class="dept"><span class="ico" style="background:#7a5a1a">C</span>CRB L4+</span>
+              <span class="dept"><span class="ico" style="background:#2a9d8f">JPS</span>JPS</span>
+              <span class="dept"><span class="ico" style="background:#0fd4ff">W</span>Wallet</span>
+              <span class="dept"><span class="ico" style="background:#c9a14a">★</span>Score 76</span>
+              <span class="dept"><span class="ico" style="background:#4ca0c8">★★★★</span>4.6 Rating</span>
+              <span class="dept"><span class="ico" style="background:#2a9d8f">✓</span>Refill OK</span>
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="photo-box"><div class="ph-label">FRANCHISE<br>OWNER<br>+ TEAM<br>PHOTOS</div></div>
+            <div class="qr-box">
+              <canvas id="qr-sub"></canvas>
+              <div class="qr-label">Live performance →</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="cert-foot">
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">Master Franchise</div>
+            <div>Hassan Ahmed Khan</div>
+          </div>
+          <div class="seal">EHB<br><small>SUB</small><br>AUTHORITY<br><small>2026</small></div>
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">EHB HQ</div>
+            <div>Operations Verify</div>
+          </div>
+        </footer>
+
+        <div class="hologram">EHB<br>★★</div>
+        <div class="verify-strip">
+          <span>SERIAL: <b>EHB-PK-BUS-R1-P1-L6-0142</b></span>
+          <span>VERIFY: ehb.com.co/verify/EHB-PK-BUS-R1-P1-L6-0142</span>
+          <span>BLOCKCHAIN: 0x6e1a...3f08</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info-panel">
+    <div class="info-cell"><span class="k">Authority Scope</span><span class="v">1 Zone · Limited city sub-area</span></div>
+    <div class="info-cell"><span class="k">Authorized Actions</span><span class="v">Deliver services · Hire Sales+Support</span></div>
+    <div class="info-cell"><span class="k">Revenue Share</span><span class="v">20% per order · mandatory team split</span></div>
+    <div class="info-cell"><span class="k">Probation</span><span class="v">First 30 days · 75% refund if exit</span></div>
+    <div class="info-cell"><span class="k">Signatories</span><span class="v">Master + EHB HQ</span></div>
+    <div class="info-cell"><span class="k">Security</span><span class="v">QR (live perf.) · Blockchain · Watermark</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- ONLINE LICENCE                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="page" id="page-online">
+  <div class="stage-head">
+    <div>
+      <div class="stage-title">TIER 5 — ONLINE FRANCHISE LICENCE 🌐</div>
+      <div class="stage-sub">2★ + Digital · No physical office · Geo-flexible · AI-hybrid operator · PKR 50K escrow ceiling</div>
+    </div>
+    <div class="legend"><span><span class="pill" style="background:#0fd4ff"></span>Dark Glass + Cyan</span></div>
+  </div>
+  <div class="cert-wrap">
+    <div class="cert online">
+      <div class="paper"></div>
+      <div class="guilloche"></div>
+      <div class="watermark">EHB</div>
+      <div class="ornament"></div>
+      <div class="ornament-inner"></div>
+      <div class="corner-deco tl"></div><div class="corner-deco tr"></div>
+      <div class="corner-deco bl"></div><div class="corner-deco br"></div>
+      <div class="cert-inner">
+        <header class="cert-head">
+          <div class="cert-logo">
+            <div class="lg">E</div>
+            <div class="lt">EHB Technologies<br>(Pvt) Ltd</div>
+          </div>
+          <div class="cert-title">
+            <h1>ONLINE FRANCHISE</h1>
+            <div class="sub">Digital · Remote · AI-Hybrid Operator</div>
+            <div class="stars">★ ★ 🌐</div>
+          </div>
+          <div class="cert-industry">
+            <div class="ig">DIG</div>
+            <div class="it">Digital<br>Layer</div>
+          </div>
+        </header>
+
+        <div class="cert-body">
+          <div class="holder">
+            <div class="field"><label>Name</label><div class="val">Ayesha Tariq Malik</div></div>
+            <div class="field"><label>Father / Husband</label><div class="val">Tariq Malik</div></div>
+            <div class="field"><label>CNIC (NADRA)</label><div class="val">42201-5566778-9</div></div>
+            <div class="field"><label>Email</label><div class="val">ayesha.malik@ehb.online</div></div>
+            <div class="field"><label>WhatsApp Biz</label><div class="val">+92 300 5566778</div></div>
+            <div class="field"><label>Workspace</label><div class="val">Verified Home Office · Lahore</div></div>
+            <div class="field"><label>Industry</label><div class="val">Education (EDU) · Online Tutoring</div></div>
+            <div class="field"><label>Capabilities</label><div class="val">E-commerce · Remote CRB · AI-Hybrid Ops</div></div>
+            <div class="field"><label>Device IDs</label><div class="val">Verified · 2 devices linked</div></div>
+            <div class="field"><label>Internet</label><div class="val">25 Mbps verified · Backup 4G</div></div>
+            <div class="field"><label>Escrow Ceiling</label><div class="val">PKR 50,000 (digital tier cap)</div></div>
+            <div class="field"><label>Booking Date</label><div class="val">20 May 2026</div></div>
+            <div class="field"><label>Expiry Date</label><div class="val">19 May 2028 · Phase 2 renewal</div></div>
+            <div class="depts">
+              <span class="dept"><span class="ico" style="background:#0fd4ff">AI</span>AI-Hybrid</span>
+              <span class="dept"><span class="ico" style="background:#142852">P</span>PSS L5+</span>
+              <span class="dept"><span class="ico" style="background:#0784c4">DIG</span>Digital Verified</span>
+              <span class="dept"><span class="ico" style="background:#2a9d8f">EDU</span>EDU Cert</span>
+              <span class="dept"><span class="ico" style="background:#c9a14a">★</span>Score 78</span>
+              <span class="dept"><span class="ico" style="background:#0fd4ff">●</span>LIVE 24/7</span>
+            </div>
+          </div>
+          <div class="right-col">
+            <div class="photo-box"><div class="ph-label">OPERATOR<br>+ VERIFIED<br>WORKSPACE<br>PHOTO</div></div>
+            <div class="qr-box">
+              <canvas id="qr-online"></canvas>
+              <div class="qr-label">Digital profile →</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="cert-foot">
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">EHB HQ Digital Ops</div>
+            <div>Online Franchise Head</div>
+          </div>
+          <div class="seal">EHB<br><small>DIGITAL</small><br>VERIFIED<br><small>2026</small></div>
+          <div class="sig">
+            <div class="sig-line"></div>
+            <div class="sig-role">AI Verification Engine</div>
+            <div>Automated Trust Score</div>
+          </div>
+        </footer>
+
+        <div class="hologram">EHB<br>🌐</div>
+        <div class="verify-strip">
+          <span>SERIAL: <b>EHB-PK-EDU-R0-P1-L7-0023</b></span>
+          <span>VERIFY: ehb.com.co/verify/EHB-PK-EDU-R0-P1-L7-0023</span>
+          <span>BLOCKCHAIN: 0xfa39...8c12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info-panel">
+    <div class="info-cell"><span class="k">Authority Scope</span><span class="v">Digital · No territory bound</span></div>
+    <div class="info-cell"><span class="k">Authorized Actions</span><span class="v">Remote service · Online CRB delegation</span></div>
+    <div class="info-cell"><span class="k">Escrow Limit</span><span class="v">PKR 50,000 (lower trust ceiling)</span></div>
+    <div class="info-cell"><span class="k">Renewal Cycle</span><span class="v">TBD · Phase 2 spec</span></div>
+    <div class="info-cell"><span class="k">Signatories</span><span class="v">EHB HQ Digital + AI Engine</span></div>
+    <div class="info-cell"><span class="k">Security</span><span class="v">QR · Blockchain · Live status · Device-bound</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab');
+  const pages = document.querySelectorAll('.page');
+  function go(name){
+    pages.forEach(p=>p.classList.remove('active'));
+    tabs.forEach(t=>t.classList.remove('active'));
+    document.getElementById('page-'+name).classList.add('active');
+    document.querySelector('.tab[data-page="'+name+'"]').classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.page)));
+
+  // QR code generation
+  function renderQR(id, text, dark){
+    QRCode.toCanvas(document.getElementById(id), text, {
+      width: 130,
+      margin: 1,
+      errorCorrectionLevel: 'H',
+      color: { dark: dark || '#1a1a1a', light: '#ffffff' }
+    });
+  }
+  window.addEventListener('load',()=>{
+    renderQR('qr-country',  'https://ehb.com.co/verify/EHB-PK-ALL-R0-P1-L10-0001', '#142852');
+    renderQR('qr-corporate','https://ehb.com.co/verify/EHB-PK-EDU-R1-P1-L9-0001',  '#142852');
+    renderQR('qr-master',   'https://ehb.com.co/verify/EHB-PK-BUS-R1-P1-L8-0001',  '#6b0f1a');
+    renderQR('qr-sub',      'https://ehb.com.co/verify/EHB-PK-BUS-R1-P1-L6-0142',  '#0a3c5c');
+    renderQR('qr-online',   'https://ehb.com.co/verify/EHB-PK-EDU-R0-P1-L7-0023',  '#0a1530');
+  });
+</script>
+</body>
+</html>

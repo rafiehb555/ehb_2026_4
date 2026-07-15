@@ -1,0 +1,45 @@
+# Fly.io config — EHB AI Core (LLM routing + agent mode)
+app = "ehb-ai-core"
+primary_region = "khi"
+kill_signal = "SIGTERM"
+kill_timeout = "60s"           # Allow agent runs to finish gracefully
+
+[build]
+  dockerfile = "services/ai-core/Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  AI_CORE_PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 50            # LLM calls are slow — keep concurrency low
+    hard_limit = 80
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    timeout = "10s"
+    method = "get"
+    path = "/health"
+
+[[regions]]
+  primary = ["khi"]
+  fallback = ["dxb", "ams", "iad"]
+
+[[vm]]
+  cpu_kind = "performance"     # Bursts during agent runs
+  cpus = 2
+  memory_mb = 2048
+  size = "performance-2x"
+
+[deploy]
+  strategy = "rolling"
+  max_unavailable = 0.5

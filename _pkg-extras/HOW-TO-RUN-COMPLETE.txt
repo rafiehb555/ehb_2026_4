@@ -1,0 +1,30 @@
+EHB — COMPLETE STACK (16 apps, saare connected ports)
+=====================================================
+FRONTENDS:                         BACKENDS:
+  ehb-home        -> 3100 (main)     services-api -> 5100 (ehb-home API)
+  ehb-landing-fe  -> 3000            services-ai  -> 8081 (ehb-home AI)
+  ehb-main-fe     -> 4000            ehb-main-be      -> 5000
+  ehb-pss-fe      -> 4001            ehb-pss-be       -> 3001
+  ehb-gosellr-fe  -> 4002            ehb-gosellr-be   -> 3002
+  ehb-jps-fe      -> 4006            ehb-jps-be       -> 3006
+  ehb-franchises-fe -> 4010          ehb-franchises-be-> 3010
+  ehb-backoffice-fe -> 4011          ehb-backoffice-be-> 3011
+
+REQUIREMENTS:
+  - Node.js 20+     (https://nodejs.org)  [zaroori]
+  - Docker Desktop  (Postgres ke liye V1 backends)  [backends ke liye]
+  - (services-api MongoDB optional)
+
+ RUN (bas ek click):
+  1) Zip extract karein.
+  2) INSTALL-AND-RUN-ALL.bat  double-click.
+     -> Har app ka npm install KHUD chalega (pehli baar 15-40 min, patience).
+     -> Docker Postgres + migrations.
+     -> Saare 16 ports start.
+     -> ~80 sec baad saare localhost browser mein khud khul jayenge.
+
+  Windows band mat karein (har app apni window mein chalti hai).
+  Dobara chalane par: node_modules mojood honge, to sirf start hoga (fast).
+
+NOTE: Frontends bina backend/DB ke bhi render ho jate hain (demo/fallback data).
+Full data ke liye Docker (Postgres) + Node zaroori.

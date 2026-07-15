@@ -1,0 +1,31 @@
+=== docker ps -a === 
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS                   PORTS                                             NAMES
+a650ab0980e9   postgres:16      "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes             0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp       ehb-postgres
+85208ae2ba7b   mongo:latest     "docker-entrypoint.s…"   2 months ago    Up 3 hours               0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp   mongodb
+36eca0c85f81   node:18-alpine   "docker-entrypoint.s…"   9 months ago    Up 3 hours               0.0.0.0:3004->7000/tcp, [::]:3004->7000/tcp       ehb-main-server
+acdfa2e751e8   node:18-alpine   "docker-entrypoint.s…"   9 months ago    Up 3 hours               0.0.0.0:3003->3000/tcp, [::]:3003->3000/tcp       ehb-test-server
+bb655b678c2d   redis:7-alpine   "docker-entrypoint.s…"   9 months ago    Up 3 hours               0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp       ehb-redis
+f3be52ff37fe   hello-world      "/hello"                 9 months ago    Exited (0) 3 hours ago                                                     compassionate_sinoussi
+=== databases === 
+                                                         List of databases
+      Name      |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | ICU Locale | ICU Rules |   Access privileges   
+----------------+----------+----------+-----------------+------------+------------+------------+-----------+-----------------------
+ ehb_backoffice | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_franchises | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_gosellr    | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_jps        | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_main       | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ ehb_pss        | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ postgres       | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ template0      | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =c/postgres          +
+                |          |          |                 |            |            |            |           | postgres=CTc/postgres
+ template1      | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =c/postgres          +
+                |          |          |                 |            |            |            |           | postgres=CTc/postgres
+(9 rows)
+
+=== port 5433 === 
+  TCP    0.0.0.0:5433           0.0.0.0:0              LISTENING       34780
+  TCP    [::]:5433              [::]:0                 LISTENING       34780
+  TCP    [::1]:5433             [::]:0                 LISTENING       37976
+  TCP    [2407:d000:11:de2a:c0d4:34e:4339:a7f9]:54339  [2a03:2880:f267:cd:face:b00c:0:167]:5222  ESTABLISHED     31620
+DPS-DONE 

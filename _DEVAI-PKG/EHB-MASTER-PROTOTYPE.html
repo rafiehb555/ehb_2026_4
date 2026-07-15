@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHB Master Prototype — Developer Blueprint (Living)</title>
+<style>
+:root{
+  --bg:#0C0E1A; --card:#13162A; --nested:#1A1D33; --stroke:#262a44;
+  --purple:#7B6EF6; --purpleL:#A098F8; --teal:#2BBFA0; --amber:#F0A030;
+  --ok:#38C878; --warn:#F0A030; --fail:#F05858;
+  --blue:#3B82F6; --green:#22C55E; --red:#EF4444; --gold:#FFB800;
+  --text:#E8EAF5; --muted:rgba(232,234,245,.55); --muted2:rgba(232,234,245,.38);
+  --mono:Consolas,"SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-size:14.5px;line-height:1.6}
+body{background-image:radial-gradient(ellipse at 0% 0%,rgba(123,110,246,.10),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(43,191,160,.08),transparent 45%);background-attachment:fixed}
+a{color:var(--purpleL);text-decoration:none}
+.app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+/* sidebar */
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:rgba(10,12,22,.7);backdrop-filter:blur(12px);border-right:1px solid var(--stroke);padding:16px 12px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px}
+.brand .m{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--purple),var(--teal));display:grid;place-items:center;font-weight:900;color:#fff}
+.brand b{font-size:15px}.brand small{display:block;color:var(--muted);font-size:10.5px;letter-spacing:.3px}
+.navgroup{margin:10px 0 4px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted2);padding:0 8px}
+.navitem{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:600}
+.navitem:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.navitem.active{background:linear-gradient(135deg,rgba(123,110,246,.22),rgba(43,191,160,.14));color:#fff}
+.navitem .em{font-size:15px;width:18px;text-align:center}
+.navitem .st{margin-left:auto;font-size:8px;font-weight:800;padding:2px 6px;border-radius:10px}
+.st.done{background:rgba(56,200,120,.18);color:#7ee6a8}
+.st.skel{background:rgba(240,160,48,.15);color:#f0c070}
+/* main */
+main{padding:26px 34px 80px;max-width:1040px}
+.crumbs{font-size:12px;color:var(--muted);margin-bottom:6px}
+h1{font-size:30px;margin:2px 0 4px;letter-spacing:-.5px}
+h1 .em{margin-right:8px}
+.purpose{color:var(--purpleL);font-size:15px;font-weight:600;margin-bottom:2px}
+.sec{margin-top:26px}
+.sec h2{font-size:14px;letter-spacing:.6px;text-transform:uppercase;color:var(--amber);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:16px 18px;margin:10px 0}
+.simple{background:linear-gradient(135deg,rgba(43,191,160,.10),rgba(123,110,246,.08));border:1px solid rgba(43,191,160,.3);border-radius:14px;padding:14px 16px}
+.simple .lab{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--teal);text-transform:uppercase}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.flow .step{background:var(--nested);border:1px solid var(--stroke);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;position:relative}
+.flow .step b{display:block;font-size:10px;color:var(--purpleL);letter-spacing:.4px}
+.flow .arw{color:var(--muted2)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--stroke)}
+th{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+td .lv{font-family:var(--mono);font-weight:800;color:var(--teal)}
+ul.list{margin:6px 0;padding-left:0;list-style:none}
+ul.list li{padding:4px 0 4px 20px;position:relative;font-size:13px;color:#d7daffcc}
+ul.list li::before{content:"▸";position:absolute;left:2px;color:var(--purple)}
+.pagerow{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--stroke);font-size:13px}
+.pagerow code{font-family:var(--mono);color:var(--amber);background:rgba(240,160,48,.10);padding:1px 7px;border-radius:5px;font-size:11.5px;white-space:nowrap}
+.pagerow .d{color:var(--muted)}
+.dev{background:#0a0d18;border:1px dashed #33406a;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#a9b3dd}
+.dev .lab{color:#6ea8ff;font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:20px;margin-left:6px}
+.pill.done{background:rgba(56,200,120,.18);color:#7ee6a8}
+.pill.skel{background:rgba(240,160,48,.15);color:#f0c070}
+.formula{font-family:var(--mono);background:#0a0d18;border:1px solid var(--stroke);border-radius:10px;padding:12px 14px;color:#bfe9ff;font-size:12.5px;white-space:pre-wrap;margin:8px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge3{display:flex;gap:8px}
+.dchip{flex:1;border-radius:12px;padding:12px;color:#fff}
+.dchip.p{background:linear-gradient(140deg,#1E7BE0,#123C8F)}
+.dchip.c{background:linear-gradient(140deg,#22B36B,#0B6B36)}
+.dchip.d{background:linear-gradient(140deg,#EF4B4B,#991B1B)}
+.dchip b{font-size:16px}.dchip small{opacity:.85;font-size:11px}
+.progress{background:var(--nested);border-radius:20px;height:8px;overflow:hidden;margin:4px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--teal))}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:var(--nested);border:1px solid var(--stroke);border-radius:7px;padding:3px 9px;margin:2px 3px 2px 0;color:#cdd3f5}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--stroke)}.grid2{grid-template-columns:1fr}}
+/* end-to-end journey */
+.jflow{margin:14px 0}
+.jrow{display:flex;gap:12px;align-items:stretch;justify-content:center;flex-wrap:wrap}
+.jnode{background:var(--card);border:1.5px solid var(--stroke);border-radius:14px;padding:12px 16px;min-width:150px;text-align:center;font-weight:800}
+.jnode span{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:3px}
+.jnode.enter{border-color:var(--purple)}.jnode.pss{border-color:#1E7BE0}.jnode.crb{border-color:#22B36B}.jnode.stl{border-color:var(--gold)}.jnode.wallet{border-color:var(--amber)}.jnode.dmo{border-color:#EF4B4B}
+.jarw{text-align:center;color:var(--muted);font-size:15px;padding:6px 0;font-weight:700}
+.jarw.h{display:flex;align-items:center;padding:0}
+.jbranches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0}
+.jbranch{border-radius:14px;padding:14px;color:#fff;font-size:12px}
+.jbranch b{display:block;font-size:14px;margin-bottom:4px}
+.jbranch.buyer{background:linear-gradient(140deg,#3B82F6,#1E40AF)}.jbranch.seller{background:linear-gradient(140deg,#F0A030,#9A5B0A)}.jbranch.pro{background:linear-gradient(140deg,#7B6EF6,#4C1D95)}.jbranch.fr{background:linear-gradient(140deg,#2BBFA0,#0B6B5A)}
+.jband{margin-top:12px;text-align:center;background:linear-gradient(90deg,rgba(123,110,246,.18),rgba(43,191,160,.14));border:1px solid var(--stroke);border-radius:12px;padding:12px;font-size:12.5px;font-weight:600}
+@media(max-width:760px){.jbranches{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="nav"></aside>
+  <main id="main"></main>
+</div>
+
+<script>
+/* =========================================================================
+   EHB MASTER PROTOTYPE — data-driven developer blueprint (LIVING FILE)
+   Model: HYBRID (v1.x STL/PSS/CRB/DMO base — as implemented in the live app —
+   with v2 updates noted: Node+PostgreSQL, PKR option, franchise tiers).
+   Source of truth: ehb-info/ (auto-pulled) + live app (localhost:3100, 112 routes)
+   + 21 HTML prototypes + 28 UI/UX design exports (D:\ehb ui ux).
+   Build style: incremental — each module filled deeply, nothing dropped.
+   ========================================================================= */
+
+const MODULES = [
+ /* ---------- FOUNDATION ---------- */
+ {id:'overview',group:'Foundation',em:'🌐',name:'EHB Overview',status:'done',
+  purpose:'EHB kya hai — ek platform, har service, sab par bharosa (trust).',
+  simple:'EHB ek "super-app" hai jahan aap koi bhi service le ya de sakte hain (padhai, sehat, business, khareed-farokht, jobs). Har banda, har cheez, har dukaan ka ek <b>trust score (STL)</b> hota hai — jaise cricket ki rating. Zyada score = zyada bharosa. Ye score 3 cheezein mila kar banta hai: <b>PSS</b> (aap asli ho?), <b>CRB</b> (aap kaam jaante ho?), <b>DMO</b> (aapka record saaf hai?).',
+  flow:[['Aayen','Sign up / Login'],['Verify','PSS pehchan'],['Skill','CRB certify'],['STL mile','Trust score'],['Service','Do ya lo'],['Order','Wallet escrow'],['Governance','DMO nazar']],
+  pages:[['/','Home — MS-Store style rows (STL ladder, companies, AI services, industries, franchise seats, jobs)'],['/how-it-works','Poora system samjhaane wala page'],['/dashboard','User dashboard'],['/founder','Founder / company page'],['/v2-home','Alternate v2 home layout']],
+  rules:['EHB = Education · Health · Business + 700+ services across 37-38 industries.','Har entity (user/service/product/shop/company/franchise) ka apna STL hota hai.','Trust = PSS (identity) + CRB (competence) + DMO (governance) → STL (master).','AI har module mein integrated (founder lock: "no component without AI").','Wallet escrow: har order ka paisa 60 sec mein split hota hai.'],
+  dev:['Theme: Dark Glass — bg #0C0E1A, card #13162A, purple #7B6EF6, teal #2BBFA0, amber #F0A030.','Home spec locked: ehb-info/15-ui-system/HOME-PAGE-DESIGN.md.','Stack (current): Next.js web + Node/Express API (5100) + AI service (8081) + MongoDB/PostgreSQL.','Hybrid note: v2 pivot doc chahta hai Postgres + PKR + performance-score; v1.x STL abhi live hai.'] },
+
+ {id:'journey',group:'Foundation',em:'🧭',name:'User Journey (end-to-end)',status:'done',
+  purpose:'Poora safar ek nazar — banda EHB mein aata, verify hota, role chunta, kaam karta, paisa aur governance.',
+  simple:'Neeche poora <b>end-to-end flow</b> hai: koi bhi banda register karta hai, phir <b>PSS→CRB→STL</b> se trust banata hai, phir apna <b>role</b> chunta hai (buyer / seller / professional-JPS / franchise), kaam karta hai, <b>Wallet</b> escrow se paisa chalta hai, aur <b>DMO</b> hamesha nazar rakhta hai. AI har step par madad karta hai.',
+  dev:['Ye diagram poore system ko ek page par jodta hai — non-expert ke liye entry point. Har node ka apna module bhi sidebar mein hai.'] },
+
+ /* ---------- TRUST DEPARTMENTS ---------- */
+ {id:'stl',group:'Trust Departments',em:'⭐',name:'STL — Service Trust Level',status:'done',
+  purpose:'Master trust score (Free→L10). PSS+CRB+DMO ka nichod.',
+  simple:'STL wo <b>ek bada number</b> hai jo buyer 2 second mein dekh kar faisla karta hai — bharosa kare ya na. Ye khud nahi banta; teen department (PSS, CRB, DMO) ke score jodkar banta hai. Level 1 (FREE) muft, upar jao to har level behtar (badge ka rang garam hota hai, L10 par crown).',
+  flow:[['PSS','identity 0-40'],['CRB','competence 0-40'],['DMO','governance 0-40'],['Score','/120'],['MIN rule','cap'],['Final STL','1-10']],
+  pages:[['/stl','STL explainer / ladder'],['/stl/calculator','Live STL calculator'],['/dmo/stl','Admin: STL control']],
+  rules:['STL formula: PSS_pts=(PSS/10)×40 · CRB_pts=(CRB/10)×40 · DMO_pts=(DMO/10)×40 · Score=sum (0-120).','Final_STL = MIN(Score/1.2, lowest_component+1) → 0-100 scaled to L1-L10.','MIN-chain: FINAL_EHB_STL = MIN(product, seller, company, owner STL).','Source caps: PSS L5 · CRB L9 · DMO L10 · Franchise L8.','58 gold-master tests protect the formula (services/api stlService).'],
+  levels:[['L1','FREE','🌱','Gray'],['L2','BASIC','🥉','Bronze'],['L3','NORMAL','🛡','Bronze-amber'],['L4','STANDARD','⭐','Amber'],['L5','ADVANCED','🥈','Silver'],['L6','HIGH','🛡⭐','Silver-bright'],['L7','PRO','🥇','Gold'],['L8','VIP','👑','Gold-bright'],['L9','ELITE','💎','Purple'],['L10','SUPREME','🏆','Purple-teal']],
+  dev:['Badge system designed: EHB-STL-BADGE-SYSTEM.html · EHB-STL-LEVELS-10.html · EHB-PSS-CRB-SHIELDS.html.','Never change services/api stlService without regenerating 58 tests.'] },
+
+ {id:'pss',group:'Trust Departments',em:'🛡️',name:'PSS — Personal Security Score',status:'done',
+  purpose:'Identity layer — "ye asli banda hai?" (cap L5).',
+  simple:'PSS batata hai ke banda <b>asli</b> hai ya nakli. Email/phone se le kar CNIC (NADRA), selfie, address tak — jitna verify, utna PSS. Blue shield badge = identity verified.',
+  flow:[['L0 Anon','koi verify nahi'],['L1 Email','email verified'],['L2 Phone','SMS/call'],['L3 KYC-Lite','ID+selfie'],['L4 KYC-Full','+address+bio'],['L5 KYC+','biometric continuous']],
+  pages:[['/pss','PSS status / verify start'],['/kyc','KYC upload flow'],['/dmo/pss','Admin: PSS review queue']],
+  rules:['Levels 0-5 (cap L5). pss_score = base_level + activity_bonus − risk_penalty.','activity_bonus: +1 (30d no-fraud), +1 (2FA). risk_penalty: −1/compromise, −2/identity dispute upheld.','Country partners: PK NADRA Verisys · AE UAE Pass · SA Absher · TR E-Devlet · MY MyKad · US Plaid/Persona · EU Onfido/Veriff.','Per-industry min PSS: Health L3+ · Legal L3+ · Finance L4+ · General L1+.','Re-verify: L3 24mo · L4 12mo · L5 6mo · on suspicion anytime.','PSS→STL: PSS_points=(PSS_level/10)×40 (L1-5 mapped ×2 to 0-10).'],
+  dev:['Channels: ID OCR+tamper, selfie 3D liveness, address OCR cross-check, device fingerprint.','Live repo: ehb-pss-fe (4001) / ehb-pss-be (3001, /api). Admin key login for PSS dashboard.'] },
+
+ {id:'crb',group:'Trust Departments',em:'📜',name:'CRB — Certification, Refill & Background',status:'done',
+  purpose:'Competence layer — "ye kaam kar sakta hai?" (cap L9).',
+  simple:'CRB batata hai ke banda/service <b>kaam jaanti hai</b> aur uski certification valid hai. Exam pass, license, background check, refill cycle — sab CRB dekhta hai. Green medal badge = certified.',
+  flow:[['L1 Self','claim'],['L2 Docs','ID+1 ref'],['L3 Phone','live call'],['L4 Refs','2 refs'],['L5 Background','criminal+financial'],['L6 Licensed','pro license'],['L7 Track','12mo clean'],['L8 Multi','2+ ind L7'],['L9 Council','top tier']],
+  pages:[['/crb/exams','Industry exams list'],['/crb/exams/[id]','Take an exam'],['/dmo/crb','Admin: CRB verification'],['/dmo/refill-management','Refill cycle admin']],
+  rules:['Levels 1-9 (cap L9). crb_score = base_level + bonuses − penalties.','bonuses: +0.5 (cert renewed 12m), +0.5 (industry exam passed). penalties: +1/upheld complaint 12m, +0.5/late renewal.','Process: docs → reference call → industry check (e.g. medical board) → score → chain anchor → 12mo review.','Min CRB: Health/Legal/Finance/Insurance L4+ · Education L3+ · General L1 OK.','CRB→STL: CRB_points=(CRB_level/10)×40. Recovery: +0.5 per clean 90d.'],
+  dev:['CRB = Certification, Refill & Background (naming locked 2026-04-30). Refill = periodic re-certification cycle.','Live repo: ehb-crb (routes in main-be/backoffice). Exam engine + certificate w/ QR + chain hash.'] },
+
+ {id:'dmo',group:'Trust Departments',em:'⚖️',name:'DMO — Digital Management Office',status:'done',
+  purpose:'Governance brain — disputes, slashing, kill switches (cap L10).',
+  simple:'DMO EHB ka <b>"police + adalat"</b> hai. Complaint aaye, dispute ho, fraud pakda jaye — DMO handle karta hai. 7-tier escalation, penalty/slashing, aur zaroorat par "kill switch" (kisi region/seller ko rok dena). Red scales badge = record clean.',
+  flow:[['Complaint','file'],['AI triage','auto'],['Officer queue','7-tier'],['Decision','resolve/slash'],['STL impact','score update'],['Audit','immutable log']],
+  pages:[['/dmo','DMO officer dashboard'],['/dmo/complaints','Complaints queue'],['/dmo/approvals','Approvals'],['/dmo/applications','Franchise/role apps'],['/dmo/blockchain-control','Chain control'],['/dmo/up-guard','Fraud/UP guard'],['/dmo/price-lock','Price lock'],['/dmo/product-moderation','Product moderation'],['/dmo/task-system','Officer tasks'],['/dmo/analytics','Governance analytics'],['/dmo/finance','Finance control'],['/dmo/wallet-control','Wallet control'],['/dmo/earnings-engine','Earnings engine'],['/dmo/activity-engine','Activity engine'],['/dmo/daily-brief','AI daily brief'],['/dmo/riders','Rider ops'],['/dmo/campaigns','Campaigns'],['/dmo/affiliate-admin','Affiliate admin'],['/dmo/settings','Settings'],['+9 more','v2, franchise[id], ai-assistant, notifications, refill, stl, pss, crb, franchise']],
+  rules:['7-tier escalation queue: AI resolves low-risk, humans handle sensitive.','Slashing matrix: STL/penalty reduction per violation severity (3-strike patterns).','Coordinates PSS + CRB + JPS + Franchise + Wallet.','Region kill switches, AML/fraud monitoring, immutable audit trail.','DMO→STL: DMO_points=(DMO_level/10)×40 (cap L10).'],
+  dev:['DMO is the largest admin surface — 28 sub-pages. Officer roles: 7 tiers.','Live: backoffice app (4011/3011) + dmo routes. See EHB-DMO-DASHBOARD.html + EHB-DMO-MASTER-PLAN.html.'] },
+
+ /* ---------- MARKETPLACE ---------- */
+ {id:'gosellr',group:'Marketplace',em:'🛍️',name:'GoSellr — Marketplace',status:'done',
+  purpose:'Verified e-commerce — STL-ranked sellers/products, franchise-linked, AI preview.',
+  simple:'GoSellr EHB ka Amazon/Daraz hai — magar har product/seller/shop ka <b>STL badge</b> + area ki <b>franchise ka STL</b> dikhta hai, is liye bharosa zyada. "AI Reality Preview" se product ka AI preview bhi milta hai.',
+  flow:[['Browse','STL-ranked'],['Search','filters/categories'],['Product','detail + AI preview'],['Cart','add'],['Checkout','wallet escrow'],['Order','confirm → track'],['Review','trust-weighted']],
+  pages:[['/gosellr','Marketplace home'],['/gosellr/[productId]','Product detail'],['/gosellr/sell','Become a seller'],['/gosellr/sell/new','List product'],['/gosellr/seller/[id]','Seller storefront'],['/cart','Cart'],['/checkout','Checkout'],['/orders','My orders'],['/orders/[id]','Order tracking']],
+  rules:['STL-ranked listings · trust-weighted reviews (reviewer STL weights rating).','Facial verification folded into seller SQ (Service Quality) request review.','Franchise dashboards integrated: Sub · Master · Corporate apne linked sellers dekhte hain.','Service card par MIN-chain STL: MIN(product, seller, shop, franchise).'],
+  dev:['gosellr.zip screens: Marketplace · SearchResults · ProductDetail · Cart · Checkout · OrderConfirmation · OrderTracking · Dashboard · SellerDashboard · Sub/Master/Corporate FranchiseDashboard · AllCategories · CategoryListing · FranchiseExplore · AIRealityPreview · Badge/ProductCard/Wallet.','Live repo: ehb-gosellr-fe (4002)/be (3002). Also goseller-franchise-ecosystem.zip.'] },
+
+ {id:'complaints',group:'Marketplace',em:'📣',name:'Complaints & Reviews',status:'done',
+  purpose:'File complaints, trust-weighted reviews, dispute resolution.',
+  simple:'Koi masla ho to complaint file karo — high-trust logon ki awaaz zyada wazan rakhti hai. Reviews 5 cheezon par (quality, communication, speed, value, trust).',
+  flow:[['File','complaint'],['Evidence','+lock EHBGC (high-impact)'],['DMO','7-tier review'],['Resolve','refund/slash'],['Review','5-aspect trust-weighted']],
+  pages:[['/complaints/file','File complaint'],['/complaints/my','My complaints'],['/dmo/complaints','Admin: complaints queue']],
+  rules:['5-aspect rating: Quality · Communication · Speed · Value · Trust — averaged, weighted by reviewer STL.','Reviewer weight: L8+ ×3 · L7 ×2 · L6 ×1.5 · L4-5 ×1 · L3 ×0.5 · L1-2 ×0.3.','Buyer Trust Score (BTS): +0.5 clean order · +1.0 honest complaint upheld · −3.0 false complaint.','Anti-bombing: AI anomaly detection · locked EHBGC for high-impact complaints · cross-IP/device checks.','Sirf verified buyers (paid+completed, 7-day window). 12mo+ reviews "(historical)" tagged.'],
+  dev:['Source: ehb-info/8-trust-system/RATING.md + 4-flows/REPUTATION-SYSTEM.md + DISPUTE-FLOW.md. Dispute → DMO DisputeCenter.'] },
+
+ /* ---------- SERVICES / AI ---------- */
+ {id:'ai-marketplace',group:'AI & Services',em:'🤖',name:'AI Marketplace',status:'done',
+  purpose:'AI services store — 6 flagship AI modules + per-industry AI agents.',
+  simple:'AI se madad lo — legal salah (Lawyer), medical tashkhees (Diagnosis), padhai (Tutor), resume, business advice (Advisor), fraud detection. Roz 3 free, phir subscription.',
+  flow:[['Browse','AI services grid'],['Pick','flagship/industry AI'],['Use','free 3/day or paid'],['Output','result + memory'],['Upgrade','subscription tier']],
+  pages:[['/ai-marketplace','AI services grid'],['/ai-marketplace/v2','v2 layout'],['/ai-marketplace/[service]','Service detail/use'],['/industries/ai','Industry AI agents'],['/dev-ai','Dev/AI console']],
+  rules:['6 AI Flagship modules: Lawyer · Diagnosis · Tutor · Resume · Business Advisor · Fraud Detector.','AI_FREE_DAILY_QUOTA = 3 (env). Models: gpt-3.5 (default) / gpt-4 (premium).','AI Level System + Agent Mode + Memory System (ehb-info/10-ai-system).','Founder lock: NO EHB component operates without AI — integration matrix covers every module.'],
+  dev:['Source: EHB-AI-MARKETPLACE.html + ehb-info/10-ai-system (AI-LEVEL-SYSTEM · AI-MODELS · AI-CAPABILITIES · AI-AGENT-MODE · AI-MEMORY · AI-INTEGRATION-MATRIX · AI-COSTS). AI service on 8081.'] },
+
+ {id:'ai-subscription',group:'AI & Services',em:'💳',name:'AI Subscription',status:'done',
+  purpose:'11-tier AI subscription — unlock quota, premium models, flagship AI.',
+  simple:'AI zyada use karna hai to subscription lo — jitna bada tier, utni zyada AI power (quota + gpt-4 + saare 6 flagship modules).',
+  flow:[['Free','3/day'],['Pick tier','1-11'],['Pay','wallet'],['Unlock','quota + models'],['Use','flagship AI']],
+  pages:[['/ai-subscription','Plans & billing']],
+  rules:['11 tiers. Higher tiers: bigger daily quota + gpt-4 + all 6 flagship modules + priority.','Billed via EHB Wallet. AI Level System usage ko tier se baandhta hai.'],
+  dev:['Source: ehb-info/10-ai-system/AI-LEVEL-SYSTEM.md + AI-COSTS.md. Wallet billing se tie karein.'] },
+
+ {id:'education',group:'AI & Services',em:'🎓',name:'Education (EDU/OBS)',status:'done',
+  purpose:'Verified tutors + AI tutor + Online Book Store (OBS).',
+  simple:'Padho ya padhaao — verified teachers, AI tutor, aur online book store (kitaabein khareedo/parho). Har tutor/institute verified (PSS/CRB).',
+  flow:[['Browse','subjects/books'],['Learn','AI tutor + course'],['Read','OBS book preview'],['Buy','wallet'],['Teach','verified tutor bano']],
+  pages:[['/education','Education home'],['/education/learn/[subjectId]','Learn subject (AI tutor)'],['/education/read/[bookId]','Read/preview book (OBS)'],['/education/teach','Become a tutor'],['/education/v2','v2 layout']],
+  rules:['Subjects: Math · Science · English · Urdu · CS (+more). Tutors: PSS L3+ / CRB L3+ (EDS/EDU).','OBS = Online Book Store: book cards, preview modal, cart, Author of Month, Verified Institutes.','Industry codes: EDS/EDU. Tutors ka refill/re-cert cycle hota hai.'],
+  dev:['obs.zip screens: Hero · BookSection · BookCard/CompactBookCard · BookPreviewModal · CartDrawer · AuthorOfMonth · VerifiedInstitutes · ProfileCard. Source: EHB-EDUCATION-AI-V1-PRODUCTION-BLUEPRINT.md + industries/EDU-EDUCATION-UNIFIED.md.'] },
+
+ {id:'jps',group:'AI & Services',em:'💼',name:'JPS — Job & Professional System (PLOS)',status:'done',
+  purpose:'Professional Life Operating System (PLOS) · 4 layers: Public Professional Platform · Enterprise Workforce OS · Professional Learning · AI Workforce. One lifelong professional identity. Human governance = final authority; AI advises only. (Founder-locked 2026-07-03.)',
+  simple:'JPS sirf naukri ka portal nahi — ye EHB ka <b>"Professional Life Operating Layer"</b> hai. Banda EHB join karta hai, professional identity banata hai, education/verification/exam/certification leta hai, job match hoti hai, kaam karta hai, promote hota hai, leadership tak jaata hai, aur retire hone par uski poori professional history <b>mehfooz</b> rehti hai. Freelancers, employers, inspectors, trainers — sab isme hain.',
+  flow:[['Register','sign up'],['Verify','PSS identity'],['Profile','professional'],['Skill','assessment'],['Learn','plan + cert (CRB)'],['Match','AI job'],['Hire','interview→onboard'],['Work','daily + learn'],['Promote','review'],['Lead','leadership'],['Retire','legacy archive']],
+  pages:[['/jobs','Jobs (AI-matched)'],['/jobs/[id]','Job detail + apply'],['/jobs/post','Employer: post job'],['(JPS app)','Dashboard · Profile STL · Skills/Cert · Applications · Active Jobs · Earnings/Salary · Contracts · Exam System · Inspector Mgmt · Portfolio · Training · Performance · Communication · Global Network']],
+  rules:[
+   'JPS = Professional Life OS. 18-step journey: Register→Verify(PSS)→Profile→Skill Assessment→Learning Plan→Certification→Job Match→Interview→Hiring→Onboarding→Daily Work→Continuous Learning→Performance→Promotion→Leadership→Research/Innovation→Retirement→Legacy Archive.',
+   'Career lifecycle (designations): Applicant → Verified Candidate → Trainee → Junior → Mid → Senior → Lead → Manager → Director → Executive → Mentor → Alumni.',
+   '19 modules: Recruitment · Professional Profile · Professional Passport · Learning · Certification · Examination · Attendance · Payroll · Performance · Promotion · AI Coach · AI Mentor · AI Manager · Complaints · Rewards · Penalties · Research · Innovation · Retirement.',
+   'Learning cadence: Daily learning · Weekly training · Monthly assessment · Quarterly certification · Annual comprehensive review.',
+   'Promotion requires: required learning done + valid certification + acceptable performance + acceptable trust (STL) + manager approval. Factors: Knowledge · Skills · Performance · Trust · Attendance · Leadership · Innovation · Certifications. (Merit before position · Learning before promotion.)',
+   'Violations Minor/Major/Critical → Coaching→Warning→Fine→Mandatory retraining→Suspension→Appeal→final decision by authorized human. AI recommends, humans decide.',
+   'AI roles: Coach · Mentor · Manager-Assistant · Recruiter-Assistant · Research-Assistant · Doc-Assistant. AI ka NO final authority over hiring/firing/legal/salary/financial.',
+   'v1.1 locked: salary = full-time + freelance + commission (+hourly/GPS); wallet-first payment; inspector hybrid earning; FREE user 3 applies/week; AI match priority STL>Skills>CRB>Experience>Location; progressive contract-violation penalty; optional AI interview.',
+   'Users (sab): Freelancers/professionals · Employers/companies · Inspectors · Trainers/institutes.'
+  ],
+  extended:[
+   {t:'🔒 Charter (Founder-Locked 2026-07-03)',items:['JPS (Job & Professional System) = Professional Life Operating System (PLOS) of EHB. Tagline: "One Professional Identity for Lifetime".','4 layers, one ecosystem: (1) Public Professional Platform · (2) Enterprise Workforce OS · (3) Professional Learning · (4) AI Workforce.','Users (permissions differ): Public Professional → EHB · Franchise · Corporate · Partner-Company employees → Government (future) → University users.','STL = one promotion factor only; every user (internal/freelancer/company) gets an STL. Salary = Wallet-first (Bank/JazzCash/EasyPaisa/Crypto withdraw; future EHBGC/stablecoin/CBDC).','Learning University = internal + public revenue product (courses · subscriptions · corporate training · licenses · exams). AI Golden Rule: AI never rules — recommends only; humans approve hiring/promotion/salary/legal/financial/governance.','BUILD POLICY: no coding yet — canonical planning + architecture/business-rule/data-model review + docs until Canon 200 parts complete & approved.','🧬 Enterprise DNA (LOCK): every entity (employee · company · dept · workspace · project · course · cert · contract · policy · AI agent · SOP) carries ONE universal UUID that never changes — connects AI Ocean · DMO · Wallet · PSS · CRB · STL · GoSellr · EPOS.','RBAC hybrid (EHB HQ core + enterprise custom) · 100% multi-tenant workspaces (DMO-approved) · Passport employee-owned lifetime (role-based views) · STL global+context (AI aggregates) · Payroll = EHB rails only, employer owns tax/EOBI. Deliverables: Vol1 Architecture → Vol2 Business Rules → Vol3 Entity/DB → Vol4 UI/UX → Vol5 API/Integration → Vol6 Dev Blueprint → then code.']},
+   {t:'Vision & Scope',items:['JPS = Professional Life Operating Layer — join → professional identity → education/verification/exams/certifications → job → work → promotion → leadership → research → retirement → legacy archive.','Users: Freelancers/professionals · Employers/companies · Inspectors · Trainers/institutes (+ EHB internal staff — pending founder confirm).','Principles: Knowledge Before Code · Human First · AI Assists/Humans Decide · Trust Before Transaction · Learning Before Promotion · Merit Before Position · Privacy By Design · Security By Default.']},
+   {t:'Career Levels & Promotion',items:['Ladder: Applicant → Trainee → Junior → (Mid) → Senior → Lead → Manager → Director → Executive → Mentor → Alumni.','Promotion inputs: Knowledge · Skills · Performance · Leadership · Innovation · Learning · Trust (STL) · Certifications · Manager review.','Promotion requires: required learning complete + valid certification + acceptable performance + acceptable trust + manager approval.']},
+   {t:'19 JPS Modules',items:['Recruitment · Professional Profile · Professional Passport · Learning · Certification · Examination · Attendance · Payroll · Performance · Promotion · AI Coach · AI Mentor · AI Manager · Complaints · Rewards · Penalties · Research · Innovation · Retirement.']},
+   {t:'Learning & Certification',items:['Framework: Daily micro-learning · Weekly training · Monthly assessment · Quarterly certification · Annual license renewal / comprehensive review.','Components: Courses · Labs · Assignments · Projects · Case studies · Research.','AI Coach recommends: missing skills · weak areas · career roadmap · courses. Certification CRB se linked.']},
+   {t:'Work Cycles',items:['Daily office cycle: AI Morning Brief → Attendance → Task Assignment → Team Stand-up → Focus Work → Learning Session → Progress Update → Daily Review → Knowledge Capture → Logout.','Weekly: KPI review · team training · manager feedback · knowledge sharing · improvement plan.','Monthly: performance review · skill assessment · certification progress · promotion readiness.','Annual: certification · career planning · promotion review · strategic goals.']},
+   {t:'Roles & Permissions',items:['Roles: Applicant · Employee · Team Lead · Manager · Director · Executive · HR · Finance · Legal · Administrator · AI Assistant (limited).','Permission categories: View · Create · Edit · Approve · Reject · Archive · Audit.','Principles: least privilege · separation of duties · approval before sensitive actions · full audit logging. Managers approve operational · Executives strategic · AI recommends only.']},
+   {t:'Dashboards & Screens',items:['Role dashboards (Applicant/Employee/Team Lead/Manager/Director/Executive/HR/Admin). Widgets: Tasks · Learning Progress · KPIs · Notifications · Calendar · AI Assistant · Pending Approvals · Reports.','Primary flow: Login → Home → Dashboard → Profile → Learning → Tasks → Performance → Certificates → Reports → Settings. Design: minimal clicks · consistent nav · mobile-first · accessibility.']},
+   {t:'AI — Coach · Mentor · Manager',items:['AI Coach: daily learning · skill recommendations · practice plans.','AI Mentor: career planning · leadership guidance · certification roadmap.','AI Manager-Assistant: KPI summaries · team insights · risk alerts · suggested coaching actions.','AI Decision Support: analyze · recommend · explain · detect risk · suggest learning. NO final authority over hiring/promotion/discipline/financial/legal — humans decide.']},
+   {t:'Fine, Reward & Appeal Engine',items:['Components: Rule Library · Violation Categories (Minor/Major/Critical) · Reward Catalog · Fine Matrix · Appeal Workflow · Review Committee · Audit Trail.','Actions ladder: Coaching → Warning → Fine → Mandatory retraining → Suspension → Appeal → final decision by authorized human.','Principles: coaching before punishment · consistent application · human review for significant actions · complete history retained.']},
+   {t:'Professional Passport',items:['One lifelong professional record (portable). Sections: Identity · Skills · Certifications · Learning History · Employment History · Projects · Awards · Leadership · Research · Trust Indicators. Evolves across the whole lifecycle.']},
+   {t:'Notifications',items:['Categories: Tasks · Learning · Performance · Attendance · Payroll · Security · Promotions · Approvals · AI Suggestions.','Channels: In-app · Email · Push · SMS (optional). Acknowledgement + audit history required.']},
+   {t:'Policies · Forms · Reports · Data · KPIs',items:['Office Policy Manual: working hours · hybrid/remote · attendance · info security · asset usage · AI acceptable use · health & safety · incident reporting (versioned).','Forms/templates: Recruitment Request · Interview Evaluation · Joining Checklist · Training Record · Performance Review · Promotion Request · Leave · Exit Checklist · Incident Report · Knowledge Transfer (versioned + audit).','Reports: Workforce Summary · Hiring Pipeline · Learning Progress · Certification Status · Performance Trends · Promotion Pipeline · Compliance Status (accurate·timely·actionable·auditable).','Master Data Dictionary: Employee/Department/Role/Skill/Certification IDs · Attendance Status · Performance Rating · Trust Score · Learning Credits (each: name·type·validation·source·owner).','Department KPI Library: role-specific KPI sets per department (HR · Engineering · Finance · Sales · Support…).']},
+   {t:'Governance · Risk · Continuity',items:['Councils: Board · Executive · AI · Ethics · Architecture Review · Constitutional Review · Security Review. Department template: Vision/Mission/KPIs/SOPs/Certs/AI/Reports/Risks/Escalation.','Risk areas: Operational · Security · Privacy · Legal · Financial · AI · Reputation + Business Continuity plan.','Canonical-first: nothing developed until Researched → Documented → Reviewed → Approved → Canonical → Blueprinted.']},
+   {t:'v1.1 Locked (product spec)',items:['Salary: full-time + freelance + commission (+ hourly/GPS). Wallet-first payment. Inspector hybrid earning.','FREE user 3 applies/week. AI matching priority: STL > Skills > CRB > Experience > Location.','Contract violation = progressive penalty. Optional AI interview. 8 dashboard sections (Profile STL · Skills/Cert · Applications · Active Jobs · Earnings · Contracts · Exam System · Inspector Mgmt).']},
+   {t:'Employee Lifecycle (hire → retire)',items:['End-to-end: Workforce planning → Requisition & approval → JD standard → Screening → Interview & selection → Candidate assessment → Background verification (PSS) → Offer/contract → Joining compliance checklist → Onboarding → First 90 days → Probation → Mentorship → … → Exit & Alumni.','Every stage AI-assisted, human-approved, full audit trail. (Canon Parts 36–55).']},
+   {t:'Learning University',items:['Architecture: University → Course curriculum → Daily learning engine → Weekly training → Monthly assessment → Quarterly certification → Annual professional license renewal.','Plus Research & Innovation program, Knowledge-sharing communities, Learning analytics & skill-gap detection. Certification linked to CRB. (Parts 56–65).']},
+   {t:'Daily Office Operations',items:['Office operations framework · Task/Work management engine · Team collaboration · Meeting & decision logging · Productivity/time/focus system · Attendance & presence management. (Parts 66–71).']},
+   {t:'HR · Payroll · Compensation',items:['Leave management · Payroll & compensation · Benefits/welfare · Attendance-Leave-Payroll integration.','Salary structure & pay grades · Incentive/bonus/commission · Compensation review & governance · Financial benefits/assistance.','HR operations · Employee records/document mgmt · HR compliance & audit · Workforce analytics · HR service delivery. (Parts 72–100).']},
+   {t:'Performance · Growth · Culture',items:['Performance mgmt · Goal setting · Continuous feedback/coaching · Annual review · Performance Improvement Plan.','Promotion & career progression · Leadership development · Internal talent marketplace · Succession planning · Executive development.','Rewards & recognition · Discipline/corrective action · Grievance/appeal · Wellness · Engagement & culture. (Parts 76–90).']},
+   {t:'AI Workforce Layer',items:['AI Workforce Assistant · AI HR Assistant · AI Learning Coach · AI Performance Advisor.','AI governance & human oversight · AI knowledge mgmt · memory/context · prompt governance · decision audit · ethics/responsible AI. AI recommends — humans decide. (Parts 101–110).']},
+   {t:'Enterprise Architecture & Security',items:['Security framework · Identity & access mgmt · Data privacy · Audit logging · Business continuity/DR.','DB architecture · Master entity-relationship model · Event-driven architecture · Data governance/master data.','UI/UX principles · Component library · Accessibility/multi-language · Executive reporting · KPI dashboards · Predictive analytics. (Parts 111–135).']},
+   {t:'DevOps · Process · Governance · Future',items:['Dev/architecture guidelines · Coding standards · Release/deployment · Config/env · Integration · Event bus · API gateway · Backup · DevOps · DR testing · Load/UAT/release governance · Change/Problem/Service mgmt. (Parts 136–160).','Enterprise risk · Compliance · Policy · Audit governance · Legal/regulatory · Records retention · Business ethics · Fraud prevention · Governance review. (Parts 161–170).','Enterprise AI architecture · Agent orchestration · Knowledge graph · AI security/trust · Digital twin · Predictive ops · Autonomous process governance · AIOps.','Rollout: Implementation roadmap · Global rollout · Change adoption · Maturity model · Multi-country · Innovation · Future tech · Long-term vision · Master-Canon architecture/maintenance/versioning. (Parts 171–200).']}
+  ],
+  dev:['Governance (canonical-first): Knowledge Before Code · Architecture Before Development · Human First · AI Assists/Humans Decide. Councils: Board · Executive · AI · Ethics · Architecture Review · Constitutional · Security Review.','⏳ Aur JPS info aati rahe to isi tarah add hogi. Saved: ehb-info/3-departments/JPS.md (v1.1 + Canonical Parts 1–200 · 2026-07-03 · Lifecycle · Learning University · Office Ops · HR/Payroll · Performance · AI layer · Enterprise architecture · Governance · Future roadmap). Live: ehb-jps-fe(4006)/be(3006). UI/UX: jps.zip (Dashboard, PortfolioBuilder, JobApplicationFlow, SkillProgress, TrainingCenter, PerformanceAnalytics, CommunicationHub, AIJobCard, VerificationCard, GlobalNetwork…).'] },
+
+ {id:'industries',group:'AI & Services',em:'🏭',name:'Industries (37-38)',status:'done',
+  purpose:'Vertical industries — each with min-STL gate, regulator, refill cycle, AI agent.',
+  simple:'Har industry (sehat, qanoon, finance, education…) ka apna verified ecosystem hai — apne rules, regulator, aur AI. Har industry ka logo service badge par lagta hai.',
+  flow:[['Pick','industry'],['See','verified providers (STL-ranked)'],['Gate','min PSS/CRB/STL check'],['Engage','service + AI agent']],
+  pages:[['/industries','All industries grid'],['/industries/[slug]','Industry detail'],['/industries/ai','Industry AI agents']],
+  rules:['37-38 industries (15 Tier-1 + 16 Tier-2 + 6 Tier-3). Codes: WMS/HCS (Health) · OLS (Legal) · FIN (Finance) · INS (Insurance) · EDS/EDU (Education) · GSM (General) · AGTS/ATS/BCS/CMS/CNS/EAS +more.','Per-industry min PSS/CRB: Health L3+/L4+ · Legal L3+/L4+ · Finance L4+ · Education L3+ · General L1.','Regulators: PMDC · Bar Council/HEC · SECP/FBR · DRAP · PSQCA · PTA. Har industry ka refill (re-cert) cycle.','Har entity STL + industry logo apne badge par carry karti hai.'],
+  dev:['Deep spec: ehb-info/3-departments/industries/00-ALL-38-INDUSTRIES-DEEP-SPEC.md + 00-INDUSTRY-CATALOG-COMPLETE.md. UI/UX: ehb-health×4 · ehb-law · ehb-finance-core×3.'] },
+
+ /* ---------- FRANCHISE & EARN ---------- */
+ {id:'franchise',group:'Franchise & Earn',em:'🏢',name:'Franchise System',status:'done',
+  purpose:'Tiered franchise network — invest (bond), hold territory, earn revenue split.',
+  simple:'Apne ilaqe ka EHB partner bano — investment (bond) do, territory chalao, har order par commission kamao. Upar wale tiers = zyada bada area + zyada bond + zyada hissa.',
+  flow:[['Apply','franchise + KYB'],['Verify','portal wizard (StepIndicator)'],['Bond','tier ke hisaab se'],['Approve','DMO'],['Operate','territory + sellers'],['Earn','revenue split']],
+  pages:[['/franchise','Franchise home'],['/franchise/apply','Apply'],['/franchise/calculator','Earnings calculator'],['/franchise/case-studies','Case studies'],['/franchise/my','My franchise'],['/dmo/franchise','Admin: franchise'],['/dmo/franchise/[id]','Franchise detail']],
+  rules:['4-tier network (master-plan): Global → Corporate → Master → Sub (v1 base par Micro/Agent bhi).','Tier bonds: Sub Rs 2L · Master Rs 25L · Corporate Rs 5cr · Global $5M.','Revenue split (v1): 40/15/25/15/5. v2 pivot: HQ 50 · Sub 20 · Master 10 · Agent 10 · Reserve 10 (PKR).','Franchise STL cap L8; har service card par dikhta hai (local partner verified).','Auto-formation thresholds: sub radius (km) · max stores/sub · corporate trigger (sub count) · master trigger.','Territory = exclusive multi-year rights per zone/city.'],
+  dev:['⚑ HYBRID: naming Global/Corporate/Master/Sub (v1) vs HeadOffice/Master/Sub/Agent (v2) — founder confirm.','franchise-verification-portal.zip (StepIndicator, FormLayout) + franchisehub_-tiered-verification-portal.zip. Live: ehb-franchises-fe(4010)/be(3010). Source: EHB-FRANCHISE-MASTER-PLAN.html.'] },
+
+ {id:'affiliate',group:'Franchise & Earn',em:'🔗',name:'Affiliate (MLM-safe)',status:'done',
+  purpose:'Referral & network growth — ranks, bonuses, capped (anti-MLM).',
+  simple:'Doston/sellers ko refer karo aur kamao — magar ye MLM nahi: transparent caps, limited depth, sab record par. Ranks upar jaao to zyada bonus.',
+  flow:[['Refer','unique link'],['Network','grow team'],['Rank','tier up'],['Bonus','earn commission'],['Analytics','track + payouts']],
+  pages:[['/affiliate','Affiliate home'],['/affiliate/how-it-works','How it works'],['/affiliate/marketplace','Affiliate marketplace'],['/affiliate/network-growth','Network growth'],['/affiliate/analytics','Analytics'],['/affiliate/rank-detail','Rank detail'],['/affiliate/notifications','Notifications'],['/affiliate/help','Help'],['/m/affiliate','Mobile affiliate'],['/portal/ranks','Ranks admin'],['/portal/bonuses','Bonuses admin']],
+  rules:['Anti-MLM: transparent caps, limited depth, no infinite chains. Ranks + rank-based bonuses.','Commission real transactions se judi hai (recruitment se nahi). BTS + DMO oversight abuse rokte hain.','Production-ready (Phase 8 deployed) — full developer handoff maujood.'],
+  dev:['Source: ehb-info/7-affiliate (AFFILIATE-PRODUCTION-README · DEVELOPER-HANDOFF · V3.2-MVP-RUNBOOK · PHASE-8-DEPLOYMENT). Test pack: AFFILIATE-TESTING-PACKAGE.zip.'] },
+
+ {id:'portal',group:'Franchise & Earn',em:'🗂️',name:'Seller/Franchise Portal (EMO)',status:'done',
+  purpose:'Management office — sellers, franchise control, tasks, approvals, disputes.',
+  simple:'Sellers/franchise/admin ka control room (EMO = Easy Management Office) — products, payments, ranks, moderation, tasks, approvals, disputes, AI center.',
+  flow:[['Login','role-gated portal'],['Manage','products/orders/sellers'],['Tasks','workflow engine'],['Approvals','requests'],['Payments','reconcile'],['Disputes','resolve']],
+  pages:[['/portal','Portal home'],['/portal/seller','Seller'],['/portal/seller/products/new','New product'],['/portal/payments','Payments'],['/portal/reconciliation','Reconciliation'],['/portal/price-locks','Price locks'],['/portal/ranks','Ranks'],['/portal/bonuses','Bonuses'],['/portal/campaigns','Campaigns'],['/portal/moderation','Moderation'],['/portal/affiliate','Affiliate'],['/portal/help','Help'],['/portal/settings','Settings'],['/seller/analytics','Seller analytics'],['/seller/commission','Commission'],['/reports/commission-statement','Commission statement']],
+  rules:['Role-gated (seller/franchise/admin). Backoffice admin ka mirror.','Wallet Enforcement: payout/hold control. SQL/STL upgrade requests yahin handle hote hain.','Task/Workflow engine + Document Vault + Approvals + Dispute Center + AI Center.'],
+  dev:['emo.zip screens: Dashboard · TaskEngine · DocumentVault · WorkflowEngine · WalletEnforcement · ApprovalsView/Page · ServicesView · GoSellrView · FranchiseControl · SQLUpgradePage · DisputeCenter · AICenter · Notifications. Also ehb-master-sql-dashboard (SQLCard · HomeSearch · ProgressBar). Live: ehb-backoffice-fe(4011)/be(3011).'] },
+
+ /* ---------- MONEY ---------- */
+ {id:'wallet',group:'Money',em:'👛',name:'Wallet & Payments',status:'done',
+  purpose:'Money layer — multi-currency wallet, escrow, STL-tied payouts, EHBGC token, bonds.',
+  simple:'Har user ke paas din 1 se EHB Wallet hota hai. Buyer ka paisa <b>escrow</b> (hold) mein jaata hai; kaam mukammal hone par seller ko <b>release</b> hota hai. Bharosa (STL) jitna zyada, payout utna jaldi (VIP+ same-day → Free 14-day). Paisa PKR/AED/USD, Pakistani rails (JazzCash·Easypaisa·Raast·Bank) se. Shariah-compliant (Murabaha ~7% yield).',
+  flow:[['Receive','JazzCash/Easypaisa/Raast/Bank/Card'],['Escrow','STL C+ auto-hold (Free=opt-in)'],['Complete','buyer confirm / GPS / timer / DMO'],['Release','seller'],['Payout','STL-tied cycle'],['EHBGC','tokens/cashback']],
+  pages:[['/wallet','Wallet — balance, top-up, escrow, coins'],['/dmo/wallet-control','Admin: wallet control'],['/dmo/finance','Finance control'],['/dmo/earnings-engine','Earnings/payout engine'],['/reports/commission-statement','Commission statements']],
+  rules:['3 stages: Receive → Escrow (hold) → Release. Every STL C+ transaction escrowed; Free STL must opt-in (else pay-direct, no recovery).','Release triggers: buyer confirms · GPS proof submitted · timer expires · DMO closes dispute.','Payout cycle STL-tied: VIP+ same-day → Free 14-day.','Bonds (skin-in-game): VIP+ = MIN(10% × trailing-12m GMV, cap), floor Rs 2L. Franchise bonds: Sub Rs 2L · Master Rs 25L · Corporate Rs 5cr · Global $5M.','Slashing matrix (DMO): 0-100% of bond per tier, locked distribution.','EHBGC token: utility · cashback · governance (Shariah-compliant). Murabaha ~7% yield.','Currencies: PKR (P1) · AED (P2/GCC) · USD (P3/Global).'],
+  dev:['trustee-wallet.zip screens: IdentityHeader · OnboardingFlow · PermissionsEngine · Dashboard · SummaryBar · CoinList/Detail · TrustLockTab · LockHistory · ValidatorStaking · EscrowList/Detail · EarningsDashboard · DisciplineBilling · GovernancePanel · MasterLedger · RegulatorDashboard.','Also ehbgc-validator-portal.zip. Source: EHB-WALLET-MASTER-PLAN.html + ehb-info/5-economy. PSP integrations required.'] },
+
+ /* ---------- ACCOUNTS ---------- */
+ {id:'accounts',group:'Accounts',em:'👤',name:'Auth · KYC · Profile',status:'done',
+  purpose:'Login, register, KYC→PSS, profile (STL + roles), dashboard, rider.',
+  simple:'Account banao, KYC se verify karo (isse PSS level milta hai), apni profile par STL badge + roles dekho. Ek hi login se saare EHB platforms (SSO).',
+  flow:[['Register','email/phone'],['Login','SSO'],['KYC','verify → PSS'],['Profile','STL + roles'],['Dashboard','activity']],
+  pages:[['/login','Login'],['/register','Register'],['/register/v2','Register v2'],['/kyc','KYC'],['/profile','Profile'],['/dashboard','Dashboard'],['/rider','Rider'],['/power','Power user'],['/beta','Beta']],
+  rules:['EHB SSO: Main (identity) issues ehb_token; sub-platforms verify via callback.','Roles: buyer/seller/rider/franchise/admin. PSS drives verification level.'],
+  dev:['Live: ehb-main-fe(4000)/be(5000). Callbacks: gosellr/ols/jps/franchises.'] },
+
+ /* ---------- META ---------- */
+ {id:'meta',group:'Meta / Info',em:'📖',name:'Info Pages',status:'done',
+  purpose:'How-it-works, growth, changelog, concepts, white-label, public verify.',
+  simple:'System ko samajhne wale public pages — how it works, trust verify (kisi bhi entity ka STL public check), white-label (dusri companies ke liye EHB engine).',
+  flow:[['Learn','how it works'],['Explore','concepts'],['Track','changelog']],
+  pages:[['/how-it-works','How it works'],['/growth','Growth'],['/changelog','Changelog'],['/concepts','Concepts'],['/white-label','White-label'],['/verify (public)','EHB-VERIFY-PUBLIC.html']],
+  rules:['Public marketing + trust-verify pages.'],
+  dev:['Source: EHB-VERIFY-PUBLIC.html, EHB-TRUST-ARCHITECTURE.html, EHB-MASTER-HUB.html.'] },
+];
+
+/* ---------- inline visuals: dept shields + STL badges ---------- */
+const SHIELD_OUTER='M110.0,47.0 C121.3,47.0 136.0,48.7 144.0,50.0 C152.0,51.3 154.7,53.2 158.0,55.0 C161.3,56.8 164.3,55.8 164.0,61.0 C163.7,66.2 153.8,71.0 156.0,86.0 C158.2,101.0 178.2,131.0 177.0,151.0 C175.8,171.0 160.2,191.3 149.0,206.0 C137.8,220.7 123.0,239.0 110.0,239.0 C97.0,239.0 82.2,220.7 71.0,206.0 C59.8,191.3 44.2,171.0 43.0,151.0 C41.8,131.0 61.8,101.0 64.0,86.0 C66.2,71.0 56.3,66.2 56.0,61.0 C55.7,55.8 58.7,56.8 62.0,55.0 C65.3,53.2 68.0,51.3 76.0,50.0 C84.0,48.7 98.7,47.0 110.0,47.0 Z';
+const SHIELD_INNER='M110.0,57.3 C120.2,57.3 133.4,58.8 140.6,60.0 C147.8,61.2 150.2,62.9 153.2,64.5 C156.2,66.2 158.9,65.2 158.6,69.9 C158.3,74.5 149.4,78.9 151.4,92.4 C153.4,105.9 171.4,132.9 170.3,150.9 C169.2,168.9 155.2,187.2 145.1,200.4 C135.0,213.6 121.7,230.1 110.0,230.1 C98.3,230.1 85.0,213.6 74.9,200.4 C64.9,187.2 50.8,168.9 49.7,150.9 C48.6,132.9 66.6,105.9 68.6,92.4 C70.5,78.9 61.7,74.5 61.4,69.9 C61.1,65.2 63.8,66.2 66.8,64.5 C69.8,62.9 72.2,61.2 79.4,60.0 C86.6,58.8 99.8,57.3 110.0,57.3 Z';
+function shield(c1,c2,big,sz){sz=sz||92;const id='sh'+Math.random().toString(36).slice(2,6);return `<svg width="${sz}" height="${Math.round(sz*250/220)}" viewBox="0 0 220 250" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#E7EBF0"/><stop offset="1" stop-color="#B4BCC8"/></linearGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="${SHIELD_OUTER}" fill="url(#${id}b)"/><path d="${SHIELD_INNER}" fill="url(#${id}f)" stroke="${c2}" stroke-width="1.5"/><text x="110" y="${big.length>2?150:158}" text-anchor="middle" font-family="Segoe UI,Arial Black,sans-serif" font-weight="900" font-size="${big.length>2?36:56}" fill="#fff" style="text-shadow:0 2px 4px rgba(0,0,0,.4)">${big}</text></svg>`;}
+const STLC=[['#B8BEC6','#79828F'],['#E7A863','#B87333'],['#E0A94F','#B8860B'],['#FFC93C','#D98A00'],['#F1F4F8','#AEB9C6'],['#FFB800','#B45309'],['#FFB300','#A64B00'],['#FFAE00','#8A3D00'],['#C9A6FF','#7C3AED'],['#B98CFF','#5B21B6']];
+function stlBadge(n){const c=STLC[n-1]||STLC[0];const id='st'+n+Math.random().toString(36).slice(2,5);return `<svg width="46" height="46" viewBox="0 0 60 60" title="STL ${n}"><defs><radialGradient id="${id}" cx="40%" cy="34%"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient></defs><circle cx="30" cy="30" r="25" fill="url(#${id})" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><text x="30" y="38" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="22" fill="#fff">${n}</text></svg>`;}
+
+function journeyDiagram(){return `<div class="sec"><h2>🧭 End-to-end user journey</h2><div class="card"><div class="jflow">
+ <div class="jrow"><div class="jnode enter">1 · Enter<span>Register / Login / EHB SSO</span></div></div>
+ <div class="jarw">↓</div>
+ <div class="jrow">
+   <div class="jnode pss">2 · PSS<span>Identity verify (NADRA, KYC)</span></div><div class="jarw h">→</div>
+   <div class="jnode crb">3 · CRB<span>Skill / exam / certify</span></div><div class="jarw h">→</div>
+   <div class="jnode stl">4 · STL<span>Trust score L1–L10</span></div>
+ </div>
+ <div class="jarw">↓ &nbsp; ab apna <b>role</b> chuno</div>
+ <div class="jbranches">
+   <div class="jbranch buyer"><b>🛍️ Buyer</b>GoSellr browse → cart → checkout → track</div>
+   <div class="jbranch seller"><b>🏬 Seller</b>List product → STL + industry badge → sell</div>
+   <div class="jbranch pro"><b>💼 Professional · JPS</b>Profile → skill → job match → work → promote</div>
+   <div class="jbranch fr"><b>🏢 Franchise</b>Apply → bond → territory → earn split</div>
+ </div>
+ <div class="jarw">↓ &nbsp; har transaction</div>
+ <div class="jrow"><div class="jnode wallet">5 · Wallet<span>Escrow hold → release → split ≤60s (PKR/AED/USD)</span></div></div>
+ <div class="jarw">↓ &nbsp; hamesha nazar</div>
+ <div class="jrow"><div class="jnode dmo">6 · DMO<span>Governance: complaints · disputes · slashing · STL update</span></div></div>
+ <div class="jband">🤖 <b>AI har step par</b> — Coach · Mentor · Diagnosis · Lawyer · Tutor · Fraud Detector (AI assists · humans decide)</div>
+</div></div></div>`;}
+
+/* ---------- render ---------- */
+const groups=[...new Set(MODULES.map(m=>m.group))];
+const nav=document.getElementById('nav');
+nav.innerHTML=`<div class="brand"><span class="m">E</span><div><b>EHB Master Prototype</b><small>Developer Blueprint · Living</small></div></div>`+
+  `<div class="navitem" data-id="_intro" style="margin-bottom:6px"><span class="em">📘</span>Kaise parhein (intro)</div>`+
+  groups.map(g=>`<div class="navgroup">${g}</div>`+MODULES.filter(m=>m.group===g).map(m=>
+    `<div class="navitem" data-id="${m.id}"><span class="em">${m.em}</span>${m.name}<span class="st ${m.status==='done'?'done':'skel'}">${m.status==='done'?'DONE':'SKEL'}</span></div>`).join('')).join('');
+
+const doneCount=MODULES.filter(m=>m.status==='done').length;
+function intro(){
+ return `<div class="crumbs">EHB · Master Prototype</div>
+  <h1><span class="em">📘</span>Ye prototype kaise parhein</h1>
+  <div class="purpose">Ek hi file — poora EHB system, developer aur aam aadmi dono ke liye.</div>
+  <div class="sec"><div class="simple"><div class="lab">Aam aadmi ke liye</div>
+   EHB ek super-app hai. Left side har <b>module</b> hai. Har module par: (1) <b>Aam aadmi ke liye</b> saada matlab, (2) <b>User flow</b> (kaunse step), (3) <b>Screens/Pages</b>, (4) <b>Rules & logic</b>, (5) <b>Developer notes</b>. "DONE" wale mukammal hain, "SKEL" abhi bhare ja rahe hain (step-by-step).</div></div>
+  <div class="sec"><h2>Build progress</h2>
+   <div class="card"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Modules deeply filled</span><b>${doneCount}/${MODULES.length}</b></div>
+   <div class="progress"><i style="width:${Math.round(doneCount/MODULES.length*100)}%"></i></div>
+   <p style="color:var(--muted);font-size:12.5px;margin:8px 0 0">Har turn mein ek group deeply add hoga (nothing dropped). Skeletons bhi apne <b>actual routes</b> list karte hain taake map complete rahe.</p></div></div>
+  <div class="sec"><h2>Model — Hybrid</h2><div class="card" style="font-size:13px">
+   Base: <b>v1.x</b> (STL L1-L10 · PSS/CRB/DMO · 37-38 industries) — jaisa live app (localhost:3100, 112 routes) mein hai.
+   Overlay: <b>v2 updates</b> jahan applicable (Node+PostgreSQL · PKR option · franchise tiers). Conflict wali jagah dono dikhengi.
+   <div style="margin-top:8px"><span class="tag">Source: ehb-info/</span><span class="tag">Live app 112 routes</span><span class="tag">21 HTML prototypes</span><span class="tag">28 UI/UX designs</span></div>
+  </div></div>`;
+}
+function section(m){
+ const sw=(sv,cap)=>`<div style="display:flex;align-items:center;gap:16px;margin:12px 0">${sv}<div style="font-size:13.5px">${cap}</div></div>`;
+ const badges = m.id==='pss'?sw(shield('#4C90F6','#123C8F','PSS',98),'<b>PSS · Identity</b><br><span style="color:var(--muted)">Blue shield · cap L5 · "ye asli banda hai?"</span>'):
+   (m.id==='crb'?sw(shield('#3AC97D','#0B6B36','CRB',98),'<b>CRB · Competence</b><br><span style="color:var(--muted)">Green shield · cap L9 · "ye kaam kar sakta hai?"</span>'):
+   (m.id==='dmo'?sw(shield('#EF4B4B','#991B1B','DMO',98),'<b>DMO · Governance</b><br><span style="color:var(--muted)">Red shield · cap L10 · "record saaf hai?"</span>'):''));
+ const trip = m.id==='overview'||m.id==='stl'?`<div style="display:flex;gap:18px;margin:14px 0;flex-wrap:wrap;align-items:center">${shield('#4C90F6','#123C8F','PSS',82)}${shield('#3AC97D','#0B6B36','CRB',82)}${shield('#EF4B4B','#991B1B','DMO',82)}<div style="color:var(--muted);font-size:13px">3 department → milkar <b style="color:var(--gold)">STL</b> banate hain</div></div>`:'';
+ const flow = m.flow?`<div class="sec"><h2>🔀 User flow</h2><div class="flow">${m.flow.map((s,i)=>`<div class="step"><b>${i+1}. ${s[0]}</b>${s[1]}</div>${i<m.flow.length-1?'<span class="arw">→</span>':''}`).join('')}</div></div>`:'';
+ const levels = m.levels?`<div class="sec"><h2>🏅 STL Levels (10)</h2><div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;justify-content:center">${m.levels.map((l,idx)=>`<div style="text-align:center">${stlBadge(idx+1)}<div style="font-size:9px;color:var(--muted);margin-top:2px;font-weight:700">${l[1]}</div></div>`).join('')}</div><table><tr><th>Level</th><th>Name</th><th>Symbol</th><th>Tier color</th></tr>${m.levels.map(l=>`<tr><td class="lv">${l[0]}</td><td><b>${l[1]}</b></td><td style="font-size:16px">${l[2]}</td><td>${l[3]}</td></tr>`).join('')}</table></div></div>`:'';
+ const formula = m.id==='stl'?`<div class="sec"><h2>🧮 Formula</h2><div class="formula">PSS_points = (PSS_level/10) × 40      // 0-40\nCRB_points = (CRB_level/10) × 40      // 0-40\nDMO_points = (DMO_level/10) × 40      // 0-40\nScore      = PSS + CRB + DMO          // 0-120\nFinal_STL  = MIN(Score/1.2, lowest_component + 1)\nFINAL_EHB_STL = MIN(productSTL, sellerSTL, companySTL, ownerSTL)\nCaps: PSS=L5 · CRB=L9 · DMO=L10 · Franchise=L8</div></div>`:'';
+ const pages = m.pages?`<div class="sec"><h2>🖥️ Screens / Pages${m.status==='skeleton'?' <span class="pill skel">skeleton</span>':''}</h2><div class="card">${m.pages.map(p=>`<div class="pagerow"><code>${p[0]}</code><span class="d">${p[1]}</span></div>`).join('')}</div></div>`:'';
+ const rules = m.rules?`<div class="sec"><h2>📐 Rules & logic</h2><div class="card"><ul class="list">${m.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div></div>`:'';
+ const dev = m.dev?`<div class="sec"><h2>🛠️ Developer notes</h2><div class="dev"><div class="lab">For the developer</div><ul class="list" style="margin-top:6px">${m.dev.map(d=>`<li>${d}</li>`).join('')}</ul></div></div>`:'';
+ const ext = m.extended?`<div class="sec"><h2>📚 Canonical detail</h2>${m.extended.map(e=>`<div class="card"><b style="color:var(--purpleL);font-size:14px">${e.t}</b><ul class="list" style="margin-top:6px">${e.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`:'';
+ const journey = m.id==='journey'?journeyDiagram():'';
+ return `<div class="crumbs">EHB · ${m.group}</div>
+  <h1><span class="em">${m.em}</span>${m.name}<span class="pill ${m.status==='done'?'done':'skel'}">${m.status==='done'?'DEEPLY FILLED':'SKELETON — filling next'}</span></h1>
+  <div class="purpose">${m.purpose}</div>
+  ${trip}${badges}
+  <div class="sec"><div class="simple"><div class="lab">Aam aadmi ke liye (simple)</div>${m.simple}</div></div>
+  ${journey}${flow}${formula}${levels}${pages}${rules}${ext}${dev}`;
+}
+function show(id){
+ document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.id===id));
+ const main=document.getElementById('main');
+ if(id==='_intro'){main.innerHTML=intro();}
+ else{const m=MODULES.find(x=>x.id===id);main.innerHTML=section(m);}
+ main.scrollTop=0;window.scrollTo(0,0);
+ location.hash=id;
+}
+nav.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>show(n.dataset.id));
+show((location.hash||'#_intro').slice(1)||'_intro');
+</script>
+</body>
+</html>

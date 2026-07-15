@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>EHB AI Marketplace — All Industries × Entities × STL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F8FB;--surface:#fff;--stroke:#E5E7EB;--text:#0F172A;--text-2:#475569;--text-3:#94A3B8;
+  --gold:#FFB800;--goldDk:#B45309;
+  --pss:#0066CC;--pssDk:#004C99;
+  --crb:#16A34A;--crbDk:#047857;
+  --dmo:#DC2626;--dmoDk:#991B1B;
+  --stl:#FFB800;--stlDk:#B45309;
+}
+html,body{height:100%}
+body{font-family:"Segoe UI",-apple-system,system-ui,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.5;font-size:14px}
+
+/* ========== Top Brand Bar ========== */
+.brand-bar{background:linear-gradient(135deg,#0B1220 0%,#1A0F2E 60%,#0B1220 100%);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,.15);border-bottom:2px solid var(--gold)}
+.brand-bar .ehb-logo{width:54px;height:54px;display:grid;place-items:center;flex-shrink:0;background:#fff;border-radius:13px;padding:4px;box-shadow:0 4px 12px rgba(255,184,0,.25),inset 0 0 0 1px rgba(255,184,0,.30);overflow:hidden;position:relative}
+.brand-bar .ehb-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-bar .ehb-logo .lg-fallback{position:absolute;inset:4px;display:grid;place-items:center}
+.brand-bar .ehb-logo img + .lg-fallback{display:none}
+.brand-bar .brand-text{display:flex;flex-direction:column}
+.brand-bar .brand-text b{font-size:18px;font-weight:900;letter-spacing:.4px;background:linear-gradient(90deg,#FFB800,#F59E0B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand-bar .brand-text small{font-size:11px;color:#FBBF24;font-weight:600;letter-spacing:.3px}
+.brand-bar .b-search{flex:1;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:9px 14px;color:#fff}
+.brand-bar .b-search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:13px;font-family:inherit}
+.brand-bar .b-search input::placeholder{color:#94A3B8}
+.brand-bar .b-search svg{color:#FBBF24}
+.brand-bar .b-actions{display:flex;gap:10px;align-items:center}
+.b-act{padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#fff;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.2px}
+.b-act:hover{background:rgba(255,184,0,.15);border-color:rgba(255,184,0,.30)}
+.b-act.gold{background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A;border-color:var(--goldDk)}
+
+/* ========== Hero with master logo ========== */
+.hero{background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);padding:32px 28px 24px;border-bottom:1px solid var(--stroke)}
+.hero-inner{max-width:1400px;margin:0 auto;text-align:center}
+.hero h1{font-size:32px;font-weight:900;letter-spacing:-.7px;margin-bottom:6px;color:#78350F}
+.hero p{font-size:14px;color:#92400E;font-weight:600;max-width:780px;margin:0 auto}
+.hero .stl-master{display:inline-block;margin-bottom:8px}
+
+/* ========== STL Level Branding Card (linked) ========== */
+.stl-link-card{display:block;max-width:1400px;margin:18px auto -8px;padding:18px 22px;background:linear-gradient(135deg,#0B1220 0%,#1A0F2E 50%,#0B1220 100%);border:2px solid #FFB800;border-radius:16px;color:#fff;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 14px 32px rgba(255,184,0,.15),0 4px 12px rgba(0,0,0,.20);cursor:pointer;transition:all .25s}
+.stl-link-card:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,184,0,.25),0 6px 16px rgba(0,0,0,.25);border-color:#FCD34D}
+.stl-link-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#FFB800 0%,#F59E0B 50%,#FFB800 100%);animation:shine 6s linear infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.stl-link-card .lk-top{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.stl-link-card .lk-logo{width:52px;height:52px;flex-shrink:0;filter:drop-shadow(0 4px 8px rgba(255,184,0,.30))}
+.stl-link-card .lk-title{flex:1;min-width:0}
+.stl-link-card .lk-title b{display:block;font-size:18px;font-weight:900;letter-spacing:-.3px;background:linear-gradient(90deg,#FFB800,#F59E0B,#FFE082);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:3px}
+.stl-link-card .lk-title small{font-size:11.5px;color:#94A3B8;font-weight:600;letter-spacing:.2px}
+.stl-link-card .lk-arrow{padding:10px 16px;background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A;border-radius:9px;font-weight:900;font-size:12px;letter-spacing:.4px;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.stl-link-card .lk-arrow svg{width:14px;height:14px}
+.stl-link-card .lk-grades{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.stl-link-card .lk-gc{border-radius:8px;padding:8px 4px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;transition:transform .15s}
+.stl-link-card .lk-gc:hover{transform:translateY(-2px) scale(1.04);z-index:2}
+.stl-link-card .lk-gc .lk-ic{width:36px;height:36px;display:grid;place-items:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));overflow:hidden}
+.stl-link-card .lk-gc .lk-ic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(0,0,0,.30))}
+.stl-link-card .lk-gc .lk-n{font-size:13px;font-weight:900;letter-spacing:-.3px;line-height:1}
+.stl-link-card .lk-gc .lk-nm{font-size:7px;font-weight:800;opacity:.85;letter-spacing:.2px;line-height:1.1}
+.lk-gc.g-free{background:repeating-linear-gradient(45deg,#9CA3AF,#9CA3AF 5px,#6B7280 5px,#6B7280 10px);border:1.5px dashed #FCA5A5}
+.lk-gc.g-free .lk-n{font-size:10px}
+.lk-gc.g-1{background:linear-gradient(135deg,#94A3B8,#475569)}
+.lk-gc.g-2{background:linear-gradient(135deg,#6B7280,#374151)}
+.lk-gc.g-3{background:linear-gradient(135deg,#D97706,#B45309)}
+.lk-gc.g-4{background:linear-gradient(135deg,#F59E0B,#A16207)}
+.lk-gc.g-5{background:linear-gradient(135deg,#0891B2,#0E7490)}
+.lk-gc.g-6{background:linear-gradient(135deg,#06B6D4,#0E7490)}
+.lk-gc.g-7{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.lk-gc.g-8{background:linear-gradient(135deg,#0066CC,#004C99)}
+.lk-gc.g-9{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
+.lk-gc.g-10{background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A;outline:2px solid #FCD34D;outline-offset:1px}
+.stl-link-card .lk-foot{display:flex;align-items:center;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,184,0,.20);flex-wrap:wrap}
+.stl-link-card .lk-foot .lf-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#CBD5E1;font-weight:700}
+.stl-link-card .lk-foot .lf-item .lf-d{width:8px;height:8px;border-radius:50%}
+.lf-d.lf-pss{background:#0066CC}.lf-d.lf-crb{background:#16A34A}.lf-d.lf-dmo{background:#DC2626}.lf-d.lf-stl{background:#FFB800}
+
+@media (max-width:880px){
+  .stl-link-card .lk-grades{grid-template-columns:repeat(6,1fr)}
+  .stl-link-card .lk-gc .lk-nm{display:none}
+}
+@media (max-width:600px){
+  .stl-link-card{margin:14px 16px -4px}
+  .stl-link-card .lk-grades{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ========== Tabs (the 4 main buttons) ========== */
+.tab-strip{background:#fff;border-bottom:1px solid var(--stroke);padding:0 28px;position:sticky;top:74px;z-index:90;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tab-strip-inner{max-width:1400px;margin:0 auto;display:flex;gap:6px;padding:10px 0}
+.t-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:11px;padding:14px 20px;border-radius:11px;cursor:pointer;font-weight:800;font-size:14px;border:2px solid transparent;background:#FAFCFF;color:var(--text-2);transition:all .2s;user-select:none}
+.t-btn:hover{background:#F1F5F9;transform:translateY(-1px)}
+.t-btn .tb-ico{width:42px;height:42px;display:grid;place-items:center;border-radius:9px;flex-shrink:0;background:#fff;padding:3px;overflow:hidden}
+.t-btn .tb-ico img{width:100%;height:100%;object-fit:contain}
+.t-btn .tb-ico .ic-svg{width:24px;height:24px}
+.t-btn:not(.active) .tb-ico{filter:grayscale(.4) opacity(.85)}
+.t-btn .tb-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.t-btn .tb-txt b{font-size:14px;font-weight:900;letter-spacing:.3px}
+.t-btn .tb-txt small{font-size:10.5px;font-weight:700;opacity:.7;letter-spacing:.3px;text-transform:uppercase}
+.t-btn.t-stl.active{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border-color:var(--gold);color:#78350F;box-shadow:0 4px 14px rgba(255,184,0,.25)}
+.t-btn.t-stl.active .tb-ico{background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A}
+.t-btn.t-pss.active{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-color:var(--pss);color:#1E40AF;box-shadow:0 4px 14px rgba(0,102,204,.25)}
+.t-btn.t-pss.active .tb-ico{background:linear-gradient(135deg,var(--pss),var(--pssDk));color:#fff}
+.t-btn.t-crb.active{background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border-color:var(--crb);color:#15803D;box-shadow:0 4px 14px rgba(22,163,74,.25)}
+.t-btn.t-crb.active .tb-ico{background:linear-gradient(135deg,var(--crb),var(--crbDk));color:#fff}
+.t-btn.t-dmo.active{background:linear-gradient(135deg,#FEF2F2,#FEE2E2);border-color:var(--dmo);color:#991B1B;box-shadow:0 4px 14px rgba(220,38,38,.25)}
+.t-btn.t-dmo.active .tb-ico{background:linear-gradient(135deg,var(--dmo),var(--dmoDk));color:#fff}
+.t-btn:not(.active) .tb-ico{background:#F1F5F9;color:var(--text-3)}
+
+/* ========== Filter chips row ========== */
+.filter-strip{background:#fff;border-bottom:1px solid var(--stroke);padding:14px 28px}
+.filter-inner{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.f-label{font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-right:6px;min-width:80px}
+.chip{padding:6px 12px;border-radius:18px;border:1px solid var(--stroke);background:#FAFCFF;font-size:12px;font-weight:700;color:var(--text-2);cursor:pointer;user-select:none;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:#CBD5E1;background:#F1F5F9}
+.chip.active{background:linear-gradient(135deg,#0B1220,#1A0F2E);color:#FBBF24;border-color:#0B1220;box-shadow:0 2px 6px rgba(11,18,32,.20)}
+.chip .chip-dot{width:8px;height:8px;border-radius:50%}
+.chip-dot.reg{background:#DC2626}
+.chip-dot.ski{background:#F59E0B}
+.chip-dot.mkt{background:#16A34A}
+.chip .ic{font-size:13px}
+
+/* ========== Main grid ========== */
+.main-grid{max-width:1400px;margin:0 auto;padding:24px 28px 80px}
+.count-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding:14px 18px;background:#fff;border:1px solid var(--stroke);border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.count-bar .cb-text{font-size:13px;color:var(--text-2);font-weight:600}
+.count-bar .cb-text b{color:var(--text);font-weight:900;font-size:15px}
+.count-bar .cb-text .accent{color:var(--goldDk);font-weight:900}
+.count-bar .cb-mode{display:flex;gap:6px;background:#F1F5F9;padding:4px;border-radius:8px}
+.cb-mode .mb{padding:6px 12px;font-size:11px;font-weight:800;border-radius:6px;cursor:pointer;color:var(--text-2);user-select:none}
+.cb-mode .mb.active{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.10)}
+
+/* ========== Card ========== */
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cards-grid.list-mode{grid-template-columns:1fr}
+.ent-card{background:#fff;border:1px solid var(--stroke);border-radius:14px;padding:0;position:relative;overflow:hidden;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.04);cursor:pointer;display:flex;flex-direction:column}
+.ent-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.10);border-color:var(--gold)}
+.ent-card .ec-head{padding:14px 14px 10px;display:flex;align-items:center;gap:11px;border-bottom:1px solid #F1F5F9;position:relative;overflow:hidden}
+.ent-card .ec-head::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.ent-card .ehb-mini{position:absolute;top:9px;right:9px;display:flex;align-items:center;gap:3px;background:linear-gradient(135deg,#0B1220,#1A0F2E);color:var(--gold);padding:2.5px 7px;border-radius:5px;font-size:8.5px;font-weight:900;letter-spacing:.4px;box-shadow:0 1px 3px rgba(0,0,0,.20);z-index:2}
+.ent-card .ehb-mini svg{width:11px;height:11px}
+.ent-card .ec-ico{width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 3px 8px rgba(0,0,0,.12);position:relative}
+.ent-card .ec-ico svg{width:26px;height:26px}
+.ent-card .ec-name{flex:1;min-width:0;padding-right:50px}
+.ent-card .ec-name b{display:block;font-size:13px;font-weight:800;color:var(--text);line-height:1.2;margin-bottom:2px}
+.ent-card .ec-name small{font-size:10.5px;font-weight:700;color:var(--text-3);letter-spacing:.2px}
+.ent-card .ec-body{padding:12px 14px;flex:1}
+.ent-card .ec-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.ent-card .ec-stl-big{display:flex;align-items:center;gap:8px}
+.stl-circle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex-shrink:0;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.18);font-family:"Segoe UI",sans-serif;border:2px solid #fff;outline:2px solid var(--c1,#E5E7EB)}
+.stl-circle .n{font-size:16px;line-height:1;letter-spacing:-.5px}
+.stl-circle .l{font-size:6.5px;font-weight:800;letter-spacing:.4px;margin-top:1px;opacity:.9}
+.stl-circle.s-free{background:repeating-linear-gradient(45deg,#9CA3AF,#9CA3AF 4px,#6B7280 4px,#6B7280 8px);outline-color:#DC2626;border-color:#FEE2E2}
+.stl-circle.s-free .n{font-size:8.5px}
+.stl-circle.s-1{background:linear-gradient(135deg,#94A3B8,#475569);outline-color:#94A3B8}
+.stl-circle.s-2{background:linear-gradient(135deg,#6B7280,#374151);outline-color:#6B7280}
+.stl-circle.s-3{background:linear-gradient(135deg,#D97706,#B45309);outline-color:#D97706}
+.stl-circle.s-4{background:linear-gradient(135deg,#F59E0B,#A16207);outline-color:#F59E0B}
+.stl-circle.s-5{background:linear-gradient(135deg,#0891B2,#0E7490);outline-color:#0891B2}
+.stl-circle.s-6{background:linear-gradient(135deg,#06B6D4,#0E7490);outline-color:#06B6D4}
+.stl-circle.s-7{background:linear-gradient(135deg,#3B82F6,#1D4ED8);outline-color:#3B82F6}
+.stl-circle.s-8{background:linear-gradient(135deg,#0066CC,#004C99);outline-color:#0066CC}
+.stl-circle.s-9{background:linear-gradient(135deg,#7C3AED,#5B21B6);outline-color:#7C3AED}
+.stl-circle.s-10{background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A;outline-color:#FFB800;box-shadow:0 0 0 1px #FFB800,0 4px 10px rgba(255,184,0,.40)}
+.stl-info{display:flex;flex-direction:column;line-height:1.1}
+.stl-info b{font-size:12px;font-weight:800;color:var(--text)}
+.stl-info small{font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+
+.dept-strip{display:flex;flex-direction:column;gap:4px;margin:8px 0 4px}
+.dept-line{display:flex;align-items:center;gap:6px}
+.dept-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:5px;font-size:9px;font-weight:900;letter-spacing:.3px;border:1px solid;min-width:62px;justify-content:center;flex-shrink:0}
+.dc-pss{background:rgba(0,102,204,.10);color:var(--pssDk);border-color:rgba(0,102,204,.30)}
+.dc-crb{background:rgba(22,163,74,.10);color:var(--crbDk);border-color:rgba(22,163,74,.30)}
+.dc-dmo{background:rgba(220,38,38,.10);color:var(--dmoDk);border-color:rgba(220,38,38,.30)}
+.dc-stl{background:rgba(255,184,0,.18);color:var(--goldDk);border-color:rgba(180,83,9,.30)}
+.dept-chip .dc-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Progress bar next to each dept chip — same height as chip */
+.dept-bar{flex:1;height:18px;background:#F1F5F9;border-radius:5px;overflow:hidden;position:relative;border:1px solid var(--stroke)}
+.dept-bar .fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;font-size:8.5px;font-weight:900;color:#fff;letter-spacing:.3px;transition:width .35s ease;min-width:18px}
+.dept-bar .fill.pss{background:linear-gradient(90deg,#3B82F6,#0066CC,#004C99)}
+.dept-bar .fill.crb{background:linear-gradient(90deg,#34D399,#16A34A,#047857)}
+.dept-bar .fill.dmo{background:linear-gradient(90deg,#F87171,#DC2626,#991B1B)}
+.dept-bar .fill.stl{background:linear-gradient(90deg,#FCD34D,#FFB800,#B45309);color:#1A1A1A}
+.dept-bar .fill.empty{background:repeating-linear-gradient(45deg,#E5E7EB 0 4px,#F1F5F9 4px 8px);color:var(--text-3);min-width:100%;padding-right:8px;font-weight:700;justify-content:center}
+.dept-bar .scale{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 2px;pointer-events:none}
+.dept-bar .scale .tick{width:1px;background:rgba(0,0,0,.05);align-self:stretch}
+
+.ec-desc{font-size:11px;color:var(--text-2);line-height:1.5;margin:8px 0 8px}
+/* Location + distance row */
+.ec-loc{display:flex;align-items:center;gap:8px;padding:7px 10px;background:linear-gradient(135deg,#F8FAFC,#EFF6FF);border:1px solid #BFDBFE;border-radius:8px;margin-bottom:7px}
+.ec-loc .lc-pin{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.ec-loc .lc-pin svg{width:13px;height:13px}
+.ec-loc .lc-info{flex:1;min-width:0;line-height:1.2}
+.ec-loc .lc-info b{display:block;font-size:11px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-loc .lc-info small{font-size:9.5px;color:var(--text-3);font-weight:700}
+.ec-loc .lc-dist{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;line-height:1.1}
+.ec-loc .lc-dist b{font-size:12px;font-weight:900;color:var(--text)}
+.ec-loc .lc-dist small{font-size:8.5px;font-weight:800;letter-spacing:.3px;padding:1px 5px;border-radius:4px;text-transform:uppercase;margin-top:1px}
+.d-very-close{background:rgba(22,163,74,.18);color:#047857}
+.d-close{background:rgba(22,163,74,.12);color:#16A34A}
+.d-mid{background:rgba(245,158,11,.18);color:#B45309}
+.d-far{background:rgba(220,38,38,.10);color:#B91C1C}
+.d-very-far{background:rgba(107,114,128,.15);color:#475569}
+
+/* Rating row */
+.ec-rating{display:flex;align-items:center;gap:7px;padding:5px 0 3px;border-bottom:1px dashed #F1F5F9;margin-bottom:7px}
+.ec-rating .stars{display:flex;gap:1px;color:#F59E0B;font-size:12px;line-height:1}
+.ec-rating .r-num{font-size:11.5px;font-weight:900;color:var(--text)}
+.ec-rating .r-count{font-size:9.5px;font-weight:700;color:var(--text-3);margin-left:auto}
+
+/* Refill tracker */
+.ec-refill{padding:7px 9px;background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border:1px solid #86EFAC;border-radius:8px;margin-bottom:7px}
+.ec-refill .rf-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.ec-refill .rf-label{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:900;color:#15803D;letter-spacing:.3px;text-transform:uppercase}
+.ec-refill .rf-label svg{width:11px;height:11px}
+.ec-refill .rf-count{font-size:10.5px;font-weight:900;color:#15803D;background:rgba(22,163,74,.15);padding:1px 6px;border-radius:4px}
+.ec-refill .rf-row{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:700;color:#15803D}
+.ec-refill .rf-bar{height:5px;background:rgba(22,163,74,.15);border-radius:3px;overflow:hidden;margin-top:4px}
+.ec-refill .rf-fill{height:100%;background:linear-gradient(90deg,#22C55E,#16A34A,#047857);border-radius:3px;transition:width .35s}
+.ec-refill.rf-warn{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border-color:#FCD34D}
+.ec-refill.rf-warn .rf-label,.ec-refill.rf-warn .rf-count,.ec-refill.rf-warn .rf-row{color:#92400E}
+.ec-refill.rf-warn .rf-count{background:rgba(245,158,11,.18)}
+.ec-refill.rf-warn .rf-bar{background:rgba(245,158,11,.15)}
+.ec-refill.rf-warn .rf-fill{background:linear-gradient(90deg,#FCD34D,#F59E0B,#B45309)}
+.ec-refill.rf-due{background:linear-gradient(135deg,#FEF2F2,#FEE2E2);border-color:#FCA5A5}
+.ec-refill.rf-due .rf-label,.ec-refill.rf-due .rf-count,.ec-refill.rf-due .rf-row{color:#991B1B}
+.ec-refill.rf-due .rf-count{background:rgba(220,38,38,.18)}
+.ec-refill.rf-due .rf-bar{background:rgba(220,38,38,.15)}
+.ec-refill.rf-due .rf-fill{background:linear-gradient(90deg,#FCA5A5,#DC2626,#991B1B)}
+
+/* JPS profile block — Franchiser cards only */
+.ec-jps{margin:8px 0 7px;padding:10px 11px;background:linear-gradient(135deg,#0B1220 0%,#1A0F2E 60%,#0B1220 100%);border:1px solid #5B21B6;border-radius:10px;color:#fff;position:relative;overflow:hidden}
+.ec-jps::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7C3AED,#5B21B6,#FFB800)}
+.ec-jps .jp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.ec-jps .jp-title{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:900;letter-spacing:.4px;color:#FBBF24;text-transform:uppercase}
+.ec-jps .jp-title svg{width:12px;height:12px}
+.ec-jps .jp-title .jps-lg{width:18px;height:18px;border-radius:5px;background:#fff;padding:1.5px;display:grid;place-items:center;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.ec-jps .jp-title .jps-lg img{width:100%;height:100%;object-fit:contain}
+.ec-jps .jp-id{font-size:8.5px;font-weight:800;color:#A78BFA;background:rgba(167,139,250,.15);padding:2px 6px;border-radius:4px;letter-spacing:.3px}
+.ec-jps .jp-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:7px}
+.ec-jps .jp-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:6px;padding:5px 6px;text-align:center}
+.ec-jps .jp-stat .v{font-size:13px;font-weight:900;color:#FBBF24;line-height:1}
+.ec-jps .jp-stat .l{font-size:7.5px;font-weight:800;color:#A78BFA;margin-top:2px;letter-spacing:.3px;text-transform:uppercase}
+.ec-jps .jp-desig{display:flex;gap:3px;margin-top:5px}
+.ec-jps .jp-d{flex:1;background:rgba(124,58,237,.20);border:1px solid rgba(124,58,237,.40);border-radius:5px;padding:3px 4px;text-align:center;font-size:9px;font-weight:800;color:#DDD6FE}
+.ec-jps .jp-d b{display:block;font-size:11px;color:#FBBF24;line-height:1}
+.ec-jps .jp-row{display:flex;align-items:center;justify-content:space-between;margin-top:5px;font-size:9.5px;color:#CBD5E1}
+.ec-jps .jp-row .skill-pills{display:flex;gap:3px;flex-wrap:wrap}
+.ec-jps .jp-row .skill-pill{background:rgba(255,184,0,.15);color:#FBBF24;padding:1px 6px;border-radius:4px;font-weight:800;font-size:8.5px;letter-spacing:.2px}
+
+/* Your location selector in brand bar */
+.loc-picker{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;color:#FBBF24;font-size:11px;font-weight:800;cursor:pointer;letter-spacing:.2px}
+.loc-picker svg{width:14px;height:14px}
+.loc-picker select{background:transparent;border:none;color:#FBBF24;font-size:11px;font-weight:800;outline:none;cursor:pointer;font-family:inherit}
+.loc-picker option{background:#0B1220;color:#FBBF24}
+
+.ec-industry{display:flex;align-items:center;gap:8px;padding:7px 10px;background:linear-gradient(135deg,#F0F4F8,#E2E8F0);border-radius:8px;margin-bottom:8px}
+.ec-industry .ind-ic{font-size:14px;width:22px;height:22px;display:grid;place-items:center;flex-shrink:0;background:#fff;border-radius:6px;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,.10);overflow:hidden}
+.ec-industry .ind-ic img{width:100%;height:100%;object-fit:contain}
+.ec-industry .ind-name{font-size:10.5px;font-weight:800;color:var(--text);flex:1}
+.ec-industry .ind-type{font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:.3px;text-transform:uppercase}
+.it-reg{background:rgba(220,38,38,.12);color:var(--dmoDk)}
+.it-ski{background:rgba(245,158,11,.18);color:var(--goldDk)}
+.it-mkt{background:rgba(22,163,74,.12);color:var(--crbDk)}
+
+.ec-footer{padding:9px 14px;border-top:1px solid #F1F5F9;background:#FAFCFF;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--text-2);font-weight:700}
+.ec-footer .price{color:var(--text);font-weight:900;font-size:12px}
+.ec-footer .cta{padding:5px 11px;background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A;border-radius:6px;font-size:10px;font-weight:900;letter-spacing:.3px;cursor:pointer;border:none;font-family:inherit}
+.ec-footer .cta:hover{filter:brightness(1.05)}
+/* missing-info block */
+.ec-extra{display:flex;flex-wrap:wrap;gap:4px;padding:2px 14px 8px}
+.ec-extra .vchip{font-size:9px;font-weight:800;padding:2px 7px;border-radius:20px;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;line-height:1.5}
+.ec-extra .vchip.v-ok{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+.ec-extra .vchip.v-ai{background:#EEF2FF;color:#4338CA;border-color:#C7D2FE}
+.ec-extra .vchip.v-pay{background:#F5F3FF;color:#6D28D9;border-color:#DDD6FE}
+.ec-extra .vchip.v-bond{background:#FEF3C7;color:#92400E;border-color:#FCD34D}
+.ec-extra .vchip.v-fr{background:#F0FDFA;color:#0F766E;border-color:#99F6E4}
+.ec-trust{margin:0 14px 9px;font-size:9.5px;font-weight:900;color:#B45309;background:linear-gradient(90deg,#FFFBEB,#FEF3C7);border:1px solid #FCD34D;border-radius:8px;padding:4px 9px;text-align:center;letter-spacing:.2px}
+.ec-trust.t-warn{color:#991B1B;background:linear-gradient(90deg,#FEF2F2,#FEE2E2);border-color:#FCA5A5}
+
+/* category color tokens for entity types */
+.t-user{--c1:#3B82F6;--c2:#1D4ED8}
+.t-service{--c1:#7C3AED;--c2:#5B21B6}
+.t-product{--c1:#F59E0B;--c2:#B45309}
+.t-company{--c1:#0F766E;--c2:#064E3B}
+.t-franchise{--c1:#DC2626;--c2:#991B1B}
+.t-franchiser{--c1:#F97316;--c2:#9A3412}
+.t-seller{--c1:#0891B2;--c2:#155E75}
+.t-shop{--c1:#EC4899;--c2:#9D174D}
+.t-factory{--c1:#16A34A;--c2:#047857}
+.t-owner{--c1:#5B21B6;--c2:#2E1065}
+
+/* Industry section grouping */
+.industry-section{margin:0 0 32px;padding:0;border-radius:16px;background:linear-gradient(180deg,#FAFCFF 0%,#fff 100%);border:1px solid var(--stroke);overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.industry-section.cls-reg{border-color:rgba(220,38,38,.25);background:linear-gradient(180deg,#FEF2F2 0%,#fff 12%)}
+.industry-section.cls-ski{border-color:rgba(245,158,11,.30);background:linear-gradient(180deg,#FEF3C7 0%,#fff 12%)}
+.industry-section.cls-mkt{border-color:rgba(22,163,74,.25);background:linear-gradient(180deg,#F0FDF4 0%,#fff 12%)}
+
+.ind-header{display:flex;align-items:center;gap:14px;padding:16px 20px;background:linear-gradient(135deg,var(--ih-c1),var(--ih-c2));color:#fff;position:relative;overflow:hidden}
+.ind-header::before{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%)}
+.industry-section.cls-reg .ind-header{--ih-c1:#DC2626;--ih-c2:#7F1D1D}
+.industry-section.cls-ski .ind-header{--ih-c1:#F59E0B;--ih-c2:#B45309}
+.industry-section.cls-mkt .ind-header{--ih-c1:#16A34A;--ih-c2:#065F46}
+.ind-header .ih-ico{width:60px;height:60px;border-radius:13px;background:#fff;backdrop-filter:blur(8px);display:grid;place-items:center;font-size:30px;flex-shrink:0;border:1px solid rgba(255,255,255,.30);position:relative;z-index:1;padding:5px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ind-header .ih-ico img{width:100%;height:100%;object-fit:contain;display:block}
+.ind-header .ih-ico .ico-emoji{display:grid;place-items:center;width:100%;height:100%;font-size:32px}
+.ind-header .ih-title{flex:1;min-width:0;position:relative;z-index:1}
+.ind-header .ih-title b{display:block;font-size:18px;font-weight:900;letter-spacing:-.2px;line-height:1.15;margin-bottom:3px}
+.ind-header .ih-title small{font-size:11px;font-weight:700;letter-spacing:.3px;opacity:.92;display:block}
+.ind-header .ih-meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.ind-header .ih-meta .ih-chip{background:rgba(0,0,0,.18);color:#fff;padding:2px 8px;border-radius:5px;font-size:9.5px;font-weight:800;letter-spacing:.3px;border:1px solid rgba(255,255,255,.20)}
+.ind-header .ih-count{padding:8px 14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.30);border-radius:10px;text-align:center;flex-shrink:0;position:relative;z-index:1;backdrop-filter:blur(8px)}
+.ind-header .ih-count b{font-size:20px;font-weight:900;display:block;line-height:1}
+.ind-header .ih-count small{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;opacity:.92}
+
+.ind-body{padding:16px 18px 20px}
+
+.empty-state{padding:60px 20px;text-align:center;color:var(--text-3)}
+.empty-state .em-ic{font-size:48px;margin-bottom:10px;opacity:.6}
+.empty-state b{display:block;font-size:18px;color:var(--text);margin-bottom:4px}
+.empty-state p{font-size:13px}
+
+/* ========== Detail Modal ========== */
+.modal-bg{position:fixed;inset:0;background:rgba(11,18,32,.65);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-bg.show{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 64px rgba(0,0,0,.30);position:relative;animation:slideUp .25s}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-head{padding:24px 26px 18px;border-bottom:1px solid var(--stroke);display:flex;align-items:center;gap:14px;position:relative}
+.modal-head::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--c1,var(--gold)),var(--c2,var(--goldDk)))}
+.modal-head .m-ico{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,var(--c1,var(--gold)),var(--c2,var(--goldDk)));display:grid;place-items:center;color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.15)}
+.modal-head .m-ico svg{width:34px;height:34px}
+.modal-head .m-name{flex:1}
+.modal-head .m-name b{display:block;font-size:20px;font-weight:900;color:var(--text);margin-bottom:3px}
+.modal-head .m-name small{font-size:12px;color:var(--text-3);font-weight:700;letter-spacing:.2px}
+.modal-head .close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:8px;background:#F1F5F9;border:none;color:var(--text-2);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.modal-head .close:hover{background:#E2E8F0;color:var(--dmo)}
+.modal-body{padding:20px 26px 24px}
+.m-section{margin-bottom:18px}
+.m-section h4{font-size:11px;font-weight:900;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.m-section h4::before{content:"";width:3px;height:14px;background:linear-gradient(180deg,var(--gold),var(--goldDk));border-radius:2px}
+.m-section p{font-size:13px;color:var(--text);line-height:1.6}
+.m-stl-row{display:flex;gap:14px;align-items:center;padding:14px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FCD34D;border-radius:12px}
+.m-stl-row .stl-circle{width:60px;height:60px}
+.m-stl-row .stl-circle .n{font-size:22px}
+.m-stl-row .stl-circle .l{font-size:8px}
+.m-stl-meta b{display:block;font-size:14px;font-weight:900;color:#78350F;margin-bottom:3px}
+.m-stl-meta small{font-size:11px;color:#92400E;font-weight:700;line-height:1.4;display:block}
+
+.dept-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dept-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;border:1px solid;font-size:11px}
+.dept-row .dr-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex-shrink:0;font-weight:900;font-size:10px;letter-spacing:.3px}
+.dept-row.pss{background:rgba(0,102,204,.06);border-color:rgba(0,102,204,.25)}
+.dept-row.pss .dr-ic{background:linear-gradient(135deg,var(--pss),var(--pssDk))}
+.dept-row.crb{background:rgba(22,163,74,.06);border-color:rgba(22,163,74,.25)}
+.dept-row.crb .dr-ic{background:linear-gradient(135deg,var(--crb),var(--crbDk))}
+.dept-row.dmo{background:rgba(220,38,38,.06);border-color:rgba(220,38,38,.25)}
+.dept-row.dmo .dr-ic{background:linear-gradient(135deg,var(--dmo),var(--dmoDk))}
+.dept-row.stl{background:rgba(255,184,0,.10);border-color:rgba(180,83,9,.30)}
+.dept-row.stl .dr-ic{background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A}
+.dept-row .dr-info b{display:block;font-size:11.5px;font-weight:900;color:var(--text);margin-bottom:1px}
+.dept-row .dr-info small{font-size:10px;color:var(--text-2);font-weight:600}
+
+.m-actions{display:flex;gap:8px;margin-top:12px}
+.m-actions button{flex:1;padding:11px;border-radius:9px;border:none;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;letter-spacing:.3px}
+.m-actions .verify{background:linear-gradient(135deg,#0B1220,#1A0F2E);color:#FBBF24}
+.m-actions .verify:hover{filter:brightness(1.10)}
+.m-actions .order{background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A}
+
+@media (max-width:1100px){.cards-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:880px){.cards-grid{grid-template-columns:repeat(2,1fr)}.tab-strip-inner{flex-wrap:wrap}.t-btn{flex:1 1 calc(50% - 6px)}}
+@media (max-width:600px){.cards-grid{grid-template-columns:1fr}.brand-bar{padding:12px 16px}.hero{padding:24px 16px}.tab-strip{padding:0 16px;top:64px}.main-grid{padding:18px 16px}}
+</style>
+</head>
+<body>
+
+<!-- ========== Brand Bar ========== -->
+<div class="brand-bar">
+  <div class="ehb-logo" title="EHB Technologies">
+    <img src="assets/logos/ehb.png" alt="EHB" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"/>
+    <div class="lg-fallback" style="display:none">
+      <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <linearGradient id="lg-ehb" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFB800"/>
+            <stop offset="100%" stop-color="#B45309"/>
+          </linearGradient>
+        </defs>
+        <path d="M25 3 L45 12 V25 C45 37 36 45 25 47 C14 45 5 37 5 25 V12 Z" fill="url(#lg-ehb)" stroke="#FFB800" stroke-width=".5"/>
+        <text x="25" y="30" text-anchor="middle" font-size="13" font-weight="900" fill="#0B1220" letter-spacing="-.5">EHB</text>
+      </svg>
+    </div>
+  </div>
+  <div class="brand-text">
+    <b>EHB AI Marketplace</b>
+    <small>38 Industries · 10 Entity Types · 11 STL Grades</small>
+  </div>
+  <div class="b-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="text" id="searchInput" placeholder="Search any entity, industry, or service..."/>
+  </div>
+  <div class="b-actions">
+    <label class="loc-picker" title="Your city — distances will calculate from here">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13Z"/><circle cx="12" cy="9" r="3"/></svg>
+      <select id="myCity" onchange="setMyCity(this.value)">
+        <option value="Karachi">Karachi</option>
+        <option value="Lahore" selected>Lahore</option>
+        <option value="Islamabad">Islamabad</option>
+        <option value="Rawalpindi">Rawalpindi</option>
+        <option value="Faisalabad">Faisalabad</option>
+        <option value="Multan">Multan</option>
+        <option value="Peshawar">Peshawar</option>
+        <option value="Quetta">Quetta</option>
+        <option value="Sialkot">Sialkot</option>
+        <option value="Gujranwala">Gujranwala</option>
+        <option value="Hyderabad">Hyderabad</option>
+      </select>
+    </label>
+    <button class="b-act" onclick="resetAll()">Reset</button>
+    <button class="b-act gold" onclick="alert('Connect your EHB account to list / shop / verify entities.')">Connect</button>
+  </div>
+</div>
+
+<!-- ========== Hero ========== -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="stl-master">
+      <svg width="64" height="64" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="masterGrad"><stop offset="0%" stop-color="#FFE082"/><stop offset="60%" stop-color="#FFB800"/><stop offset="100%" stop-color="#B45309"/></radialGradient>
+        </defs>
+        <path d="M40 5 L70 16 V40 C70 60 56 73 40 76 C24 73 10 60 10 40 V16 Z" fill="url(#masterGrad)" stroke="#78350F" stroke-width="1"/>
+        <path d="M22 30 L40 20 L58 30 L54 50 L40 60 L26 50 Z" fill="#78350F" opacity=".25"/>
+        <path d="M28 40 L36 48 L54 28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="40" y="68" text-anchor="middle" font-size="9" font-weight="900" fill="#78350F">STL</text>
+      </svg>
+    </div>
+    <h1>One Platform. Four Trust Layers. Every Entity.</h1>
+    <p>Click any of the four department tabs below to see all the entities (User Profiles · Services · Products · Companies · Franchises · Shops · Factories) that exist on EHB — across every STL grade and every one of the 38 industries.</p>
+  </div>
+</div>
+
+<!-- ========== STL Level Branding — Linked Card ========== -->
+<a class="stl-link-card" href="EHB-STL-LEVEL.html" target="_blank" rel="noopener" title="Open the EHB STL Level branding & specification page">
+  <div class="lk-top">
+    <div class="lk-logo">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lkMaster"><stop offset="0%" stop-color="#FFE082"/><stop offset="60%" stop-color="#FFB800"/><stop offset="100%" stop-color="#B45309"/></radialGradient>
+        </defs>
+        <path d="M40 5 L70 16 V40 C70 60 56 73 40 76 C24 73 10 60 10 40 V16 Z" fill="url(#lkMaster)" stroke="#78350F" stroke-width="1"/>
+        <path d="M22 30 L40 20 L58 30 L54 50 L40 60 L26 50 Z" fill="#78350F" opacity=".25"/>
+        <path d="M28 40 L36 48 L54 28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="lk-title">
+      <b>EHB STL Level · Branding & Specification</b>
+      <small>All 11 grades · 10 entity types · 4 trust layers · composite badge anatomy · full branding system</small>
+    </div>
+    <div class="lk-arrow">
+      Open Full Spec
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </div>
+  </div>
+
+  <div class="lk-grades">
+    <div class="lk-gc g-free">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 2"/><text x="20" y="25" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">!</text></svg></div>
+      <div class="lk-n">Free</div><div class="lk-nm">Unverified</div>
+    </div>
+    <div class="lk-gc g-1">
+      <div class="lk-ic"><img src="assets/logos/check.webp" alt="Level 1 Certified" onerror="this.outerHTML='<svg viewBox=&quot;0 0 40 40&quot;><path d=&quot;M20 5 L33 11 V22 C33 29 27 34 20 36 C13 34 7 29 7 22 V11 Z&quot; fill=&quot;#fff&quot; opacity=&quot;.95&quot;/><text x=&quot;20&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; font-size=&quot;12&quot; font-weight=&quot;900&quot; fill=&quot;#475569&quot;>1</text></svg>'"/></div>
+      <div class="lk-n">1</div><div class="lk-nm">Entry</div>
+    </div>
+    <div class="lk-gc g-2">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 5 L33 11 V22 C33 29 27 34 20 36 C13 34 7 29 7 22 V11 Z" fill="#fff" opacity=".95"/><text x="20" y="25" text-anchor="middle" font-size="12" font-weight="900" fill="#374151">2</text></svg></div>
+      <div class="lk-n">2</div><div class="lk-nm">Starter</div>
+    </div>
+    <div class="lk-gc g-3">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 5 L33 11 V22 C33 29 27 34 20 36 C13 34 7 29 7 22 V11 Z" fill="#fff" opacity=".95"/><text x="20" y="25" text-anchor="middle" font-size="12" font-weight="900" fill="#B45309">3</text></svg></div>
+      <div class="lk-n">3</div><div class="lk-nm">Develop</div>
+    </div>
+    <div class="lk-gc g-4">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 5 L33 11 V22 C33 29 27 34 20 36 C13 34 7 29 7 22 V11 Z" fill="#fff" opacity=".95"/><text x="20" y="25" text-anchor="middle" font-size="12" font-weight="900" fill="#A16207">4</text></svg></div>
+      <div class="lk-n">4</div><div class="lk-nm">Active</div>
+    </div>
+    <div class="lk-gc g-5">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 5 L33 11 V22 C33 29 27 34 20 36 C13 34 7 29 7 22 V11 Z" fill="#fff" opacity=".95"/><circle cx="20" cy="20" r="5" fill="none" stroke="#0E7490" stroke-width="2"/><circle cx="20" cy="20" r="2" fill="#0E7490"/></svg></div>
+      <div class="lk-n">5</div><div class="lk-nm">Certified</div>
+    </div>
+    <div class="lk-gc g-6">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 5 L33 11 V22 C33 29 27 34 20 36 C13 34 7 29 7 22 V11 Z" fill="#fff" opacity=".95"/><path d="M13 20 L18 25 L27 16" stroke="#0E7490" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="lk-n">6</div><div class="lk-nm">Establish</div>
+    </div>
+    <div class="lk-gc g-7">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 5 L33 11 V22 C33 29 27 34 20 36 C13 34 7 29 7 22 V11 Z" fill="#fff" opacity=".95"/><path d="M13 20 L18 25 L27 14" stroke="#1D4ED8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="lk-n">7</div><div class="lk-nm">Bonded</div>
+    </div>
+    <div class="lk-gc g-8">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 4 L34 11 V22 C34 30 28 35 20 37 C12 35 6 30 6 22 V11 Z" fill="#fff" opacity=".95"/><path d="M13 20 L18 25 L27 14" stroke="#004C99" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 7 L22 11 L26 11 L23 14 L24 18 L20 16 L16 18 L17 14 L14 11 L18 11 Z" fill="#004C99"/></svg></div>
+      <div class="lk-n">8</div><div class="lk-nm">Senior</div>
+    </div>
+    <div class="lk-gc g-9">
+      <div class="lk-ic"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 4 L34 11 V22 C34 30 28 35 20 37 C12 35 6 30 6 22 V11 Z" fill="#fff" opacity=".95"/><path d="M12 13 L20 8 L28 13 L26 22 L20 28 L14 22 Z" fill="#5B21B6" opacity=".25"/><path d="M13 19 L18 24 L27 13" stroke="#5B21B6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="lk-n">9</div><div class="lk-nm">Authority</div>
+    </div>
+    <div class="lk-gc g-10">
+      <div class="lk-ic"><img src="assets/logos/vip.webp" alt="VIP+ Elite" onerror="this.outerHTML='<svg viewBox=&quot;0 0 40 40&quot;><path d=&quot;M8 14 L14 8 H26 L32 14 V24 C32 30 26 35 20 37 C14 35 8 30 8 24 Z&quot; fill=&quot;#fff&quot; stroke=&quot;#B45309&quot; stroke-width=&quot;.5&quot;/></svg>'"/></div>
+      <div class="lk-n">10</div><div class="lk-nm">VIP+</div>
+    </div>
+  </div>
+
+  <div class="lk-foot">
+    <span class="lf-item"><span class="lf-d lf-pss"></span>PSS · Identity</span>
+    <span class="lf-item"><span class="lf-d lf-crb"></span>CRB · Competence</span>
+    <span class="lf-item"><span class="lf-d lf-dmo"></span>DMO · Governance</span>
+    <span class="lf-item"><span class="lf-d lf-stl"></span>STL · Master Trust</span>
+    <span class="lf-item" style="margin-left:auto;color:#FBBF24">38 industries · 10 entity types · MIN-of-chain composition · founder-locked rules</span>
+  </div>
+</a>
+
+<!-- ========== Tab Strip ========== -->
+<div class="tab-strip">
+  <div class="tab-strip-inner">
+    <div class="t-btn t-stl active" data-tab="stl" onclick="setTab('stl')">
+      <div class="tb-ico"><img src="assets/logos/ehb.png" alt="STL" onerror="this.outerHTML='<svg class=&quot;ic-svg&quot; viewBox=&quot;0 0 40 40&quot;><path d=&quot;M8 12 L20 6 L32 12 V24 C32 32 26 37 20 39 C14 37 8 32 8 24 Z&quot; fill=&quot;currentColor&quot;/><path d=&quot;M14 22 L18 26 L26 16&quot; stroke=&quot;#FFF&quot; stroke-width=&quot;3&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/></svg>'"/></div>
+      <div class="tb-txt"><b>EHB STL Level</b><small>Master Trust</small></div>
+    </div>
+    <div class="t-btn t-pss" data-tab="pss" onclick="setTab('pss')">
+      <div class="tb-ico"><img src="assets/logos/pss.png" alt="PSS" onerror="this.outerHTML='<svg class=&quot;ic-svg&quot; viewBox=&quot;0 0 40 40&quot;><path d=&quot;M20 4 L34 11 V22 C34 30 28 35 20 37 C12 35 6 30 6 22 V11 Z&quot; fill=&quot;currentColor&quot;/></svg>'"/></div>
+      <div class="tb-txt"><b>PSS</b><small>Identity Trust</small></div>
+    </div>
+    <div class="t-btn t-crb" data-tab="crb" onclick="setTab('crb')">
+      <div class="tb-ico"><img src="assets/logos/crb.png" alt="CRB" onerror="this.outerHTML='<svg class=&quot;ic-svg&quot; viewBox=&quot;0 0 40 40&quot;><circle cx=&quot;20&quot; cy=&quot;18&quot; r=&quot;10&quot; fill=&quot;currentColor&quot;/></svg>'"/></div>
+      <div class="tb-txt"><b>CRB</b><small>Competence</small></div>
+    </div>
+    <div class="t-btn t-dmo" data-tab="dmo" onclick="setTab('dmo')">
+      <div class="tb-ico"><img src="assets/logos/dmo.png" alt="DMO" onerror="this.outerHTML='<svg class=&quot;ic-svg&quot; viewBox=&quot;0 0 40 40&quot;><rect x=&quot;18&quot; y=&quot;12&quot; width=&quot;4&quot; height=&quot;14&quot; fill=&quot;currentColor&quot;/></svg>'"/></div>
+      <div class="tb-txt"><b>DMO</b><small>Governance</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Filter Chips ========== -->
+<div class="filter-strip">
+  <div class="filter-inner">
+    <div class="filter-row">
+      <span class="f-label">Industry type</span>
+      <span class="chip active" data-iclass="all" onclick="setIClass('all', this)">All 38</span>
+      <span class="chip" data-iclass="reg" onclick="setIClass('reg', this)"><span class="chip-dot reg"></span>Regulated (14)</span>
+      <span class="chip" data-iclass="ski" onclick="setIClass('ski', this)"><span class="chip-dot ski"></span>Skilled (12)</span>
+      <span class="chip" data-iclass="mkt" onclick="setIClass('mkt', this)"><span class="chip-dot mkt"></span>Marketplace (12)</span>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">Entity</span>
+      <span class="chip active" data-entity="all" onclick="setEntity('all', this)">All entities</span>
+      <span class="chip" data-entity="user" onclick="setEntity('user', this)">User</span>
+      <span class="chip" data-entity="service" onclick="setEntity('service', this)">Service</span>
+      <span class="chip" data-entity="product" onclick="setEntity('product', this)">Product</span>
+      <span class="chip" data-entity="company" onclick="setEntity('company', this)">Company</span>
+      <span class="chip" data-entity="franchise" onclick="setEntity('franchise', this)">Franchise</span>
+      <span class="chip" data-entity="franchiser" onclick="setEntity('franchiser', this)">Franchiser</span>
+      <span class="chip" data-entity="seller" onclick="setEntity('seller', this)">Seller</span>
+      <span class="chip" data-entity="shop" onclick="setEntity('shop', this)">Shop</span>
+      <span class="chip" data-entity="factory" onclick="setEntity('factory', this)">Factory</span>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">STL grade</span>
+      <span class="chip active" data-stl="all" onclick="setStl('all', this)">All grades</span>
+      <span class="chip" data-stl="free" onclick="setStl('free', this)">Free</span>
+      <span class="chip" data-stl="1" onclick="setStl('1', this)">1</span>
+      <span class="chip" data-stl="2" onclick="setStl('2', this)">2</span>
+      <span class="chip" data-stl="3" onclick="setStl('3', this)">3</span>
+      <span class="chip" data-stl="4" onclick="setStl('4', this)">4</span>
+      <span class="chip" data-stl="5" onclick="setStl('5', this)">5</span>
+      <span class="chip" data-stl="6" onclick="setStl('6', this)">6</span>
+      <span class="chip" data-stl="7" onclick="setStl('7', this)">7</span>
+      <span class="chip" data-stl="8" onclick="setStl('8', this)">8</span>
+      <span class="chip" data-stl="9" onclick="setStl('9', this)">9</span>
+      <span class="chip" data-stl="10" onclick="setStl('10', this)">10 VIP+</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Main Grid ========== -->
+<div class="main-grid">
+  <div class="count-bar">
+    <div class="cb-text">Showing <b id="countNum">0</b> entities · filtered by <span class="accent" id="filterTab">EHB STL</span> · all entity types · all grades</div>
+    <div class="cb-mode">
+      <span class="mb active" data-mode="grid" onclick="setMode('grid', this)">Grid</span>
+      <span class="mb" data-mode="list" onclick="setMode('list', this)">List</span>
+    </div>
+  </div>
+  <div class="cards-grid" id="cardsGrid"></div>
+</div>
+
+<!-- ========== Detail Modal ========== -->
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<script>
+// ========== Logo map (industry/department → file in assets/logos/) ==========
+const LOGOS = {
+  // Departments
+  ehb:'assets/logos/ehb.png',
+  pss:'assets/logos/pss.png',
+  crb:'assets/logos/crb.png',
+  dmo:'assets/logos/dmo.png',
+  jps:'assets/logos/jps.png',
+  affiliate:'assets/logos/affiliate.png',
+  // Industries (use industry.id key)
+  medical:'assets/logos/medical.png',
+  law:'assets/logos/law.png',
+  food:'assets/logos/hms.png',
+  sot:'assets/logos/sot.png',
+  tutors:'assets/logos/education.png',
+  schools:'assets/logos/education.png',
+  travel:'assets/logos/ag-travel.png',
+  gosellr:'assets/logos/gosellr.png',
+  books:'assets/logos/books.png',
+  tube:'assets/logos/tube.png',
+  ads:'assets/logos/ads.png'
+};
+function logoSrc(key){ return LOGOS[key] || null; }
+
+// ========== Industry catalog (38 industries) ==========
+const INDUSTRIES = [
+  // Regulated (14) - red
+  {id:'medical',name:'Medical',icon:'⚕️',cls:'reg',regulator:'PMDC',refill:'6mo'},
+  {id:'pharmacy',name:'Pharmacy',icon:'💊',cls:'reg',regulator:'DRAP',refill:'6mo'},
+  {id:'food',name:'Food / HMS',icon:'🍽️',cls:'reg',regulator:'PFA',refill:'3mo'},
+  {id:'law',name:'Law',icon:'⚖️',cls:'reg',regulator:'Bar Council',refill:'12mo'},
+  {id:'finance',name:'Finance',icon:'💰',cls:'reg',regulator:'SECP',refill:'6mo'},
+  {id:'lab',name:'Lab Services',icon:'🧪',cls:'reg',regulator:'DRAP',refill:'6mo'},
+  {id:'childcare',name:'Childcare',icon:'🧸',cls:'reg',regulator:'SocWel',refill:'6mo'},
+  {id:'eldercare',name:'Elder Care',icon:'👴',cls:'reg',regulator:'Health',refill:'6mo'},
+  {id:'security',name:'Security',icon:'🛡️',cls:'reg',regulator:'Home Min',refill:'6mo'},
+  {id:'sot',name:'SOT Trading',icon:'💱',cls:'reg',regulator:'SECP',refill:'3mo'},
+  {id:'construction',name:'Construction',icon:'🏗️',cls:'reg',regulator:'PEC',refill:'6mo'},
+  {id:'logistics',name:'Logistics',icon:'🚛',cls:'reg',regulator:'Transp Auth',refill:'6mo'},
+  {id:'govt',name:'Gov Services',icon:'🏛️',cls:'reg',regulator:'Cabinet',refill:'12mo'},
+  {id:'religious',name:'Religious',icon:'🕌',cls:'reg',regulator:'Wafaq',refill:'12mo'},
+  // Skilled (12) - amber
+  {id:'tutors',name:'Tutors',icon:'🎓',cls:'ski',regulator:'EHB',refill:'6mo'},
+  {id:'schools',name:'Schools',icon:'🏫',cls:'ski',regulator:'HEC',refill:'6mo'},
+  {id:'it',name:'IT Services',icon:'💻',cls:'ski',regulator:'PSEB',refill:'12mo'},
+  {id:'repair',name:'Home Repair',icon:'🔧',cls:'ski',regulator:'TEVTA',refill:'12mo'},
+  {id:'mobile',name:'Mobile Dealer',icon:'📱',cls:'ski',regulator:'PTA',refill:'12mo'},
+  {id:'realestate',name:'Real Estate',icon:'🏘️',cls:'ski',regulator:'DC',refill:'12mo'},
+  {id:'auto',name:'Auto / Rental',icon:'🚗',cls:'ski',regulator:'PTA',refill:'12mo'},
+  {id:'travel',name:'Travel / Visa',icon:'✈️',cls:'ski',regulator:'FIA',refill:'12mo'},
+  {id:'wholesale',name:'Wholesale / B2B',icon:'📦',cls:'ski',regulator:'FBR',refill:'12mo'},
+  {id:'jps',name:'JPS Workers',icon:'👷',cls:'ski',regulator:'TEVTA',refill:'6mo'},
+  {id:'petcare',name:'Pet Care / Vet',icon:'🐾',cls:'ski',regulator:'FVMC',refill:'12mo'},
+  {id:'energy',name:'Energy / Solar',icon:'⚡',cls:'ski',regulator:'AEDB',refill:'12mo'},
+  // Marketplace (12) - green
+  {id:'gosellr',name:'GoSellr — Elec',icon:'🛒',cls:'mkt',regulator:'PTA',refill:'12mo'},
+  {id:'fashion',name:'Fashion',icon:'👗',cls:'mkt',regulator:'FBR',refill:'24mo'},
+  {id:'books',name:'Books',icon:'📚',cls:'mkt',regulator:'Copyrt',refill:'24mo'},
+  {id:'tube',name:'EHB Tube',icon:'📺',cls:'mkt',regulator:'PEMRA',refill:'12mo'},
+  {id:'ads',name:'EHB Ads / SEO',icon:'📢',cls:'mkt',regulator:'PTA',refill:'12mo'},
+  {id:'creative',name:'Creative',icon:'🎨',cls:'mkt',regulator:'EHB',refill:'12mo'},
+  {id:'sports',name:'Sports / Fitness',icon:'⚽',cls:'mkt',regulator:'PSB',refill:'12mo'},
+  {id:'cleaning',name:'Cleaning',icon:'🧹',cls:'mkt',regulator:'EHB',refill:'12mo'},
+  {id:'beauty',name:'Beauty',icon:'💄',cls:'mkt',regulator:'EHB',refill:'12mo'},
+  {id:'agriculture',name:'Agriculture',icon:'🌾',cls:'mkt',regulator:'Agri Dept',refill:'12mo'},
+  {id:'events',name:'Events',icon:'🎉',cls:'mkt',regulator:'EHB',refill:'12mo'},
+  {id:'news',name:'News / Media',icon:'📰',cls:'mkt',regulator:'PEMRA',refill:'12mo'}
+];
+
+// ========== Entity templates ==========
+const ENTITY_ICONS = {
+  user:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>',
+  service:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  product:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7 L12 3 L21 7 V17 L12 21 L3 17 Z"/></svg>',
+  company:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v17H4Z"/><path d="M13 8h7v13h-7Z"/><path d="M6 8h3M6 12h3M6 16h3M15 12h3M15 16h3" stroke="#fff" stroke-width="1.5"/></svg>',
+  franchise:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9l9-6 9 6v12H3Z"/><path d="M9 21V13h6v8" fill="#fff"/></svg>',
+  franchiser:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L22 9 V20 H2 V9 Z"/><circle cx="12" cy="13" r="3" fill="#fff"/></svg>',
+  seller:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9l3-5h12l3 5M3 9v11h18V9M3 9h18M9 13h6"/></svg>',
+  shop:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h16l-2 14H6Z"/><path d="M9 11V7a3 3 0 0 1 6 0v4" fill="none" stroke="#fff" stroke-width="2"/></svg>',
+  factory:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V11l5 3V11l5 3V11l5 3V8l5 4v9Z"/><path d="M6 17h2M10 17h2M14 17h2M18 17h2" stroke="#fff" stroke-width="1.5"/></svg>',
+  owner:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18 L8 8 L12 14 L16 6 L20 18 Z"/><circle cx="12" cy="5" r="2.5"/></svg>'
+};
+
+const ENTITY_NAMES = {
+  user:'User Profile',service:'Service Provider',product:'Product Listing',company:'Company',
+  franchise:'Franchise',franchiser:'Franchiser',seller:'Seller',shop:'Shop / Store',factory:'Factory',owner:'Brand Owner'
+};
+
+// ========== Entity blueprints per industry ==========
+// Decides which entity types are typical for an industry, with characteristic STL grade ranges
+// Function builds a synthetic catalog by combining each industry × each applicable entity type with a representative STL
+function buildEntityCatalog(){
+  const list = [];
+  let uid = 1;
+  INDUSTRIES.forEach(ind=>{
+    // Different entity mixes per industry class
+    let entities;
+    if(ind.cls==='reg'){
+      // Regulated: high STL services + companies + franchises
+      entities = [
+        {t:'service',stl:8,nm:'Senior Specialist',desc:'Licensed professional with active credential.',price:'PKR 5,000-25K / session'},
+        {t:'service',stl:6,nm:'Mid-level Provider',desc:'Verified practitioner. Standard tier.',price:'PKR 1,500-8K / session'},
+        {t:'company',stl:9,nm:'Authorized Firm',desc:'Audited entity. AML cleared. Bond posted.',price:'B2B contracts'},
+        {t:'franchise',stl:7,nm:'Local Franchise',desc:'Tehsil-level branch. Bond active.',price:'Territory: 1 tehsil'},
+        {t:'franchiser',stl:9,nm:'District Roll-up',desc:'Manages 5+ sub-franchises.',price:'District-wide'},
+        {t:'user',stl:5,nm:'Verified Patient',desc:'KYC + address confirmed. Insurance linked.',price:'Free signup'}
+      ];
+    } else if(ind.cls==='ski'){
+      // Skilled: services + sellers + companies
+      entities = [
+        {t:'service',stl:5,nm:'Skilled Worker',desc:'Trade-certified. TEVTA pass.',price:'PKR 1,000-5K / job'},
+        {t:'service',stl:7,nm:'Expert Tradesman',desc:'15+ years. Top reviews.',price:'PKR 3,000-15K / job'},
+        {t:'seller',stl:4,nm:'Local Vendor',desc:'GPS-verified. Standard catalog.',price:'PKR 500-25K'},
+        {t:'company',stl:6,nm:'Trade Co.',desc:'Multi-worker firm. NTN active.',price:'Quote on demand'},
+        {t:'shop',stl:5,nm:'Service Shop',desc:'Physical outlet + delivery.',price:'PKR 200-10K'},
+        {t:'product',stl:4,nm:'Trade Product',desc:'Parts, tools, equipment.',price:'PKR 100-50K'}
+      ];
+    } else {
+      // Marketplace: sellers + products + shops
+      entities = [
+        {t:'seller',stl:3,nm:'Casual Seller',desc:'Side-gig. Resells items.',price:'PKR 100-5K'},
+        {t:'seller',stl:6,nm:'Pro Seller',desc:'Verified storefront. Bulk listings.',price:'PKR 500-50K'},
+        {t:'product',stl:2,nm:'Basic Product',desc:'Free-tier listing. Buyer beware.',price:'PKR 100-2K'},
+        {t:'product',stl:7,nm:'Bonded Product',desc:'Escrow-backed. Featured slot.',price:'PKR 1K-100K'},
+        {t:'product',stl:10,nm:'VIP+ Product',desc:'Bond-backed. Blue-tick. Top of search.',price:'PKR 10K-1M+'},
+        {t:'shop',stl:5,nm:'Storefront',desc:'Branded storefront. Multi-SKU.',price:'PKR 200-20K'},
+        {t:'company',stl:8,nm:'Brand Co.',desc:'Established brand. Bulk SKUs.',price:'B2B + B2C'},
+        {t:'factory',stl:6,nm:'Production Unit',desc:'Manufacturer. Inspected facility.',price:'Wholesale'}
+      ];
+    }
+    // Add free-tier example for every industry
+    entities.push({t:'user',stl:'free',nm:'Unverified Buyer',desc:'Just signed up. Risk-flagged.',price:'Browse only'});
+    // Add VIP+ if not present
+    if(!entities.find(e=>e.stl===10)){
+      entities.push({t: ind.cls==='reg'?'company':(ind.cls==='ski'?'franchiser':'seller'), stl:10, nm:'VIP+ Elite',desc:'Bond posted. Top-tier. Featured everywhere.',price:'Premium tier'});
+    }
+
+    entities.forEach(e=>{
+      // departments active per STL and class
+      const stl = e.stl;
+      const deps = computeDeps(stl, ind.cls, e.t);
+      const loc = pickLocation(e.t, stl);
+      const rating = pickRating(stl);
+      const refill = pickRefill(stl, ind);
+      const jps = e.t==='franchiser' ? pickJPSProfile(stl, ind, uid) : null;
+      list.push({
+        id:'e'+(uid++),
+        type:e.t,
+        typeName:ENTITY_NAMES[e.t],
+        name:e.nm,
+        desc:e.desc,
+        price:e.price,
+        stl:stl,
+        industry:ind,
+        deps:deps,
+        location:loc,
+        rating:rating,
+        refill:refill,
+        jps:jps
+      });
+    });
+  });
+  return list;
+}
+
+// ========== JPS profile generator (for Franchiser cards) ==========
+const JPS_SKILLS = {
+  medical:['Cardiology','Pediatrics','Surgery','Radiology','GP'],
+  pharmacy:['Pharm-D','Dispensing','Compounding','Inventory','Regulatory'],
+  food:['Chef','Server','HMS Mgr','Inspector','Logistics'],
+  law:['Corporate','Criminal','Family','Tax','Notary'],
+  finance:['Audit','Advisory','Tax','Compliance','Risk'],
+  lab:['Pathology','Microbio','Phlebotomy','Diagnostics','QC'],
+  childcare:['ECE','Nanny','Therapy','Tutor','Coordinator'],
+  eldercare:['Nursing','Physio','Companion','Cook','Driver'],
+  security:['Guard','Supervisor','CCTV Op','Patrol','Investigator'],
+  sot:['Broker','Analyst','Trader','Settlement','Compliance'],
+  construction:['Site Eng','Mason','Plumber','Electrician','Painter'],
+  logistics:['Driver','Dispatcher','Warehouse','Customs','Tracking'],
+  govt:['Officer','Clerk','Inspector','Surveyor','Liaison'],
+  religious:['Imam','Khatib','Qari','Hafiz','Naat-khwan'],
+  tutors:['Math','Science','English','Urdu','CS'],
+  schools:['Teacher','Coord','Admin','Sports','Counsel'],
+  it:['Web Dev','Mobile','DevOps','Data','Design'],
+  repair:['Plumbing','Electric','AC','Carpentry','Painting'],
+  mobile:['Sales','Repair','Service','Inventory','Returns'],
+  realestate:['Agent','Valuator','Legal','Surveyor','Mgmt'],
+  auto:['Mechanic','Electric','AC','Body','Detailing'],
+  travel:['Visa','Ticket','Tour','Hotel','Forex'],
+  wholesale:['B2B Sales','Buyer','Logistics','Credit','QC'],
+  jps:['Helper','Skilled','Foreman','Inspector','Trainer'],
+  petcare:['Vet','Groomer','Trainer','Boarder','Walker'],
+  energy:['Solar Tech','Installer','Designer','Maint','Sales'],
+  gosellr:['Sales','CS','Listing','Packing','Returns'],
+  fashion:['Designer','Tailor','Stylist','Buyer','Visual'],
+  books:['Editor','Distrib','Author','Designer','Retail'],
+  tube:['Editor','Director','Camera','Audio','Streamer'],
+  ads:['Strategist','Designer','Copy','SEO','Analytics'],
+  creative:['Designer','Writer','Illust','Animator','Producer'],
+  sports:['Coach','Trainer','Therapist','Referee','Mgr'],
+  cleaning:['Janitor','Supervisor','Driver','QC','Trainer'],
+  beauty:['Stylist','Make-up','Nails','Spa','Therapist'],
+  agriculture:['Farmer','Agronomist','Driver','Harvester','QC'],
+  events:['Planner','Decorator','MC','Catering','Sound'],
+  news:['Reporter','Editor','Camera','Anchor','Producer']
+};
+
+function pickJPSProfile(stl, ind, seed){
+  const n = parseInt(stl);
+  const skills = JPS_SKILLS[ind.id] || ['Generalist','Specialist','Manager','Trainee','Inspector'];
+  // Workforce scales with STL
+  const wf = Math.round(40 + n*14 + Math.abs(Math.sin(n*3.13+seed))*60);
+  const open = Math.round(2 + n*0.9 + Math.abs(Math.sin(n*5.7+seed))*8);
+  const placed30 = Math.round(3 + n*1.4 + Math.abs(Math.sin(n*7.1+seed))*10);
+  const subFr = Math.max(3, Math.round(n*0.6 + Math.abs(Math.sin(n*2.7+seed))*5));
+  // Designation distribution
+  const expertPct = Math.min(35, Math.round(8 + n*2.4));
+  const seniorPct = Math.min(40, Math.round(15 + n*1.8));
+  const midPct = Math.max(15, 100 - expertPct - seniorPct - 18);
+  const juniorPct = Math.max(8, 100 - expertPct - seniorPct - midPct);
+  // Pick 3 top skills
+  const topSkills = [skills[0], skills[Math.min(2,skills.length-1)], skills[Math.min(4,skills.length-1)]].filter(Boolean);
+  const id = 'JPS-FR-'+(1000+seed);
+  return {
+    id, workforce:wf, openings:open, placed30, subFr,
+    desig:{junior:juniorPct, mid:midPct, senior:seniorPct, expert:expertPct},
+    skills:topSkills,
+    fillRate: Math.min(99, 60 + n*3)
+  };
+}
+
+// ========== Rating + Refill data generators ==========
+function pickRating(stl){
+  // Higher STL → higher rating + more reviews
+  if(stl==='free') return {score:0,count:0};
+  const n = parseInt(stl);
+  const base = 3.2 + (n*0.18) + (Math.sin(n*7.31)*.15);
+  const score = Math.max(2.5, Math.min(5, base));
+  const reviews = Math.round(8 + n*n*4.2 + Math.abs(Math.sin(n*11.7))*60);
+  return {score:+score.toFixed(1), count:reviews};
+}
+
+// Parse refill cycle ("6mo" / "12mo" / "24mo" / "3mo") into months
+function refillMonths(str){ const m=str.match(/(\d+)/); return m?parseInt(m[1]):12; }
+
+function pickRefill(stl, ind){
+  if(stl==='free') return null;
+  const n = parseInt(stl);
+  const totalMonths = refillMonths(ind.refill);
+  // How many refills done historically
+  const done = Math.max(0, Math.min(50, Math.round(n*1.3 + Math.abs(Math.sin(n*5.13+ind.id.length))*9)));
+  // How many days until next refill (0-totalMonths*30)
+  const cycleDays = totalMonths*30;
+  const pseudoRand = Math.abs(Math.sin(n*3.21 + ind.id.length*7.7)) ;
+  const daysLeft = Math.round(pseudoRand * cycleDays);
+  const elapsed = cycleDays - daysLeft;
+  const pct = Math.round((elapsed/cycleDays)*100);
+  let tier = 'ok';
+  if(daysLeft<14) tier = 'due';
+  else if(daysLeft<45) tier = 'warn';
+  return {done, daysLeft, cycleDays, pct, tier, cycleLabel:ind.refill, regulator:ind.regulator};
+}
+
+function fmtDaysLeft(d){
+  if(d<=0) return 'OVERDUE';
+  if(d===1) return '1 day left';
+  if(d<30) return d+' days left';
+  if(d<60) return '~1 month left';
+  const m = Math.round(d/30);
+  return '~'+m+' months left';
+}
+
+// ========== City coordinates (lat,lng) ==========
+const CITY_COORDS = {
+  'Karachi':[24.8607,67.0011],'Lahore':[31.5204,74.3587],'Islamabad':[33.6844,73.0479],
+  'Rawalpindi':[33.5651,73.0169],'Faisalabad':[31.4504,73.1350],'Multan':[30.1575,71.5249],
+  'Peshawar':[34.0151,71.5249],'Quetta':[30.1798,66.9750],'Sialkot':[32.4945,74.5229],
+  'Gujranwala':[32.1877,74.1945],'Bahawalpur':[29.3956,71.6836],'Hyderabad':[25.3960,68.3578],
+  'Haripur':[34.0029,73.0090],'Hub':[25.0234,66.9050],'Kasur':[31.1156,74.4467],
+  'Dadu':[26.7295,67.7780],'Swat':[35.2227,72.4258],'Pakistan':[30.3753,69.3451]
+};
+// ========== Locations — Pakistan tehsil/city/province pool ==========
+const LOCATIONS = {
+  tehsil: [
+    {area:'Saddar',city:'Karachi',prov:'Sindh'},
+    {area:'Gulberg',city:'Lahore',prov:'Punjab'},
+    {area:'F-7',city:'Islamabad',prov:'ICT'},
+    {area:'Cantt',city:'Rawalpindi',prov:'Punjab'},
+    {area:'University Town',city:'Peshawar',prov:'KPK'},
+    {area:'Sariab',city:'Quetta',prov:'Balochistan'},
+    {area:'Satellite Town',city:'Faisalabad',prov:'Punjab'},
+    {area:'People\'s Colony',city:'Multan',prov:'Punjab'},
+    {area:'Khanewal Road',city:'Bahawalpur',prov:'Punjab'},
+    {area:'Cantonment',city:'Sialkot',prov:'Punjab'},
+    {area:'Civil Lines',city:'Gujranwala',prov:'Punjab'},
+    {area:'Bosan Road',city:'Multan',prov:'Punjab'},
+    {area:'Defence',city:'Karachi',prov:'Sindh'},
+    {area:'DHA Phase 5',city:'Lahore',prov:'Punjab'},
+    {area:'Hayatabad',city:'Peshawar',prov:'KPK'},
+    {area:'Tehsil Daska',city:'Sialkot',prov:'Punjab'},
+    {area:'Tehsil Pasrur',city:'Sialkot',prov:'Punjab'},
+    {area:'Tehsil Pattoki',city:'Kasur',prov:'Punjab'},
+    {area:'Tehsil Dadu',city:'Dadu',prov:'Sindh'},
+    {area:'Tehsil Kabal',city:'Swat',prov:'KPK'}
+  ],
+  district: [
+    {area:'Karachi East District',city:'Karachi',prov:'Sindh'},
+    {area:'Lahore District',city:'Lahore',prov:'Punjab'},
+    {area:'Islamabad Capital',city:'Islamabad',prov:'ICT'},
+    {area:'Faisalabad District',city:'Faisalabad',prov:'Punjab'},
+    {area:'Multan District',city:'Multan',prov:'Punjab'},
+    {area:'Peshawar District',city:'Peshawar',prov:'KPK'},
+    {area:'Quetta District',city:'Quetta',prov:'Balochistan'},
+    {area:'Hyderabad District',city:'Hyderabad',prov:'Sindh'},
+    {area:'Rawalpindi District',city:'Rawalpindi',prov:'Punjab'},
+    {area:'Gujranwala District',city:'Gujranwala',prov:'Punjab'}
+  ],
+  national: [
+    {area:'National HQ',city:'Karachi',prov:'Pakistan'},
+    {area:'National HQ',city:'Lahore',prov:'Pakistan'},
+    {area:'National HQ',city:'Islamabad',prov:'Pakistan'}
+  ],
+  shop: [
+    {area:'Anarkali Bazaar',city:'Lahore',prov:'Punjab'},
+    {area:'Tariq Road',city:'Karachi',prov:'Sindh'},
+    {area:'Jinnah Super',city:'Islamabad',prov:'ICT'},
+    {area:'Liberty Market',city:'Lahore',prov:'Punjab'},
+    {area:'Saddar Bazaar',city:'Rawalpindi',prov:'Punjab'},
+    {area:'Qissa Khwani',city:'Peshawar',prov:'KPK'},
+    {area:'Hussain Agahi',city:'Multan',prov:'Punjab'},
+    {area:'Empress Market',city:'Karachi',prov:'Sindh'},
+    {area:'Susan Road',city:'Faisalabad',prov:'Punjab'},
+    {area:'Liaquat Bazaar',city:'Hyderabad',prov:'Sindh'}
+  ],
+  factory: [
+    {area:'SITE Industrial',city:'Karachi',prov:'Sindh'},
+    {area:'Quaid-e-Azam Industrial',city:'Lahore',prov:'Punjab'},
+    {area:'Faisalabad Industrial Estate',city:'Faisalabad',prov:'Punjab'},
+    {area:'Hattar Industrial Zone',city:'Haripur',prov:'KPK'},
+    {area:'Hub Industrial',city:'Hub',prov:'Balochistan'},
+    {area:'Sundar Industrial Estate',city:'Lahore',prov:'Punjab'},
+    {area:'Korangi Industrial',city:'Karachi',prov:'Sindh'}
+  ],
+  service: [
+    {area:'Online · Nationwide',city:'Pakistan',prov:''},
+    {area:'Bahria Town',city:'Karachi',prov:'Sindh'},
+    {area:'Wapda Town',city:'Lahore',prov:'Punjab'},
+    {area:'I-9 Sector',city:'Islamabad',prov:'ICT'},
+    {area:'Phase 7',city:'Karachi',prov:'Sindh'},
+    {area:'Cantt',city:'Lahore',prov:'Punjab'}
+  ],
+  user: [
+    {area:'Karachi',city:'Karachi',prov:'Sindh'},
+    {area:'Lahore',city:'Lahore',prov:'Punjab'},
+    {area:'Islamabad',city:'Islamabad',prov:'ICT'},
+    {area:'Rawalpindi',city:'Rawalpindi',prov:'Punjab'},
+    {area:'Faisalabad',city:'Faisalabad',prov:'Punjab'},
+    {area:'Peshawar',city:'Peshawar',prov:'KPK'},
+    {area:'Quetta',city:'Quetta',prov:'Balochistan'}
+  ]
+};
+// Haversine distance in km
+function distanceKm(a, b){
+  if(!a||!b) return null;
+  const toRad = d=>d*Math.PI/180;
+  const R = 6371;
+  const dLat = toRad(b[0]-a[0]);
+  const dLng = toRad(b[1]-a[1]);
+  const lat1 = toRad(a[0]); const lat2 = toRad(b[0]);
+  const h = Math.sin(dLat/2)**2 + Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLng/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function fmtKm(km){
+  if(km==null) return '—';
+  if(km<1) return Math.round(km*1000)+' m';
+  if(km<10) return km.toFixed(1)+' km';
+  if(km<100) return Math.round(km)+' km';
+  return Math.round(km)+' km';
+}
+function distanceTier(km){
+  if(km==null) return {cls:'d-far',label:'unknown'};
+  if(km<2) return {cls:'d-very-close',label:'Very close'};
+  if(km<10) return {cls:'d-close',label:'Nearby'};
+  if(km<50) return {cls:'d-mid',label:'In city'};
+  if(km<300) return {cls:'d-far',label:'In province'};
+  return {cls:'d-very-far',label:'Far'};
+}
+let __locIdx = {};
+function pickLocation(etype, stl){
+  let pool;
+  if(etype==='franchise'){
+    pool = LOCATIONS.tehsil;
+  } else if(etype==='franchiser'){
+    pool = (stl===10) ? LOCATIONS.national : LOCATIONS.district;
+  } else if(etype==='shop'){
+    pool = LOCATIONS.shop;
+  } else if(etype==='factory'){
+    pool = LOCATIONS.factory;
+  } else if(etype==='service'){
+    pool = LOCATIONS.service;
+  } else if(etype==='company'){
+    pool = (stl===10) ? LOCATIONS.national : LOCATIONS.district;
+  } else if(etype==='seller'){
+    pool = LOCATIONS.shop;
+  } else if(etype==='product'){
+    pool = LOCATIONS.shop;
+  } else if(etype==='user'){
+    pool = LOCATIONS.user;
+  } else if(etype==='owner'){
+    pool = LOCATIONS.national;
+  } else {
+    pool = LOCATIONS.user;
+  }
+  const key = etype;
+  __locIdx[key] = (__locIdx[key]||0) + 1;
+  return pool[__locIdx[key] % pool.length];
+}
+
+// Convert a "L0".."L10" / "AML✓" / "CLEAN" / "OK" / "BOND" / "BLOCKED" tag into a 0–100% bar value
+function depValue(tag){
+  if(!tag) return {pct:0,label:'—',empty:true};
+  const m = String(tag).match(/L(\d+)/);
+  if(m){ const n = parseInt(m[1]); return {pct: Math.max(8, n*10), label:'L'+n, empty:n===0}; }
+  if(tag==='AML✓'||tag==='CLEAN'||tag==='OK') return {pct:90,label:tag,empty:false};
+  if(tag==='BOND') return {pct:100,label:'BOND',empty:false};
+  if(tag==='BLOCKED') return {pct:0,label:'BLK',empty:true};
+  return {pct:50,label:tag,empty:false};
+}
+
+function deptLineHTML(key, abbr, tag){
+  const v = depValue(tag);
+  const chipCls = 'dc-'+key;
+  const fillCls = v.empty?'empty':key;
+  const width = v.empty?100:v.pct;
+  return `<div class="dept-line">
+    <span class="dept-chip ${chipCls}"><span class="dc-dot"></span>${abbr}</span>
+    <div class="dept-bar" title="${abbr} level: ${v.label}">
+      <div class="fill ${fillCls}" style="width:${width}%">${v.label}</div>
+    </div>
+  </div>`;
+}
+
+function computeDeps(stl, icls, etype){
+  if(stl==='free') return {pss:'L0',crb:null,dmo:null,stl:'BLOCKED'};
+  const n = parseInt(stl);
+  let pss = 'L'+Math.min(n,10);
+  let crb = n>=3 ? 'L'+Math.min(n,10) : null;
+  let dmo = n>=5 ? (n>=9 ? 'AML✓' : 'CLEAN') : null;
+  let stlBadge = n>=7 ? (n===10?'BOND':'OK') : null;
+  if(icls==='reg' && n>=4) crb = 'L'+Math.min(n,10);
+  return {pss,crb,dmo,stl:stlBadge};
+}
+
+// ========== State ==========
+const STATE = {
+  tab:'stl', // stl | pss | crb | dmo
+  iclass:'all',
+  entity:'all',
+  stl:'all',
+  mode:'grid',
+  search:'',
+  myCity:'Lahore'
+};
+const CATALOG = buildEntityCatalog();
+function setMyCity(c){ STATE.myCity = c; render(); }
+
+// ========== Render ==========
+function render(){
+  let list = CATALOG.slice();
+
+  // Tab logic — filters cards by which dept "drives" the trust at that grade
+  if(STATE.tab==='pss'){
+    list = list.filter(e=>e.deps.pss); // everyone with PSS shown
+  } else if(STATE.tab==='crb'){
+    list = list.filter(e=>e.deps.crb); // only entities with CRB skill
+  } else if(STATE.tab==='dmo'){
+    list = list.filter(e=>e.deps.dmo); // only entities under DMO watch
+  } // stl => everyone
+
+  // Filters
+  if(STATE.iclass!=='all') list = list.filter(e=>e.industry.cls===STATE.iclass);
+  if(STATE.entity!=='all') list = list.filter(e=>e.type===STATE.entity);
+  if(STATE.stl!=='all'){
+    if(STATE.stl==='free') list = list.filter(e=>e.stl==='free');
+    else list = list.filter(e=>String(e.stl)===STATE.stl);
+  }
+  if(STATE.search){
+    const q = STATE.search.toLowerCase();
+    list = list.filter(e=> (e.name+' '+e.desc+' '+e.typeName+' '+e.industry.name).toLowerCase().includes(q));
+  }
+
+  // Count + label
+  document.getElementById('countNum').textContent = list.length;
+  const tabLabel = {stl:'EHB STL Master',pss:'PSS · Identity',crb:'CRB · Competence',dmo:'DMO · Governance'}[STATE.tab];
+  document.getElementById('filterTab').textContent = tabLabel;
+
+  // Group by industry
+  const grid = document.getElementById('cardsGrid');
+  grid.className = 'cards-grid' + (STATE.mode==='list'?' list-mode':'');
+  grid.style.display = 'block'; // override grid
+
+  if(list.length===0){
+    grid.innerHTML = '<div class="empty-state"><div class="em-ic">🔍</div><b>No entities match your filters</b><p>Try clearing some filters or use the Reset button.</p></div>';
+    return;
+  }
+
+  // Group entities by industry
+  const grouped = {};
+  list.forEach(e=>{
+    const k = e.industry.id;
+    if(!grouped[k]) grouped[k] = {industry:e.industry, entities:[]};
+    grouped[k].entities.push(e);
+  });
+  // Sort by INDUSTRIES order
+  const ordered = INDUSTRIES.filter(ind=>grouped[ind.id]).map(ind=>grouped[ind.id]);
+
+  grid.innerHTML = ordered.map(g=>industrySectionHTML(g)).join('');
+}
+
+function industrySectionHTML(g){
+  const ind = g.industry;
+  const itlabel = ind.cls==='reg'?'Regulated · High-risk':ind.cls==='ski'?'Skilled · Standard':'Marketplace · Low-risk';
+  const refillLbl = ind.refill;
+  const cardsCol = STATE.mode==='list' ? '1fr' : 'repeat(4,1fr)';
+  const lg = logoSrc(ind.id);
+  const indIco = lg
+    ? `<img src="${lg}" alt="${ind.name}" onerror="this.outerHTML='<span class=\\'ico-emoji\\'>${ind.icon}</span>'"/>`
+    : `<span class="ico-emoji">${ind.icon}</span>`;
+  return `<section class="industry-section cls-${ind.cls}">
+    <div class="ind-header">
+      <div class="ih-ico">${indIco}</div>
+      <div class="ih-title">
+        <b>${ind.name}</b>
+        <small>${itlabel} · Regulator: ${ind.regulator} · Refill cycle: ${refillLbl}</small>
+        <div class="ih-meta">
+          <span class="ih-chip">${g.entities.length} entit${g.entities.length===1?'y':'ies'}</span>
+          <span class="ih-chip">${[...new Set(g.entities.map(e=>e.type))].length} entity types</span>
+          <span class="ih-chip">STL ${(()=>{const stls = g.entities.map(e=>e.stl==='free'?0:e.stl); return Math.min(...stls)===0?'Free':Math.min(...stls);})()} → ${Math.max(...g.entities.map(e=>e.stl==='free'?0:e.stl))}</span>
+        </div>
+      </div>
+      <div class="ih-count"><b>${g.entities.length}</b><small>cards</small></div>
+    </div>
+    <div class="ind-body">
+      <div class="cards-grid${STATE.mode==='list'?' list-mode':''}" style="display:grid;grid-template-columns:${cardsCol};gap:14px">
+        ${g.entities.map(e=>cardHTML(e)).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function ratingHTML(r){
+  if(!r||r.count===0) return `<div class="ec-rating"><span class="stars">★☆☆☆☆</span><span class="r-num">No rating</span><span class="r-count">unverified</span></div>`;
+  const full = Math.floor(r.score);
+  const half = (r.score - full) >= 0.5 ? 1 : 0;
+  const empty = 5 - full - half;
+  const stars = '★'.repeat(full) + (half?'⯨':'') + '☆'.repeat(empty);
+  return `<div class="ec-rating"><span class="stars">${stars}</span><span class="r-num">${r.score.toFixed(1)}</span><span class="r-count">(${r.count} reviews)</span></div>`;
+}
+
+function refillHTML(rf){
+  if(!rf) return `<div class="ec-refill rf-due"><div class="rf-top"><span class="rf-label">⚠ No refill on record</span><span class="rf-count">0 done</span></div><div class="rf-row"><span>Free-tier · refills not started</span></div></div>`;
+  const tierCls = rf.tier==='due'?'rf-due':(rf.tier==='warn'?'rf-warn':'');
+  return `<div class="ec-refill ${tierCls}">
+    <div class="rf-top">
+      <span class="rf-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.5-7.1"/><path d="M21 3v6h-6"/></svg>
+        Refill · ${rf.cycleLabel} cycle
+      </span>
+      <span class="rf-count">${rf.done}× done</span>
+    </div>
+    <div class="rf-row">
+      <span>${fmtDaysLeft(rf.daysLeft)}</span>
+      <span>by ${rf.regulator}</span>
+    </div>
+    <div class="rf-bar"><div class="rf-fill" style="width:${rf.pct}%"></div></div>
+  </div>`;
+}
+
+function jpsHTML(jp){
+  if(!jp) return '';
+  return `<div class="ec-jps">
+    <div class="jp-head">
+      <span class="jp-title">
+        <span class="jps-lg"><img src="assets/logos/jps.png" alt="JPS" onerror="this.outerHTML='<svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.3&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><rect x=&quot;3&quot; y=&quot;7&quot; width=&quot;18&quot; height=&quot;13&quot; rx=&quot;2&quot;/></svg>'"/></span>
+        JPS · Workforce & Jobs
+      </span>
+      <span class="jp-id">${jp.id}</span>
+    </div>
+    <div class="jp-stats">
+      <div class="jp-stat"><div class="v">${jp.workforce}</div><div class="l">Workforce</div></div>
+      <div class="jp-stat"><div class="v">${jp.openings}</div><div class="l">Open Jobs</div></div>
+      <div class="jp-stat"><div class="v">${jp.placed30}</div><div class="l">Placed 30d</div></div>
+    </div>
+    <div class="jp-desig">
+      <div class="jp-d"><b>${jp.desig.junior}%</b>Junior</div>
+      <div class="jp-d"><b>${jp.desig.mid}%</b>Mid</div>
+      <div class="jp-d"><b>${jp.desig.senior}%</b>Sr</div>
+      <div class="jp-d"><b>${jp.desig.expert}%</b>Expert</div>
+    </div>
+    <div class="jp-row">
+      <span>Sub-Fr: <b style="color:#FBBF24">${jp.subFr}</b> · Fill ${jp.fillRate}%</span>
+      <span class="skill-pills">${jp.skills.map(s=>`<span class="skill-pill">${s}</span>`).join('')}</span>
+    </div>
+  </div>`;
+}
+
+function locationHTML(loc, myCity){
+  if(!loc) return '';
+  const tgt = CITY_COORDS[loc.city];
+  const me = CITY_COORDS[myCity];
+  const km = (tgt && me) ? distanceKm(me, tgt) : null;
+  const tier = distanceTier(km);
+  return `<div class="ec-loc">
+    <div class="lc-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13Z"/><circle cx="12" cy="9" r="3"/></svg></div>
+    <div class="lc-info"><b>${loc.area}</b><small>${loc.city}${loc.prov?' · '+loc.prov:''}</small></div>
+    <div class="lc-dist"><b>${fmtKm(km)}</b><small class="${tier.cls}">${tier.label}</small></div>
+  </div>`;
+}
+
+/* ===== Missing-info block: verification chips + AI + bond/wallet + area franchise STL + trust badge ===== */
+const AIMAP={medical:'Diagnosis',pharmacy:'Diagnosis',lab:'Diagnosis',food:'Advisor',law:'Lawyer',finance:'Business',sot:'Business',wholesale:'Business',tutors:'Tutor',schools:'Tutor',it:'Business',jps:'Resume',govt:'Lawyer'};
+function extraHTML(e){
+  const n = e.stl==='free'?0:e.stl;
+  const pssL = String(e.deps&&e.deps.pss||'').replace(/[^0-9]/g,'')||'0';
+  const crbL = String(e.deps&&e.deps.crb||'').replace(/[^0-9]/g,'')||'0';
+  const isBiz = ['company','factory','franchise','franchiser','shop'].includes(e.type);
+  const ai = AIMAP[e.industry.id] || (e.industry.cls==='reg'?'Advisor':(e.industry.cls==='ski'?'Assistant':'Business'));
+  const bond = n>=10?'10% GMV':(e.type==='franchiser'?'Rs 25L':(e.type==='franchise'?'Rs 2L':(n>=7?'Rs 2L':null)));
+  const payout = n>=10?'Same-day':(n>=8?'T+1':(n>=6?'T+3':(n>=4?'T+7':'T+14')));
+  const areaFr = (e.type==='franchise'||e.type==='franchiser')?null:(n>=8?9:(n>=5?7:5));
+  const c=[];
+  c.push(`<span class="vchip v-ok">🆔 PSS L${pssL}</span>`);
+  if(e.deps&&e.deps.crb) c.push(`<span class="vchip v-ok">📜 CRB L${crbL}</span>`);
+  if(isBiz) c.push(`<span class="vchip">🏢 KYB</span>`);
+  if(n>=7) c.push(`<span class="vchip">⛓ On-chain</span>`);
+  if(e.industry.cls==='reg' && n>0) c.push(`<span class="vchip">👁 Inspector</span>`);
+  c.push(`<span class="vchip v-ai">🤖 AI · ${ai}</span>`);
+  c.push(`<span class="vchip v-pay">💸 Payout ${payout}</span>`);
+  if(bond) c.push(`<span class="vchip v-bond">🔒 Bond ${bond}</span>`);
+  if(areaFr) c.push(`<span class="vchip v-fr">🏢 Area Fr · STL ${areaFr}</span>`);
+  let trust = n>=9?'💎 EHB Elite':(n>=8?'✅ Verified Genuine':(n>=7?'🛡 Premium-Trusted':(n===0?'⚠ Unverified — buyer beware':'')));
+  if(bond) trust = (trust?trust+' · ':'')+'Skin-in-Game';
+  return `<div class="ec-extra">${c.join('')}</div>${trust?`<div class="ec-trust ${n===0?'t-warn':''}">${trust}</div>`:''}`;
+}
+
+function cardHTML(e){
+  const stlCls = 's-'+(e.stl==='free'?'free':e.stl);
+  const stlLabel = e.stl==='free'?'Free':(e.stl===10?'VIP+':'STL');
+  const stlNum = e.stl==='free'?'Free':e.stl;
+  const itcls = e.industry.cls==='reg'?'it-reg':e.industry.cls==='ski'?'it-ski':'it-mkt';
+  const itlabel = e.industry.cls==='reg'?'Regulated':e.industry.cls==='ski'?'Skilled':'Marketplace';
+
+  return `
+  <div class="ent-card t-${e.type}" data-id="${e.id}" onclick="openDetail('${e.id}')">
+    <div class="ec-head">
+      <div class="ehb-mini">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L21 6 V14 C21 19 17 22 12 23 C7 22 3 19 3 14 V6 Z"/></svg>
+        EHB·STL
+      </div>
+      <div class="ec-ico">${ENTITY_ICONS[e.type]}</div>
+      <div class="ec-name"><b>${e.name}</b><small>${e.typeName}</small></div>
+    </div>
+    <div class="ec-body">
+      <div class="ec-row">
+        <div class="ec-stl-big">
+          <div class="stl-circle ${stlCls}"><span class="n">${stlNum}</span><span class="l">${stlLabel}</span></div>
+          <div class="stl-info"><b>STL ${stlNum}</b><small>${e.industry.name}</small></div>
+        </div>
+      </div>
+      ${ratingHTML(e.rating)}
+      <div class="dept-strip">
+        ${deptLineHTML('pss','PSS',e.deps.pss)}
+        ${deptLineHTML('crb','CRB',e.deps.crb)}
+        ${deptLineHTML('dmo','DMO',e.deps.dmo)}
+        ${deptLineHTML('stl','STL',e.deps.stl)}
+      </div>
+      ${locationHTML(e.location, STATE.myCity)}
+      ${jpsHTML(e.jps)}
+      ${refillHTML(e.refill)}
+      ${extraHTML(e)}
+      <div class="ec-desc">${e.desc}</div>
+      <div class="ec-industry">
+        <span class="ind-ic">${(()=>{const l=logoSrc(e.industry.id); return l?`<img src="${l}" alt="${e.industry.name}" onerror="this.outerHTML='${e.industry.icon}'"/>`:e.industry.icon;})()}</span>
+        <span class="ind-name">${e.industry.name}</span>
+        <span class="ind-type ${itcls}">${itlabel}</span>
+      </div>
+    </div>
+    <div class="ec-footer">
+      <span class="price">${e.price}</span>
+      <button class="cta" onclick="event.stopPropagation();openDetail('${e.id}')">View</button>
+    </div>
+  </div>`;
+}
+
+// ========== Detail Modal ==========
+function openDetail(id){
+  const e = CATALOG.find(x=>x.id===id);
+  if(!e) return;
+  const stlCls = 's-'+(e.stl==='free'?'free':e.stl);
+  const stlLabel = e.stl==='free'?'Free':(e.stl===10?'VIP+':'STL');
+  const stlNum = e.stl==='free'?'Free':e.stl;
+  const stlText = e.stl==='free'?'FREE STL · Unverified — buyer use at own risk':
+    e.stl===10?'VIP+ Elite Tier — bond posted, top-tier trust':
+    'STL '+e.stl+' · Active grade with refill cycle '+e.industry.refill;
+
+  const body = document.getElementById('modalBody');
+  const itcls = e.industry.cls==='reg'?'it-reg':e.industry.cls==='ski'?'it-ski':'it-mkt';
+  const itlabel = e.industry.cls==='reg'?'Regulated':e.industry.cls==='ski'?'Skilled':'Marketplace';
+
+  body.className = 'modal t-'+e.type;
+  body.innerHTML = `
+    <div class="modal-head" style="--c1:var(--c1);--c2:var(--c2)">
+      <div class="m-ico">${ENTITY_ICONS[e.type]}</div>
+      <div class="m-name"><b>${e.name}</b><small>${e.typeName} · ${e.industry.name}</small></div>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-section">
+        <div class="m-stl-row">
+          <div class="stl-circle ${stlCls}"><span class="n">${stlNum}</span><span class="l">${stlLabel}</span></div>
+          <div class="m-stl-meta">
+            <b>${stlText}</b>
+            <small>Refill cycle: ${e.industry.refill} · Regulator: ${e.industry.regulator}</small>
+          </div>
+        </div>
+      </div>
+      <div class="m-section">
+        <h4>About th

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EHB PSS Consumer Flow — Mobile-first Verification Journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99; --teal:#00A88E; --gold:#FFB800;
+  --green:#16A34A; --red:#DC2626; --purple:#7C3AED;
+  --bg:#F3F4F6; --surface:#fff; --stroke:#E5E5E5;
+  --text:#1A1A1A; --text-2:#475569; --text-3:#8A8A8A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:linear-gradient(135deg,#E5E7EB,#F3F4F6);
+  font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--text);font-size:14px;line-height:1.5}
+
+.shell{max-width:1440px;margin:0 auto;padding:24px 22px 60px}
+
+.proto-head{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 22px;background:linear-gradient(135deg,#0B1220,#1A0F2E);
+  color:#fff;border-radius:14px;margin-bottom:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.proto-head .mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.proto-head h1{margin:0;font-size:18px;font-weight:800}
+.proto-head small{display:block;font-size:11.5px;opacity:.7;margin-top:2px;letter-spacing:.3px}
+.proto-head .info{flex:1}
+.proto-head .stats{display:flex;gap:18px;font-size:11px;opacity:.85}
+.proto-head .stats b{color:#FBBF24;display:block;font-size:13px;font-weight:700}
+
+.layer-pill{
+  display:inline-block;padding:5px 12px;border-radius:999px;
+  background:rgba(255,184,0,.20);color:#FBBF24;font-size:10.5px;font-weight:800;letter-spacing:.4px;
+}
+
+/* Phone mockup grid */
+.phones-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:22px;
+}
+
+.phone{
+  background:#fff;
+  border-radius:32px;
+  padding:14px 10px;
+  border:7px solid #1A1A1A;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+  position:relative;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.phone::before{
+  content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  width:60px;height:5px;border-radius:3px;background:#1A1A1A;
+  z-index:2;
+}
+.phone-screen{
+  background:#FAFAFA;
+  border-radius:22px;
+  padding:34px 14px 14px;
+  flex:1;
+  display:flex;flex-direction:column;
+  min-height:540px;
+  position:relative;
+  overflow:hidden;
+}
+.phone-label{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  background:#1A1A1A;color:#FBBF24;
+  padding:3px 10px;border-radius:999px;
+  font-size:9.5px;font-weight:800;letter-spacing:.4px;
+  z-index:3;
+}
+
+/* Status bar */
+.status-bar{
+  position:absolute;top:14px;left:14px;right:14px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10px;color:#1A1A1A;font-weight:700;
+  padding:0 8px;
+}
+.status-bar .right{display:flex;gap:4px;align-items:center}
+
+/* Top header */
+.s-head{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 0 10px;
+  border-bottom:1px solid var(--stroke);
+  margin-bottom:10px;
+}
+.s-head .back{
+  width:22px;height:22px;border-radius:6px;background:rgba(0,0,0,.06);
+  display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--text-2);
+}
+.s-head .title{font-size:12px;font-weight:800;flex:1}
+.s-head .lang{font-size:9px;background:rgba(0,102,204,.10);color:var(--blue);padding:2px 6px;border-radius:4px;font-weight:700}
+
+/* Progress dots */
+.progress{display:flex;gap:4px;margin:4px 0 12px;align-items:center}
+.progress .dot{flex:1;height:4px;border-radius:2px;background:#E5E7EB}
+.progress .dot.active{background:linear-gradient(90deg,var(--blue),var(--teal))}
+.progress .dot.done{background:var(--green)}
+.progress .lbl{font-size:9px;color:var(--text-3);font-weight:700;margin-left:6px;white-space:nowrap}
+
+/* Screen content */
+.s-body{flex:1;display:flex;flex-direction:column}
+.s-body h2{margin:6px 0 4px;font-size:15px;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+.s-body .sub{font-size:10.5px;color:var(--text-3);line-height:1.45;margin-bottom:10px}
+.s-body .urdu{font-size:11px;color:var(--text-2);margin-bottom:8px;font-style:italic;direction:rtl;text-align:right}
+
+/* Icon-first illustrations */
+.illus{
+  width:100%;height:110px;border-radius:14px;
+  display:grid;place-items:center;
+  font-size:56px;margin-bottom:10px;
+  position:relative;overflow:hidden;
+}
+.illus-cnic{background:linear-gradient(135deg,#DBEAFE,#BFDBFE)}
+.illus-phone{background:linear-gradient(135deg,#D1FAE5,#A7F3D0)}
+.illus-selfie{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
+.illus-loc{background:linear-gradient(135deg,#FCE7F3,#FBCFE8)}
+.illus-bio{background:linear-gradient(135deg,#EDE9FE,#DDD6FE)}
+.illus-bank{background:linear-gradient(135deg,#FEE2E2,#FCA5A5)}
+.illus-video{background:linear-gradient(135deg,#E0F2FE,#BAE6FD)}
+.illus-celebrate{background:linear-gradient(135deg,#FEF3C7,#FDE68A);position:relative}
+.illus-shield{background:linear-gradient(135deg,#DCFCE7,#86EFAC)}
+.illus-warning{background:linear-gradient(135deg,#FEE2E2,#FCA5A5)}
+.illus-voice{background:linear-gradient(135deg,#EDE9FE,#C4B5FD)}
+.illus-dashboard{background:linear-gradient(135deg,#FAFCFF,#E5E7EB)}
+
+/* Buttons */
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue),var(--blueDk));
+  color:#fff;border:none;border-radius:10px;
+  padding:11px 16px;font-size:12.5px;font-weight:800;
+  cursor:pointer;width:100%;
+  margin-top:auto;letter-spacing:.2px;
+  box-shadow:0 4px 12px rgba(0,102,204,.25);
+}
+.btn-ghost{
+  background:rgba(0,0,0,.04);color:var(--text-2);
+  border:none;border-radius:10px;
+  padding:9px 14px;font-size:11px;font-weight:700;
+  margin-top:6px;width:100%;cursor:pointer;
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#B45309);color:#1A1A1A;
+  box-shadow:0 4px 12px rgba(255,184,0,.30)}
+.btn-danger{background:linear-gradient(135deg,var(--red),#991B1B);color:#fff}
+
+/* Input field */
+.in{
+  background:#fff;border:1px solid var(--stroke);border-radius:8px;
+  padding:10px 12px;font-size:12px;color:var(--text);
+  margin-bottom:8px;width:100%;
+  display:flex;align-items:center;gap:8px;
+}
+.in .ic{font-size:14px}
+.in input{border:none;outline:none;background:transparent;flex:1;font-size:12px}
+
+/* Pin entry */
+.pin-row{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.pin-box{
+  width:38px;height:46px;border:1.5px solid var(--blue);
+  border-radius:8px;background:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--blue);
+}
+.pin-box.empty{border-color:var(--stroke);color:transparent}
+
+/* STL badge mini */
+.stl-mini{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;border-radius:999px;
+  font-size:10px;font-weight:800;color:#fff;
+}
+.stl-mini.l0{background:repeating-linear-gradient(45deg,#9CA3AF,#9CA3AF 4px,#6B7280 4px,#6B7280 8px);border:1px dashed #FCA5A5}
+.stl-mini.l1{background:linear-gradient(135deg,#94A3B8,#475569)}
+.stl-mini.l3{background:linear-gradient(135deg,#D97706,#B45309)}
+.stl-mini.l5{background:linear-gradient(135deg,#0891B2,#0E7490)}
+.stl-mini.l7{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+
+/* Card list */
+.cards{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.cd{
+  background:#fff;border:1px solid var(--stroke);border-radius:8px;
+  padding:8px 10px;display:flex;align-items:center;gap:8px;
+}
+.cd .ic{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;flex-shrink:0;font-size:12px;color:#fff}
+.cd b{font-size:11px;display:block;font-weight:700}
+.cd small{font-size:9px;color:var(--text-3)}
+.cd .right{margin-left:auto;font-size:14px;color:var(--green);font-weight:800}
+
+/* Voice mode toggle */
+.voice-toggle{
+  position:absolute;bottom:12px;right:12px;
+  width:44px;height:44px;border-radius:22px;
+  background:linear-gradient(135deg,#7C3AED,#5B21B6);
+  display:grid;place-items:center;color:#fff;font-size:18px;
+  box-shadow:0 4px 14px rgba(124,58,237,.40);
+  border:none;cursor:pointer;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 4px 14px rgba(124,58,237,.40),0 0 0 0 rgba(124,58,237,.6)}
+  100%{box-shadow:0 4px 14px rgba(124,58,237,.40),0 0 0 14px rgba(124,58,237,0)}
+}
+
+/* Free STL warning */
+.warning-card{
+  background:linear-gradient(135deg,#FEE2E2,#FCA5A5);
+  border:2px dashed #DC2626;
+  border-radius:10px;padding:10px;margin-bottom:10px;
+}
+.warning-card b{color:#7F1D1D;font-size:11px;display:block;margin-bottom:3px;font-weight:800}
+.warning-card p{margin:0;font-size:10px;color:#7F1D1D;line-height:1.45}
+
+/* Success */
+.success-icon{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),#047857);
+  display:grid;place-items:center;color:#fff;font-size:38px;
+  margin:8px auto 12px;
+  box-shadow:0 8px 24px rgba(22,163,74,.30);
+}
+.success-stl{
+  font-size:42px;font-weight:900;color:var(--blue);text-align:center;
+  letter-spacing:-1.5px;line-height:1;margin:6px 0 2px;
+}
+
+/* Annotations */
+.notes{
+  background:var(--surface);border:1px solid var(--stroke);border-radius:14px;
+  padding:22px 26px;margin-bottom:18px;
+}
+.notes h3{margin:0 0 10px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.note{
+  background:linear-gradient(135deg,#FAFCFF,#F0F4F8);
+  border:1px solid var(--stroke);border-radius:10px;padding:12px 14px;
+}
+.note b{font-size:12px;color:var(--text);display:block;margin-bottom:3px;font-weight:800}
+.note p{margin:0;font-size:11.5px;color:var(--text-2);line-height:1.55}
+
+/* Section dividers */
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  margin:24px 0 10px;
+}
+.section-title h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px}
+.section-title .stl-range{
+  margin-left:auto;display:flex;gap:4px;
+}
+.section-title .stl-range .b{
+  font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:5px;background:rgba(0,102,204,.10);color:var(--blue);
+}
+
+@media(max-width:1200px){.phones-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.phones-grid{grid-template-columns:1fr}.notes-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ======== HEAD ======== -->
+  <div class="proto-head">
+    <div class="mark">P</div>
+    <div class="info">
+      <h1>PSS Consumer Flow — Mobile-first Verification Journey</h1>
+      <small><span class="layer-pill">CONSUMER-FACING</span> Existing ehb-pss code only has admin UI · this prototype shows what end users see</small>
+    </div>
+    <div class="stats">
+      <div><b>12 screens</b>STL 1 → STL 10</div>
+      <div><b>Multilingual</b>Urdu + English</div>
+      <div><b>Voice-first</b>icons + audio</div>
+      <div><b>Accessibility</b>literate + illiterate</div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 1: ENTRY → STL 1-3 ============ -->
+  <div class="section-title">
+    <h3>1. Entry &amp; basic identity (STL Free → STL 3)</h3>
+    <div class="stl-range"><span class="b">Free</span><span class="b">STL 1</span><span class="b">STL 2</span><span class="b">STL 3</span></div>
+  </div>
+
+  <div class="phones-grid">
+
+    <!-- SCREEN 1: WELCOME / FREE STL -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 1</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><div class="right">📶 🔋</div></div>
+        <div class="s-body">
+          <div class="illus illus-shield">🛡️</div>
+          <h2>EHB mein khush amdeed</h2>
+          <div class="urdu">آپ کا ای ایچ بی میں خوش آمدید</div>
+          <p class="sub">Aap ki identity verify karna start karein. Free STL mein abhi koi cheez verified nahi hai.</p>
+
+          <div class="warning-card">
+            <b>⚠ Free STL — Currently Unverified</b>
+            <p>Aap koi deal kar saktay hain, lekin EHB iski zimmedar nahi. Verify karke trust grade lein.</p>
+          </div>
+
+          <button class="btn-primary">Start verification</button>
+          <button class="btn-ghost">Skip · browse only</button>
+        </div>
+        <button class="voice-toggle">🎤</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: CNIC + OTP (STL 1) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 2 · STL 1</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:42</span><div class="right">📶 🔋</div></div>
+        <div class="s-head"><div class="back">←</div><div class="title">CNIC + OTP</div><div class="lang">UR</div></div>
+        <div class="progress">
+          <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="lbl">1/10</div>
+        </div>
+        <div class="s-body">
+          <div class="illus illus-cnic">🆔</div>
+          <h2>CNIC number daalein</h2>
+          <div class="urdu">شناختی کارڈ نمبر درج کریں</div>
+
+          <div class="in"><span class="ic">🆔</span><input placeholder="35202-XXXXXXX-X" value="35202-1234567-1" /></div>
+          <div class="in"><span class="ic">📱</span><input placeholder="03XX-XXXXXXX" value="0300-1234567" /></div>
+
+          <p class="sub" style="margin-top:6px">Hum aap ko OTP bheijenge SMS par. 30 second.</p>
+          <button class="btn-primary">Send OTP</button>
+        </div>
+        <button class="voice-toggle">🎤</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: OTP entry (STL 1 done) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 3 · STL 1 ✓</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:43</span><div class="right">📶 🔋</div></div>
+        <div class="s-head"><div class="back">←</div><div class="title">Enter OTP</div><div class="lang">UR</div></div>
+        <div class="progress">
+          <div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+          <div class="lbl">2/10</div>
+        </div>
+        <div class="s-body">
+          <div class="illus illus-phone">📱</div>
+          <h2>OTP daalein</h2>
+          <div class="urdu">او ٹی پی درج کریں</div>
+          <p class="sub">0300-1234567 par 6-digit code bheja gaya hai.</p>
+
+          <div class="pin-row">
+            <div class="pin-box">4</div>
+            <div class="pin-box">8</div>
+            <div class="pin-box">2</div>
+            <div class="pin-box">1</div>
+            <div class="pin-box empty">·</div>
+            <div class="pin-box empty">·</div>
+          </div>
+
+          <p class="sub" style="text-align:center">Re-send in 0:25</p>
+          <button class="btn-primary">Verify &amp; continue</button>
+        </div>
+        <button class="voice-toggle">🎤</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: NADRA match (STL 3) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 4 · STL 3</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:46</span><div class="right">📶 🔋</div></div>
+        <div class="s-head"><div class="back">←</div><div class="title">NADRA verification</div><div class="lang">UR</div></div>
+        <div class="progress">
+          <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div>
+          <div class="lbl">4/10</div>
+        </div>
+        <div class="s-body">
+          <div class="illus illus-shield">🏛️</div>
+          <h2>NADRA confirm</h2>
+          <div class="urdu">نادرا تصدیق</div>
+
+          <div class="cards">
+            <div class="cd"><div class="ic" style="background:var(--green)">✓</div><div><b>Name match</b><small>Muhammad Ahmad Q.</small></div><div class="right">✓</div></div>
+            <div class="cd"><div class="ic" style="background:var(--green)">✓</div><div><b>DOB match</b><small>Verified</small></div><div class="right">✓</div></div>
+            <div class="cd"><div class="ic" style="background:var(--green)">✓</div><div><b>Father name</b><small>Match</small></div><div class="right">✓</div></div>
+            <div class="cd"><div class="ic" style="background:var(--green)">✓</div><div><b>CNIC status</b><small>Active · valid</small></div><div class="right">✓</div></div>
+          </div>
+
+          <div style="text-align:center;margin-top:8px">
+            <span class="stl-mini l3">STL 3 · Developing</span>
+          </div>
+          <button class="btn-primary">Continue to STL 5</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ SECTION 2: STL 4-7 ============ -->
+  <div class="section-title">
+    <h3>2. Identity depth — address, finance, liveness, biometric (STL 4 → STL 7)</h3>
+    <div class="stl-range"><span class="b">STL 4</span><span class="b">STL 5</span><span class="b">STL 6</span><span class="b">STL 7</span></div>
+  </div>
+
+  <div class="phones-grid">
+
+    <!-- SCREEN 5: Address (STL 4) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 5 · STL 4</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:48</span><div class="right">📶 🔋</div></div>
+        <div class="s-head"><div class="back">←</div><div class="title">Apna pata</div><div class="lang">UR</div></div>
+        <div class="progress">
+          <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+          <div class="lbl">5/10</div>
+        </div>
+        <div class="s-body">
+          <div class="illus illus-loc">📍</div>
+          <h2>Apna pata confirm karein</h2>
+          <div class="urdu">اپنا پتہ تصدیق کریں</div>
+          <p class="sub">Bill upload karein ya GPS pin pe inspector visit book karein.</p>
+
+          <div class="cards">
+            <div class="cd"><div class="ic" style="background:var(--blue)">📄</div><div><b>Utility bill upload</b><small>K-Electric · Apr 2026</small></div><div class="right" style="color:var(--text-3)">→</div></div>
+            <div class="cd"><div class="ic" style="background:var(--orange)">📍</div><div><b>GPS pin + visit</b><small>Free · 5 din mein</small></div><div class="right" style="color:var(--text-3)">→</div></div>
+            <div class="cd"><div class="ic" style="background:var(--purple)">🏪</div><div><b>Franchise outlet</b><small>1.2 km away · walk-in</small></div><div class="right" style="color:var(--text-3)">→</div></div>
+          </div>
+
+          <button class="btn-primary">Choose method</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: Bank link (STL 5) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 6 · STL 5</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:51</span><div class="right">📶 🔋</div></div>
+        <div class="s-head"><div class="back">←</div><div class="title">Bank / wallet link</div><div class="lang">UR</div></div>
+        <div class="progress">
+          <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+          <div class="lbl">6/10</div>
+        </div>
+        <div class="s-body">
+          <div class="illus illus-bank">💳</div>
+          <h2>Wallet ya account link karein</h2>
+          <div class="urdu">والٹ یا اکاؤنٹ لنک کریں</div>
+          <p class="sub">Aap ke CNIC se match hone wala account hi accept hoga.</p>
+
+          <div class="cards">
+            <div class="cd"><div class="ic" style="background:#ED9D2C">📱</div><div><b>JazzCash</b><small>Verify ownership</small></div><div class="right" style="color:var(--text-3)">→</div></div>
+            <div class="cd"><div class="ic" style="background:#23A455">📲</div><div><b>Easypaisa</b><small>Verify ownership</small></div><div class="right" style="color:var(--text-3)">→</div></div>
+            <div class="cd"><div class="ic" style="background:var(--blue)">🏦</div><div><b>Bank account</b><small>HBL · UBL · Meezan · others</small></div><div class="right" style="color:var(--text-3)">→</div></div>
+            <div class="cd"><div class="ic" style="background:var(--purple)">📄</div><div><b>NTN (FBR)</b><small>For businesses</small></div><div class="right" style="color:var(--text-3)">→</div></div>
+          </div>
+
+          <button class="btn-primary">Link &amp; verify</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 7: Liveness (STL 6) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 7 · STL 6</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:54</span><div class="right">📶 🔋</div></div>
+        <div class="s-head"><div class="back">←</div><div class="title">Selfie + liveness</div><div class="lang">UR</div></div>
+        <div class="progress">
+          <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+          <div class="lbl">7/10</div>
+        </div>
+        <div class="s-body">
+          <div class="illus illus-selfie">🤳</div>
+          <h2>Selfie + sar hilayein</h2>
+          <div class="urdu">سیلفی + سر ہلائیں</div>
+          <p class="sub">Yeh proof karta hai aap real insaan hain — koi photo ya video nahi.</p>
+
+          <div style="background:#fff;border:1px dashed var(--blue);border-radius:10px;padding:14px;margin:6px 0">
+            <p style="margin:0;font-size:11px;color:var(--text-2);text-align:center">📱 Camera khulay ga</p>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:10px;color:var(--text-2);line-height:1.6">
+              <li>Sidhi roshni mein baithein</li>
+              <li>System kahega "Daayein deikhein"</li>
+              <li>Phir "Smile karein"</li>
+              <li>Phir "Eyes blink karein"</li>
+            </ul>
+          </div>
+
+          <button class="btn-primary">Camera khol kar shuru karein</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 8: Biometric (STL 7) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 8 · STL 7</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:58</span><div class="right">📶 🔋</div></div>
+        <div class="s-head"><div class="back">←</div><div class="title">NADRA biometric</div><div class="lang">UR</div></div>
+        <div class="progress">
+          <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div>
+          <div class="lbl">8/10</div>
+        </div>
+        <div class="s-body">
+          <div class="illus illus-bio">👆</div>
+          <h2>Thumbprint NADRA se</h2>
+          <div class="urdu">انگوٹھے کا نشان</div>
+          <p class="sub">NADRA ki mobile verisys app khulay gi. Wahan thumbprint dein. 30 second.</p>
+
+          <div class="cards">
+            <div class="cd"><div class="ic" style="background:var(--purple)">📱</div><div><b>NADRA app install</b><small>Pehle ek baar setup</small></div><div class="right">→</div></div>
+            <div class="cd"><div class="ic" style="background:var(--green)">👆</div><div><b>Thumbprint scan</b><small>30 second · live match</small></div><div class="right">→</div></div>
+          </div>
+
+          <p style="font-size:10px;color:var(--text-3);text-align:center;margin:10px 0">EHB aap ka biometric data store nahi karta. Sirf NADRA ka hash rakha jata hai.</p>
+
+          <button class="btn-primary">NADRA app kholain</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ SECTION 3: STL 8-10 + dashboard ============ -->
+  <div class="section-title">
+    <h3>3. Senior verification — video KYC, AML, KYB (STL 8 → STL 10)</h3>
+    <div class="stl-range"><span class="b">STL 8</span><span class="b">STL 9</span><span class="b">STL 10</span><span class="b">VIP+</span></div>
+  </div>
+
+  <div class="phones-grid">
+
+    <!-- SCREEN 9: Video KYC scheduling (STL 8) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 9 · STL 8</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>10:02</span><div class="right">📶 🔋</div></div>
+        <div class="s-head"><div class="back">←</div><div class="title">Video KYC slot</div><div class="lang">UR</div></div>
+        <div class="progress">
+          <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+          <div class="lbl">9/10</div>
+        </div>
+        <div class="s-body">
+          <div class="illus illus-video">🎥</div>
+          <h2>Video call book karein</h2>
+          <div class="urdu">ویڈیو کال بک کریں</div>
+          <p class="sub">EHB officer ke saath 10 minute ki video call. Aap se Q&amp;A karein ge.</p>
+
+          <div class="cards">
+            <div class="cd"><div class="ic" style="background:var(--green)">📅</div><div><b>Aaj · 4:30 PM</b><small>Pakistan time</small></div><div class="right">→</div></div>
+            <div class="cd"><div class="ic" style="background:var(--blue)">📅</div><div><b>Kal · 11:00 AM</b><small>Pakistan time</small></div><div class="right">→</div></div>
+            <div class="cd"><div class="ic" style="background:var(--purple)">📅</div><div><b>Choose other</b><small>Calendar</small></div><div class="right">→</div></div>
+          </div>
+
+          <p style="font-size:10px;color:var(--text-3);margin:6px 0">Officer aap ke saath Urdu ya English mein baat kar sakte hain.</p>
+          <button class="btn-primary">Book this slot</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 10: Voice mode for illiterate -->
+    <div class="phone">
+      <div class="phone-label">VOICE MODE</div>
+      <div class="phone-screen" style="background:linear-gradient(135deg,#EDE9FE,#DDD6FE)">
+        <div class="status-bar"><span>10:05</span><div class="right">📶 🔋</div></div>
+        <div class="s-head" style="border-bottom-color:rgba(124,58,237,.20)"><div class="back">←</div><div class="title" style="color:#5B21B6">Bol kar verify karein</div><div class="lang" style="background:rgba(124,58,237,.15);color:#5B21B6">VOICE</div></div>
+
+        <div class="s-body">
+          <div class="illus illus-voice" style="height:160px">
+            <div style="text-align:center">
+              <div style="font-size:64px">🎤</div>
+              <div style="font-size:11px;color:#5B21B6;font-weight:700;margin-top:6px">Suniye / Boliye</div>
+            </div>
+          </div>
+
+          <h2 style="color:#3B0764">Agar likh-parh nahi karte</h2>
+          <div class="urdu" style="color:#5B21B6">آواز سے تصدیق کریں</div>
+          <p class="sub" style="color:#5B21B6">Sab kuch awaz se. Hum aap ko har step samjhayenge. Aap bolenge — likhne ki zarurat nahi.</p>
+
+          <div class="cards">
+            <div class="cd" style="background:rgba(255,255,255,.7)"><div class="ic" style="background:#7C3AED">🔊</div><div><b>Sun kar samjhain</b><small>Urdu · English · Punjabi</small></div></div>
+            <div class="cd" style="background:rgba(255,255,255,.7)"><div class="ic" style="background:#5B21B6">🎤</div><div><b>Bol kar jawab dein</b><small>Voice typing</small></div></div>
+            <div class="cd" style="background:rgba(255,255,255,.7)"><div class="ic" style="background:#A78BFA">🏪</div><div><b>Franchise se madad</b><small>Walk-in possible</small></div></div>
+          </div>
+
+          <button class="btn-primary" style="background:linear-gradient(135deg,#7C3AED,#5B21B6)">Awaz se start karein</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 11: Success (STL 10) -->
+    <div class="phone">
+      <div class="phone-label">SCREEN 11 · STL 10!</div>
+      <div class="phone-screen" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7)">
+        <div class="status-bar"><span>10:18</span><div class="right">📶 🔋</div></div>
+
+        <div class="s-body" style="text-align:center;justify-content:center">
+          <div class="success-icon" style="background:linear-gradient(135deg,#FFB800,#B45309)">⭐</div>
+          <h2 style="color:#78350F">Mubarak ho!</h2>
+          <div class="urdu" style="color:#92400E">مبارک ہو ! آپ VIP+ بن گئے</div>
+
+          <div class="success-stl" style="color:#B45309">STL 10</div>
+          <p style="font-size:11px;color:#92400E;font-weight:800;letter-spacing:.4px">VIP+ ELITE STATUS</p>
+
+          <p class="sub" style="color:#92400E;margin-top:10px">Aap ki saari verification mukammal ho gayi. Ab aap har industry mein operate kar sakte hain.</p>
+
+          <div style="background:rgba(255,255,255,.6);border-radius:10px;padding:10px;margin:8px 0;font-size:10.5px;color:#78350F">
+            <b>Active privileges:</b><br/>
+            ✓ 3.5% commission (lowest)<br/>
+            ✓ Same-day payouts<br/>
+            ✓ Always featured<br/>
+            ✓ Blockchain anchored<br/>
+            ✓ Cross-border ready
+          </div>
+
+          <button class="btn-gold">Dashboard pe jaayein</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 12: User dashboard with STL -->
+    <div class="phone">
+      <div class="phone-label">DASHBOARD</div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>10:20</span><div class="right">📶 🔋</div></div>
+
+        <div class="s-body">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FFB800,#B45309);display:grid;place-items:center;color:#1A1A1A;font-weight:800;font-size:14px">MA</div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:800">Ahmad Qureshi</div>
+              <div style="font-size:9.5px;color:var(--text-3)">PSS L10 · Cross-border ready</div>
+            </div>
+          </div>
+
+          <!-- Big STL display -->
+          <div style="background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A;border-radius:12px;padding:14px;text-align:center;margin-bottom:10px">
+            <div style="font-size:9.5px;font-weight:800;letter-spacing:.4px;opacity:.8">CURRENT STL</div>
+            <div style="font-size:38px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin:2px 0">10</div>
+            <div style="font-size:10px;font-weight:800;letter-spacing:.3px">VIP+ ELITE · Score 96.5/100</div>
+          </div>
+
+          <div style="font-size:10px;font-weight:800;color:var(--text-3);letter-spacing:.4px;margin:6px 0">YOUR ROLES</div>
+          <div class="cards">
+            <div class="cd"><div class="ic" style="background:var(--green)">🛒</div><div><b>Seller</b><small>GoSellr · STL 10</small></div></div>
+            <div class="cd"><div class="ic" style="background:var(--blue)">🏢</div><div><b>Company owner</b><small>MobileWorld Pvt Ltd · STL 10</small></div></div>
+            <div class="cd"><div class="ic" style="background:var(--purple)">🏪</div><div><b>Shop owner</b><small>3 outlets · STL 9</small></div></div>
+            <div class="cd"><div class="ic" style="background:var(--gold);color:#1A1A1A">🪙</div><div><b>EHBGC</b><small>Balance: 4,820 EHBGC</small></div></div>
+          </div>
+
+          <button class="btn-primary" style="margin-top:auto">View full profile</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======== ANNOTATION NOTES ======== -->
+  <div class="notes">
+    <h3>🎨 Design principles — accessibility-first</h3>
+    <div class="notes-grid">
+      <div class="note"><b>Multilingual by default</b><p>Every screen shows Roman Urdu + Urdu script + English. User can toggle. Voice mode reads it aloud.</p></div>
+      <div class="note"><b>Voice toggle on every screen</b><p>Purple mic button in bottom-right. Pulses subtly. Tap = voice-guided mode (for illiterate users).</p></div>
+      <div class="note"><b>Icon-first illustrations</b><p>Each screen has a large emoji-style illustration. Text-light, image-heavy. Works without reading.</p></div>
+      <div class="note"><b>Franchise-assisted option</b><p>"Walk into franchise outlet" option on every step. Sub-Franchise staff completes PSS for the user on tablet.</p></div>
+      <div class="note"><b>Resume from anywhere</b><p>Progress saved at every step. User can switch device, come back tomorrow, resume mid-step.</p></div>
+      <div class="note"><b>Privacy-first messaging</b><p>"EHB does not store biometric data — only NADRA's match hash" written in plain Urdu on biometric screen.</p></div>
+      <div class="note"><b>STL badge shown always</b><p>Top-right of dashboard shows current STL grade. Tap = drilldown opens (links to STL Drilldown prototype).</p></div>
+      <div class="note"><b>Free STL = explicit risk</b><p>Welcome screen warns clearly. Buyer-side gets popup before any Free STL deal. Disclaimer text from STL Master Plan §3.</p></div>
+      <div class="note"><b>Voice mode is full alternative</b><p>Not just text-to-speech — entire flow can be completed by voice. For illiterate users + farmers + elderly.</p></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;font-size:11.5px;color:var(--text-3);padding:14px 0">
+    EHB PSS Consumer Flow · v1.0 · Mobile-first prototype · 12 screens covering STL 1 → STL 10 · Founder: Muhammad Rafi · May 22, 2026
+  </div>
+
+</div>
+</body>
+</html>

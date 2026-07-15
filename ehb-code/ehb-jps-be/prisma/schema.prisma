@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── users ─────────────────────────────────────────────────────────────────────
+model User {
+  id            String   @id @default(uuid()) @db.Uuid
+  ehb_user_id   String   @unique
+  email         String   @unique
+  full_name     String
+  is_active     Boolean  @default(true)
+  token_version Int      @default(0)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  @@map("users")
+}
+
+// ── profiles ────────────────────────────────────────────────────────────────
+// One profile per (user_id, platform, role). In Mongo this was a partial unique
+// index limited to deleted_at == null; here it is a full compound unique.
+model Profile {
+  id               String    @id @default(uuid()) @db.Uuid
+  user_id          String
+  platform         String
+  role             String
+  display_name     String
+  bio              String    @default("")
+  description      String    @default("")
+  cnic_front       String?
+  cnic_back        String?
+  address          String    @default("")
+  address_proof    String?
+  status           String    @default("draft")
+  sq_level         Int?
+  pss_request_id   String?
+  rejection_reason String?
+  resubmit_reason  String?
+  resubmit_items   String[]  @default([])
+  verifications    Json      @default("{}")
+  deleted_at       DateTime?
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+
+  @@unique([user_id, platform, role])
+  @@map("profiles")
+}

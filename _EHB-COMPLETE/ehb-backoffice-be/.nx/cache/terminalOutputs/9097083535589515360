@@ -1,0 +1,161 @@
+[1m[33mOption "isolatedConfig" is deprecated: Automatic configuration of Webpack is deprecated in favor of an explicit 'webpack.config.js' file. This option will be removed in Nx 19. See https://nx.dev/recipes/webpack/webpack-config-setup.[39m[22m
+[1m[33mOption "isolatedConfig" is deprecated: Automatic configuration of Webpack is deprecated in favor of an explicit 'webpack.config.js' file. This option will be removed in Nx 19. See https://nx.dev/recipes/webpack/webpack-config-setup.[39m[22m
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 50.2 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (e96a7ea6be503eec)
+[1m[31mDebugger listening on ws://localhost:9229/91d200db-5d55-41d5-b3c9-b6410fbb5607[39m[22m
+[1m[31m[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/91d200db-5d55-41d5-b3c9-b6410fbb5607[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +31ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +17ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +16ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStaffModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuditModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTerminusModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFranchisesClientModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPurchaseRequestsModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFranchiseManagementModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/auth}:[39m[38;5;3m +77ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/login, POST} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/me, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/logout, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mFranchiseManagementController {/franchises}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/users/search, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/history, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/assign, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/display-name, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/revoke, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPurchaseRequestsController {/purchase-requests}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/purchase-requests, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/purchase-requests/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/purchase-requests/:id/approve, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/purchase-requests/:id/reject, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/health}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health/live, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:40 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health/ready, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:42 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +1578ms[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:42 PM [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32mEHB Backoffice API running on http://localhost:3011[39m
+[32m[Nest] 25684  - [39m06/17/2026, 11:52:42 PM [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32mSwagger docs: http://localhost:3011/api/docs[39m
+[1m[31m[31m[Nest] 25684  - [39m[31m06/18/2026, 12:01:41 AM [31m  ERROR[39m[31m [38;5;3m[ExceptionsHandler] [39m[31m[31m[39m[22m
+[1m[31mInvalid `this.prisma.staff.findUnique()` invocation in[39m[22m
+[1m[31mC:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\dist\apps\ehb-backoffice-api\main.js:253:34[39m[22m
+[1m[31m[39m[22m
+[1m[31m  250     this.prisma = prisma;[39m[22m
+[1m[31m  251 }[39m[22m
+[1m[31m  252 findById(id) {[39m[22m
+[1m[31m→ 253     return this.prisma.staff.findUnique([39m[22m
+[1m[31mInconsistent column data: Error creating UUID, invalid length: expected length 32 for simple format, found 24[39m[31m[39m[22m
+[1m[31mPrismaClientKnownRequestError: [39m[22m
+[1m[31mInvalid `this.prisma.staff.findUnique()` invocation in[39m[22m
+[1m[31mC:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\dist\apps\ehb-backoffice-api\main.js:253:34[39m[22m
+[1m[31m[39m[22m
+[1m[31m  250     this.prisma = prisma;[39m[22m
+[1m[31m  251 }[39m[22m
+[1m[31m  252 findById(id) {[39m[22m
+[1m[31m→ 253     return this.prisma.staff.findUnique([39m[22m
+[1m[31mInconsistent column data: Error creating UUID, invalid length: expected length 32 for simple format, found 24[39m[22m
+[1m[31m    at ei.handleRequestError (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@prisma\client\src\runtime\RequestHandler.ts:228:13)[39m[22m
+[1m[31m    at ei.handleAndLogRequestError (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@prisma\client\src\runtime\RequestHandler.ts:174:12)[39m[22m
+[1m[31m    at ei.request (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@prisma\client\src\runtime\RequestHandler.ts:143:12)[39m[22m
+[1m[31m    at a (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:833:24)[39m[22m
+[1m[31m    at JwtStrategy.validate (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\dist\apps\ehb-backoffice-api\main.js:450:23)[39m[22m
+[1m[31m    at JwtStrategy.callback [as _verify] (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@nestjs\passport\dist\passport\passport.strategy.js:11:44)[39m[22m
+[1m[31m[31m[Nest] 25684  - [39m[31m06/18/2026, 12:01:41 AM [31m  ERROR[39m[31m [38;5;3m[ExceptionsHandler] [39m[31m[31m[39m[22m
+[1m[31mInvalid `this.prisma.staff.findUnique()` invocation in[39m[22m
+[1m[31mC:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\dist\apps\ehb-backoffice-api\main.js:253:34[39m[22m
+[1m[31m[39m[22m
+[1m[31m  250     this.prisma = prisma;[39m[22m
+[1m[31m  251 }[39m[22m
+[1m[31m  252 findById(id) {[39m[22m
+[1m[31m→ 253     return this.prisma.staff.findUnique([39m[22m
+[1m[31mInconsistent column data: Error creating UUID, invalid length: expected length 32 for simple format, found 24[39m[31m[39m[22m
+[1m[31mPrismaClientKnownRequestError: [39m[22m
+[1m[31mInvalid `this.prisma.staff.findUnique()` invocation in[39m[22m
+[1m[31mC:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\dist\apps\ehb-backoffice-api\main.js:253:34[39m[22m
+[1m[31m[39m[22m
+[1m[31m  250     this.prisma = prisma;[39m[22m
+[1m[31m  251 }[39m[22m
+[1m[31m  252 findById(id) {[39m[22m
+[1m[31m→ 253     return this.prisma.staff.findUnique([39m[22m
+[1m[31mInconsistent column data: Error creating UUID, invalid length: expected length 32 for simple format, found 24[39m[22m
+[1m[31m    at ei.handleRequestError (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@prisma\client\src\runtime\RequestHandler.ts:228:13)[39m[22m
+[1m[31m    at ei.handleAndLogRequestError (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@prisma\client\src\runtime\RequestHandler.ts:174:12)[39m[22m
+[1m[31m    at ei.request (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@prisma\client\src\runtime\RequestHandler.ts:143:12)[39m[22m
+[1m[31m    at a (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:833:24)[39m[22m
+[1m[31m    at JwtStrategy.validate (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\dist\apps\ehb-backoffice-api\main.js:450:23)[39m[22m
+[1m[31m    at JwtStrategy.callback [as _verify] (C:\Users\DELL\Desktop\EHB-V1-001\ehb-backoffice-be\node_modules\@nestjs\passport\dist\passport\passport.strategy.js:11:44)[39m[22m
+[1m[31m[39m[22m
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 50.6 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+
+[1m[31mERROR[39m[22m in [1m./apps/ehb-backoffice-api/src/modules/auth/jwt.strategy.ts:[32m[1m32:10[22m[39m[1m[39m[22m
+[90mTS2304: [39mCannot find name 'UUID_RE'.
+  [0m [90m 30 |[39m     [90m// under the old Mongo ObjectId scheme) before they reach Prisma, which[39m
+   [90m 31 |[39m     [90m// would otherwise throw a 500 on the UUID column instead of a clean 401.[39m
+  [31m[1m>[22m[39m[90m 32 |[39m     [36mif[39m ([33m![39m[33mUUID_RE[39m[33m.[39mtest(payload[33m.[39msub [33m?[39m[33m?[39m [32m''[39m)) {
+   [90m    |[39m          [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 33 |[39m       [36mthrow[39m [36mnew[39m [33mUnauthorizedException[39m([32m'Invalid session — please log in again'[39m)[33m;[39m
+   [90m 34 |[39m     }
+   [90m 35 |[39m     [36mconst[39m staff [33m=[39m [36mawait[39m [36mthis[39m[33m.[39mstaffService[33m.[39mfindById(payload[33m.[39msub)[33m;[39m[0m
+
+webpack compiled with [1m[31m1 error[39m[22m (2338f9472e01fa16)
+[1m[31mBuild failed, waiting for changes to restart...[39m[22m
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 50.7 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (fe5092abed9bb7a1)
+[1m[31mDebugger listening on ws://localhost:9229/2cfac232-2da5-4311-a9ed-8ee69b8de322[39m[22m
+[1m[31m[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/2cfac232-2da5-4311-a9ed-8ee69b8de322[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +43ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +28ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +22ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHttpModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStaffModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuditModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTerminusModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFranchisesClientModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:06 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPurchaseRequestsModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFranchiseManagementModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/auth}:[39m[38;5;3m +124ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/login, POST} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/me, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/logout, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mFranchiseManagementController {/franchises}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/users/search, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/history, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/assign, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/display-name, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/franchises/:id/revoke, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPurchaseRequestsController {/purchase-requests}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/purchase-requests, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/purchase-requests/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/purchase-requests/:id/approve, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/purchase-requests/:id/reject, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/health}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health/live, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:07 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health/ready, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:08 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +1359ms[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:08 AM [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32mEHB Backoffice API running on http://localhost:3011[39m
+[32m[Nest] 19644  - [39m06/18/2026, 12:06:08 AM [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32mSwagger docs: http://localhost:3011/api/docs[39m

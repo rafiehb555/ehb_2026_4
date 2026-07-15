@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EHB Multi-Entity Onboarding Flows — Seller · Shop · Company · Franchise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99;
+  --teal:#00A88E; --green:#16A34A; --gold:#FFB800; --goldDk:#B45309;
+  --purple:#7C3AED; --red:#DC2626; --orange:#F97316; --pink:#EC4899;
+  --bg:#F3F4F6; --surface:#fff; --stroke:#E5E5E5;
+  --text:#1A1A1A; --text-2:#475569; --text-3:#8A8A8A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:linear-gradient(135deg,#E5E7EB,#F3F4F6);
+  font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--text);font-size:14px;line-height:1.5}
+
+.shell{max-width:1440px;margin:0 auto;padding:24px 22px 60px}
+
+.proto-head{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 22px;background:linear-gradient(135deg,#0B1220,#1A0F2E);
+  color:#fff;border-radius:14px;margin-bottom:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.proto-head .mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.proto-head h1{margin:0;font-size:18px;font-weight:800}
+.proto-head small{display:block;font-size:11.5px;opacity:.7;margin-top:2px}
+.proto-head .info{flex:1}
+.proto-head .stats{display:flex;gap:18px;font-size:11px;opacity:.85}
+.proto-head .stats b{color:#FBBF24;display:block;font-size:13px;font-weight:700}
+.layer-pill{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,184,0,.20);color:#FBBF24;font-size:10.5px;font-weight:800;letter-spacing:.4px}
+
+/* Tabs */
+.entity-tabs{
+  display:flex;gap:8px;background:var(--surface);border:1px solid var(--stroke);
+  border-radius:12px;padding:8px;margin-bottom:18px;position:sticky;top:8px;z-index:30;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+.etab{flex:1;padding:10px 14px;border-radius:8px;cursor:pointer;text-align:center;
+  font-size:12.5px;font-weight:700;color:var(--text-2);transition:all .15s;
+  user-select:none;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.etab:hover{background:rgba(0,0,0,.04)}
+.etab.active{color:#fff;font-weight:800}
+.etab.active.seller{background:linear-gradient(135deg,#0066CC,#004C99)}
+.etab.active.shop{background:linear-gradient(135deg,#EC4899,#9D174D)}
+.etab.active.company{background:linear-gradient(135deg,#0F766E,#064E3B)}
+.etab.active.franchise{background:linear-gradient(135deg,#F97316,#9A3412)}
+.etab .num{width:20px;height:20px;border-radius:5px;background:rgba(0,0,0,.08);display:grid;place-items:center;font-size:11px;font-weight:800}
+.etab.active .num{background:rgba(255,255,255,.22);color:#fff}
+
+/* Section header for each entity flow */
+.flow-header{
+  background:var(--surface);border:1px solid var(--stroke);
+  border-radius:14px;padding:18px 22px;margin-bottom:14px;
+  display:flex;align-items:center;gap:14px;
+}
+.flow-header.seller{border-left:5px solid var(--blue)}
+.flow-header.shop{border-left:5px solid var(--pink)}
+.flow-header.company{border-left:5px solid #0F766E}
+.flow-header.franchise{border-left:5px solid var(--orange)}
+.flow-header .big{
+  width:50px;height:50px;border-radius:12px;display:grid;place-items:center;
+  font-size:24px;color:#fff;font-weight:800;flex-shrink:0;
+}
+.flow-header.seller .big{background:linear-gradient(135deg,#0066CC,#004C99)}
+.flow-header.shop .big{background:linear-gradient(135deg,#EC4899,#9D174D)}
+.flow-header.company .big{background:linear-gradient(135deg,#0F766E,#064E3B)}
+.flow-header.franchise .big{background:linear-gradient(135deg,#F97316,#9A3412)}
+.flow-header h2{margin:0 0 4px;font-size:18px;font-weight:800;letter-spacing:-.2px}
+.flow-header .sub{font-size:12.5px;color:var(--text-2)}
+.flow-header .prereq{
+  margin-left:auto;text-align:right;font-size:11px;color:var(--text-3);
+}
+.flow-header .prereq b{display:block;color:var(--text);font-size:12.5px;font-weight:700;margin-bottom:2px}
+
+/* Phone mockup grid */
+.phones-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+
+.phone{
+  background:#fff;border-radius:32px;padding:14px 10px;border:7px solid #1A1A1A;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.phone::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:60px;height:5px;border-radius:3px;background:#1A1A1A;z-index:2}
+.phone-screen{
+  background:#FAFAFA;border-radius:22px;padding:34px 14px 14px;flex:1;
+  display:flex;flex-direction:column;min-height:540px;position:relative;overflow:hidden;
+}
+.phone-label{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  background:#1A1A1A;color:#FBBF24;padding:3px 10px;border-radius:999px;
+  font-size:9.5px;font-weight:800;letter-spacing:.4px;z-index:3;
+}
+
+.status-bar{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#1A1A1A;font-weight:700;padding:0 8px}
+.status-bar .right{display:flex;gap:4px;align-items:center}
+
+.s-head{display:flex;align-items:center;gap:8px;padding:6px 0 10px;border-bottom:1px solid var(--stroke);margin-bottom:10px}
+.s-head .back{width:22px;height:22px;border-radius:6px;background:rgba(0,0,0,.06);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--text-2)}
+.s-head .title{font-size:12px;font-weight:800;flex:1}
+.s-head .lang{font-size:9px;background:rgba(0,102,204,.10);color:var(--blue);padding:2px 6px;border-radius:4px;font-weight:700}
+
+.progress{display:flex;gap:4px;margin:4px 0 12px;align-items:center}
+.progress .dot{flex:1;height:4px;border-radius:2px;background:#E5E7EB}
+.progress .dot.active{background:linear-gradient(90deg,var(--blue),var(--teal))}
+.progress .dot.done{background:var(--green)}
+.progress .lbl{font-size:9px;color:var(--text-3);font-weight:700;margin-left:6px;white-space:nowrap}
+
+.s-body{flex:1;display:flex;flex-direction:column}
+.s-body h2{margin:6px 0 4px;font-size:15px;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+.s-body .sub{font-size:10.5px;color:var(--text-3);line-height:1.45;margin-bottom:10px}
+.s-body .urdu{font-size:11px;color:var(--text-2);margin-bottom:8px;font-style:italic;direction:rtl;text-align:right}
+
+.illus{width:100%;height:100px;border-radius:14px;display:grid;place-items:center;font-size:50px;margin-bottom:10px;position:relative;overflow:hidden}
+.illus-shop{background:linear-gradient(135deg,#FCE7F3,#FBCFE8)}
+.illus-cat{background:linear-gradient(135deg,#DBEAFE,#BFDBFE)}
+.illus-bank{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
+.illus-photo{background:linear-gradient(135deg,#E0F2FE,#BAE6FD)}
+.illus-inspect{background:linear-gradient(135deg,#DCFCE7,#86EFAC)}
+.illus-company{background:linear-gradient(135deg,#D1FAE5,#A7F3D0)}
+.illus-secp{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
+.illus-doc{background:linear-gradient(135deg,#E0E7FF,#C7D2FE)}
+.illus-ubo{background:linear-gradient(135deg,#EDE9FE,#DDD6FE)}
+.illus-fra{background:linear-gradient(135deg,#FED7AA,#FDBA74)}
+.illus-territory{background:linear-gradient(135deg,#FECACA,#FCA5A5)}
+.illus-bond{background:linear-gradient(135deg,#FFFBEB,#FEF3C7)}
+.illus-training{background:linear-gradient(135deg,#E0F2FE,#7DD3FC)}
+.illus-celebrate{background:linear-gradient(135deg,#FEF3C7,#FCD34D)}
+
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--blueDk));color:#fff;border:none;border-radius:10px;padding:11px 16px;font-size:12.5px;font-weight:800;cursor:pointer;width:100%;margin-top:auto;letter-spacing:.2px;box-shadow:0 4px 12px rgba(0,102,204,.25)}
+.btn-primary.shop{background:linear-gradient(135deg,#EC4899,#9D174D);box-shadow:0 4px 12px rgba(236,72,153,.25)}
+.btn-primary.company{background:linear-gradient(135deg,#0F766E,#064E3B);box-shadow:0 4px 12px rgba(15,118,110,.25)}
+.btn-primary.franchise{background:linear-gradient(135deg,#F97316,#9A3412);box-shadow:0 4px 12px rgba(249,115,22,.25)}
+.btn-primary.gold{background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A;box-shadow:0 4px 12px rgba(255,184,0,.30)}
+.btn-ghost{background:rgba(0,0,0,.04);color:var(--text-2);border:none;border-radius:10px;padding:9px 14px;font-size:11px;font-weight:700;margin-top:6px;width:100%;cursor:pointer}
+
+.in{background:#fff;border:1px solid var(--stroke);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--text);margin-bottom:8px;width:100%;display:flex;align-items:center;gap:8px}
+.in .ic{font-size:14px}
+.in input,.in select{border:none;outline:none;background:transparent;flex:1;font-size:12px}
+
+.cards{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.cd{background:#fff;border:1px solid var(--stroke);border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.cd .ic{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;flex-shrink:0;font-size:12px;color:#fff}
+.cd b{font-size:11px;display:block;font-weight:700}
+.cd small{font-size:9px;color:var(--text-3)}
+.cd .right{margin-left:auto;font-size:14px;color:var(--green);font-weight:800}
+.cd .arrow{margin-left:auto;color:var(--text-3);font-size:14px}
+
+.stl-mini{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;color:#fff}
+.stl-mini.l5{background:linear-gradient(135deg,#0891B2,#0E7490)}
+.stl-mini.l7{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.stl-mini.l9{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
+.stl-mini.l10{background:linear-gradient(135deg,#FFB800,#B45309);color:#1A1A1A}
+
+.warning-card{background:linear-gradient(135deg,#FEE2E2,#FCA5A5);border:2px dashed #DC2626;border-radius:10px;padding:10px;margin-bottom:10px}
+.warning-card b{color:#7F1D1D;font-size:11px;display:block;margin-bottom:3px;font-weight:800}
+.warning-card p{margin:0;font-size:10px;color:#7F1D1D;line-height:1.45}
+
+.info-card{background:linear-gradient(135deg,#DBEAFE,#BFDBFE);border:1px solid #60A5FA;border-radius:10px;padding:10px;margin-bottom:10px;font-size:10.5px;color:#1E3A8A;line-height:1.5}
+.info-card b{color:#1E40AF;display:block;margin-bottom:3px;font-size:11px;font-weight:800}
+
+.success-card{background:linear-gradient(135deg,#DCFCE7,#86EFAC);border:1px solid #16A34A;border-radius:10px;padding:10px;margin-bottom:10px}
+.success-card b{color:#065F46;font-size:11px;display:block;margin-bottom:3px;font-weight:800}
+.success-card p{margin:0;font-size:10px;color:#065F46;line-height:1.45}
+
+.success-icon{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:32px;margin:8px auto 10px;box-shadow:0 6px 18px rgba(0,0,0,.20)}
+.success-icon.seller{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.success-icon.shop{background:linear-gradient(135deg,#EC4899,#9D174D)}
+.success-icon.company{background:linear-gradient(135deg,#0F766E,#064E3B)}
+.success-icon.franchise{background:linear-gradient(135deg,#F97316,#9A3412)}
+
+.bond-display{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FCD34D;border-radius:10px;padding:12px;margin:8px 0;text-align:center}
+.bond-display .lbl{font-size:9.5px;font-weight:800;color:#78350F;letter-spacing:.4px;text-transform:uppercase}
+.bond-display .v{font-size:22px;font-weight:900;color:#92400E;letter-spacing:-.5px;margin:2px 0}
+.bond-display small{font-size:10px;color:#92400E}
+
+/* Entity flow visible */
+.flow{display:none}
+.flow.active{display:block}
+
+@media(max-width:1200px){.phones-grid{grid-template-columns:repeat(2,1fr)}.entity-tabs{flex-direction:column}.etab{flex:none}}
+@media(max-width:680px){.phones-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- HEAD -->
+  <div class="proto-head">
+    <div class="mark">M</div>
+    <div class="info">
+      <h1>Multi-Entity Onboarding Flows</h1>
+      <small><span class="layer-pill">CONSUMER-FACING UX</span> Becoming a Seller · Opening a Shop · Registering a Company · Applying for Franchise</small>
+    </div>
+    <div class="stats">
+      <div><b>4 entity flows</b>after PSS done</div>
+      <div><b>17 screens</b>mobile-first</div>
+      <div><b>Voice + multilingual</b>same as PSS</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="entity-tabs">
+    <div class="etab seller active" data-flow="seller"><span class="num">1</span>🛒 Become Seller</div>
+    <div class="etab shop" data-flow="shop"><span class="num">2</span>🏬 Open Shop</div>
+    <div class="etab company" data-flow="company"><span class="num">3</span>🏢 Register Company</div>
+    <div class="etab franchise" data-flow="franchise"><span class="num">4</span>🏪 Apply Franchise</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FLOW 1: BECOME SELLER -->
+  <!-- ============================================================ -->
+  <div class="flow active" id="flow-seller">
+
+    <div class="flow-header seller">
+      <div class="big">🛒</div>
+      <div>
+        <h2>Become a Seller — 4 screens</h2>
+        <div class="sub">Personal seller account on GoSellr / JPS / other industries. After PSS verified.</div>
+      </div>
+      <div class="prereq"><b>Prerequisites</b>PSS STL 5 minimum · STL 7 for regulated</div>
+    </div>
+
+    <div class="phones-grid">
+
+      <!-- 1. Choose category -->
+      <div class="phone">
+        <div class="phone-label">STEP 1</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:30</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Seller signup</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="lbl">1/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-cat">🏷️</div>
+            <h2>Kya sell karna chahte hain?</h2>
+            <div class="urdu">آپ کیا بیچنا چاہتے ہیں؟</div>
+
+            <div class="info-card">
+              <b>Aap ki current STL</b>
+              <span class="stl-mini l7"><span>7</span> STL 7 · Bonded</span> — eligible for most industries
+            </div>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#16A34A">🛒</div><div><b>GoSellr · physical goods</b><small>Electronics · Fashion · Books</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#7C3AED">💼</div><div><b>JPS · services / skills</b><small>Tutor · Plumber · IT · Cleaning</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#DC2626">🏥</div><div><b>Health · WMS</b><small>Doctor · Pharmacy · Lab</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#F59E0B">🎓</div><div><b>Education · OBE/OEE</b><small>School · Tutor · Courses</small></div><div class="arrow">→</div></div>
+            </div>
+
+            <button class="btn-primary">Continue with GoSellr</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Business basics -->
+      <div class="phone">
+        <div class="phone-label">STEP 2</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:31</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Business details</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="lbl">2/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-shop">📋</div>
+            <h2>Apna business batayein</h2>
+            <div class="urdu">اپنا کاروبار بتائیں</div>
+
+            <div class="in"><span class="ic">🛒</span><input placeholder="Store name" value="Bilal Mobile Hub" /></div>
+            <div class="in"><span class="ic">📦</span><select><option>Mobile phones &amp; accessories</option><option>Laptops &amp; computing</option><option>Audio &amp; cameras</option></select></div>
+            <div class="in"><span class="ic">📍</span><input placeholder="City" value="Lahore · Gulberg" /></div>
+            <div class="in"><span class="ic">💰</span><select><option>Monthly volume: Rs 50,000 – 2 lakh</option><option>Rs 2 lakh – 10 lakh</option><option>Rs 10 lakh+</option></select></div>
+
+            <div class="info-card" style="margin-top:8px">
+              Mobile dealer? <b>PTA registration</b> + CRB exam required (STL 8 path).
+            </div>
+
+            <button class="btn-primary">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Wallet + commission -->
+      <div class="phone">
+        <div class="phone-label">STEP 3</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:32</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Payment setup</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="lbl">3/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-bank">💳</div>
+            <h2>Paisay kahaan aayenge?</h2>
+            <div class="urdu">پیسے کہاں آئیں گے</div>
+            <p class="sub">EHB Wallet already linked. Sales se paisay yahan jamaa hon ge.</p>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#FFB800;color:#1A1A1A">W</div><div><b>EHB Wallet</b><small>Default · linked at PSS L5</small></div><div class="right">✓</div></div>
+              <div class="cd"><div class="ic" style="background:#ED9D2C">📱</div><div><b>JazzCash (linked)</b><small>0300-XXX-XXXX</small></div><div class="right">✓</div></div>
+            </div>
+
+            <div class="info-card">
+              <b>Aap ka commission rate</b>
+              4.5% per sale (STL 7 ka rate). VIP+ pohanchne par 3.5% ho jayega.
+            </div>
+
+            <div class="info-card" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-color:#F59E0B;color:#92400E">
+              <b style="color:#78350F">Payout cycle</b>
+              STL 7 mein 3-day payout · STL 8 mein 2-day · VIP+ same-day
+            </div>
+
+            <button class="btn-primary">Confirm setup</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Success -->
+      <div class="phone">
+        <div class="phone-label">DONE!</div>
+        <div class="phone-screen" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE)">
+          <div class="status-bar"><span>9:33</span><div class="right">📶 🔋</div></div>
+          <div class="s-body" style="text-align:center;justify-content:center">
+            <div class="success-icon seller">🛒</div>
+            <h2 style="color:#1E3A8A">Aap seller ban gaye!</h2>
+            <div class="urdu" style="color:#1E40AF">آپ سیلر بن گئے</div>
+
+            <div style="margin:10px 0">
+              <span class="stl-mini l7"><span>7</span> STL 7 · Bonded Seller</span>
+            </div>
+
+            <div class="success-card">
+              <b>Seller account activated</b>
+              <p>Bilal Mobile Hub · Lahore · ready to list 1st product</p>
+            </div>
+
+            <p class="sub" style="margin-top:8px">Agla step: pehla product list karein OR shop bhi register karein (in-person sales ke liye).</p>
+
+            <button class="btn-primary">List your first product</button>
+            <button class="btn-ghost">Maybe later</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FLOW 2: OPEN SHOP -->
+  <!-- ============================================================ -->
+  <div class="flow" id="flow-shop">
+
+    <div class="flow-header shop">
+      <div class="big">🏬</div>
+      <div>
+        <h2>Open a Shop / Setup — 4 screens</h2>
+        <div class="sub">Physical or virtual shop setup. Required for in-person sales, COD, services-at-home.</div>
+      </div>
+      <div class="prereq"><b>Prerequisites</b>PSS STL 5+ · Seller account active</div>
+    </div>
+
+    <div class="phones-grid">
+
+      <!-- 1. Shop type -->
+      <div class="phone">
+        <div class="phone-label">STEP 1</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>10:15</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Shop type</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot active" style="background:linear-gradient(90deg,#EC4899,#9D174D)"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="lbl">1/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-shop">🏬</div>
+            <h2>Kis tarah ka shop?</h2>
+            <div class="urdu">کس قسم کی دکان</div>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#EC4899">🏬</div><div><b>Physical outlet</b><small>Real location · walk-in customers</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#3B82F6">💻</div><div><b>Virtual storefront</b><small>Online only · custom theme</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#7C3AED">🚐</div><div><b>Mobile / home service</b><small>Visit customer location</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#16A34A">🏠</div><div><b>Home-based</b><small>Sell from home address</small></div><div class="arrow">→</div></div>
+            </div>
+
+            <div class="info-card">
+              <b>Note</b>
+              Physical &amp; mobile shops require inspector visit (free · book after this step).
+            </div>
+
+            <button class="btn-primary shop">Physical outlet · continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Location + photos -->
+      <div class="phone">
+        <div class="phone-label">STEP 2</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>10:16</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Location + photos</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot active" style="background:linear-gradient(90deg,#EC4899,#9D174D)"></div><div class="dot"></div><div class="dot"></div><div class="lbl">2/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-photo">📸</div>
+            <h2>Shop ka pata + tasveerein</h2>
+            <div class="urdu">دکان کا پتہ اور تصاویر</div>
+
+            <div class="in"><span class="ic">📍</span><input placeholder="Shop address" value="Shop #12, Liberty Market, Gulberg" /></div>
+            <div class="in"><span class="ic">🌍</span><input placeholder="GPS pin" value="31.5215° N · 74.3587° E" /></div>
+
+            <p class="sub" style="margin-top:8px">4 tasveerein chahiye: front · inside · billboard · counter</p>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#16A34A">✓</div><div><b>Front view</b><small>Uploaded · GPS verified</small></div><div class="right">✓</div></div>
+              <div class="cd"><div class="ic" style="background:#16A34A">✓</div><div><b>Inside view</b><small>Uploaded</small></div><div class="right">✓</div></div>
+              <div class="cd"><div class="ic" style="background:rgba(0,0,0,.10);color:var(--text-2)">📷</div><div><b>Billboard / sign</b><small>Tap to upload</small></div><div class="arrow">+</div></div>
+              <div class="cd"><div class="ic" style="background:rgba(0,0,0,.10);color:var(--text-2)">📷</div><div><b>Counter / setup</b><small>Tap to upload</small></div><div class="arrow">+</div></div>
+            </div>
+
+            <button class="btn-primary shop">Upload remaining</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Inspector visit -->
+      <div class="phone">
+        <div class="phone-label">STEP 3</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>10:18</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Inspector visit</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot done"></div><div class="dot active" style="background:linear-gradient(90deg,#EC4899,#9D174D)"></div><div class="dot"></div><div class="lbl">3/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-inspect">👤</div>
+            <h2>Inspector ka time book karein</h2>
+            <div class="urdu">انسپکٹر کا وقت بک کریں</div>
+            <p class="sub">Franchise inspector aapke shop visit karenge — hygiene, signage, POS check. Free.</p>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#0066CC">📅</div><div><b>Kal · 2:30 PM</b><small>Inspector: Rashid Q. · Gulberg unit</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#7C3AED">📅</div><div><b>Day after · 11:00 AM</b><small>Inspector: Sara M.</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#16A34A">📅</div><div><b>This Sunday · morning</b><small>Earliest slot · Rashid Q.</small></div><div class="arrow">→</div></div>
+            </div>
+
+            <div class="info-card">
+              <b>What inspector checks</b>
+              ✓ Address matches GPS · ✓ Hygiene · ✓ POS setup · ✓ Return policy posted · ✓ Staff PSS verified
+            </div>
+
+            <button class="btn-primary shop">Book kal 2:30 PM</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Success -->
+      <div class="phone">
+        <div class="phone-label">DONE!</div>
+        <div class="phone-screen" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8)">
+          <div class="status-bar"><span>10:20</span><div class="right">📶 🔋</div></div>
+          <div class="s-body" style="text-align:center;justify-content:center">
+            <div class="success-icon shop">🏬</div>
+            <h2 style="color:#831843">Shop registered!</h2>
+            <div class="urdu" style="color:#9D174D">دکان رجسٹرڈ ہو گئی</div>
+
+            <div style="margin:10px 0">
+              <span class="stl-mini l5"><span>5</span> Shop STL 5 · Certified</span>
+            </div>
+
+            <div class="success-card">
+              <b>Shop "Bilal Mobile Hub" active</b>
+              <p>Liberty Market · pending inspection (kal). After visit: STL 6+.</p>
+            </div>
+
+            <p class="sub" style="margin-top:8px">Ab COD enabled hai. In-person customers walk-in kar sakte hain. Shop page custom karein.</p>
+
+            <button class="btn-primary shop">Customize shop page</button>
+            <button class="btn-ghost">Go to dashboard</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FLOW 3: REGISTER COMPANY (KYB) -->
+  <!-- ============================================================ -->
+  <div class="flow" id="flow-company">
+
+    <div class="flow-header company">
+      <div class="big">🏢</div>
+      <div>
+        <h2>Register a Company (KYB) — 4 screens</h2>
+        <div class="sub">For incorporated entities: Pvt Ltd, SMC, AOP, partnership. Unlocks B2B, govt contracts, VIP+ eligibility.</div>
+      </div>
+      <div class="prereq"><b>Prerequisites</b>Owner PSS STL 7+ · SECP active · NTN</div>
+    </div>
+
+    <div class="phones-grid">
+
+      <!-- 1. Company type -->
+      <div class="phone">
+        <div class="phone-label">STEP 1</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>11:00</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Company type</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot active" style="background:linear-gradient(90deg,#0F766E,#064E3B)"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="lbl">1/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-company">🏢</div>
+            <h2>Company ki nau'iyat?</h2>
+            <div class="urdu">کمپنی کی نوعیت</div>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#0F766E">🏢</div><div><b>Pvt Ltd</b><small>Private limited · SECP</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#0891B2">🏛️</div><div><b>SMC (Pvt) Ltd</b><small>Single-member · SECP</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#3B82F6">🤝</div><div><b>AOP / Partnership</b><small>Association of persons</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#94A3B8">👤</div><div><b>Sole proprietor</b><small>FBR/NTN registered only</small></div><div class="arrow">→</div></div>
+            </div>
+
+            <div class="info-card">
+              <b>Pvt Ltd unlocks</b>
+              VIP+ company status · cross-border · institutional buyers · govt contracts.
+            </div>
+
+            <button class="btn-primary company">Pvt Ltd · continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SECP lookup -->
+      <div class="phone">
+        <div class="phone-label">STEP 2</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>11:02</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">SECP lookup</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot active" style="background:linear-gradient(90deg,#0F766E,#064E3B)"></div><div class="dot"></div><div class="dot"></div><div class="lbl">2/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-secp">🏛️</div>
+            <h2>SECP registration check</h2>
+            <div class="urdu">ایس ای سی پی رجسٹریشن</div>
+
+            <div class="in"><span class="ic">🔢</span><input placeholder="Company registration no." value="0123456" /></div>
+            <div class="in"><span class="ic">🏢</span><input placeholder="Company name (auto-fill)" value="MobileWorld (Pvt) Ltd." /></div>
+
+            <div class="cards" style="margin-top:8px">
+              <div class="cd"><div class="ic" style="background:#16A34A">✓</div><div><b>SECP status: ACTIVE</b><small>Registered 2024-08-12</small></div><div class="right">✓</div></div>
+              <div class="cd"><div class="ic" style="background:#16A34A">✓</div><div><b>NTN linked</b><small>3456789-0 · FBR active</small></div><div class="right">✓</div></div>
+              <div class="cd"><div class="ic" style="background:#16A34A">✓</div><div><b>Sales tax</b><small>STRN registered</small></div><div class="right">✓</div></div>
+            </div>
+
+            <button class="btn-primary company">Continue to UBO</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. UBO disclosure -->
+      <div class="phone">
+        <div class="phone-label">STEP 3</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>11:05</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">UBO disclosure</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot done"></div><div class="dot active" style="background:linear-gradient(90deg,#0F766E,#064E3B)"></div><div class="dot"></div><div class="lbl">3/4</div></div>
+          <div class="s-body">
+            <div class="illus illus-ubo">👥</div>
+            <h2>Beneficial owners</h2>
+            <div class="urdu">اصل مالکان</div>
+            <p class="sub">≥25% ownership wale sab declare karein. Sab PSS STL 7+ honi chahiye.</p>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#0066CC">👔</div><div><b>Ahmed Qureshi · 60%</b><small>PSS STL 9 ✓ · AML clear</small></div><div class="right">✓</div></div>
+              <div class="cd"><div class="ic" style="background:#3B82F6">👔</div><div><b>Bilal Hassan · 30%</b><small>PSS STL 7 ✓ · AML clear</small></div><div class="right">✓</div></div>
+              <div class="cd"><div class="ic" style="background:rgba(0,0,0,.10);color:var(--text-2)">+</div><div><b>Add another owner</b><small>If ≥10% stake</small></div><div class="arrow">+</div></div>
+            </div>
+
+            <div class="info-card" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-color:#F59E0B;color:#92400E">
+              <b style="color:#78350F">Locked rule</b>
+              Company STL ≤ Owner STL + 1 grade. Highest STL of owners = ceiling.
+            </div>
+
+            <button class="btn-primary company">Submit UBO declaration</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Success -->
+      <div class="phone">
+        <div class="phone-label">DONE!</div>
+        <div class="phone-screen" style="background:linear-gradient(135deg,#D1FAE5,#A7F3D0)">
+          <div class="status-bar"><span>11:08</span><div class="right">📶 🔋</div></div>
+          <div class="s-body" style="text-align:center;justify-content:center">
+            <div class="success-icon company">🏢</div>
+            <h2 style="color:#065F46">Company registered!</h2>
+            <div class="urdu" style="color:#047857">کمپنی رجسٹرڈ ہوگئی</div>
+
+            <div style="margin:10px 0">
+              <span class="stl-mini l9"><span>9</span> Company STL 9 · Authority</span>
+            </div>
+
+            <div class="success-card">
+              <b>MobileWorld (Pvt) Ltd · active on EHB</b>
+              <p>Owner STL 9 · UBO declared · SECP + NTN cross-checked. VIP+ path open.</p>
+            </div>
+
+            <p class="sub" style="margin-top:8px">Aap ab B2B sell kar sakte hain · govt contracts ke liye eligible · VIP+ apply kar sakte hain.</p>
+
+            <button class="btn-primary gold">Apply for VIP+ (STL 10)</button>
+            <button class="btn-ghost">Continue to dashboard</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FLOW 4: APPLY FOR FRANCHISE -->
+  <!-- ============================================================ -->
+  <div class="flow" id="flow-franchise">
+
+    <div class="flow-header franchise">
+      <div class="big">🏪</div>
+      <div>
+        <h2>Apply for Franchise — 5 screens</h2>
+        <div class="sub">4-tier hierarchy (Sub → Master → Corporate → Global). 90-day training + bond + territory deed.</div>
+      </div>
+      <div class="prereq"><b>Prerequisites</b>PSS STL 9+ for Sub · STL 10 for Master+</div>
+    </div>
+
+    <div class="phones-grid">
+
+      <!-- 1. Tier selection -->
+      <div class="phone">
+        <div class="phone-label">STEP 1</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>14:00</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Tier choose</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot active" style="background:linear-gradient(90deg,#F97316,#9A3412)"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="lbl">1/5</div></div>
+          <div class="s-body">
+            <div class="illus illus-fra">🏪</div>
+            <h2>Kaunsa franchise tier?</h2>
+            <div class="urdu">کونسا فرنچائز ٹیئر</div>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:linear-gradient(135deg,#93C5FD,#60A5FA);color:#1A1A1A">🏪</div><div><b>Sub-Franchise</b><small>Tehsil · area level · Rs 2L bond</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)">🏬</div><div><b>Master Franchise</b><small>District · Rs 25L bond</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:linear-gradient(135deg,#1D4ED8,#1E3A8A)">🏢</div><div><b>Corporate Franchise</b><small>Province · Rs 5cr bond</small></div><div class="arrow">→</div></div>
+              <div class="cd" style="opacity:.6"><div class="ic" style="background:linear-gradient(135deg,#4C1D95,#2E1065)">🌍</div><div><b>Global Franchise</b><small>Multi-country · founder approval</small></div><div class="arrow">🔒</div></div>
+            </div>
+
+            <button class="btn-primary franchise">Sub-Franchise · continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Territory -->
+      <div class="phone">
+        <div class="phone-label">STEP 2</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>14:02</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Territory</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot active" style="background:linear-gradient(90deg,#F97316,#9A3412)"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="lbl">2/5</div></div>
+          <div class="s-body">
+            <div class="illus illus-territory">🗺️</div>
+            <h2>Apna territory choose karein</h2>
+            <div class="urdu">اپنا علاقہ منتخب کریں</div>
+
+            <div class="in"><span class="ic">🏙️</span><select><option>Punjab · Lahore district</option><option>Sindh · Karachi district</option><option>KP · Peshawar district</option></select></div>
+            <div class="in"><span class="ic">📍</span><select><option>Gulberg tehsil</option><option>Defence area</option><option>Model Town</option></select></div>
+
+            <div class="info-card">
+              <b>Territory analysis</b>
+              Population: 450K · GDP/capita Rs 2.8L · viability score 78/100 ✓ available
+            </div>
+
+            <div class="cards" style="margin-top:8px">
+              <div class="cd"><div class="ic" style="background:#16A34A">✓</div><div><b>No conflict</b><small>No existing franchise here</small></div><div class="right">✓</div></div>
+              <div class="cd"><div class="ic" style="background:#0066CC">📊</div><div><b>Est. monthly GMV</b><small>Rs 80L · attractive</small></div><div class="right">✓</div></div>
+            </div>
+
+            <button class="btn-primary franchise">Apply for Gulberg</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Bond -->
+      <div class="phone">
+        <div class="phone-label">STEP 3</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>14:05</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">Bond posting</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot done"></div><div class="dot active" style="background:linear-gradient(90deg,#F97316,#9A3412)"></div><div class="dot"></div><div class="dot"></div><div class="lbl">3/5</div></div>
+          <div class="s-body">
+            <div class="illus illus-bond">💰</div>
+            <h2>Bond post karein</h2>
+            <div class="urdu">بانڈ پوسٹ کریں</div>
+
+            <div class="bond-display">
+              <div class="lbl">SUB-FRANCHISE BOND</div>
+              <div class="v">Rs 2,00,000</div>
+              <small>Refundable · 7% Murabaha yield · slashable by DMO</small>
+            </div>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#FFB800;color:#1A1A1A">W</div><div><b>From EHB Wallet</b><small>Balance: Rs 3,40,000 ✓ sufficient</small></div><div class="arrow">→</div></div>
+              <div class="cd"><div class="ic" style="background:#16A34A">🏦</div><div><b>From bank transfer</b><small>JS Bank · HBL · UBL</small></div><div class="arrow">→</div></div>
+            </div>
+
+            <div class="info-card" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-color:#F59E0B;color:#92400E;margin-top:8px">
+              <b style="color:#78350F">Important</b>
+              Bond 30% slashable by DMO. Refundable after 12 months voluntary exit + no open cases.
+            </div>
+
+            <button class="btn-primary franchise">Post Rs 2L from wallet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Training -->
+      <div class="phone">
+        <div class="phone-label">STEP 4</div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>14:10</span><div class="right">📶 🔋</div></div>
+          <div class="s-head"><div class="back">←</div><div class="title">90-day training</div><div class="lang">UR</div></div>
+          <div class="progress"><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active" style="background:linear-gradient(90deg,#F97316,#9A3412)"></div><div class="dot"></div><div class="lbl">4/5</div></div>
+          <div class="s-body">
+            <div class="illus illus-training">🎓</div>
+            <h2>Training curriculum</h2>
+            <div class="urdu">تربیتی نصاب</div>
+            <p class="sub">12-week program. Online + 2 in-person workshops at Master Franchise office.</p>
+
+            <div class="cards">
+              <div class="cd"><div class="ic" style="background:#16A34A">📚</div><div><b>Week 1-2</b><small>Platform overview</small></div></div>
+              <div class="cd"><div class="ic" style="background:#0066CC">🛡️</div><div><b>Week 3-4</b><small>PSS workflows</small></div></div>
+              <div class="cd"><div class="ic" style="background:#7C3AED">📜</div><div><b>Week 5-6</b><small>CRB + STL grading</small></div></div>
+              <div class="cd"><div class="ic" style="background:#DC2626">⚖️</div><div><b>Week 7-8</b><small>DMO dispute handling</small></div></div>
+              <div class="cd"><div class="ic" style="background:#FFB800;color:#1A1A1A">💰</div><div><b>Week 9-10</b><small>Wallet operations</small></div></div>
+              <div class="cd"><div class="ic" style="background:#F97316">🗺️</div><div><b>Week 11-12</b><small>Territory-specific</small></div></div>
+            </div>
+
+            <button class="btn-primary franchise">Start training</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Success / activated -->
+      <div class="phone">
+        <div class="phone-label">ACTIVATED!</div>
+        <div class="phone-screen" style="background:linear-gradient(135deg,#FED7AA,#FDBA74)">
+          <div class="status-bar"><span>14:15</span><div class="right">📶 🔋</div></div>
+          <div class="s-body" style="text-align:center;justify-content:center">
+            <div class="success-icon franchise">🏪</div>
+            <h2 style="color:#7C2D12">Franchise activated!</h2>
+            <div class="urdu" style="color:#9A3412">فرنچائز فعال</div>
+
+            <div style="margin:10px 0">
+              <span class="stl-mini l9"><span>9</span> Franchise STL 9</span>
+            </div>
+
+            <div class="success-card">
+              <b>Sub-Franchise Gulberg · Lahore</b>
+              <p>Bond Rs 2L posted · training begins kal · territory deed on-chain</p>
+            </div>
+
+            <p class="sub" style="margin-top:8px">Aap ki territory mein sellers + buyers automatically aap ke under route honge. Commission cascade active.</p>
+
+            <button class="btn-primary franchise">Open franchise dashboard</button>
+            <button class="btn-ghost">Read territory deed</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <div style="text-align:center;font-size:11.5px;color:var(--text-3);padding:14px 0">
+    EHB Multi-Entity Onboarding · v1.0 · 4 flows · 17 mobile screens · Founder: Muhammad Rafi · May 22, 2026<br/>
+    <span style="opacity:.7">Builds on PSS Consumer Flow. Same multilingual/voice/franchise-assisted patterns.</span>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.etab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.etab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.flow').forEach(f=>f.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('flow-'+tab.dataset.flow).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>

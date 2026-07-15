@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EHB Technologies — One Platform · 38 Industries · Infinite Trust</title>
+<style>
+/* ===========================================================
+   EHB HOME — Microsoft Store inspired (MS Fluent design)
+   Brand: EHB Technologies (Pvt.) Ltd.
+   Founder: Muhammad Rafi
+   =========================================================== */
+
+:root{
+  /* EHB Brand palette (MS Fluent flavored) */
+  --ehb-blue:        #0066CC;
+  --ehb-blue-dark:   #004C99;
+  --ehb-blue-light:  #4D94DB;
+  --ehb-teal:        #00A88E;
+  --ehb-green:       #16A34A;
+  --ehb-gold:        #FFB800;
+  --ehb-purple:      #7C3AED;
+  --ehb-red:         #DC2626;
+  --ehb-pink:        #EC4899;
+  --ehb-orange:      #F97316;
+
+  /* MS Store neutrals */
+  --bg:              #F3F3F3;
+  --surface:         #FFFFFF;
+  --surface-2:       #FAFAFA;
+  --stroke:          #E5E5E5;
+  --stroke-2:        #D1D1D1;
+  --text:            #1A1A1A;
+  --text-2:          #595959;
+  --text-3:          #8A8A8A;
+
+  /* Fluent shadows */
+  --shadow-card:     0 2px 6px rgba(0,0,0,.06), 0 0 1px rgba(0,0,0,.08);
+  --shadow-hover:    0 8px 24px rgba(0,0,0,.10), 0 0 1px rgba(0,0,0,.10);
+  --shadow-hero:     0 12px 40px rgba(0,0,0,.12);
+
+  --radius-card:     12px;
+  --radius-tile:     10px;
+  --radius-pill:     999px;
+
+  --nav-width:       72px;
+  --topbar-h:        56px;
+}
+
+*{ box-sizing: border-box; }
+
+html,body{ margin:0; padding:0; }
+
+body{
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system,
+               "SF Pro Display", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ============== TOP BAR ============== */
+.topbar{
+  position: sticky; top:0; z-index: 50;
+  height: var(--topbar-h);
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--stroke);
+  display: flex; align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+}
+.topbar .brand{
+  display:flex; align-items:center; gap:10px;
+  font-weight: 600; font-size: 14px;
+}
+.topbar .brand-mark{
+  width: 28px; height:28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--ehb-blue) 0%, var(--ehb-teal) 100%);
+  display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0,102,204,.35);
+}
+.topbar .brand-text small{
+  display:block; color: var(--text-3);
+  font-weight: 400; font-size: 11px;
+  margin-top: -1px;
+}
+.search{
+  flex: 0 1 560px;
+  margin: 0 auto;
+  height: 36px;
+  background: var(--surface);
+  border: 1px solid var(--stroke-2);
+  border-radius: 6px;
+  display:flex; align-items:center;
+  padding: 0 12px; gap:10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.search:hover{ border-color: var(--ehb-blue-light); }
+.search:focus-within{
+  border-color: var(--ehb-blue);
+  box-shadow: 0 0 0 2px rgba(0,102,204,.18);
+}
+.search input{
+  flex:1; border:none; outline:none;
+  background: transparent; font-size: 13.5px;
+  color: var(--text);
+}
+.search svg{ color: var(--text-3); flex-shrink:0; }
+.topbar .right{ display:flex; align-items:center; gap:6px; margin-left:auto; }
+.icon-btn{
+  width: 34px; height: 34px; border-radius: 6px;
+  display: grid; place-items: center; cursor: pointer;
+  color: var(--text-2); border: none; background: transparent;
+  transition: background .15s;
+}
+.icon-btn:hover{ background: rgba(0,0,0,.05); color: var(--text); }
+
+/* ============== LAYOUT ============== */
+.shell{ display: grid; grid-template-columns: var(--nav-width) 1fr; min-height: calc(100vh - var(--topbar-h)); }
+
+/* ============== SIDEBAR ============== */
+.sidenav{
+  position: sticky; top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-right: 1px solid var(--stroke);
+  display:flex; flex-direction: column;
+  padding: 10px 0;
+  gap: 4px;
+}
+.nav-item{
+  display:flex; flex-direction: column; align-items:center;
+  gap: 4px;
+  padding: 10px 4px;
+  margin: 2px 8px; border-radius: 8px;
+  cursor: pointer; color: var(--text-2);
+  font-size: 10.5px; text-align:center;
+  position: relative;
+  transition: background .15s, color .15s;
+}
+.nav-item:hover{ background: rgba(0,0,0,.05); color: var(--text); }
+.nav-item.active{ color: var(--ehb-blue); background: rgba(0,102,204,.10); font-weight: 600; }
+.nav-item.active::before{
+  content:""; position:absolute; left:-8px; top: 18px; bottom: 18px;
+  width: 3px; background: var(--ehb-blue); border-radius: 2px;
+}
+.nav-item svg{ width: 20px; height: 20px; }
+
+/* ============== CONTENT ============== */
+.content{ padding: 14px 20px 40px; max-width: 1600px; }
+
+/* ============== HERO ============== */
+.hero{
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.hero-main{
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  height: 480px;
+  background:
+    radial-gradient(ellipse at top right, rgba(255,184,0,.15), transparent 50%),
+    linear-gradient(135deg, #0066CC 0%, #004C99 50%, #002A5C 100%);
+  box-shadow: var(--shadow-hero);
+  color: #fff;
+  padding: 48px 56px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hero-main::before{
+  content:""; position: absolute; right: -80px; top: -80px;
+  width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-main::after{
+  content:""; position:absolute; right: 40px; top: 50%; transform: translateY(-50%);
+  width: 360px; height: 360px;
+  background:
+    radial-gradient(circle at center, rgba(0,168,142,.4), transparent 70%),
+    conic-gradient(from 0deg, #00A88E, #0066CC, #FFB800, #7C3AED, #00A88E);
+  border-radius: 50%;
+  opacity: .25;
+  filter: blur(20px);
+  pointer-events: none;
+}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.28);
+  font-size: 11.5px; font-weight: 600; letter-spacing: .3px;
+  width: fit-content; margin-bottom: 14px;
+  backdrop-filter: blur(8px);
+}
+.hero-title{
+  font-size: 44px; font-weight: 700; line-height: 1.1;
+  margin: 0 0 12px; max-width: 620px;
+  letter-spacing: -.5px;
+}
+.hero-sub{
+  font-size: 16px; max-width: 540px; opacity: .9;
+  margin: 0 0 26px; line-height: 1.55;
+}
+.hero-stats{
+  display: flex; gap: 28px; margin-bottom: 30px;
+}
+.hero-stat strong{ display:block; font-size: 26px; font-weight: 700; }
+.hero-stat span{ font-size: 12px; opacity: .8; }
+.hero-cta{
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 11px 26px; border-radius: 6px;
+  background: #fff; color: var(--ehb-blue-dark);
+  font-weight: 600; font-size: 14px;
+  border: none; cursor: pointer;
+  width: fit-content;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18);
+  transition: transform .15s, box-shadow .15s;
+}
+.hero-cta:hover{ transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,.22); }
+.hero-cta.secondary{
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.35);
+  margin-left: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.hero-side{ display:flex; flex-direction: column; gap: 14px; }
+.hero-tile{
+  position: relative;
+  flex: 1;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  padding: 22px;
+  color:#fff;
+  cursor: pointer;
+  transition: transform .2s;
+}
+.hero-tile:hover{ transform: translateY(-2px); }
+.hero-tile h3{ margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+.hero-tile p{ margin: 0; font-size: 12.5px; opacity: .92; line-height: 1.5; }
+.hero-tile .tile-icon{
+  position:absolute; right: -10px; bottom: -10px;
+  width: 130px; height: 130px; opacity: .25;
+}
+.tile-ai{ background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%); }
+.tile-franchise{ background: linear-gradient(135deg, #16A34A 0%, #047857 100%); }
+
+/* ============== SECTIONS ============== */
+.section{ margin: 32px 0 8px; }
+.section-head{
+  display:flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-title{
+  font-size: 22px; font-weight: 700; margin:0;
+  display:flex; align-items:center; gap: 8px;
+}
+.section-title svg{ color: var(--ehb-blue); }
+.section-link{
+  font-size: 12.5px; color: var(--ehb-blue); cursor: pointer;
+  font-weight: 600; display:flex; align-items:center; gap:4px;
+}
+.section-link:hover{ text-decoration: underline; }
+
+/* ============== INDUSTRY GRID (like trending tiles) ============== */
+.industry-grid{
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+}
+.industry-card{
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-tile);
+  padding: 18px 14px;
+  display:flex; flex-direction: column; align-items:center;
+  gap: 10px; cursor: pointer; text-align: center;
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+  position: relative;
+  overflow: hidden;
+}
+.industry-card:hover{
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+}
+.industry-icon{
+  width: 56px; height: 56px; border-radius: 14px;
+  display: grid; place-items: center;
+  font-size: 28px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,.10);
+}
+.industry-card h4{ margin:0; font-size: 12.5px; font-weight: 600; line-height: 1.25; }
+.industry-card small{ color: var(--text-3); font-size: 10.5px; }
+.industry-card .badge-stl{
+  position: absolute; top: 8px; right: 8px;
+  font-size: 9px; font-weight: 700;
+  padding: 2px 6px; border-radius: 4px;
+  background: var(--ehb-gold); color: #1A1A1A;
+}
+
+/* ============== DEPARTMENT ROW ============== */
+.dept-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.dept-card{
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform .18s, box-shadow .18s;
+  min-height: 160px;
+}
+.dept-card:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.dept-card .dept-emblem{
+  width: 44px; height: 44px; border-radius: 10px;
+  display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.12);
+}
+.dept-card h4{ margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+.dept-card .dept-tag{ font-size: 11px; color: var(--text-3); font-weight: 500; margin-bottom: 8px; }
+.dept-card p{ margin: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.55; }
+.dept-card .dept-flow{
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--g1), var(--g2));
+}
+
+/* ============== STL LEVELS (like horizontal rail) ============== */
+.stl-grid{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.stl-tile{
+  border-radius: var(--radius-tile);
+  padding: 18px 16px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .2s;
+  min-height: 150px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.stl-tile:hover{ transform: translateY(-3px); }
+.stl-tile .stl-grade{
+  font-size: 28px; font-weight: 800; letter-spacing: -.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.stl-tile .stl-name{ font-size: 12px; font-weight: 600; opacity: .9; margin-top: -4px; }
+.stl-tile .stl-desc{ font-size: 11px; opacity: .85; line-height: 1.4; margin-top: 8px; }
+.stl-tile .stl-score{
+  position: absolute; top: 14px; right: 14px;
+  font-size: 10px; padding: 3px 8px;
+  background: rgba(255,255,255,.20); border-radius: 10px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+.stl-e{   background: linear-gradient(135deg, #6B7280, #374151); }
+.stl-d{   background: linear-gradient(135deg, #D97706, #B45309); }
+.stl-c{   background: linear-gradient(135deg, #0891B2, #0E7490); }
+.stl-b{   background: linear-gradient(135deg, #0066CC, #004C99); }
+.stl-a{   background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+.stl-vip{ background: linear-gradient(135deg, #FFB800, #B45309); position: relative; }
+.stl-vip::after{
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.3), transparent 50%);
+  pointer-events:none;
+}
+
+/* ============== FRANCHISE PYRAMID ============== */
+.franchise-section{
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F4F8 100%);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-card);
+  padding: 32px 36px;
+  margin: 28px 0;
+  display:grid; grid-template-columns: 1fr 1.2fr; gap: 36px;
+  align-items: center;
+}
+.franchise-section h2{
+  margin: 0 0 8px; font-size: 26px; font-weight: 700; letter-spacing: -.4px;
+}
+.franchise-section .sub{ color: var(--text-2); font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+.franchise-section .perks{ list-style: none; padding: 0; margin: 0; display:grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.franchise-section .perks li{
+  font-size: 12.5px; color: var(--text); display:flex; align-items: center; gap: 8px;
+}
+.franchise-section .perks li::before{
+  content:"✓"; color: var(--ehb-green); font-weight: 800; font-size: 13px;
+}
+
+.franchise-pyramid{
+  display: flex; flex-direction: column-reverse; gap: 8px;
+}
+.fp-row{
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: #fff;
+  display:flex; justify-content: space-between; align-items: center;
+  box-shadow: var(--shadow-card);
+}
+.fp-row strong{ font-size: 14px; }
+.fp-row small{ font-size: 11px; opacity: .9; }
+.fp-1{ background: linear-gradient(135deg, #93C5FD, #60A5FA); width: 60%; align-self: center;}
+.fp-2{ background: linear-gradient(135deg, #3B82F6, #2563EB); width: 75%; align-self: center;}
+.fp-3{ background: linear-gradient(135deg, #1D4ED8, #1E3A8A); width: 90%; align-self: center;}
+.fp-4{ background: linear-gradient(135deg, #4C1D95, #2E1065); width: 100%; align-self: center;}
+
+/* ============== TWO-COLUMN FEATURE ROW ============== */
+.feature-row{
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.feature-card{
+  border-radius: var(--radius-card);
+  padding: 28px 30px;
+  color:#fff; position: relative; overflow:hidden;
+  min-height: 220px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+.feature-card:hover{ transform: translateY(-2px); }
+.feature-card .tag{
+  display:inline-block; padding: 3px 10px; border-radius: 12px;
+  background: rgba(255,255,255,.20); font-size: 10.5px; font-weight: 700;
+  margin-bottom: 12px; backdrop-filter: blur(6px); letter-spacing: .3px;
+}
+.feature-card h3{ font-size: 22px; font-weight: 700; margin: 0 0 8px; max-width: 78%; }
+.feature-card p{ font-size: 13px; opacity: .92; margin: 0 0 16px; max-width: 78%; line-height: 1.55; }
+.feature-card .btn-ghost{
+  display:inline-flex; align-items:center; gap:6px;
+  padding: 8px 16px; border-radius: 6px;
+  background: rgba(255,255,255,.18); color: #fff;
+  border: 1px solid rgba(255,255,255,.35);
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+.feature-card .deco{
+  position:absolute; right: -30px; bottom: -30px; width: 220px; height: 220px;
+  opacity: .15;
+}
+.fc-ai{ background: linear-gradient(135deg, #7C3AED, #5B21B6 60%, #2E1065); }
+.fc-blockchain{ background: linear-gradient(135deg, #0F766E, #064E3B); }
+.fc-wallet{ background: linear-gradient(135deg, #EA580C, #9A3412); }
+.fc-global{ background: linear-gradient(135deg, #BE185D, #831843); }
+
+/* ============== INVESTOR PANEL ============== */
+.investor{
+  margin: 36px 0 16px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top left, rgba(255,184,0,.2), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(0,168,142,.18), transparent 50%),
+    linear-gradient(135deg, #0B1220 0%, #0F1A33 50%, #1A0F2E 100%);
+  color: #fff;
+  padding: 40px 44px;
+  position: relative;
+}
+.investor::before{
+  content:""; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 80%);
+}
+.investor-head{ display:flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.investor-head .pill{
+  padding: 4px 12px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--ehb-gold), #F59E0B);
+  color: #1A1A1A; font-weight: 700; font-size: 11px; letter-spacing: .5px;
+}
+.investor h2{ font-size: 32px; font-weight: 800; margin: 0 0 8px; letter-spacing: -.5px; }
+.investor .lede{ font-size: 14.5px; max-width: 760px; opacity: .9; margin: 0 0 26px; line-height: 1.65; }
+.kpi-grid{
+  display:grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+  position: relative;
+}
+.kpi{
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  padding: 16px 18px;
+  backdrop-filter: blur(12px);
+}
+.kpi .val{ font-size: 26px; font-weight: 800; letter-spacing: -.4px;
+  background: linear-gradient(90deg, #FFB800, #FDE68A);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.kpi .lbl{ font-size: 11.5px; opacity: .8; margin-top: 2px; }
+.investor-grid2{
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px;
+  margin-top: 28px;
+}
+.invest-list{ list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.invest-list li{
+  display:flex; gap: 12px; align-items: flex-start;
+  font-size: 13px; line-height: 1.5; opacity: .94;
+}
+.invest-list .bullet{
+  flex-shrink:0; width: 22px; height:22px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--ehb-gold), #B45309);
+  color: #1A1A1A; font-weight: 800; font-size: 11px;
+  display:grid; place-items:center; margin-top: 1px;
+}
+.invest-cta{
+  display: flex; gap: 10px; margin-top: 22px;
+}
+.invest-cta .btn-gold{
+  background: linear-gradient(90deg, #FFB800, #F59E0B);
+  color: #1A1A1A; border: none; padding: 12px 22px;
+  border-radius: 6px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255,184,0,.30);
+}
+.invest-cta .btn-outline{
+  background: rgba(255,255,255,.08); color: #fff;
+  border: 1px solid rgba(255,255,255,.30);
+  padding: 12px 22px; border-radius: 6px; font-weight: 600; font-size: 13.5px; cursor: pointer;
+}
+
+.investor-visual{
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+.iv-title{ font-size: 12.5px; opacity:.8; margin-bottom: 12px; font-weight: 600; letter-spacing: .3px; }
+.iv-bar{
+  display:flex; align-items: center; gap: 10px; margin: 8px 0;
+  font-size: 12px;
+}
+.iv-bar .name{ width: 110px; opacity: .9; }
+.iv-bar .track{
+  flex:1; height: 8px; border-radius: 4px;
+  background: rgba(255,255,255,.10); overflow: hidden;
+}
+.iv-bar .fill{ height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--ehb-teal), var(--ehb-blue-light)); }
+.iv-bar .num{ width: 50px; text-align: right; font-weight: 700; opacity:.95; }
+
+/* ============== CATEGORY CHIPS ============== */
+.chips{ display:flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.chip{
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  background: var(--surface); border: 1px solid var(--stroke);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  color: var(--text-2);
+  transition: all .15s;
+}
+.chip:hover{ border-color: var(--ehb-blue); color: var(--ehb-blue); }
+.chip.active{ background: var(--ehb-blue); color: #fff; border-color: var(--ehb-blue); }
+
+/* ============== SERVICES (must-have, like MS Store rows) ============== */
+.services-grid{
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+}
+.svc-card{
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-tile);
+  padding: 16px; cursor: pointer;
+  display:flex; gap: 12px;
+  transition: transform .18s, box-shadow .18s;
+}
+.svc-card:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.svc-icon{
+  width: 48px; height: 48px; border-radius: 10px;
+  display: grid; place-items: center;
+  color: #fff; flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0,0,0,.10);
+}
+.svc-card h5{ margin: 0 0 2px; font-size: 13px; font-weight: 600; }
+.svc-card .meta{ font-size: 11px; color: var(--text-3); }
+.svc-card .price{ font-size: 11.5px; color: var(--ehb-green); font-weight: 600; margin-top: 4px; }
+
+/* ============== COLLECTIONS (like MS Store bottom banners) ============== */
+.collections{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  margin-top: 12px;
+}
+.col-card{
+  border-radius: var(--radius-card);
+  height: 200px; padding: 22px; color:#fff;
+  cursor: pointer; position: relative; overflow: hidden;
+  display:flex; flex-direction: column; justify-content: flex-end;
+  transition: transform .2s;
+}
+.col-card:hover{ transform: translateY(-3px); }
+.col-card h4{ font-size: 18px; font-weight: 700; margin: 0; }
+.col-card small{ font-size: 11.5px; opacity: .9; margin-top: 4px; display: block; }
+.col-1{ background: linear-gradient(160deg, #1E3A8A 0%, #0F172A 100%); }
+.col-2{ background: linear-gradient(160deg, #14532D 0%, #052e16 100%); }
+.col-3{ background: linear-gradient(160deg, #7C2D12 0%, #431407 100%); }
+.col-4{ background: linear-gradient(160deg, #581C87 0%, #2E1065 100%); }
+.col-card::before{
+  content:""; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 70% 20%, rgba(255,255,255,.18), transparent 50%),
+    radial-gradient(circle at 30% 80%, rgba(255,255,255,.10), transparent 50%);
+}
+.col-deco{
+  position:absolute; top: 18px; right: 18px;
+  width: 60px; height: 60px; opacity:.55;
+}
+
+/* ============== FOOTER ============== */
+.footer{
+  margin: 50px 0 0; padding: 24px 0 0;
+  border-top: 1px solid var(--stroke);
+  display: flex; flex-direction: column; gap: 12px;
+  color: var(--text-3); font-size: 11.5px;
+}
+.footer .row{ display:flex; gap: 20px; flex-wrap: wrap; }
+.footer a{ color: var(--text-2); text-decoration: none; cursor: pointer; }
+.footer a:hover{ color: var(--ehb-blue); }
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 1280px){
+  .industry-grid{ grid-template-columns: repeat(6, 1fr); }
+  .stl-grid{ grid-template-columns: repeat(3, 1fr); }
+  .services-grid{ grid-template-columns: repeat(3, 1fr); }
+  .kpi-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 980px){
+  .hero{ grid-template-columns: 1fr; }
+  .hero-main{ height: auto; padding: 32px; }
+  .hero-title{ font-size: 32px; }
+  .dept-grid{ grid-template-columns: repeat(2, 1fr); }
+  .feature-row{ grid-template-columns: 1fr; }
+  .franchise-section{ grid-template-columns: 1fr; }
+  .investor-grid2{ grid-template-columns: 1fr; }
+  .collections{ grid-template-columns: repeat(2, 1fr); }
+}
+
+/* small SVG circle pattern element used inside hero-tile */
+.tile-icon svg{ width: 100%; height:100%; }
+</style>
+</head>
+<body>
+
+<!-- ============== TOP BAR ============== -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">E</div>
+    <div class="brand-text">
+      <div>EHB Technologies</div>
+      <small>Education · Health · Business</small>
+    </div>
+  </div>
+
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="text" placeholder="Search industries, services, providers, jobs…" />
+  </div>
+
+  <div class="right">
+    <button class="icon-btn" title="Wallet">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+    </button>
+    <button class="icon-btn" title="Notifications">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    </button>
+    <button class="icon-btn" title="Profile">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============== SHELL ============== -->
+<div class="shell">
+
+  <!-- ===== Sidebar ===== -->
+  <nav class="sidenav">
+    <div class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
+      Home
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Industries
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01M9 13h.01M9 17h.01M14 9h.01M14 13h.01M14 17h.01"/></svg>
+      Franchise
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14 14 0 0 1 0 20M12 2a14 14 0 0 0 0 20M2 12h20"/></svg>
+      STL
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 14h4"/></svg>
+      Wallet
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Z"/><circle cx="12" cy="10" r="3"/></svg>
+      Jobs
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8"/></svg>
+      Investors
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      Library
+    </div>
+  </nav>
+
+  <!-- ===== Main Content ===== -->
+  <main class="content">
+
+    <!-- ====== HERO ====== -->
+    <section class="hero">
+      <div class="hero-main">
+        <span class="hero-badge">★ EHB TECHNOLOGIES (PVT.) LTD.</span>
+        <h1 class="hero-title">One Platform.<br/>38 Industries.<br/>Infinite Trust.</h1>
+        <p class="hero-sub">
+          Pakistan's first trust-graded super-platform unifying Education, Health
+          and Business — powered by AI, secured by blockchain, governed by a
+          7-tier DMO, monetized through a 4-level franchise network.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>38</strong><span>Industries</span></div>
+          <div class="hero-stat"><strong>9</strong><span>Core Departments</span></div>
+          <div class="hero-stat"><strong>6</strong><span>STL Trust Levels</span></div>
+          <div class="hero-stat"><strong>4-Tier</strong><span>Franchise Model</span></div>
+        </div>
+        <div>
+          <button class="hero-cta">
+            Explore Platform
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="hero-cta secondary">For Investors</button>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-tile tile-ai">
+          <h3>EHB AI Marketplace</h3>
+          <p>1000+ specialized AI agents, multilingual assistants, voice commands, smart routing. AI in every endpoint.</p>
+          <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2a3 3 0 0 0-3 3v1.5a3 3 0 0 0-3 3V12a3 3 0 0 0 3 3v1.5a3 3 0 0 0 6 0V15a3 3 0 0 0 3-3V9.5a3 3 0 0 0-3-3V5a3 3 0 0 0-3-3Z"/>
+            <path d="M9 9h6M9 13h6"/>
+          </svg>
+        </div>
+        <div class="hero-tile tile-franchise">
+          <h3>Franchise Network</h3>
+          <p>Sub-franchise → Master → Corporate. Recurring revenue, regional governance, plug-and-play deployment.</p>
+          <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 12h.01M9 16h.01M14 12h.01M14 16h.01"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== INDUSTRIES ====== -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Industries on EHB
+        </h2>
+        <span class="section-link">See all 38 →</span>
+      </div>
+
+      <div class="chips">
+        <span class="chip active">All</span>
+        <span class="chip">Education</span>
+        <span class="chip">Health</span>
+        <span class="chip">Business</span>
+        <span class="chip">Skills & Jobs</span>
+        <span class="chip">Public Sector</span>
+        <span class="chip">Lifestyle</span>
+      </div>
+
+      <div class="industry-grid">
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)">🎓</div><h4>Education</h4><small>OBE/OEE</small><span class="badge-stl">STL</span></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#EF4444,#B91C1C)">⚕️</div><h4>Health</h4><small>WMS</small><span class="badge-stl">STL</span></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#10B981,#065F46)">🛒</div><h4>GoSellr</h4><small>Marketplace</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#F59E0B,#92400E)">⚖️</div><h4>Law (OLS)</h4><small>Legal Aid</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#8B5CF6,#5B21B6)">📚</div><h4>Books (WAPOS)</h4><small>Publishing</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#EC4899,#9D174D)">📺</div><h4>EHB Tube</h4><small>Video</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#06B6D4,#155E75)">🌐</div><h4>EHB Ads</h4><small>SEO/SEM</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#F97316,#9A3412)">📈</div><h4>SOT</h4><small>Trading</small></div>
+
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#14B8A6,#115E59)">🏠</div><h4>Real Estate</h4><small>Property</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#0EA5E9,#075985)">🚗</div><h4>Auto & Rental</h4><small>Vehicles</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#84CC16,#3F6212)">🌾</div><h4>Agriculture</h4><small>Farming</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#6366F1,#3730A3)">💻</div><h4>IT Services</h4><small>Tech</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#A855F7,#6B21A8)">🎨</div><h4>Creative</h4><small>Design</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#22D3EE,#0E7490)">🚚</div><h4>Logistics</h4><small>Delivery</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FB7185,#9F1239)">🍽️</div><h4>Food (HMS)</h4><small>Halal</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FBBF24,#B45309)">💰</div><h4>Finance</h4><small>Islamic</small></div>
+
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#34D399,#047857)">🏗️</div><h4>Construction</h4><small>Build</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#60A5FA,#1E40AF)">🛂</div><h4>Travel & Visa</h4><small>Tourism</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#F472B6,#BE185D)">💄</div><h4>Beauty</h4><small>Wellness</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#94A3B8,#475569)">🛡️</div><h4>Security</h4><small>Guards</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FCD34D,#92400E)">⚡</div><h4>Energy</h4><small>Solar</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#A78BFA,#5B21B6)">🎭</div><h4>Events</h4><small>Weddings</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FB923C,#7C2D12)">🔧</div><h4>Home Repair</h4><small>Services</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#4ADE80,#15803D)">🐄</div><h4>Livestock</h4><small>Dairy</small></div>
+
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#67E8F9,#0E7490)">🚿</div><h4>Cleaning</h4><small>Services</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#F9A8D4,#9D174D)">👗</div><h4>Fashion</h4><small>Apparel</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#86EFAC,#15803D)">🌳</div><h4>Environment</h4><small>Recycling</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#7DD3FC,#0369A1)">🏊</div><h4>Sports</h4><small>Fitness</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FDA4AF,#9F1239)">👶</div><h4>Childcare</h4><small>Daycare</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#C4B5FD,#5B21B6)">🧓</div><h4>Elder Care</h4><small>Senior</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FCA5A5,#B91C1C)">🐕</div><h4>Pet Care</h4><small>Vet</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FDE68A,#A16207)">📰</div><h4>News & Media</h4><small>EHB News</small></div>
+
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#A7F3D0,#047857)">🧪</div><h4>Lab Services</h4><small>Testing</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#BFDBFE,#1D4ED8)">📦</div><h4>Wholesale</h4><small>B2B</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#DDD6FE,#6D28D9)">🏛️</div><h4>Gov Services</h4><small>Public</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FBCFE8,#BE185D)">🎤</div><h4>Translation</h4><small>Language</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#BAE6FD,#075985)">🛠️</div><h4>Skills (JPS)</h4><small>Hiring</small></div>
+        <div class="industry-card"><div class="industry-icon" style="background:linear-gradient(135deg,#FED7AA,#C2410C)">⛪</div><h4>Religious</h4><small>Madaris</small></div>
+      </div>
+    </section>
+
+    <!-- ====== CORE DEPARTMENTS ====== -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a14 14 0 0 1 0 20M12 2a14 14 0 0 0 0 20"/></svg>
+          Core Departments — the EHB Architecture
+        </h2>
+        <span class="section-link">Documentation →</span>
+      </div>
+
+      <div class="dept-grid">
+        <div class="dept-card" style="--g1:#0066CC;--g2:#00A88E">
+          <div class="dept-emblem" style="background:linear-gradient(135deg,#0066CC,#004C99)">PSS</div>
+          <h4>Personal Security Score</h4>
+          <div class="dept-tag">Gate 1 · KYC & Identity</div>
+          <p>L0–L10 verification: CNIC + NADRA, OTP, liveness, video KYC, KYB, AML — every user passes through PSS first.</p>
+          <div class="dept-flow"></div>
+        </div>
+
+        <div class="dept-card" style="--g1:#16A34A;--g2:#FFB800">
+          <div class="dept-emblem" style="background:linear-gradient(135deg,#16A34A,#047857)">CRB</div>
+          <h4>Credential & Refill Bureau</h4>
+          <div class="dept-tag">Gate 2 · Skills & Certs</div>
+          <p>Exam → certification → physical verification → refill cycles. Validated against HEC · PMDC · PSQCA · ICAP · PTA · FBR · DRAP.</p>
+          <div class="dept-flow"></div>
+        </div>
+
+        <div class="dept-card" style="--g1:#FFB800;--g2:#F97316">
+          <div class="dept-emblem" style="background:linear-gradient(135deg,#FFB800,#B45309)">STL</div>
+          <h4>Service Trust Level</h4>
+          <div class="dept-tag">Trust Grading</div>
+          <p>6-grade trust system (E → VIP+). Drives matching priority, commission rates, visibility — and customer confidence.</p>
+          <div class="dept-flow"></div>
+        </div>
+
+        <div class="dept-card" style="--g1:#7C3AED;--g2:#0066CC">
+          <div class="dept-emblem" style="background:linear-gradient(135deg,#7C3AED,#5B21B6)">JPS</div>
+          <h4>Jobs Platform & Skills</h4>
+          <div class="dept-tag">Workforce</div>
+          <p>AI-matched hiring, contract templates, inspector routing, GPS-verified work, auto-disbursement via Wallet.</p>
+          <div class="dept-flow"></div>
+        </div>
+
+        <div class="dept-card" style="--g1:#DC2626;--g2:#7C3AED">
+          <div class="dept-emblem" style="background:linear-gradient(135deg,#DC2626,#991B1B)">DMO</div>
+          <h4>Digital Management Office</h4>
+          <div class="dept-tag">Governance Brain</div>
+          <p>7-tier escalation queue, slashing matrix, immutable audit trail, kill switches per region — AI + human officers.</p>
+          <div class="dept-flow"></div>
+        </div>
+
+        <div class="dept-card" style="--g1:#F97316;--g2:#FFB800">
+          <div class="dept-emblem" style="background:linear-gradient(135deg,#F97316,#9A3412)">WAL</div>
+          <h4>EHB Wallet</h4>
+          <div class="dept-tag">Money Layer</div>
+          <p>Multi-currency, EHBGC token, escrow, instant settlement, JazzCash/Easypaisa/Bank integration, Shariah-compliant rails.</p>
+          <div class="dept-flow"></div>
+        </div>
+
+        <div class="dept-card" style="--g1:#16A34A;--g2:#0066CC">
+          <div class="dept-emblem" style="background:linear-gradient(135deg,#0F766E,#064E3B)">FRA</div>
+          <h4>Franchise Network</h4>
+          <div class="dept-tag">Revenue Engine</div>
+          <p>4-tier hierarchy: Sub → Master → Corporate → Global. Regional governance + recurring commission split.</p>
+          <div class="dept-flow"></div>
+        </div>
+
+        <div class="dept-card" style="--g1:#7C3AED;--g2:#EC4899">
+          <div class="dept-emblem" style="background:linear-gradient(135deg,#7C3AED,#5B21B6)">AI</div>
+          <h4>AI Marketplace</h4>
+          <div class="dept-tag">Intelligence Layer</div>
+          <p>Specialized AI agents per industry, voice & icon-first navigation, multilingual (Urdu/English/regional), accessibility-native.</p>
+          <div class="dept-flow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== STL TRUST LEVELS ====== -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8"/></svg>
+          Service Trust Levels (STL)
+        </h2>
+        <span class="section-link">How STL is calculated →</span>
+      </div>
+
+      <div class="stl-grid">
+        <div class="stl-tile stl-e">
+          <span class="stl-score">0–20</span>
+          <div>
+            <div class="stl-grade">E</div>
+            <div class="stl-name">Entry</div>
+          </div>
+          <div class="stl-desc">New providers · basic PSS L1 · limited visibility</div>
+        </div>
+        <div class="stl-tile stl-d">
+          <span class="stl-score">21–40</span>
+          <div>
+            <div class="stl-grade">D</div>
+            <div class="stl-name">Developing</div>
+          </div>
+          <div class="stl-desc">5+ jobs done · CRB exam passed · local listing</div>
+        </div>
+        <div class="stl-tile stl-c">
+          <span class="stl-score">41–60</span>
+          <div>
+            <div class="stl-grade">C</div>
+            <div class="stl-name">Certified</div>
+          </div>
+          <div class="stl-desc">Physical verification · regional matching priority</div>
+        </div>
+        <div class="stl-tile stl-b">
+          <span class="stl-score">61–80</span>
+          <div>
+            <div class="stl-grade">B</div>
+            <div class="stl-name">Bonded</div>
+          </div>
+          <div class="stl-desc">High repeat rate · franchise endorsement · lower commission</div>
+        </div>
+        <div class="stl-tile stl-a">
+          <span class="stl-score">81–95</span>
+          <div>
+            <div class="stl-grade">A</div>
+            <div class="stl-name">Authority</div>
+          </div>
+          <div class="stl-desc">Senior expert · national visibility · admin endorsement</div>
+        </div>
+        <div class="stl-tile stl-vip">
+          <span class="stl-score">96–100</span>
+          <div>
+            <div class="stl-grade">VIP+</div>
+            <div class="stl-name">Elite</div>
+          </div>
+          <div class="stl-desc">Blockchain-anchored · global reach · featured everywhere</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FRANCHISE PYRAMID ====== -->
+    <section class="franchise-section">
+      <div>
+        <h2>The 4-Tier Franchise Model</h2>
+        <p class="sub">
+          EHB monetizes through a regional franchise hierarchy. Every transaction
+          in every industry triggers a commission split — creating recurring
+          revenue for franchise owners and predictable income for the platform.
+        </p>
+        <ul class="perks">
+          <li>Recurring transaction commissions</li>
+          <li>Territory exclusivity rights</li>
+          <li>White-label deployment in 7 days</li>
+          <li>Auto-routed dispute escalation</li>
+          <li>Local-language admin dashboards</li>
+          <li>Built-in PSS · CRB · DMO toolset</li>
+        </ul>
+      </div>
+      <div class="franchise-pyramid">
+        <div class="fp-row fp-1"><strong>Sub-Franchise</strong><small>City · Tehsil</small></div>
+        <div class="fp-row fp-2"><strong>Master Franchise</strong><small>District · 5–10 sub units</small></div>
+        <div class="fp-row fp-3"><strong>Corporate Franchise</strong><small>Province · Country</small></div>
+        <div class="fp-row fp-4"><strong>Global Franchise</strong><small>Region · Multi-country</small></div>
+      </div>
+    </section>
+
+    <!-- ====== ADVANCED FEATURES ====== -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>
+          Advanced Capabilities
+        </h2>
+        <span class="section-link">Tech specs →</span>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-card fc-ai">
+          <span class="tag">AI-NATIVE</span>
+          <h3>1000+ AI agents, voice-first, multilingual</h3>
+          <p>Urdu + English + regional languages. Voice commands, icon-first UI for non-literate users, smart suggestions in every flow, accessibility-first by design.</p>
+          <button class="btn-ghost">Try AI assistant →</button>
+        </div>
+        <div class="feature-card fc-blockchain">
+          <span class="tag">BLOCKCHAIN</span>
+          <h3>Certificates, ledgers & audit anchored on-chain</h3>
+          <p>CRB certificates carry QR + blockchain hash. DMO audit trail immutable. EHBGC token rewards loyalty. Tamper-proof from day one.</p>
+          <button class="btn-ghost">View on explorer →</button>
+        </div>
+        <div class="feature-card fc-wallet">
+          <span class="tag">FINANCE</span>
+          <h3>Shariah-compliant Wallet · Escrow · Settlement</h3>
+          <p>JazzCash · Easypaisa · Bank rails · EHBGC token. Instant escrow release on milestone. Multi-currency. Compliant from Pakistan to GCC.</p>
+          <button class="btn-ghost">Wallet overview →</button>
+        </div>
+        <div class="feature-card fc-global">
+          <span class="tag">GLOBAL</span>
+          <h3>Pakistan-first. Built for the world.</h3>
+          <p>Phase 1: Pakistan · Phase 2: UAE & GCC · Phase 3: SE Asia & Global. Native Arabic, Urdu, English. Region-specific compliance modules ready.</p>
+          <button class="btn-ghost">Expansion roadmap →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== INVESTOR PANEL ====== -->
+    <section class="investor">
+      <div class="investor-head">
+        <span class="pill">FOR INVESTORS</span>
+      </div>
+      <h2>Why EHB is a generational opportunity.</h2>
+      <p class="lede">
+        We're not building an app. We're building the <strong>trust
+        infrastructure</strong> for 38 industries across 240M+ Pakistanis —
+        with a moat made of verified identities, certified skills, regulated
+        compliance, and a self-reinforcing franchise revenue model.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val">240M+</div><div class="lbl">Pakistan addressable population</div></div>
+        <div class="kpi"><div class="val">$48B</div><div class="lbl">TAM across 38 industries</div></div>
+        <div class="kpi"><div class="val">38</div><div class="lbl">Industries unified · one wallet</div></div>
+        <div class="kpi"><div class="val">4-Tier</div><div class="lbl">Franchise revenue model</div></div>
+        <div class="kpi"><div class="val">100%</div><div class="lbl">KYC + AML + Shariah-compliant</div></div>
+      </div>
+
+      <div class="investor-grid2">
+        <ul class="invest-list">
+          <li><span class="bullet">1</span><div><strong>Unique moat.</strong> No competitor unifies KYC + skill certification + governance + commerce in one stack. PSS+CRB+STL+DMO is uncloneable.</div></li>
+          <li><span class="bullet">2</span><div><strong>Recurring revenue.</strong> 4-tier franchise commission on every transaction in every industry — compounding monthly.</div></li>
+          <li><span class="bullet">3</span><div><strong>Regulator-aligned.</strong> Native integration with HEC, PMDC, PSQCA, ICAP, PTA, FBR, DRAP, NADRA. Compliance is a feature, not friction.</div></li>
+          <li><span class="bullet">4</span><div><strong>AI-native economics.</strong> Built-in AI agents replace 70% of typical platform ops cost — margins compound as scale grows.</div></li>
+          <li><span class="bullet">5</span><div><strong>Token economy.</strong> EHBGC token + blockchain audit anchor lock in network effects across providers, buyers, franchises.</div></li>
+          <li><span class="bullet">6</span><div><strong>Defensible expansion.</strong> Pakistan → GCC → SE Asia. Compliance modules ship region-by-region; the core platform stays one.</div></li>
+        </ul>
+
+        <div class="investor-visual">
+          <div class="iv-title">Projected revenue mix (Year 3)</div>
+          <div class="iv-bar"><span class="name">Franchise comm.</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="num">42%</span></div>
+          <div class="iv-bar"><span class="name">Subscriptions</span><span class="track"><span class="fill" style="width:55%"></span></span><span class="num">22%</span></div>
+          <div class="iv-bar"><span class="name">Wallet float</span><span class="track"><span class="fill" style="width:40%"></span></span><span class="num">15%</span></div>
+          <div class="iv-bar"><span class="name">AI marketplace</span><span class="track"><span class="fill" style="width:32%"></span></span><span class="num">12%</span></div>
+          <div class="iv-bar"><span class="name">Ads & data</span><span class="track"><span class="fill" style="width:22%"></span></span><span class="num">9%</span></div>
+
+          <div class="iv-title" style="margin-top:18px;">Phase milestones</div>
+          <div class="iv-bar"><span class="name">Phase 1 · PK</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="num">2026</span></div>
+          <div class="iv-bar"><span class="name">Phase 2 · GCC</span><span class="track"><span class="fill" style="width:45%"></span></span><span class="num">2027</span></div>
+          <div class="iv-bar"><span class="name">Phase 3 · Global</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="num">2028+</span></div>
+        </div>
+      </div>
+
+      <div class="invest-cta">
+        <button class="btn-gold">Download Pitch Deck</button>
+        <button class="btn-outline">Request data room access</button>
+        <button class="btn-outline">Book founder call</button>
+      </div>
+    </section>
+
+    <!-- ====== POPULAR SERVICES ====== -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l8.84 8.84 8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+          Popular services right now
+        </h2>
+        <span class="section-link">See all →</span>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)">🎓</div><div><h5>Online Tutoring</h5><div class="meta">Education · STL B+</div><div class="price">From Rs 800 / hr</div></div></div>
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#EF4444,#991B1B)">🩺</div><div><h5>Doctor Consult</h5><div class="meta">Health · STL A</div><div class="price">From Rs 1,200</div></div></div>
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#F97316,#9A3412)">🔧</div><div><h5>Home Plumbing</h5><div class="meta">Repair · STL C</div><div class="price">From Rs 500</div></div></div>
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#8B5CF6,#5B21B6)">⚖️</div><div><h5>Legal Advice</h5><div class="meta">Law · STL A</div><div class="price">From Rs 2,000</div></div></div>
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#10B981,#065F46)">🚗</div><div><h5>Car Rental</h5><div class="meta">Auto · STL B</div><div class="price">From Rs 3,500/day</div></div></div>
+
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#EC4899,#9D174D)">💄</div><div><h5>Beauty at Home</h5><div class="meta">Beauty · STL B</div><div class="price">From Rs 1,500</div></div></div>
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#06B6D4,#0E7490)">📦</div><div><h5>Same-day Courier</h5><div class="meta">Logistics · STL C</div><div class="price">From Rs 250</div></div></div>
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#84CC16,#3F6212)">🌾</div><div><h5>Agri Consultant</h5><div class="meta">Agri · STL B</div><div class="price">From Rs 1,000</div></div></div>
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#6366F1,#3730A3)">💻</div><div><h5>IT Support</h5><div class="meta">Tech · STL A</div><div class="price">From Rs 1,500/hr</div></div></div>
+        <div class="svc-card"><div class="svc-icon" style="background:linear-gradient(135deg,#FBBF24,#A16207)">💰</div><div><h5>Islamic Finance</h5><div class="meta">Finance · STL A</div><div class="price">Free consult</div></div></div>
+      </div>
+    </section>
+
+    <!-- ====== COLLECTIONS ====== -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2Z"/></svg>
+          Curated collections
+        </h2>
+      </div>
+      <div class="collections">
+        <div class="col-card col-1">
+          <svg class="col-deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          <h4>Built for Investors</h4>
+          <small>Pitch deck · data room · founder call</small>
+        </div>
+        <div class="col-card col-2">
+          <svg class="col-deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V8l7-4 7 4v13"/></svg>
+          <h4>Become a Franchise</h4>
+          <small>Apply for your district today</small>
+        </div>
+        <div class="col-card col-3">
+          <svg class="col-deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a14 14 0 0 1 0 20"/></svg>
+          <h4>Build with EHB API</h4>
+          <small>Developer portal · sandbox · docs</small>
+        </div>
+        <div class="col-card col-4">
+          <svg class="col-deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 8.5 8.5 0 0 1-7-3.6L3 21l4.6-2A8.38 8.38 0 0 1 4 11.5a8.5 8.5 0 0 1 17 0Z"/></svg>
+          <h4>Talk to AI Advisor</h4>
+          <small>24/7 Urdu/English voice assistant</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+      <div class="row" style="font-weight:600;color:var(--text-2);">
+        <span>EHB Technologies (Pvt.) Ltd.</span>
+        <span>·</span>
+        <span>Founder: Muhammad Rafi</span>
+        <span>·</span>
+        <span>Education · Health · Business — One Platform, 38 Industries, Infinite Trust.</span>
+      </div>
+      <div class="row">
+        <a>About</a><a>Investors</a><a>Franchise</a><a>Developers</a><a>Careers</a>
+        <a>Privacy</a><a>Terms</a><a>Shariah Board</a><a>Press</a><a>Contact</a>
+      </div>
+      <div class="row" style="opacity:.6;">
+        <span>© 2026 EHB Technologies. All rights reserved.</span>
+        <span>Made in Pakistan · Built for the world.</span>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Lightweight nav interaction
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.chip').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip').forEach(n=>n.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHB Dev AI — One AI brain. 6 modules. 37 industries.</title>
+<style>
+:root{--bg:#0C0E1A;--card:#13162A;--nested:#1A1D33;--stroke:rgba(255,255,255,.08);
+  --purple:#7B6EF6;--teal:#2BBFA0;--amber:#F0B90B;--pink:#C44D8B;--text:#E8EAF4;--muted:#8E92A8;--dim:#5A6178}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-size:14px}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font-family:inherit}
+.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--stroke);background:rgba(12,14,26,.92);backdrop-filter:blur(10px)}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--purple),var(--teal));display:grid;place-items:center;font-weight:900;color:#fff;cursor:pointer}
+.nav .links{display:flex;gap:2px;flex-wrap:wrap}
+.nav .links a{font-size:12px;color:var(--muted);padding:5px 9px;border-radius:20px}
+.nav .links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav .links a.on{color:#fff;background:linear-gradient(90deg,rgba(123,110,246,.3),rgba(43,191,160,.12))}
+.nav .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;border:1px solid var(--stroke);background:rgba(255,255,255,.04);cursor:pointer}
+.pill.gold{background:linear-gradient(135deg,#F0B90B,#BA7517);color:#412402;border:0}
+.pill.primary{background:linear-gradient(90deg,#7B6EF6,#A098F8);color:#fff;border:0}
+.wrap{display:grid;grid-template-columns:236px 1fr;min-height:calc(100vh - 52px)}
+.side{border-right:1px solid var(--stroke);background:#0A0C16;padding:14px 10px;overflow-y:auto}
+.side .stitle{font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase;margin:14px 6px 6px}
+.srow{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;cursor:pointer}
+.srow:hover{background:rgba(255,255,255,.06)}
+.srow.active{background:linear-gradient(90deg,rgba(240,185,11,.18),transparent);border:1px solid rgba(240,185,11,.4)}
+.srow .ic{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+.srow .l{font-size:12.5px;font-weight:700}.srow .s{font-size:9.5px;color:var(--dim)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 6px var(--teal)}
+.plan{margin:8px 4px;padding:11px;border-radius:12px;background:var(--card);border:1px solid var(--stroke)}
+.bar{height:5px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:5px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7B6EF6,#2BBFA0)}
+.upg{display:block;text-align:center;margin-top:8px;font-size:11px;font-weight:800;padding:7px;border-radius:8px;background:linear-gradient(135deg,#7B6EF6,#A098F8);color:#fff;cursor:pointer;border:0;width:100%}
+.main{padding:16px;overflow-y:auto}
+.view{display:none}.view.show{display:block}
+.hero{border-radius:18px;padding:22px;background:linear-gradient(135deg,#0C2E5C,#3B2F8A 55%,#7A1F50);border:1px solid rgba(240,185,11,.28);position:relative;overflow:hidden}
+.hero .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#412402;background:#F0B90B;padding:3px 9px;border-radius:20px}
+.hero h1{font-size:30px;margin:10px 0 6px}
+.hero p{color:#C8CADD;font-size:13px;margin:0}
+.herotop{display:flex;gap:16px;flex-wrap:wrap}
+.aibrain{width:70px;height:70px;border-radius:18px;background:linear-gradient(155deg,#F0B90B,#BA7517);display:grid;place-items:center;font-size:34px;flex-shrink:0}
+.plancard{width:270px;background:rgba(0,0,0,.35);border:1px solid rgba(240,185,11,.4);border-radius:14px;padding:12px;backdrop-filter:blur(8px)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px;color:#C8CADD;margin:8px 0;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:14px;margin-top:14px}
+.lbl{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.stlrow{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px}
+.stl{flex:0 0 auto;min-width:78px;border:0;cursor:pointer;border-radius:12px;padding:9px 6px;text-align:center;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.stl.active{outline:3px solid #fff;outline-offset:-2px}
+.stl .n{font-size:12px;font-weight:900}.stl .nm{font-size:8px;font-weight:700;opacity:.85}
+.modes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mode{cursor:pointer;border-radius:12px;padding:8px 14px;color:#fff;font-weight:800;font-size:13px;display:flex;gap:8px;align-items:center;border:0}
+.mode small{font-weight:700;opacity:.85;font-size:9px}
+.mode.off{opacity:.45}
+.intents{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.intent{cursor:pointer;font-size:12px;font-weight:700;padding:6px 11px;border-radius:20px;border:1px solid var(--stroke);background:var(--nested);color:#fff}
+.inputbox{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--nested);border:1px solid var(--stroke);border-radius:14px;padding:12px 14px}
+.inputbox input{flex:1;background:transparent;border:0;color:#fff;font-size:14px;outline:none}
+.ask{background:linear-gradient(135deg,#7B6EF6,#2BBFA0);color:#fff;font-weight:800;border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
+.trend{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted);align-items:center}
+.tchip{background:var(--nested);border:1px solid var(--stroke);border-radius:20px;padding:3px 10px;cursor:pointer}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.mod{border-radius:12px;padding:14px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;transition:transform .12s}
+.mod:hover{transform:translateY(-3px)}
+.mod .c{font-size:10px;font-weight:900;opacity:.85}
+.mod h4{margin:4px 0 3px;font-size:16px}.mod .d{font-size:11px;opacity:.9}.mod .s{font-size:10px;opacity:.75;margin-top:8px;font-style:italic}
+.whatgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.whatbox{background:var(--card);border:1px solid var(--stroke);border-radius:12px;padding:14px}
+.whatbox .t{font-weight:800;font-size:14px;margin:6px 0 3px}.whatbox .d{font-size:11.5px;color:var(--muted)}
+h2{font-size:20px;margin:22px 0 2px}
+.section-k{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--amber)}
+/* page/chat view */
+.pghead{display:flex;align-items:center;gap:14px;border-radius:16px;padding:18px;color:#fff}
+.pgback{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;margin-bottom:12px}
+.pgback:hover{color:#fff}
+.chatbox{margin-top:14px;background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:14px;min-height:220px}
+.msg{max-width:78%;padding:10px 13px;border-radius:14px;margin-bottom:10px;font-size:13px;line-height:1.5}
+.msg.u{margin-left:auto;background:linear-gradient(135deg,#7B6EF6,#5B4FD6);color:#fff;border-bottom-right-radius:4px}
+.msg.a{background:var(--nested);border:1px solid var(--stroke);border-bottom-left-radius:4px}
+.msg.a .tag{font-size:9px;font-weight:800;color:var(--teal);display:block;margin-bottom:3px}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}.grid3,.whatgrid{grid-template-columns:1fr}.plancard{width:100%}}
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="logo" onclick="goHub()">E</div><b style="cursor:pointer" onclick="goHub()">EHB</b>
+  <div class="links" id="navlinks"></div>
+  <div class="right">
+    <span class="pill" onclick="toast('Online · 6 modules')">🌐 Online</span>
+    <span class="pill gold" onclick="goHub()">🤖 EHB Dev AI · NEW</span>
+    <span class="pill" onclick="toast('Founder control panel (app only)')">👑 Founder</span>
+    <span class="pill" onclick="toast('Language: English + Roman Urdu')">EN</span>
+    <a onclick="toast('Login (app only)')">Login</a>
+    <span class="pill primary" onclick="toast('Get Started — sign up in the full app')">Get Started</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="srow" onclick="goHub()"><span class="ic">🤖</span><div><div class="l">EHB Dev AI</div><div class="s">Online · 6 modules</div></div></div>
+    <div class="srow active" onclick="openModule('DEV')"><span class="ic">💬</span><div><div class="l">Talk to EHB Dev AI</div><div class="s">Voice + text · right panel</div></div></div>
+    <div class="plan">
+      <div style="display:flex;justify-content:space-between"><b style="font-size:12px">L0 · Free</b><span style="font-size:9px;color:var(--teal)">✓ Active</span></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px">Today's questions <b style="float:right;color:#fff">1/3</b></div><div class="bar"><i style="width:33%"></i></div>
+      <div style="font-size:10px;color:var(--muted)">Memory retention <b style="float:right;color:#fff">8/30d</b></div><div class="bar"><i style="width:27%"></i></div>
+      <button class="upg" onclick="toast('Upgrade to L1 — $10/mo (11 plans)')">Upgrade to L1 — $10/mo</button>
+    </div>
+    <div class="stitle">Active Modes</div>
+    <div class="srow" onclick="setMode('assistant')"><span class="dot"></span><div class="l">Assistant</div><span style="margin-left:auto;font-size:9px;color:var(--dim)">L0+</span></div>
+    <div class="srow" onclick="setMode('agent')"><span class="dot" style="background:#7B6EF6;box-shadow:0 0 6px #7B6EF6"></span><div class="l">Agent</div><span style="margin-left:auto;font-size:9px;color:var(--dim)">L7+</span></div>
+    <div class="srow" onclick="toast('Robot mode locked — needs L9+ ELITE')" style="opacity:.55"><span class="dot" style="background:#F0B90B"></span><div class="l">Robot</div><span style="margin-left:auto;font-size:9px;color:var(--dim)">🔒 L9+</span></div>
+    <div class="stitle">Modules</div>
+    <div id="sidemods"></div>
+    <div class="stitle">Settings</div>
+    <div class="srow" onclick="toggleSet(this)"><span class="ic">🔊</span><div><div class="l">Voice in/out</div><div class="s">Web Speech API</div></div><span class="st" style="margin-left:auto;color:var(--teal)">●</span></div>
+    <div class="srow" onclick="toggleSet(this)"><span class="ic">🧠</span><div><div class="l">Memory</div><div class="s">Remember chats 30d</div></div><span class="st" style="margin-left:auto;color:var(--teal)">●</span></div>
+    <div class="srow" onclick="toggleSet(this)"><span class="ic">☪</span><div><div class="l">Halal filter</div><div class="s">PK/SA content rules</div></div><span class="st" style="margin-left:auto;color:var(--teal)">●</span></div>
+    <div class="srow" onclick="toggleSet(this)"><span class="ic">🔔</span><div><div class="l">Notifications</div></div><span class="st" style="margin-left:auto;color:var(--teal)">●</span></div>
+    <div class="srow" onclick="toggleSet(this)"><span class="ic">🌙</span><div><div class="l">Dark mode</div></div><span class="st" style="margin-left:auto;color:var(--teal)">●</span></div>
+    <div class="srow" onclick="toast('Language: English + Roman Urdu')"><span class="ic">🌐</span><div><div class="l">Language</div><div class="s">English + Roman Urdu</div></div><span style="margin-left:auto;font-size:9px">EN</span></div>
+  </aside>
+
+  <main class="main">
+    <!-- HUB VIEW -->
+    <div class="view show" id="v-hub">
+      <div class="hero">
+        <div class="herotop">
+          <div class="aibrain">🤖</div>
+          <div style="flex:1;min-width:240px">
+            <span class="badge">EHB DEV AI · DEDICATED HUB</span>
+            <h1>One AI brain. 6 modules. 37 industries.</h1>
+            <p>Trust-verified AI built on EHB's STL ladder. Voice + memory + agent mode. Free L0 forever.</p>
+          </div>
+          <div class="plancard">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="lbl" style="font-size:9px">Current plan</div><b>Free · 3/day</b></div><span style="font-size:9px;color:#2BBFA0">✓ Active</span></div>
+            <div class="feat"><span>✔ Basic chat</span><span>✔ 6 modules</span><span>✔ STL coach</span><span>✔ Industry match</span></div>
+            <div style="font-size:9px;color:#C8CADD">NEXT · STARTER <b style="float:right">$10</b></div>
+            <div style="font-size:9px;color:#C8CADD">+Listing tools · +Plagiarism · 10/day</div>
+            <button class="upg" style="background:linear-gradient(135deg,#F0B90B,#BA7517);color:#412402;margin-top:10px" onclick="toast('Upgrade → all 11 plans')">Upgrade to L1 → all 11 plans</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="lbl">⭐ Filter by Trust Level</div>
+        <div class="stlrow" id="stlrow"></div>
+        <div id="stlnote" style="font-size:10px;color:var(--dim);margin-top:6px">🔒 Sab levels ke data alag — doctors, services, products. Kisi tier ka button click karein.</div>
+      </div>
+
+      <div class="card">
+        <div class="modes" id="modes"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px"><span id="modemsg">🤝 Assistant + Agent aapke saath kaam kar rahe hain</span> · <span style="float:right">200 agents working</span></div>
+        <div class="lbl" style="margin-top:14px">◆ What do you want?</div>
+        <div class="intents" id="intents"></div>
+        <div id="intentnote" style="font-size:10px;color:var(--dim);margin-top:6px">Default: AI khud decide karega — search · chat · canvas · cart-combo.</div>
+        <div class="inputbox">
+          <span style="font-size:16px">✨</span>
+          <input id="q" placeholder="Sub L8 franchise ka ROI batao" onkeydown="if(event.key==='Enter')askNow()">
+          <span style="font-size:15px;color:var(--muted);cursor:pointer" onclick="toast('Upload: image · video · PDF · doc · sheet')">📎</span>
+          <span style="font-size:15px;color:var(--muted);cursor:pointer" onclick="toast('🎤 Voice input')">🎤</span>
+          <button class="ask" onclick="askNow()">Ask →</button>
+        </div>
+        <div style="font-size:10px;color:var(--dim);margin-top:6px">📎 Upload kuch bhi · 🎤 voice · type. <span style="float:right">STL gate · Multi-AI transparency</span></div>
+        <div class="trend"><b style="color:#fff">🔥 Trending:</b><span class="tchip" onclick="quick(this.textContent)">Tax filing PK</span><span class="tchip" onclick="quick(this.textContent)">Resume for Dubai</span><span class="tchip" onclick="quick(this.textContent)">Franchise ROI</span><span class="tchip" onclick="quick(this.textContent)">FBR notice reply</span></div>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,#0f2a1e,#13162A);border-color:rgba(43,191,160,.3);cursor:pointer" onclick="openModule('EDU')">
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#1D9E75,#0b3a2a);display:grid;place-items:center;font-size:24px">🎓</div>
+          <div style="flex:1;min-width:240px">
+            <div class="section-k" style="color:#2BBFA0">Flagship dashboard · Education AI</div>
+            <h2 style="margin:2px 0">Puri book ek din mein. AI tutor + STL-verified facts + exam.</h2>
+            <div style="font-size:11.5px;color:var(--muted)">Subject chuno · class chuno · book split-screen · right side AI tutor 7 modes · ELIS · 2-min crash · verified facts · Pass exam → STL upgrade.</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="tchip">Phase summary</span><span class="tchip">Global research</span><span class="tchip">STL trust chain</span><span class="tchip">AI exam</span></div>
+          </div>
+          <span class="upg" style="width:auto;padding:10px 16px;background:linear-gradient(135deg,#1D9E75,#0b3a2a)">Open Education AI →</span>
+        </div>
+      </div>
+
+      <div class="section-k" style="margin-top:20px">Section 02 · Intro</div>
+      <h2>What is EHB Dev AI?</h2>
+      <div class="whatgrid">
+        <div class="whatbox"><div style="font-size:20px">🛡</div><div class="t">Trust + AI</div><div class="d">Har response STL gate se · verified sources only.</div></div>
+        <div class="whatbox"><div style="font-size:20px">⚡</div><div class="t">STL ≠ AI Level</div><div class="d">2 alag dimensions · trust score + AI capability.</div></div>
+        <div class="whatbox"><div style="font-size:20px">🎙</div><div class="t">Memory + Voice</div><div class="d">30-day recall · Urdu + English voice.</div></div>
+      </div>
+
+      <div class="section-k" style="margin-top:20px">Section 03 · 6 Modules</div>
+      <h2>One brain, six specialists <span style="font-size:12px;color:var(--dim);font-weight:400">(click any module)</span></h2>
+      <div class="grid3" id="mods"></div>
+    </div>
+
+    <!-- MODULE / PAGE VIEW -->
+    <div class="view" id="v-page">
+      <div class="pgback" onclick="goHub()">← Back to Dev AI hub</div>
+      <div class="pghead" id="pghead"></div>
+      <div id="pgsamples" class="samples"></div>
+      <div class="chatbox" id="chat"></div>
+      <div class="inputbox">
+        <span style="font-size:16px">✨</span>
+        <input id="q2" placeholder="Type your question…" onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="ask" onclick="sendMsg()">Send →</button>
+      </div>
+      <div style="font-size:10px;color:var(--dim);margin-top:6px">STL gate · verified sources · AI recommends, humans decide. (Standalone demo — mock responses.)</div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);background:#1A1D33;border:1px solid var(--stroke);color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.5)"></div>
+
+<script>
+/* ---------- data ---------- */
+const NAV=['How it works','My STL','Education','GoSellr','Industries','Franchise','AI Marketplace','Affiliate','Wallet','KYC','Concepts','Changelog','Beta'];
+const STL=[{n:1,nm:'FREE',a:'#5C6072',b:'#2C2E3A'},{n:2,nm:'BASIC',a:'#4A7FBC',b:'#1E3A5F'},{n:3,nm:'NORMAL',a:'#4DAB7E',b:'#1F5A3E'},{n:4,nm:'STANDARD',a:'#4DA8B5',b:'#1E5862'},{n:5,nm:'ADVANCED',a:'#6F62D6',b:'#3B2F8A'},{n:6,nm:'HIGH',a:'#8B4DC4',b:'#4F1F7A'},{n:7,nm:'PRO',a:'#C44D8B',b:'#7A1F50'},{n:8,nm:'VIP',a:'#F0B90B',b:'#7A5A04'},{n:9,nm:'ELITE',a:'#8B6B3F',b:'#3F2D14'},{n:10,nm:'SUPREME',a:'#5F4D7A',b:'#2F1F4A'}];
+const MODES=[{k:'assistant',n:'Assistant',lv:'L0+ · FREE',g:'linear-gradient(155deg,#1D9E75,#085041)'},{k:'agent',n:'Agent',lv:'L7+ · PRO',g:'linear-gradient(155deg,#534AB7,#26215C)'},{k:'robot',n:'Robot',lv:'L9+ · ELITE',g:'linear-gradient(155deg,#F0B90B,#7A5A04)',lock:1}];
+const INT=[{l:'All',c:'#7B6EF6'},{l:'🔍 Find',c:'#1D9E75'},{l:'💬 Ask',c:'#4A7FBC'},{l:'📊 Live',c:'#A32D2D'},{l:'📅 Plan',c:'#7F77DD'},{l:'📝 Fill',c:'#BA7517'},{l:'🛒 Buy',c:'#F0B90B'},{l:'✍️ Create',c:'#C44D8B'},{l:'🎤 Voice',c:'#5DCAA5'}];
+const MOD=[
+ {id:'WMS',l:'Diagnosis',d:'Health AI · symptom check + medicine guide',col:'#A32D2D',samples:['Mera bukhar 3 din se hai…','Sugar ke liye diet','Sar dard ka ilaj']},
+ {id:'OLS',l:'Lawyer',d:'Legal AI · FBR / family / business law',col:'#534AB7',samples:['FBR notice ka jawab kaise?','Rent agreement banao','Talaq ka procedure']},
+ {id:'HPS',l:'Tutor',d:'Education AI · ELI5 + 2-min crash course',col:'#1D9E75',samples:['Quadratic equation samjhao','Photosynthesis kya hai','English essay likho']},
+ {id:'JPS',l:'Resume',d:'Career AI · CV + cover letter + interview',col:'#185FA5',samples:['Dubai role ke liye CV banao','Cover letter for IT job','Interview prep karo']},
+ {id:'GSM',l:'Business',d:'Business AI · scaling + marketing + ops',col:'#F0B90B',samples:['Karyana shop ko scale karo','Marketing plan banao','Pricing strategy']},
+ {id:'FRX',l:'Franchise',d:'Franchise AI · ROI + tier compare',col:'#C44D8B',samples:['Sub L8 ka ROI batao','Master vs Sub compare','Franchise cost kitna?']},
+ {id:'EDU',l:'Education AI',d:'Flagship · book split-screen + AI tutor + exam',col:'#1D9E75',samples:['Physics ch 4 padhao','Book summary do','Exam questions banao']},
+ {id:'DEV',l:'EHB Dev AI',d:'One AI brain · all 6 modules · voice + memory',col:'#7B6EF6',samples:['Sub L8 franchise ka ROI batao','Bukhar 3 din se hai','Dubai job CV']},
+];
+const g=(a,b)=>`linear-gradient(155deg,${a},${b})`;
+let mode='assistant', curMod=null;
+
+/* ---------- build UI ---------- */
+document.getElementById('navlinks').innerHTML=NAV.map(x=>`<a onclick="navClick(this,'${x.replace(/'/g,"")}')">${x}</a>`).join('');
+const row=document.getElementById('stlrow');
+row.innerHTML=`<button class="stl active" data-l="all" style="background:${g('#7B6EF6','#2BBFA0')}"><div class="n">ALL</div><div class="nm">10 tiers</div></button>`+STL.map(x=>`<button class="stl" data-l="${x.n}" style="background:${g(x.a,x.b)}"><div class="n">L${x.n}</div><div class="nm">${x.nm}</div></button>`).join('');
+row.addEventListener('click',e=>{const b=e.target.closest('.stl');if(!b)return;row.querySelectorAll('.stl').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.getElementById('stlnote').innerHTML= b.dataset.l==='all'?'🔒 Sab levels ke data alag — All 10 tiers dikh rahe hain.':`🔒 Showing <b>L${b.dataset.l}</b> tier ka data (providers · services · products).`;});
+document.getElementById('modes').innerHTML=MODES.map(m=>`<button class="mode${m.lock?' off':''}" data-k="${m.k}" style="background:${m.g}">${m.lock?'🔒 ':'● '}${m.n} <small>${m.lv}</small></button>`).join('');
+document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;if(b.dataset.k==='robot'){toast('Robot locked — L9+ ELITE');return;}setMode(b.dataset.k);});
+const ints=document.getElementById('intents');
+ints.innerHTML=INT.map((x,i)=>`<span class="intent${i===0?' active':''}" data-c="${x.c}" style="${i===0?`background:${x.c};border-color:${x.c}`:'background:var(--nested)'}">${x.l}</span>`).join('');
+ints.addEventListener('click',e=>{const s=e.target.closest('.intent');if(!s)return;ints.querySelectorAll('.intent').forEach(x=>{x.classList.remove('active');x.style.background='var(--nested)';x.style.borderColor='';});s.classList.add('active');s.style.background=s.dataset.c;s.style.borderColor=s.dataset.c;document.getElementById('intentnote').innerHTML='Intent: <b>'+s.textContent.trim()+'</b> selected.';});
+document.getElementById('mods').innerHTML=MOD.slice(0,6).map(m=>`<div class="mod" style="background:${g(m.col,'#111')}" onclick="openModule('${m.id}')"><div class="c">${m.id} · L0+</div><h4>${m.l}</h4><div class="d">${m.d}</div><div class="s">"${m.samples[0]}"</div></div>`).join('');
+document.getElementById('sidemods').innerHTML=MOD.slice(0,7).filter(m=>m.id!=='DEV').map(m=>`<div class="srow" onclick="openModule('${m.id}')"><span class="ic" style="background:${m.col};${m.col==='#F0B90B'?'color:#412402':''}">${m.id}</span><div class="l">${m.id==='EDU'?'Education AI':m.l}</div>${m.id==='EDU'?'<span style="margin-left:auto;font-size:8px;font-weight:800;color:#2BBFA0">NEW</span>':''}</div>`).join('');
+
+/* ---------- interactions ---------- */
+function setMode(k){mode=k;document.querySelectorAll('#modes .mode').forEach(x=>x.style.outline=x.dataset.k===k?'3px solid #fff':'none');
+  document.getElementById('modemsg').textContent=k==='assistant'?'🤝 Assistant mode active — direct Q&A':'🤝 Agent mode active — multi-step planning';toast('Mode: '+k);}
+setMode('assistant');
+function navClick(el,name){document.querySelectorAll('#navlinks a').forEach(a=>a.classList.remove('on'));el.classList.add('on');
+  const map={'GoSellr':'GSM','Franchise':'FRX','AI Marketplace':'DEV','Education':'EDU','My STL':null};
+  toast(name+' — '+(map[name]!==undefined&&map[name]?'opening module':'section (full app par live page)'));
+  if(map[name]) openModule(map[name]);}
+function goHub(){show('hub');document.querySelectorAll('#navlinks a').forEach(a=>a.classList.remove('on'));window.scrollTo(0,0);}
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('show'));document.getElementById('v-'+v).classList.add('show');}
+function openModule(id){const m=MOD.find(x=>x.id===id);if(!m)return;curMod=m;
+  document.getElementById('pghead').innerHTML=`<div style="width:52px;height:52px;border-radius:14px;background:${g(m.col,'#111')};display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff">${m.id}</div><div><div style="font-size:22px;font-weight:900">${m.l}</div><div style="font-size:12px;color:var(--muted)">${m.d}</div></div>`;
+  document.getElementById('pghead').style.background=`linear-gradient(135deg,${m.col}22,transparent)`;
+  document.getElementById('pgsamples').innerHTML=m.samples.map(s=>`<span class="tchip" onclick="fillMsg('${s.replace(/'/g,"")}')">${s}</span>`).join('');
+  document.getElementById('chat').innerHTML=`<div class="msg a"><span class="tag">EHB ${m.l} · STL-gated</span>Salam! Main <b>${m.l}</b> hoon. Neeche apna sawaal likhein ya upar diye sample par click karein.</div>`;
+  show('page');window.scrollTo(0,0);}
+function fillMsg(t){document.getElementById('q2').value=t;sendMsg();}
+function sendMsg(){const i=document.getElementById('q2');const t=i.value.trim();if(!t)return;const c=document.getElementById('chat');
+  c.insertAdjacentHTML('beforeend',`<div class="msg u">${esc(t)}</div>`);i.value='';
+  setTimeout(()=>{c.insertAdjacentHTML('beforeend',`<div class="msg a"><span class="tag">EHB ${curMod?curMod.l:'Dev AI'} · verified · ${mode}</span>${reply(t)}</div>`);c.scrollTop=c.scrollHeight;},350);
+  c.scrollTop=c.scrollHeight;}
+function reply(t){const m=curMod?curMod.l:'Dev AI';
+  return `Aapke sawaal <i>"${esc(t)}"</i> ka jawab <b>${m}</b> module se: yeh ek standalone demo hai — asli app mein yahan STL-verified, source-cited, step-by-step jawab aata (voice + memory ke saath). AI recommends · human decides.`;}
+function askNow(){const t=document.getElementById('q').value.trim()||document.getElementById('q').placeholder;openModule('DEV');document.getElementById('q2').value=t;sendMsg();}
+function quick(t){document.getElementById('q').value=t;askNow();}
+function toggleSet(el){const s=el.querySelector('.st');if(!s)return;const on=s.style.color!=='rgb(90, 97, 120)';s.style.color=on?'#5A6178':'#2BBFA0';toast('Setting '+(on?'off':'on'));}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.style.opacity=1;el.style.transform='translateX(-50%) translateY(0)';clearTimeout(tt);tt=setTimeout(()=>{el.style.opacity=0;el.style.transform='translateX(-50%) translateY(30px)';},1900);}
+</script>
+</body>
+</html>

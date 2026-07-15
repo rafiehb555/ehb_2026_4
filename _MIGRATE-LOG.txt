@@ -1,0 +1,80 @@
+MIGRATE START Fri 07/03/2026 14:47:57.82 
+== robocopy source (excluding node_modules/.git/caches/backup/zips) == 
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Friday, July 3, 2026 2:47:57 PM
+   Source : D:\ehb_2026_3\
+     Dest : D:\ehb_2026_4\ehb_2026_3\
+
+    Files : *.*
+	    
+Exc Files : *.zip
+	    *.rar
+	    
+ Exc Dirs : node_modules
+	    .git
+	    .turbo
+	    .mypy_cache
+	    .stfolder
+	    .storybook
+	    backup
+	    
+  Options : *.* /NDL /NFL /S /E /DCOPY:DA /COPY:DAT /NP /R:1 /W:1 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :     50363     50146       217         0         0         0
+   Files :      1283      1281         2         0         0         0
+   Bytes :  138.17 m  137.69 m   501.2 k         0         0         0
+   Times :   0:00:19   0:00:00                       0:00:00   0:00:19
+
+
+   Speed :           195,106,077 Bytes/sec.
+   Speed :            11,164.060 MegaBytes/min.
+   Ended : Friday, July 3, 2026 2:48:17 PM
+
+robocopy exitcode 1 
+== pnpm install in dest == 
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1225
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1225, reused 1023, downloaded 0, added 0
+
+   ╭──────────────────────────────────────────────────────────────────╮
+   │                                                                  │
+   │                Update available! 9.0.0 → 11.9.0.                 │
+   │   Changelog: https://github.com/pnpm/pnpm/releases/tag/v11.9.0   │
+   │                Run "pnpm add -g pnpm" to update.                 │
+   │                                                                  │
+   │      Follow @pnpmjs for updates: https://twitter.com/pnpmjs      │
+   │                                                                  │
+   ╰──────────────────────────────────────────────────────────────────╯
+
+Progress: resolved 1225, reused 1224, downloaded 0, added 498
+Progress: resolved 1225, reused 1224, downloaded 0, added 1077
+Progress: resolved 1225, reused 1224, downloaded 0, added 1222
+Progress: resolved 1225, reused 1225, downloaded 0, added 1224
+Progress: resolved 1225, reused 1225, downloaded 0, added 1225, done
+.../node_modules/unrs-resolver postinstall$ napi-postinstall unrs-resolver 1.11.1 check
+.../node_modules/msgpackr-extract install$ node-gyp-build-optional-packages
+.../node_modules/unrs-resolver postinstall: Done
+.../node_modules/msgpackr-extract install: Done
+
+devDependencies:
++ eslint 8.57.1
++ prettier 3.8.3
++ turbo 2.9.6
++ typescript 5.9.3
+
+Done in 6.5s
+pnpm exitcode 0 
+MIGRATE-DONE 

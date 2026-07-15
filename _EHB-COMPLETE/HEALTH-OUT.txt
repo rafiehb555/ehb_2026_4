@@ -1,0 +1,8 @@
+=== backend HTTP === 
+http://localhost:5000/api -> HTTP 404 
+http://localhost:3001/api -> HTTP 404 
+http://localhost:3002/api -> HTTP 404 
+http://localhost:3006/api -> HTTP 404 
+http://localhost:3010/api -> HTTP 404 
+http://localhost:3011/api -> HTTP 404 
+HEALTH-DONE 

@@ -1,0 +1,14 @@
+=== ports (from folder 4 copy) === 
+  TCP    0.0.0.0:3100           0.0.0.0:0              LISTENING       44528
+  TCP    [::]:3100              [::]:0                 LISTENING       44528
+  TCP    0.0.0.0:5100           0.0.0.0:0              LISTENING       10960
+  TCP    127.0.0.1:51000        0.0.0.0:0              LISTENING       22212
+  TCP    [::]:5100              [::]:0                 LISTENING       10960
+  TCP    0.0.0.0:8081           0.0.0.0:0              LISTENING       28152
+  TCP    [::]:8081              [::]:0                 LISTENING       28152
+=== health === 
+web3100 -> 200
+api5100 -> 200
+ai8081 -> 200
+{"ok":true,"status":"ok","service":"EHB API","time":"2026-07-03T09:52:03.519Z","uptimeSec":102,"db":"connected"} 
+=== which folder is API running from? (cmdline) === 

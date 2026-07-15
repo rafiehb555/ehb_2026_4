@@ -1,0 +1,41 @@
+{
+  "name": "ehb-franchises-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/ehb-franchises-api/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "node",
+        "compiler": "tsc",
+        "outputPath": "dist/apps/ehb-franchises-api",
+        "main": "apps/ehb-franchises-api/src/main.ts",
+        "tsConfig": "apps/ehb-franchises-api/tsconfig.app.json",
+        "isolatedConfig": false
+      },
+      "configurations": {
+        "development": { "optimization": false },
+        "production": { "optimization": true, "extractLicenses": true, "inspect": false }
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": { "buildTarget": "ehb-franchises-api:build" },
+      "configurations": {
+        "development": { "buildTarget": "ehb-franchises-api:build:development", "inspect": true },
+        "production": { "buildTarget": "ehb-franchises-api:build:production" }
+      }
+    },
+    "lint": { "executor": "@nx/eslint:lint", "outputs": ["{options.outputFile}"] },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": { "jestConfig": "apps/ehb-franchises-api/jest.config.ts" }
+    }
+  },
+  "tags": []
+}

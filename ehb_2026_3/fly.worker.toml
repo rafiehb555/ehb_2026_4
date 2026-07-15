@@ -1,0 +1,34 @@
+# Fly.io config — EHB Worker (BullMQ consumer · no HTTP)
+app = "ehb-worker"
+primary_region = "khi"
+kill_signal = "SIGTERM"
+kill_timeout = "120s"          # Drain in-flight jobs before stop
+
+[build]
+  dockerfile = "services/worker/Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+
+# No [http_service] — worker is queue-driven, not HTTP-driven
+# Fly will keep at least 2 machines running for queue redundancy
+
+[processes]
+  app = "node services/worker/index.js"
+
+[[regions]]
+  primary = ["khi"]
+  fallback = ["dxb"]           # Workers should stay close to Redis
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 1024
+  size = "shared-cpu-1x"
+
+[deploy]
+  strategy = "bluegreen"       # Spin up new before tearing down old (drain queue)
+  max_unavailable = 0          # Never both down
+
+[scaling]
+  min_machines_running = 2     # Always at least 2 workers for queue HA

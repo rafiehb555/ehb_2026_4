@@ -1,0 +1,24 @@
+=== columns of users === 
+     column_name      
+----------------------
+ id
+ email
+ password
+ full_name
+ phone
+ avatar_url
+ is_active
+ is_verified
+ registered_platforms
+ token_version
+ created_at
+ updated_at
+(12 rows)
+
+=== test1 row === 
+                  id                  |      email      |                           password                           | full_name | phone | avatar_url | is_active | is_verified | registered_platforms | token_version |       created_at        |       updated_at        
+--------------------------------------+-----------------+--------------------------------------------------------------+-----------+-------+------------+-----------+-------------+----------------------+---------------+-------------------------+-------------------------
+ 5f3c528b-4211-4e79-b675-049270745e65 | test1@gmail.com | $2b$10$uM7qE3Il.uJuZHLkhijK6Om.DcwDlcEU6qpj6K/eTtOncQ07iUbQK | test1     |       |            | t         | f           |                      |             0 | 2026-07-02 10:41:03.393 | 2026-07-02 10:41:03.393
+(1 row)
+
+DBUSER1-DONE 

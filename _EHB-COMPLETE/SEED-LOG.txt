@@ -1,0 +1,68 @@
+SEED START Thu 07/02/2026 16:18:27.10 
+============================== 
+  SEED ehb-backoffice-be 
+============================== 
+
+> ehb-backoffice-backend@1.0.0 seed
+> ts-node -r tsconfig-paths/register apps/ehb-backoffice-api/src/scripts/seed.ts
+
+Couldn't find tsconfig.json. tsconfig-paths will be skipped
+Admin staff ready: admin@ehb.local (password set from SEED_ADMIN_PASSWORD)
+============================== 
+  SEED ehb-jps-be 
+============================== 
+
+> ehb-jps-backend@1.0.0 seed
+> ts-node -r tsconfig-paths/register apps/jps-api/src/scripts/seed.ts
+
+node:internal/modules/cjs/loader:1413
+  throw err;
+  ^
+
+Error: Cannot find module './seed.ts'
+Require stack:
+- D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-jps-be\apps\jps-api\src\scripts\imaginaryUncacheableRequireResolveScript
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1410:15)
+    at require.resolve (node:internal/modules/helpers:163:19)
+    at requireResolveNonCached (D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-jps-be\node_modules\ts-node\dist\bin.js:549:16)
+    at getProjectSearchDir (D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-jps-be\node_modules\ts-node\dist\bin.js:519:40)
+    at phase3 (D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-jps-be\node_modules\ts-node\dist\bin.js:267:27)
+    at bootstrap (D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-jps-be\node_modules\ts-node\dist\bin.js:47:30)
+    at main (D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-jps-be\node_modules\ts-node\dist\bin.js:33:12)
+    at Object.<anonymous> (D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-jps-be\node_modules\ts-node\dist\bin.js:579:5)
+    at Module._compile (node:internal/modules/cjs/loader:1738:14)
+    at Object..js (node:internal/modules/cjs/loader:1871:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\ehb_2026_4\\EHB-V1-001\\EHB-V1-001\\ehb-jps-be\\apps\\jps-api\\src\\scripts\\imaginaryUncacheableRequireResolveScript'
+  ]
+}
+
+Node.js v24.7.0
+============================== 
+  SEED ehb-franchises-be 
+============================== 
+
+> ehb-franchises-backend@1.0.0 seed
+> ts-node -r tsconfig-paths/register apps/ehb-franchises-api/src/scripts/seed.ts
+
+Couldn't find tsconfig.json. tsconfig-paths will be skipped
+Error: Cannot find module '@ehb-franchises/utils'
+Require stack:
+- D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-franchises-be\apps\ehb-franchises-api\src\scripts\seed.ts
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1410:15)
+    at Module._resolveFilename.sharedData.moduleResolveFilenameHook.installedValue [as _resolveFilename] (D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-franchises-be\node_modules\@cspotcode\source-map-support\source-map-support.js:811:30)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1051:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1056:22)
+    at Module._load (node:internal/modules/cjs/loader:1219:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:238:24)
+    at Module.require (node:internal/modules/cjs/loader:1493:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (D:\ehb_2026_4\EHB-V1-001\EHB-V1-001\ehb-franchises-be\apps\ehb-franchises-api\src\scripts\seed.ts:20:1) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\ehb_2026_4\\EHB-V1-001\\EHB-V1-001\\ehb-franchises-be\\apps\\ehb-franchises-api\\src\\scripts\\seed.ts'
+  ]
+}
+SEED-DONE 

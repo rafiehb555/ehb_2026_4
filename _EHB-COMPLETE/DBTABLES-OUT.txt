@@ -1,0 +1,38 @@
+=== table counts per db === 
+--- ehb_main --- 
+ tables 
+--------
+      2
+(1 row)
+
+--- ehb_pss --- 
+ tables 
+--------
+     14
+(1 row)
+
+--- ehb_gosellr --- 
+ tables 
+--------
+     10
+(1 row)
+
+--- ehb_jps --- 
+ tables 
+--------
+      3
+(1 row)
+
+--- ehb_franchises --- 
+ tables 
+--------
+      7
+(1 row)
+
+--- ehb_backoffice --- 
+ tables 
+--------
+      3
+(1 row)
+
+DBTABLES-DONE 

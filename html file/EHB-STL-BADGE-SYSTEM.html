@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHB STL Badge System — Ek Badge, Poori Kahani</title>
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99;
+  --green:#16A34A; --greenDk:#047857;
+  --gold:#FFB800; --goldDk:#B45309;
+  --red:#DC2626; --redDk:#991B1B;
+  --purple:#7C3AED; --purpleDk:#5B21B6;
+  --bg:#FAFBFC; --surface:#fff; --stroke:#E7E9EC;
+  --text:#1A1A1A; --text-2:#475569; --text-3:#8A8A8A;
+  --mono:Consolas,"SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(ellipse at 0% 0%,rgba(255,184,0,.06),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(124,58,237,.06),transparent 45%);background-attachment:fixed}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--stroke)}
+.hbar{display:flex;align-items:center;gap:14px;padding:11px 20px;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--goldDk));display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 3px 10px rgba(180,83,9,.35)}
+.logo small{display:block;font-weight:600;color:var(--text-3);font-size:11px;letter-spacing:.3px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-size:12.5px;color:var(--text-2);text-decoration:none;padding:6px 10px;border-radius:7px;font-weight:600}
+nav a:hover{background:rgba(0,0,0,.05);color:var(--text)}
+
+/* sections */
+section{padding:46px 0 8px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--goldDk)}
+h2{font-size:27px;margin:6px 0 6px;letter-spacing:-.4px}
+h2 .num{color:var(--gold)}
+.lead{color:var(--text-2);max-width:760px;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--stroke);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 30px rgba(0,0,0,.03)}
+.pad{padding:22px 24px}
+.grid{display:grid;gap:16px}
+.muted{color:var(--text-3)}
+.mono{font-family:var(--mono)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px}
+.pill.free{background:#EEF1F4;color:#6B7280}
+.pill.prem{background:linear-gradient(135deg,#FFF3D6,#FFE1A6);color:#8A5A00}
+
+/* HERO */
+.hero{padding-top:36px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero h1{font-size:40px;line-height:1.08;letter-spacing:-1px;margin:12px 0 10px}
+.hero h1 b{background:linear-gradient(120deg,var(--gold),var(--goldDk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--text-2);font-size:16.5px;max-width:520px}
+.hero .cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;font-weight:800;padding:11px 18px;border-radius:11px;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#fff;box-shadow:0 6px 18px rgba(180,83,9,.32)}
+.btn.ghost{background:#fff;border:1px solid var(--stroke);color:var(--text)}
+
+/* hero badge with callouts */
+.hero-badge{position:relative;display:grid;place-items:center;min-height:360px}
+.callout{position:absolute;background:#fff;border:1px solid var(--stroke);border-radius:11px;padding:7px 11px;font-size:11.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.09);max-width:180px}
+.callout b{display:block;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+.callout.c1{top:6px;left:0}.callout.c1 b{color:var(--blue)}
+.callout.c2{top:6px;right:0}.callout.c2 b{color:var(--green)}
+.callout.c3{bottom:40px;left:-6px}.callout.c3 b{color:var(--red)}
+.callout.c4{bottom:40px;right:-6px}.callout.c4 b{color:var(--goldDk)}
+.callout.c5{bottom:-6px;left:50%;transform:translateX(-50%)}.callout.c5 b{color:var(--purpleDk)}
+
+/* STL LADDER */
+.ladder{display:flex;gap:9px;overflow-x:auto;padding:8px 2px 16px}
+.rung{flex:0 0 auto;text-align:center;cursor:pointer;border:2px solid transparent;border-radius:16px;padding:8px 6px 6px;transition:.18s;background:transparent;width:88px}
+.rung:hover{background:rgba(255,184,0,.08)}
+.rung.active{border-color:var(--gold);background:rgba(255,184,0,.12);box-shadow:0 8px 22px rgba(180,83,9,.18)}
+.rung .lbl{font-size:11px;font-weight:800;margin-top:3px}
+.rung .nm2{font-size:9.5px;font-weight:800;color:#8A5A00;line-height:1.15;margin-top:1px}
+.rung .tag{font-size:9px;font-weight:800;letter-spacing:.4px}
+.rung .tag.f{color:#6B7280}.rung .tag.p{color:#B45309}
+
+.focus{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:6px}
+.triple{display:flex;align-items:center;gap:14px;justify-content:center}
+.triple .step{text-align:center;opacity:.5;transform:scale(.72);filter:grayscale(.3)}
+.triple .step.cur{opacity:1;transform:scale(1);filter:none}
+.triple .step .cap{font-size:10px;font-weight:800;margin-top:4px;color:var(--text-3)}
+.triple .step.cur .cap{color:var(--goldDk)}
+.arrowx{color:var(--text-3);font-size:20px}
+.focus .desc h3{margin:0 0 6px;font-size:18px}
+.focus .desc p{margin:0 0 10px;color:var(--text-2);font-size:14px}
+.perk{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.perk .dot{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#fff;display:grid;place-items:center;font-size:9px;font-weight:900;flex-shrink:0}
+
+/* department cards */
+.dept3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.deptcard{border-radius:16px;padding:18px;color:#fff;position:relative;overflow:hidden}
+.deptcard.pss{background:linear-gradient(150deg,#1E7BE0,#004C99)}
+.deptcard.crb{background:linear-gradient(150deg,#22B36B,#047857)}
+.deptcard.dmo{background:linear-gradient(150deg,#EF4B4B,#991B1B)}
+.deptcard h3{margin:6px 0 2px;font-size:20px;letter-spacing:.3px}
+.deptcard .role{font-size:11.5px;opacity:.9;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.deptcard .exp{font-size:12.5px;opacity:.92;margin:10px 0 12px}
+.mini-ladder{display:flex;gap:4px;align-items:flex-end}
+.mini-ladder i{flex:1;border-radius:3px 3px 0 0;background:rgba(255,255,255,.4)}
+.mini-ladder i.on{background:#fff}
+.deptcard .lvlnow{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:4px 10px;font-weight:900;font-size:13px}
+
+/* anatomy */
+.anat{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.anat-list .ai{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--stroke)}
+.anat-list .ai:last-child{border:0}
+.anat-list .ik{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:12px;flex-shrink:0}
+.anat-list .ai b{font-size:13.5px}
+.anat-list .ai p{margin:2px 0 0;font-size:12.5px;color:var(--text-2)}
+
+/* type switcher */
+.typebar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.typebtn{border:1px solid var(--stroke);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;transition:.15s}
+.typebtn .em{font-size:17px}
+.typebtn:hover{border-color:var(--gold)}
+.typebtn.active{background:linear-gradient(135deg,#FFF6E0,#FFE9BE);border-color:var(--gold);box-shadow:0 4px 14px rgba(180,83,9,.15)}
+.typeview{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.typeview .desc h3{margin:0 0 4px}
+.typeview .desc p{margin:0 0 8px;color:var(--text-2);font-size:14px}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.kv span{font-size:11.5px;font-weight:700;background:#F1F4F7;border-radius:8px;padding:4px 10px;color:var(--text-2)}
+
+/* industry picker */
+.indbar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.indbtn{border:1px solid var(--stroke);background:#fff;border-radius:11px;padding:7px 12px;cursor:pointer;font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:7px}
+.indbtn .em{font-size:16px}
+.indbtn.active{border-color:var(--blue);background:#EAF3FF}
+
+/* marketplace card */
+.mkt{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.svc{border:1px solid var(--stroke);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.05)}
+.svc .top{padding:16px 16px 12px;display:flex;gap:14px;align-items:flex-start}
+.svc .top .meta{flex:1}
+.svc .top .meta .nm{font-weight:800;font-size:16px;display:flex;align-items:center;gap:7px}
+.svc .top .meta .sub{font-size:12px;color:var(--text-3);margin-top:1px}
+.svc .rating{font-size:12px;color:#B45309;font-weight:700;margin-top:8px}
+.svc .bars{padding:0 16px 12px}
+.svc .bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:11px}
+.svc .bar .n{width:34px;font-weight:800;color:var(--text-2)}
+.svc .bar .track{flex:1;height:7px;border-radius:4px;background:#EEF1F4;overflow:hidden}
+.svc .bar .fill{height:100%;border-radius:4px}
+.svc .foot{border-top:1px solid var(--stroke);background:#FBFCFD;padding:11px 16px;display:flex;align-items:center;gap:10px}
+.svc .foot .fr{display:flex;align-items:center;gap:9px}
+.svc .foot .fr .lab{font-size:10px;color:var(--text-3);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.svc .foot .fr .val{font-size:12.5px;font-weight:800}
+.svc .foot .connect{margin-left:auto;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--gold),var(--goldDk));padding:7px 14px;border-radius:9px}
+
+.note{background:linear-gradient(135deg,#FFFaf0,#FFF4DE);border:1px solid #F5D98E;border-radius:14px;padding:16px 18px;font-size:13.5px;color:#7a5a10}
+footer{padding:40px 0 60px;color:var(--text-3);font-size:12.5px;text-align:center}
+@media(max-width:860px){.hero-grid,.anat,.typeview,.focus{grid-template-columns:1fr}.dept3,.mkt{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="logo"><span class="mark">S</span><div>EHB STL Badge System<small>Trust ko ek nazar mein samajh lo</small></div></div>
+    <nav>
+      <a href="#ladder">STL Ladder</a>
+      <a href="#depts">3 Departments</a>
+      <a href="#anatomy">Badge Anatomy</a>
+      <a href="#types">Type × STL</a>
+      <a href="#card">Service Card</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero wrap" style="padding-top:30px">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Trust, ek badge mein</span>
+      <h1>Ek <b>badge</b> dekho —<br>poori kahani samajh jao.</h1>
+      <p>EHB par har cheez ka ek <b>STL level</b> hai (Free se 10 tak). Badge ka rang, number aur icon dekh kar buyer <b>2 second</b> mein decide kar leta hai — bharosa kare ya na kare. Padhne ki zaroorat nahi, sirf dekho.</p>
+      <div class="cta">
+        <a href="#ladder" class="btn primary">STL levels dekho →</a>
+        <a href="#types" class="btn ghost">Type × STL</a>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="pill free">◍ FREE = Level 0 (muft)</span>
+        <span class="pill prem">★ Level 1–10 = Premium</span>
+      </div>
+    </div>
+    <div class="hero-badge" id="heroBadge">
+      <div class="callout c1"><b>PSS · Identity</b>Ye asli banda hai (NADRA verified)</div>
+      <div class="callout c2"><b>CRB · Competence</b>Exam pass + certified</div>
+      <div class="callout c3"><b>DMO · Governance</b>Koi complaint nahi</div>
+      <div class="callout c4"><b>STL Grade</b>Sabse bada number = trust</div>
+      <div class="callout c5"><b>Type + Industry</b>Kis cheez ka level hai</div>
+    </div>
+  </div>
+</section>
+
+<!-- LADDER -->
+<section id="ladder" class="wrap">
+  <span class="eyebrow">Section 1</span>
+  <h2><span class="num">01.</span> EHB STL Ladder — Free se 10 tak</h2>
+  <p class="lead">Har level ka apna badge hai. Level jitna upar, badge utna <b>behtar</b> — rang garam hota jaata hai, rays barhte hain, aur 10 par <b>crown (VIP+)</b>. Neeche kisi bhi level par click karke dekho — peechay wala (halka) aur agla (chamakta) badge bhi dikhega taake pata chale aap kahaan ho aur aage kya behtar hai.</p>
+  <div class="card pad" style="margin-top:16px">
+    <div class="ladder" id="ladder-row"></div>
+    <div class="focus" style="border-top:1px solid var(--stroke);padding-top:18px">
+      <div class="triple" id="focus-triple"></div>
+      <div class="desc" id="focus-desc"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="depts" class="wrap">
+  <span class="eyebrow">Section 2</span>
+  <h2><span class="num">02.</span> EHB STL = 3 department ka nichod</h2>
+  <p class="lead">EHB ka master STL apne aap nahi banta — ye 3 neeche wale departments ke STL ko jodkar banta hai. Har department ka <b>apna</b> Free→10 ladder aur apna logo/rang hai.</p>
+  <div class="dept3" style="margin-top:16px">
+    <div class="deptcard pss">
+      <div class="lvlnow">STL 8</div>
+      <div id="d-pss"></div>
+      <div class="role">Identity Layer</div>
+      <h3>PSS</h3>
+      <div class="exp">Personal Security Score — <b>ye kaun hai?</b> CNIC, NADRA, biometric, video KYC.</div>
+      <div class="mini-ladder" id="mini-pss"></div>
+    </div>
+    <div class="deptcard crb">
+      <div class="lvlnow">STL 6</div>
+      <div id="d-crb"></div>
+      <div class="role">Competence Layer</div>
+      <h3>CRB</h3>
+      <div class="exp">Credential &amp; Refill Bureau — <b>ye kya kar sakta hai?</b> Industry exam, cert, refill, inspector.</div>
+      <div class="mini-ladder" id="mini-crb"></div>
+    </div>
+    <div class="deptcard dmo">
+      <div class="lvlnow">STL 9</div>
+      <div id="d-dmo"></div>
+      <div class="role">Governance Layer</div>
+      <h3>DMO</h3>
+      <div class="exp">Digital Management Office — <b>record saaf hai?</b> Disputes, slashing, kill switches.</div>
+      <div class="mini-ladder" id="mini-dmo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANATOMY -->
+<section id="anatomy" class="wrap">
+  <span class="eyebrow">Section 3</span>
+  <h2><span class="num">03.</span> Composite Badge — 5 cheezein, ek nazar</h2>
+  <p class="lead">Master innovation: ek badge dekh kar buyer ko <b>5 cheezein ek saath</b> samajh aati hain.</p>
+  <div class="card pad anat" style="margin-top:16px">
+    <div id="anat-badge"></div>
+    <div class="anat-list">
+      <div class="ai"><span class="ik" style="background:linear-gradient(135deg,var(--gold),var(--goldDk))">★</span><div><b>Center · STL Grade</b><p>Bada number (Free–10 ya VIP+). Sabse important — 60% buyer sirf yehi dekh kar decide karte hain.</p></div></div>
+      <div class="ai"><span class="ik" style="background:linear-gradient(135deg,#1E7BE0,#004C99)">P</span><div><b>Top-Left · PSS Identity</b><p>Blue shield = NADRA/biometric verified. Matlab asli banda hai.</p></div></div>
+      <div class="ai"><span class="ik" style="background:linear-gradient(135deg,#22B36B,#047857)">C</span><div><b>Top-Right · CRB Cert</b><p>Green medal = industry exam pass + certified. Doctor → PMDC verified.</p></div></div>
+      <div class="ai"><span class="ik" style="background:linear-gradient(135deg,#EF4B4B,#991B1B)">D</span><div><b>Bottom-Left · DMO Clean</b><p>Red scales = governance clean. Koi open complaint/ban nahi.</p></div></div>
+      <div class="ai"><span class="ik" style="background:linear-gradient(135deg,var(--purple),var(--purpleDk))">◎</span><div><b>Bottom-Right · Type + Industry</b><p>Icon batata hai ye kis cheez ka STL hai (profile/service/shop/franchise) + kaunsi industry.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPE x STL -->
+<section id="types" class="wrap">
+  <span class="eyebrow">Section 4</span>
+  <h2><span class="num">04.</span> Type × STL — ek badge, har cheez ke liye</h2>
+  <p class="lead">Wohi badge language, magar har <b>type</b> ke liye alag. Neeche type badlo — badge, iska matlab aur uske andar ke department levels update honge.</p>
+  <div class="typebar" id="typebar"></div>
+  <div class="card pad typeview">
+    <div id="type-badge"></div>
+    <div class="desc" id="type-desc"></div>
+  </div>
+</section>
+
+<!-- INDUSTRY + SERVICE CARD -->
+<section id="card" class="wrap">
+  <span class="eyebrow">Section 5</span>
+  <h2><span class="num">05.</span> Service card — STL + Industry + Franchise, ek saath</h2>
+  <p class="lead">Marketplace par asli card aise dikhega. Service ka STL badge + <b>industry ka logo</b> uske sath, aur neeche us area ki <b>franchise ka STL</b> bhi. Industry badlo aur dekho.</p>
+  <div class="indbar" id="indbar"></div>
+  <div class="mkt" id="mkt"></div>
+  <div class="note" style="margin-top:18px">💡 <b>Naya user?</b> Bas itna yaad rakho: <b>bada number + garam gold rang = zyada bharosa</b>. Neeche 3 chhote badge (neela · hara · laal) batate hain identity, skill aur record theek hai. Franchise badge batata hai area ka local partner bhi verified hai.</div>
+</section>
+
+<footer>EHB Technologies — STL Badge Branding System · prototype v1 · Education · Health · Business</footer>
+
+<script>
+/* ---------- palettes ---------- */
+const RAMP = [
+  {n:'FREE',ring:'#9AA3AF',ring2:'#6B7280',core:'#EEF1F4',txt:'#4B5563',tier:'free'},
+  {n:'1',ring:'#D9A066',ring2:'#B87333',core:'#FBEAD3',txt:'#7A4A15',tier:'bronze'},
+  {n:'2',ring:'#E0A94F',ring2:'#B8860B',core:'#FBEACB',txt:'#7A4A15',tier:'bronze'},
+  {n:'3',ring:'#EBB24A',ring2:'#B45309',core:'#FCEEC7',txt:'#7A4A15',tier:'bronze'},
+  {n:'4',ring:'#FFC93C',ring2:'#D98A00',core:'#FFF3CC',txt:'#8A5A00',tier:'gold'},
+  {n:'5',ring:'#FFC01E',ring2:'#CC7A00',core:'#FFF0BF',txt:'#8A5A00',tier:'gold'},
+  {n:'6',ring:'#FFB800',ring2:'#B45309',core:'#FFEDB0',txt:'#8A5A00',tier:'gold'},
+  {n:'7',ring:'#FFB300',ring2:'#A64B00',core:'#FFE7A0',txt:'#7A3D00',tier:'hi'},
+  {n:'8',ring:'#FFAE00',ring2:'#8A3D00',core:'#FFE196',txt:'#7A3D00',tier:'hi'},
+  {n:'9',ring:'#FFA600',ring2:'#7A3300',core:'#FFDA88',txt:'#6B2E00',tier:'hi'},
+  {n:'10',ring:'#B98CFF',ring2:'#5B21B6',core:'#EFE3FF',txt:'#4C1D95',tier:'vip'}
+];
+const DEPT = {
+  stl:{ring:'#FFB800',ring2:'#B45309',core:'#FFEDB0',txt:'#8A5A00'},
+  pss:{ring:'#1E7BE0',ring2:'#004C99',core:'#DCEBFB',txt:'#0A3E7A'},
+  crb:{ring:'#22B36B',ring2:'#047857',core:'#D6F3E4',txt:'#065F46'},
+  dmo:{ring:'#EF4B4B',ring2:'#991B1B',core:'#FBDDDD',txt:'#7A1414'}
+};
+/* Official 10 STL levels — from ehb-info/8-trust-system/BADGES.md */
+const OFFICIAL=[
+  {name:'FREE',sym:'🌱',free:true},{name:'BASIC',sym:'🥉'},{name:'NORMAL',sym:'🛡'},
+  {name:'STANDARD',sym:'⭐'},{name:'ADVANCED',sym:'🥈'},{name:'HIGH',sym:'🛡'},
+  {name:'PRO',sym:'🥇'},{name:'VIP',sym:'👑'},{name:'ELITE',sym:'💎'},{name:'SUPREME',sym:'🏆'}
+];
+const oGrade=i=>i===9?10:i; /* map level index 0-9 to color grade */
+
+/* ---------- badge SVG generator ---------- */
+function starRays(cx,cy,r1,r2,pts,color,op){
+  let d='';for(let i=0;i<pts*2;i++){const a=(Math.PI/pts)*i-Math.PI/2;const r=i%2?r1:r2;d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1);}
+  return `<path d="${d}Z" fill="${color}" opacity="${op}"/>`;
+}
+/* grade: 0..10 (0=free). opts: dept, type(emoji), industry(emoji), size, showCorners, level(number label override) */
+function badge(grade, opts={}){
+  const s = opts.size||150;
+  const pal = opts.dept && DEPT[opts.dept] ? DEPT[opts.dept] : RAMP[grade];
+  const r = RAMP[grade];
+  const label = opts.label!=null?opts.label:(grade===0?'FREE':(grade===10?'10':grade));
+  const isVip = grade===10;
+  const rays = grade>=7? (grade>=10?16:12) : (grade>=4?10:0);
+  const id='g'+Math.random().toString(36).slice(2,7);
+  let inner='';
+  // outer rays for high tiers
+  if(rays) inner += starRays(100,100,96,74,rays, isVip?'#C9A6FF':r.ring, isVip?.5:.35);
+  // crown for vip
+  const crown = isVip? `<g transform="translate(100,20)"><path d="M-22,10 L-22,-8 L-10,2 L0,-14 L10,2 L22,-8 L22,10 Z" fill="url(#${id}c)" stroke="#7A5A00" stroke-width="1"/><circle cx="0" cy="-16" r="3.4" fill="#FFD84D"/><circle cx="-22" cy="-9" r="2.6" fill="#FFD84D"/><circle cx="22" cy="-9" r="2.6" fill="#FFD84D"/></g>`:'';
+  // corner dept mini badges
+  let corners='';
+  if(opts.showCorners){
+    const c=[['pss',34,34,'P'],['crb',166,34,'C'],['dmo',34,166,'D'],['ind',166,166, opts.industry||'◎']];
+    c.forEach(([k,x,y,g])=>{
+      const dp = k==='ind'? {ring:'#8B5CF6',ring2:'#5B21B6'} : DEPT[k];
+      const lv = opts.deptLevels? opts.deptLevels[k] : '';
+      corners += `<g transform="translate(${x},${y})"><circle r="20" fill="#fff"/><circle r="18" fill="url(#${id}${k})"/>`+
+        (k==='ind'? `<text y="6" text-anchor="middle" font-size="18">${g}</text>`
+                  : `<text y="-1" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${g}</text><text y="10" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${lv}</text>`)+
+        `</g>`;
+    });
+  }
+  const typeGlyph = opts.type? `<g transform="translate(100,150)"><circle r="17" fill="#fff"/><text y="6" text-anchor="middle" font-size="19">${opts.type}</text></g>`:'';
+  return `<svg width="${s}" height="${s}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="${id}core" cx="42%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${pal.core}"/></radialGradient>
+      <linearGradient id="${id}ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.ring}"/><stop offset="1" stop-color="${pal.ring2}"/></linearGradient>
+      <linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset="1" stop-color="#E0A400"/></linearGradient>
+      <linearGradient id="${id}pss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E7BE0"/><stop offset="1" stop-color="#004C99"/></linearGradient>
+      <linearGradient id="${id}crb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22B36B"/><stop offset="1" stop-color="#047857"/></linearGradient>
+      <linearGradient id="${id}dmo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EF4B4B"/><stop offset="1" stop-color="#991B1B"/></linearGradient>
+      <linearGradient id="${id}ind" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#5B21B6"/></linearGradient>
+      <filter id="${id}sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity="0.25"/></filter>
+    </defs>
+    ${inner}
+    <g filter="url(#${id}sh)">
+      <circle cx="100" cy="100" r="72" fill="url(#${id}ring)"/>
+      <circle cx="100" cy="100" r="60" fill="url(#${id}core)" stroke="${pal.ring2}" stroke-width="1"/>
+    </g>
+    ${crown}
+    <text x="100" y="${grade===0?106:108}" text-anchor="middle" font-family="Segoe UI,Arial Black,sans-serif" font-weight="900" font-size="${grade===0?30:(String(label).length>1?42:52)}" fill="${pal.txt}">${label}</text>
+    <text x="100" y="${grade===0?128:132}" text-anchor="middle" font-family="Segoe UI,sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="${pal.txt}" opacity=".75">${opts.word|| (grade===10?'VIP+':'STL')}</text>
+    ${corners}
+    ${typeGlyph}
+  </svg>`;
+}
+
+/* ---------- render ladder ---------- */
+const perksByGrade = {
+  0:['Basic listing','Sirf naam dikhe','Muft — koi fee nahi'],
+  3:['Verified badge','Search mein upar','Basic analytics'],
+  6:['Gold trust ring','Priority placement','Refill + inspector'],
+  8:['Top of category','Featured cards','Franchise eligible'],
+  10:['VIP+ Crown','Sabse upar, har jagah','Max trust · full perks']
+};
+function nearestPerk(g){let k=0;for(const kk of Object.keys(perksByGrade).map(Number)){if(g>=kk)k=kk;}return perksByGrade[k];}
+
+let LV = 6; // current level index 0-9 (L7 PRO)
+function renderLadder(){
+  const row = document.getElementById('ladder-row');
+  row.innerHTML = OFFICIAL.map((o,i)=>`<div class="rung ${i===LV?'active':''}" data-g="${i}">
+      ${badge(oGrade(i),{size:70,label:i+1})}
+      <div class="lbl">L${i+1} · ${o.sym}</div>
+      <div class="nm2">${o.name}</div>
+      <div class="tag ${o.free?'f':'p'}">${o.free?'FREE':'PREMIUM'}</div>
+    </div>`).join('');
+  row.querySelectorAll('.rung').forEach(el=>el.onclick=()=>{LV=+el.dataset.g;renderLadder();});
+  // focus triple
+  const prev = Math.max(0,LV-1), next=Math.min(9,LV+1);
+  document.getElementById('focus-triple').innerHTML =
+    `<div class="step">${badge(oGrade(prev),{size:78,label:prev+1})}<div class="cap">${prev===LV?'':OFFICIAL[prev].name}</div></div>
+     <div class="arrowx">→</div>
+     <div class="step cur">${badge(oGrade(LV),{size:118,label:LV+1})}<div class="cap">L${LV+1} · ${OFFICIAL[LV].name}</div></div>
+     <div class="arrowx">→</div>
+     <div class="step">${badge(oGrade(next),{size:78,label:next+1})}<div class="cap">${next===LV?'':OFFICIAL[next].name}</div></div>`;
+  const perks = nearestPerk(LV);
+  const o = OFFICIAL[LV];
+  document.getElementById('focus-desc').innerHTML =
+    `<h3>L${LV+1} · ${o.name} ${o.sym} <span class="pill ${o.free?'free':'prem'}">${o.free?'Muft':'Premium'}</span></h3>
+     <p>${LV===0?'L1 FREE — shuru yahan se, muft. Badge halka/grey, basic pehchan. Upar jao to trust barhta hai.':
+        (LV===9?'L10 SUPREME — sabse upar, trophy + aura. Har jagah top placement aur maximum bharosa.':
+        'Jitna upar, buyer ka bharosa utna zyada aur placement utni behtar.')}</p>
+     ${perks.map(p=>`<div class="perk"><span class="dot">✓</span>${p}</div>`).join('')}
+     ${LV<9?`<p style="margin-top:10px;font-size:12.5px" class="muted">Agla level <b>L${LV+2} · ${OFFICIAL[LV+1].name}</b> — iska badge abhi se dikhta hai taake pata ho aage kya milega.</p>`:''}`;
+}
+
+/* ---------- departments ---------- */
+function deptMini(on){let h='';for(let i=1;i<=10;i++){h+=`<i class="${i<=on?'on':''}" style="height:${8+i*2.2}px"></i>`;}return h;}
+function renderDepts(){
+  document.getElementById('d-pss').innerHTML = badge(8,{dept:'pss',size:76,word:'PSS'});
+  document.getElementById('d-crb').innerHTML = badge(6,{dept:'crb',size:76,word:'CRB'});
+  document.getElementById('d-dmo').innerHTML = badge(9,{dept:'dmo',size:76,word:'DMO'});
+  document.getElementById('mini-pss').innerHTML = deptMini(8);
+  document.getElementById('mini-crb').innerHTML = deptMini(6);
+  document.getElementById('mini-dmo').innerHTML = deptMini(9);
+}
+
+/* ---------- anatomy + hero ---------- */
+function renderAnatomy(){
+  const b = badge(9,{size:240,showCorners:true,type:'👤',industry:'⚕️',deptLevels:{pss:'PSS',crb:'CRB',dmo:'DMO'}});
+  document.getElementById('anat-badge').innerHTML = b;
+  document.getElementById('heroBadge').insertAdjacentHTML('afterbegin',
+    `<div style="filter:drop-shadow(0 20px 40px rgba(180,83,9,.25))">${badge(10,{size:270,showCorners:true,type:'🛍️',industry:'⚕️'})}</div>`);
+}
+
+/* ---------- type x stl ---------- */
+const TYPES = [
+  {k:'profile',em:'👤',name:'User Profile',grade:7,industry:'',
+   desc:'Aapki apni personal identity ka STL. PSS zyada matter karta hai — asli banda ho, verified ho.',
+   kv:['PSS: 8','CRB: 5','DMO: 9','Type: Person']},
+  {k:'service',em:'🧰',name:'Service',grade:8,industry:'⚕️',
+   desc:'Aap jo service dete ho (38+ industries mein se) uska STL. Badge ke sath us industry ka logo bhi lagta hai — jaise medical ⚕️, law ⚖️.',
+   kv:['PSS: 8','CRB: 9','DMO: 8','Industry: Medical']},
+  {k:'shop',em:'🏬',name:'Shop / Store',grade:6,industry:'🛒',
+   desc:'Aapki shop/store ka apna STL. Buyer dekhta hai dukaan bharosemand hai ya nahi.',
+   kv:['PSS: 6','CRB: 6','DMO: 7','Industry: Retail']},
+  {k:'company',em:'🏢',name:'Company',grade:9,industry:'💼',
+   desc:'Registered company/firm ka STL — KYB, tax, legal sab check.',
+   kv:['PSS: 9','CRB: 8','DMO: 9','Industry: Business']},
+  {k:'production',em:'🏭',name:'Production / Factory',grade:7,industry:'📦',
+   desc:'Manufacturing/production unit ka STL — quality, capacity, compliance.',
+   kv:['PSS: 7','CRB: 8','DMO: 7','Industry: Mfg']},
+  {k:'franchise',em:'👑',name:'Franchise',grade:9,industry:'🤝',
+   desc:'Area ka local franchise partner ka STL. Service card par bhi ye dikhta hai taake pata chale local backup verified hai.',
+   kv:['PSS: 9','CRB: 7','DMO: 10','Type: Franchise']}
+];
+let CURT = 1;
+function renderTypes(){
+  const bar = document.getElementById('typebar');
+  bar.innerHTML = TYPES.map((t,i)=>`<button class="typebtn ${i===CURT?'active':''}" data-i="${i}"><span class="em">${t.em}</span>${t.name}</button>`).join('');
+  bar.querySelectorAll('.typebtn').forEach(b=>b.onclick=()=>{CURT=+b.dataset.i;renderTypes();});
+  const t = TYPES[CURT];
+  document.getElementById('type-badge').innerHTML = badge(t.grade,{size:210,showCorners:true,type:t.em,industry:t.industry||'◎'});
+  document.getElementById('type-desc').innerHTML =
+    `<h3>${t.em} ${t.name} <span class="pill prem">STL ${t.grade}</span></h3>
+     <p>${t.desc}</p>
+     <div class="kv">${t.kv.map(x=>`<span>${x}</span>`).join('')}</div>
+     <p class="muted" style="font-size:12.5px;margin-top:10px">Badge same rehta hai — sirf beech ka type icon aur industry logo badalte hain. Corners hamesha PSS·CRB·DMO ka level dikhate hain.</p>`;
+}
+
+/* ---------- industry + service card ---------- */
+const INDS = [
+  {k:'med',em:'⚕️',name:'Medical',reg:'PMDC',color:'#EF4B4B'},
+  {k:'law',em:'⚖️',name:'Law',reg:'Bar Council',color:'#7C3AED'},
+  {k:'edu',em:'🎓',name:'Education',reg:'HEC',color:'#0066CC'},
+  {k:'food',em:'🍽️',name:'Food',reg:'PSQCA',color:'#F97316'},
+  {k:'tech',em:'💻',name:'IT / Tech',reg:'PSEB',color:'#06B6D4'},
+  {k:'auto',em:'🚗',name:'Auto',reg:'—',color:'#16A34A'}
+];
+let CURI = 0;
+function bar(n,pct,color){return `<div class="bar"><span class="n">${n}</span><div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div></div>`;}
+function renderCard(){
+  const ib = document.getElementById('indbar');
+  ib.innerHTML = INDS.map((x,i)=>`<button class="indbtn ${i===CURI?'active':''}" data-i="${i}"><span class="em">${x.em}</span>${x.name}</button>`).join('');
+  ib.querySelectorAll('.indbtn').forEach(b=>b.onclick=()=>{CURI=+b.dataset.i;renderCard();});
+  const ind = INDS[CURI];
+  const svc = (name,sub,grade,pss,crb,dmo,frGrade,frName)=>`
+    <div class="svc">
+      <div class="top">
+        <div>${badge(grade,{size:96,showCorners:true,type:'🧰',industry:ind.em})}</div>
+        <div class="meta">
+          <div class="nm">${name} <span style="font-size:15px">${ind.em}</span></div>
+          <div class="sub">${sub} · Regulator: ${ind.reg}</div>
+          <div class="rating">★ 4.8 <span class="muted">(513 reviews)</span></div>
+          <div style="margin-top:8px"><span class="pill prem">Service STL ${grade}</span></div>
+        </div>
+      </div>
+      <div class="bars">
+        ${bar('PSS',pss*10,'#1E7BE0')}
+        ${bar('CRB',crb*10,'#22B36B')}
+        ${bar('DMO',dmo*10,'#EF4B4B')}
+      </div>
+      <div class="foot">
+        <div style="margin-top:-2px">${badge(frGrade,{size:52,type:'👑'})}</div>
+        <div class="fr"><div><div class="lab">Area Franchise</div><div class="val">${frName} · STL ${frGrade}</div></div></div>
+        <span class="connect">Connect</span>
+      </div>
+    </div>`;
+  document.getElementById('mkt').innerHTML =
+    svc('Senior Specialist','Service Provider',8,8,9,8,9,'City Master') +
+    svc('Authorized Firm','Company',9,9,8,9,7,'Sub Franchise');
+}
+
+/* boot */
+renderLadder();
+renderDepts();
+renderAnatomy();
+renderTypes();
+renderCard();
+</script>
+</body>
+</html>

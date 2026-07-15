@@ -1,0 +1,21 @@
+{
+  "run": {
+    "command": "nx serve ehb-backoffice-api",
+    "startTime": "2026-06-29T05:09:11.315Z",
+    "endTime": "2026-06-29T11:11:36.493Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "ehb-backoffice-api:serve:development",
+      "target": "serve",
+      "projectName": "ehb-backoffice-api",
+      "hash": "12462007001086533579",
+      "startTime": "2026-06-29T05:09:11.346Z",
+      "endTime": "2026-06-29T11:11:36.485Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 1
+    }
+  ]
+}

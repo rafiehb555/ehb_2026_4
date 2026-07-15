@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EHB AI Marketplace Master Plan v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --blue:#0066CC; --blueDk:#004C99;
+  --teal:#00A88E; --green:#16A34A; --gold:#FFB800; --goldDk:#B45309;
+  --purple:#7C3AED; --purpleDk:#5B21B6; --red:#DC2626; --orange:#F97316; --pink:#EC4899;
+  --bg:#F3F3F3; --surface:#fff; --stroke:#E5E5E5;
+  --text:#1A1A1A; --text-2:#475569; --text-3:#8A8A8A;
+  --code-bg:#0B1220; --code-text:#F1F5F9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--text);font-size:14.5px;line-height:1.6}
+.doc{max-width:1180px;margin:0 auto;padding:24px 22px 60px}
+
+.cover{
+  background:radial-gradient(ellipse at top right,rgba(167,139,250,.25),transparent 50%),
+             linear-gradient(135deg,#2E1065 0%,#5B21B6 50%,#1A0F2E 100%);
+  color:#fff;border-radius:18px;padding:44px 50px;margin-bottom:24px;
+  position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.15);
+}
+.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(circle at 50% 50%,black 30%,transparent 80%)}
+.cover .mark{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--purpleDk));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;margin-bottom:14px;position:relative;z-index:1}
+.cover .pill{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,var(--gold),#F59E0B);color:#1A1A1A;font-weight:700;font-size:11px;letter-spacing:.5px;margin-bottom:14px;position:relative;z-index:1}
+.cover h1{font-size:38px;font-weight:800;letter-spacing:-.6px;margin:0 0 10px;line-height:1.1;position:relative;z-index:1}
+.cover .lede{font-size:15.5px;opacity:.92;max-width:780px;margin:0 0 22px;line-height:1.65;position:relative;z-index:1}
+.cover .meta{display:flex;flex-wrap:wrap;gap:24px;font-size:12px;opacity:.85;position:relative;z-index:1}
+.cover .meta b{display:block;font-size:13px;color:var(--gold);font-weight:700;margin-bottom:2px}
+
+.refs-banner{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:1px solid #A78BFA;border-radius:12px;padding:14px 22px;margin-bottom:18px;display:flex;gap:14px;align-items:flex-start}
+.refs-banner .ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--purpleDk));color:#fff;display:grid;place-items:center;font-size:18px;flex-shrink:0;font-weight:800}
+.refs-banner b{color:#3B0764;display:block;font-size:13px;margin-bottom:4px}
+.refs-banner small{font-size:12.5px;color:#5B21B6;line-height:1.5}
+.refs-banner code{font-family:Consolas,monospace;background:rgba(76,29,149,.08);color:#5B21B6;padding:1px 5px;border-radius:4px;font-size:11px}
+
+section{background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:26px 30px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+section h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+section h2 .n{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--purple),var(--purpleDk));color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+section .lede{color:var(--text-2);font-size:14px;margin:0 0 16px;max-width:820px}
+section h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+section h4{font-size:13px;font-weight:700;margin:12px 0 6px}
+section ul{padding-left:22px;margin:6px 0 12px}
+section li{margin-bottom:4px}
+code{font-family:Consolas,monospace;background:rgba(124,58,237,.08);color:var(--purpleDk);padding:1px 6px;border-radius:4px;font-size:12px}
+
+/* Agent categories grid */
+.agent-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}
+.cat{
+  background:linear-gradient(135deg,#FAFCFF,#F0F4F8);
+  border:1px solid var(--stroke);border-radius:12px;padding:16px 16px;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:8px;
+  cursor:pointer;transition:transform .15s,box-shadow .15s;
+}
+.cat:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.cat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--c)}
+.cat .ico{
+  width:42px;height:42px;border-radius:10px;background:var(--c);
+  color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;
+}
+.cat h4{margin:0;font-size:13.5px;font-weight:800}
+.cat .count{font-size:10.5px;color:var(--text-3);font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.cat p{margin:0;font-size:11.5px;color:var(--text-2);line-height:1.5}
+.cat .stl-req{font-size:10px;color:var(--text-3);font-family:Consolas,monospace;background:rgba(0,0,0,.04);padding:3px 7px;border-radius:5px;display:inline-block;margin-top:auto}
+
+/* Agent type colors */
+.cat.industry{--c:#0066CC}
+.cat.dept{--c:#16A34A}
+.cat.consumer{--c:#FFB800}
+.cat.lang{--c:#7C3AED}
+.cat.ops{--c:#DC2626}
+.cat.specialist{--c:#EC4899}
+.cat.creative{--c:#F97316}
+.cat.dev{--c:#0F766E}
+
+/* Sample agents */
+.agents-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 18px}
+.agent{
+  background:#fff;border:1px solid var(--stroke);border-radius:10px;
+  padding:12px 14px;position:relative;
+}
+.agent::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--c,var(--purple));border-radius:0 2px 2px 0}
+.agent h5{margin:0 0 3px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.agent h5 .ic{font-size:14px}
+.agent p{margin:0;font-size:11px;color:var(--text-2);line-height:1.5}
+.agent .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10px;color:var(--text-3);font-family:Consolas,monospace}
+.agent .stl{background:rgba(124,58,237,.10);color:var(--purpleDk);padding:2px 6px;border-radius:4px;font-weight:700}
+
+/* Tables */
+table.data{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 18px;background:#fff;border:1px solid var(--stroke);border-radius:10px;overflow:hidden}
+table.data th{text-align:left;padding:10px 12px;background:#F0F4F8;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700;color:var(--text-2)}
+table.data td{padding:10px 12px;border-top:1px solid var(--stroke);vertical-align:top}
+table.data .amt{font-weight:800;color:var(--purpleDk);font-family:Consolas,monospace;text-align:right}
+table.data .pill{display:inline-block;padding:2px 8px;border-radius:5px;font-size:10.5px;font-weight:700}
+.p-free{background:rgba(22,163,74,.10);color:var(--green)}
+.p-pay{background:rgba(124,58,237,.10);color:var(--purpleDk)}
+.p-sub{background:rgba(255,184,0,.15);color:var(--goldDk)}
+.p-rev{background:rgba(220,38,38,.10);color:var(--red)}
+
+/* Integration */
+.integrations{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0}
+.intg{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:12px 12px;text-align:center}
+.intg .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:800;margin:0 auto 6px}
+.intg.pss .ic{background:linear-gradient(135deg,var(--blue),var(--blueDk))}
+.intg.crb .ic{background:linear-gradient(135deg,var(--green),#047857)}
+.intg.stl .ic{background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A}
+.intg.dmo .ic{background:linear-gradient(135deg,var(--red),#991B1B)}
+.intg.wallet .ic{background:linear-gradient(135deg,var(--orange),#9A3412)}
+.intg b{font-size:12px;font-weight:800;display:block;margin-bottom:3px}
+.intg small{font-size:10.5px;color:var(--text-3);line-height:1.45;display:block}
+
+/* Revenue cards */
+.revenue-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}
+.rev-card{
+  background:linear-gradient(135deg,#FAFCFF,#F0F4F8);
+  border:1px solid var(--stroke);border-radius:12px;padding:18px;
+  text-align:center;position:relative;
+}
+.rev-card .lbl{font-size:10.5px;color:var(--text-3);font-weight:800;letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px}
+.rev-card .v{font-size:28px;font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(90deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.rev-card small{display:block;margin-top:6px;font-size:11px;color:var(--text-2);line-height:1.45}
+
+.codeblock{background:var(--code-bg);color:var(--code-text);padding:14px 16px;border-radius:8px;font-family:Consolas,monospace;font-size:11.5px;line-height:1.65;margin:8px 0 14px;overflow-x:auto}
+.codeblock .key{color:#7DD3FC}.codeblock .str{color:#86EFAC}.codeblock .num{color:#FBBF24}.codeblock .com{color:#94A3B8;font-style:italic}.codeblock .b{color:#F472B6}
+
+.locked{display:flex;gap:12px;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FCD34D;margin:6px 0}
+.locked .lk{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A;display:grid;place-items:center;flex-shrink:0;font-weight:800;font-size:11.5px}
+.locked div{font-size:12.5px;color:#78350F;line-height:1.5}
+.locked div b{color:#5B2D03}
+
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}
+.ph{background:linear-gradient(135deg,#FAFCFF,#F0F4F8);border:1px solid var(--stroke);border-radius:10px;padding:14px 16px}
+.ph .num{font-size:10px;color:var(--purpleDk);font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.ph h4{margin:4px 0 6px;font-size:13.5px}
+.ph .time{font-size:11px;color:var(--text-3);margin-bottom:6px}
+.ph ul{margin:0;padding-left:18px;font-size:11.5px;color:var(--text-2)}
+
+@media(max-width:900px){.agent-cats{grid-template-columns:1fr 1fr}.agents-grid,.integrations,.revenue-grid,.roadmap{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+<div class="cover">
+  <div class="mark">A</div>
+  <span class="pill">EHB AI MARKETPLACE · v1.0</span>
+  <h1>EHB AI Marketplace<br/>— 1000+ specialized agents.</h1>
+  <p class="lede">EHB's AI layer. Specialized agents for every industry, every department, every consumer task — multilingual (Urdu/English/regional), voice-first, integrated with PSS/CRB/STL/DMO/Wallet. Built on AI-native economics that replace 70% of typical platform ops cost.</p>
+  <div class="meta">
+    <div><b>Founder</b>Muhammad Rafi</div>
+    <div><b>Doc version</b>v1.0 · May 22, 2026</div>
+    <div><b>Promise</b>1000+ AI agents (pitch deck slide 4)</div>
+    <div><b>Pair with</b>PSS · CRB · STL · DMO · Wallet</div>
+  </div>
+</div>
+
+<div class="refs-banner">
+  <div class="ic">📚</div>
+  <div>
+    <b>Why this plan now</b>
+    <small>The investor pitch deck (slide 4 · "Our Moat") promises "1000+ specialized AI agents, multilingual assistants, voice commands, smart routing. AI in every endpoint." The Home Page mentions "AI Marketplace" as a hero tile. PSS Consumer Flow shows voice mode. This document is the missing master plan that operationalizes that promise. Pulls from <code>EHB-Investor-Pitch.pptx</code>, <code>EHB-HOME.html</code>, <code>EHB-PSS-CONSUMER-FLOW.html</code>.</small>
+  </div>
+</div>
+
+<!-- ============== 1. WHAT IT DOES ============== -->
+<section>
+  <h2><span class="n">1</span>What EHB AI Marketplace does</h2>
+  <p class="lede">A single platform layer that delivers AI capabilities to: every consumer (voice-assisted shopping, multilingual support), every seller (smart pricing, content generation, customer reply), every officer (dispute classification, fraud detection), every department (PSS verification, CRB grading, STL recompute, DMO routing).</p>
+
+  <ul>
+    <li><b>Consumer agents</b> — voice-guided shopping, search, support, learning, tax help, legal advice — multilingual.</li>
+    <li><b>Industry agents</b> — specialized per industry (medical diagnosis assist, lawyer query, agri advisor, tutor, recipe creator, fashion stylist, etc.).</li>
+    <li><b>Department agents</b> — embedded in PSS (verification checker), CRB (exam grader, anti-cheat), STL (formula recompute), DMO (dispute classifier), Wallet (fraud detector).</li>
+    <li><b>Ops agents</b> — content moderation, photo verification, OCR, translation, transcription, summarization.</li>
+    <li><b>Developer agents</b> — third-party AI providers list their models in EHB marketplace · earn from usage.</li>
+    <li><b>Smart routing</b> — every endpoint on EHB can call AI · AI Marketplace dispatches to the right agent.</li>
+    <li><b>Multilingual + voice-first</b> — Urdu native + English + Punjabi/Sindhi/Pashto/Balochi · works for illiterate users.</li>
+    <li><b>Token-paid</b> — usage paid in EHBGC token or PKR via Wallet · revenue split with agent developers.</li>
+  </ul>
+</section>
+
+<!-- ============== 2. CATEGORIES ============== -->
+<section>
+  <h2><span class="n">2</span>The 8 agent categories</h2>
+  <p class="lede">All 1000+ agents fall into 8 categories. Each category has a different audience, STL requirement, and pricing model.</p>
+
+  <div class="agent-cats">
+    <div class="cat industry">
+      <div class="ico">🏢</div>
+      <div>
+        <span class="count">CATEGORY 1</span>
+        <h4>Industry-specific</h4>
+      </div>
+      <p>One specialized agent per industry × use-case. 38 industries × 8 use-cases avg = ~300 agents.</p>
+      <span class="stl-req">user STL 3+</span>
+    </div>
+    <div class="cat dept">
+      <div class="ico">⚙️</div>
+      <div>
+        <span class="count">CATEGORY 2</span>
+        <h4>Department</h4>
+      </div>
+      <p>Embedded in PSS/CRB/STL/DMO/Wallet. Internal use only. ~80 agents.</p>
+      <span class="stl-req">internal only</span>
+    </div>
+    <div class="cat consumer">
+      <div class="ico">👤</div>
+      <div>
+        <span class="count">CATEGORY 3</span>
+        <h4>Consumer</h4>
+      </div>
+      <p>Voice-guided shopping, support, life advisor, tax help, religious guidance. ~120 agents.</p>
+      <span class="stl-req">user STL 1+</span>
+    </div>
+    <div class="cat lang">
+      <div class="ico">🗣️</div>
+      <div>
+        <span class="count">CATEGORY 4</span>
+        <h4>Language &amp; voice</h4>
+      </div>
+      <p>Urdu TTS/STT, Punjabi/Sindhi/Pashto/Balochi translators, Arabic for GCC. ~60 agents.</p>
+      <span class="stl-req">free for STL 1+</span>
+    </div>
+    <div class="cat ops">
+      <div class="ico">🛠️</div>
+      <div>
+        <span class="count">CATEGORY 5</span>
+        <h4>Operations</h4>
+      </div>
+      <p>Content moderation, OCR, photo verification, fraud detection, AML screening. ~90 agents.</p>
+      <span class="stl-req">platform-level</span>
+    </div>
+    <div class="cat specialist">
+      <div class="ico">🩺</div>
+      <div>
+        <span class="count">CATEGORY 6</span>
+        <h4>Specialist (regulated)</h4>
+      </div>
+      <p>Medical triage, legal Q&amp;A, financial planning. Doctor/lawyer/finance pro must sign off. ~100 agents.</p>
+      <span class="stl-req">user STL 7+ to consult</span>
+    </div>
+    <div class="cat creative">
+      <div class="ico">🎨</div>
+      <div>
+        <span class="count">CATEGORY 7</span>
+        <h4>Creative</h4>
+      </div>
+      <p>Image generation, video editing, copywriting, music, design. ~150 agents.</p>
+      <span class="stl-req">user STL 1+</span>
+    </div>
+    <div class="cat dev">
+      <div class="ico">💻</div>
+      <div>
+        <span class="count">CATEGORY 8</span>
+        <h4>Developer / 3rd party</h4>
+      </div>
+      <p>External AI vendors list models. Revenue share with EHB. ~100+ agents (grows over time).</p>
+      <span class="stl-req">vendor PSS L9+</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 3. SAMPLE AGENTS ============== -->
+<section>
+  <h2><span class="n">3</span>Sample agents (top 24 examples)</h2>
+  <p class="lede">A representative slice across all 8 categories — showing what specific agents look like.</p>
+
+  <h3>Consumer-facing</h3>
+  <div class="agents-grid">
+    <div class="agent" style="--c:#FFB800"><h5><span class="ic">🛍️</span>EHB Shopping Helper</h5><p>"Konsi mobile lein under 50K?" Voice-guided shopping advisor.</p><div class="meta"><span>cat: Consumer</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#FFB800"><h5><span class="ic">🎓</span>Tutor Match</h5><p>Subject + grade → best tutor near you. STL-filtered.</p><div class="meta"><span>cat: Consumer</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#FFB800"><h5><span class="ic">🍽️</span>Halal Food Finder</h5><p>"Best biryani in Gulberg" — verified-halal restaurants only.</p><div class="meta"><span>cat: Consumer</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#FFB800"><h5><span class="ic">📿</span>Religious Advisor</h5><p>Prayer times, Hajj/Umrah Q&amp;A, Quran tafseer (vetted ulema).</p><div class="meta"><span>cat: Consumer</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#FFB800"><h5><span class="ic">🚚</span>Delivery Tracker</h5><p>"Mera order kahan hai?" Real-time GPS + ETA in Urdu.</p><div class="meta"><span>cat: Consumer</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#FFB800"><h5><span class="ic">💸</span>Budget Coach</h5><p>Monthly budget · zakat calculator · saving tips.</p><div class="meta"><span>cat: Consumer</span><span class="stl">Free</span></div></div>
+  </div>
+
+  <h3>Industry-specialized</h3>
+  <div class="agents-grid">
+    <div class="agent" style="--c:#0066CC"><h5><span class="ic">🩺</span>Medical Triage (Doctor-assisted)</h5><p>Symptom checker, NOT diagnosis. Doctor sign-off required.</p><div class="meta"><span>cat: Industry</span><span class="stl">STL 7+</span></div></div>
+    <div class="agent" style="--c:#0066CC"><h5><span class="ic">⚖️</span>Legal Query</h5><p>Pakistani law Q&amp;A. Bar council disclaimer + lawyer referral.</p><div class="meta"><span>cat: Industry</span><span class="stl">STL 7+</span></div></div>
+    <div class="agent" style="--c:#0066CC"><h5><span class="ic">🌾</span>Agri Advisor</h5><p>Crop + weather + soil advice. Government-backed datasets.</p><div class="meta"><span>cat: Industry</span><span class="stl">STL 3+</span></div></div>
+    <div class="agent" style="--c:#0066CC"><h5><span class="ic">💰</span>Islamic Finance</h5><p>Murabaha · Ijarah · zakat · Shariah-compliant only.</p><div class="meta"><span>cat: Industry</span><span class="stl">STL 5+</span></div></div>
+    <div class="agent" style="--c:#0066CC"><h5><span class="ic">🏠</span>Real Estate Match</h5><p>Property search · price trends · loan calculator.</p><div class="meta"><span>cat: Industry</span><span class="stl">STL 3+</span></div></div>
+    <div class="agent" style="--c:#0066CC"><h5><span class="ic">🛂</span>Visa Advisor</h5><p>Country requirements · document checklist · agent referral.</p><div class="meta"><span>cat: Industry</span><span class="stl">STL 3+</span></div></div>
+  </div>
+
+  <h3>Department (internal · platform-level)</h3>
+  <div class="agents-grid">
+    <div class="agent" style="--c:#16A34A"><h5><span class="ic">🛡️</span>PSS Document Verifier</h5><p>OCR CNIC + utility bill · cross-check format · forgery detect.</p><div class="meta"><span>cat: Dept</span><span class="stl">internal</span></div></div>
+    <div class="agent" style="--c:#16A34A"><h5><span class="ic">📜</span>CRB Exam Grader</h5><p>Auto-grade open-ended exam answers · suspicious-pattern detect.</p><div class="meta"><span>cat: Dept</span><span class="stl">internal</span></div></div>
+    <div class="agent" style="--c:#16A34A"><h5><span class="ic">⚖️</span>DMO Case Classifier</h5><p>Incoming signal → auto-route to T1-T7. Confidence score.</p><div class="meta"><span>cat: Dept</span><span class="stl">internal</span></div></div>
+    <div class="agent" style="--c:#16A34A"><h5><span class="ic">⭐</span>STL Recompute</h5><p>Live formula recalculation per industry · webhook on change.</p><div class="meta"><span>cat: Dept</span><span class="stl">internal</span></div></div>
+    <div class="agent" style="--c:#16A34A"><h5><span class="ic">💳</span>Wallet AML</h5><p>Daily sanctions screen · pattern anomaly · feeds DMO T6.</p><div class="meta"><span>cat: Dept</span><span class="stl">internal</span></div></div>
+    <div class="agent" style="--c:#16A34A"><h5><span class="ic">🏪</span>Franchise KPI</h5><p>Per-franchise rolling KPIs · promotion eligibility check.</p><div class="meta"><span>cat: Dept</span><span class="stl">internal</span></div></div>
+  </div>
+
+  <h3>Voice &amp; multilingual</h3>
+  <div class="agents-grid">
+    <div class="agent" style="--c:#7C3AED"><h5><span class="ic">🗣️</span>Urdu TTS / STT</h5><p>Native Urdu voice synthesis + speech-to-text. Free.</p><div class="meta"><span>cat: Language</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#7C3AED"><h5><span class="ic">🌐</span>Multilingual Translator</h5><p>Urdu ↔ English ↔ Punjabi/Sindhi/Pashto/Balochi.</p><div class="meta"><span>cat: Language</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#7C3AED"><h5><span class="ic">🎤</span>Voice Form-fill</h5><p>Speak your CNIC, address, etc. Fills any form. For illiterate users.</p><div class="meta"><span>cat: Language</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#7C3AED"><h5><span class="ic">🔊</span>Read-aloud Anywhere</h5><p>Any page on EHB read in user's preferred language.</p><div class="meta"><span>cat: Language</span><span class="stl">Free</span></div></div>
+    <div class="agent" style="--c:#7C3AED"><h5><span class="ic">🇸🇦</span>Arabic Pack (GCC)</h5><p>Native Arabic for Phase 2 expansion.</p><div class="meta"><span>cat: Language</span><span class="stl">Phase 2</span></div></div>
+    <div class="agent" style="--c:#7C3AED"><h5><span class="ic">♿</span>Accessibility Assist</h5><p>Sign-language video, dyslexia mode, high-contrast, screen reader.</p><div class="meta"><span>cat: Language</span><span class="stl">Free</span></div></div>
+  </div>
+</section>
+
+<!-- ============== 4. INTEGRATION ============== -->
+<section>
+  <h2><span class="n">4</span>How AI Marketplace integrates with everything</h2>
+  <p class="lede">AI is not a separate product — it's embedded throughout the platform. Every other system has AI hooks.</p>
+
+  <div class="integrations">
+    <div class="intg pss"><div class="ic">P</div><b>PSS</b><small>Doc OCR · liveness anti-spoofing · video KYC assist</small></div>
+    <div class="intg crb"><div class="ic">C</div><b>CRB</b><small>Exam grader · cheat detection · cert authenticity</small></div>
+    <div class="intg stl"><div class="ic">S</div><b>STL</b><small>Score recompute · pattern alerts · refill predictions</small></div>
+    <div class="intg dmo"><div class="ic">D</div><b>DMO</b><small>Case classifier · severity scoring · fraud detection</small></div>
+    <div class="intg wallet"><div class="ic">W</div><b>Wallet</b><small>AML screening · anomaly detection · fraud prevention</small></div>
+  </div>
+
+  <h3>Universal AI hooks (per founder requirement: "AI everywhere")</h3>
+  <p>Every endpoint built for EHB includes AI suggestion hooks. Examples:</p>
+  <div class="codeblock">
+<span class="com">// Every CREATE endpoint includes an AI suggest hook</span>
+<span class="key">POST</span> /v1/products/draft
+{
+  <span class="key">title</span>: <span class="str">"iPhone 15"</span>,
+  <span class="key">ai_suggestions</span>: <span class="b">true</span>      <span class="com">// AI auto-fills: category, tags, price range, description</span>
+}
+
+<span class="com">// Every SEARCH endpoint supports AI-powered semantic queries</span>
+<span class="key">GET</span> /v1/search?q=<span class="str">"sasta mobile under 50K with PTA"</span>&amp;ai=natural
+  <span class="com">// AI parses Urdu/English natural query → structured filters</span>
+
+<span class="com">// Every DASHBOARD includes AI-suggested next actions</span>
+<span class="key">GET</span> /v1/dashboard?user=...&amp;include=ai_recommendations
+  <span class="com">// AI suggests: "List 3 new products", "Refill due in 7 days", etc.</span>
+  </div>
+</section>
+
+<!-- ============== 5. REVENUE MODEL ============== -->
+<section>
+  <h2><span class="n">5</span>Revenue model</h2>
+  <p class="lede">Mix of free (basic agents), pay-per-use, subscription, and revenue share with 3rd party agent developers.</p>
+
+  <div class="revenue-grid">
+    <div class="rev-card"><div class="lbl">Free agents</div><div class="v">~40%</div><small>Voice, translation, accessibility · always free for STL 1+</small></div>
+    <div class="rev-card"><div class="lbl">Pay-per-use</div><div class="v">~25%</div><small>Specialist agents · Rs 5-50 per query · paid via Wallet/EHBGC</small></div>
+    <div class="rev-card"><div class="lbl">Subscription</div><div class="v">~20%</div><small>Pro consumer plan · Rs 500/mo · unlimited use of premium agents</small></div>
+    <div class="rev-card"><div class="lbl">3rd party rev-share</div><div class="v">~15%</div><small>External vendors · 70/30 split (vendor/EHB)</small></div>
+  </div>
+
+  <h3>Pricing tiers</h3>
+  <table class="data">
+    <thead><tr><th>Tier</th><th>Cost</th><th>Includes</th><th>Audience</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td class="amt">Rs 0</td><td>Voice, translation, accessibility, basic consumer agents (~500 agents)</td><td>All STL 1+ users</td></tr>
+      <tr><td>Pay-per-use</td><td class="amt">Rs 5-50/query</td><td>Specialist agents (medical, legal, finance, image gen)</td><td>STL 3+ users · paid via Wallet</td></tr>
+      <tr><td>Pro Consumer</td><td class="amt">Rs 500/mo</td><td>Unlimited use of premium agents · priority queue · 1.5× faster</td><td>STL 3+ subscribers</td></tr>
+      <tr><td>Business</td><td class="amt">Rs 5,000/mo</td><td>API access · 10K requests/day · custom agent training</td><td>Companies STL 7+</td></tr>
+      <tr><td>Enterprise</td><td class="amt">Custom</td><td>Dedicated agent · SLA · white-label · cross-border</td><td>Corporate / Global franchises</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cost economics (the moat)</h3>
+  <p>From the pitch deck: "AI-native economics replace 70% of typical platform ops cost". This breaks down:</p>
+  <ul>
+    <li><b>Customer support</b> — 60% handled by consumer agents · 40% by humans. Saves Rs 8/transaction.</li>
+    <li><b>Content moderation</b> — 95% AI · 5% human. Saves Rs 12/listing.</li>
+    <li><b>Dispute classification</b> — 70% AI-routed (T1-T2 auto). Saves 4 hrs/case.</li>
+    <li><b>Document verification</b> — OCR + match · saves Rs 50/PSS submission.</li>
+    <li><b>Translation</b> — auto · no manual translators needed. Saves Rs 5/page.</li>
+    <li><b>Per-transaction AI cost</b> — &lt;Rs 0.10 average (mix of on-device + edge + cloud).</li>
+  </ul>
+</section>
+
+<!-- ============== 6. AI ↔ STL DEPENDENCY ============== -->
+<section>
+  <h2><span class="n">6</span>AI agents have their own STL</h2>
+  <p class="lede">Every AI agent in the marketplace carries an STL grade — same scale as humans (1-10 + Free). This is locked.</p>
+
+  <ul>
+    <li><b>Free STL AI agents</b> — newly listed by developer · explicit disclaimer · users see "experimental" badge.</li>
+    <li><b>STL 5</b> — basic safety tests passed, content moderation cleared.</li>
+    <li><b>STL 7</b> — 6 months in production · 95%+ accuracy · regulator approval if specialized.</li>
+    <li><b>STL 9</b> — admin endorsed · 12 months track record · &lt;0.5% error rate.</li>
+    <li><b>STL 10 (VIP+ agent)</b> — institutional grade · used in life-critical decisions (medical triage) · bond posted by vendor.</li>
+  </ul>
+
+  <div class="locked"><div class="lk">🔒</div><div><b>Locked:</b> Medical/legal/financial AI agents <b>cannot</b> exceed STL 9 without a human professional sign-off loop. AI alone never crosses to STL 10 in regulated specialist categories. Maintains regulator alignment.</div></div>
+
+  <h3>How AI errors feed DMO</h3>
+  <ul>
+    <li><b>User reports wrong AI answer</b> → AI agent STL drops via soft strike (3-strike rule)</li>
+    <li><b>Specialist agent contradicts a regulator</b> → instant T5 case → cert revocation or STL freeze</li>
+    <li><b>Hallucination in important context</b> (e.g., wrong medication dose) → T6 case → agent suspended</li>
+    <li><b>3rd party agent vendor's STL drops</b> → all their agents inherit the drop</li>
+  </ul>
+</section>
+
+<!-- ============== 7. DEVELOPER MARKETPLACE ============== -->
+<section>
+  <h2><span class="n">7</span>3rd party developer marketplace</h2>
+  <p class="lede">External AI vendors (research labs, individual developers, companies) can list their agents on EHB. Vetted, STL-graded, revenue-shared.</p>
+
+  <h3>Vendor onboarding</h3>
+  <ul>
+    <li><b>PSS L9+</b> required for any vendor (individual or company)</li>
+    <li><b>CRB exam</b> for AI ethics + safety (mandatory)</li>
+    <li><b>Sandbox testing</b> — 30-day evaluation on test queries · safety + accuracy + bias checks</li>
+    <li><b>Bond posted</b> for STL 7+ vendor agents — covers user refunds if agent misbehaves</li>
+    <li><b>Audit log</b> — every model query logged · vendor accountable for outputs</li>
+    <li><b>Model card required</b> — capabilities, limitations, training data sources, bias disclosures</li>
+  </ul>
+
+  <h3>Revenue split</h3>
+  <table class="data">
+    <thead><tr><th>Vendor STL</th><th>Vendor share</th><th>EHB share</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Free STL</td><td class="amt">0%</td><td class="amt">100%</td><td>Sandbox only · no revenue · earning trust</td></tr>
+      <tr><td>STL 5-6</td><td class="amt">50%</td><td class="amt">50%</td><td>Active in marketplace</td></tr>
+      <tr><td>STL 7-8</td><td class="amt">60%</td><td class="amt">40%</td><td>Bonded · proven track record</td></tr>
+      <tr><td>STL 9</td><td class="amt">65%</td><td class="amt">35%</td><td>Admin endorsed</td></tr>
+      <tr><td>STL 10 VIP+</td><td class="amt">70%</td><td class="amt">30%</td><td>Institutional · feature partner</td></tr>
+    </tbody>
+  </table>
+
+  <p style="color:var(--text-2);font-size:13px;margin-top:10px"><b>Note:</b> Higher STL = better split. Incentive aligned. Vendors race to improve quality.</p>
+</section>
+
+<!-- ============== 8. LOCKED RULES ============== -->
+<section>
+  <h2><span class="n">8</span>Locked architectural rules</h2>
+  <div class="locked"><div class="lk">1</div><div><b>AI in every endpoint.</b> Per founder requirement — every CREATE, SEARCH, DASHBOARD includes AI hooks.</div></div>
+  <div class="locked"><div class="lk">2</div><div><b>Free language &amp; voice agents.</b> Urdu/English/regional TTS-STT-translation always free for STL 1+.</div></div>
+  <div class="locked"><div class="lk">3</div><div><b>Specialist AI requires human sign-off.</b> Medical/legal/financial decisions never AI-only.</div></div>
+  <div class="locked"><div class="lk">4</div><div><b>Every AI query is logged.</b> User input + AI output + model version + timestamp. 90-day retention.</div></div>
+  <div class="locked"><div class="lk">5</div><div><b>Every agent has its own STL.</b> Same 1-10 + Free scale as humans. Same downgrade rules.</div></div>
+  <div class="locked"><div class="lk">6</div><div><b>Model cards mandatory.</b> Capabilities, limits, training data, biases — visible to users before they use.</div></div>
+  <div class="locked"><div class="lk">7</div><div><b>Multilingual is non-negotiable.</b> Every agent supports at least Urdu + English. Regional optional.</div></div>
+  <div class="locked"><div class="lk">8</div><div><b>Voice mode works for everything.</b> Any text interaction can be replaced with voice.</div></div>
+  <div class="locked"><div class="lk">9</div><div><b>Privacy first.</b> User queries never used to train models without explicit opt-in.</div></div>
+  <div class="locked"><div class="lk">10</div><div><b>Shariah-compliant agents preferred.</b> Religious agents vetted by Shariah board. No haram content generation.</div></div>
+</section>
+
+<!-- ============== 9. ROADMAP ============== -->
+<section>
+  <h2><span class="n">9</span>Implementation roadmap</h2>
+  <div class="roadmap">
+    <div class="ph">
+      <div class="num">Phase 1</div>
+      <h4>Foundation</h4>
+      <div class="time">Q3 2026</div>
+      <ul>
+        <li>AI gateway + routing</li>
+        <li>Urdu TTS/STT (live)</li>
+        <li>Top 20 consumer agents</li>
+        <li>5 department agents (PSS doc verify, CRB grader, DMO classifier)</li>
+        <li>Per-query logging + audit</li>
+      </ul>
+    </div>
+    <div class="ph">
+      <div class="num">Phase 2</div>
+      <h4>Industry breadth</h4>
+      <div class="time">Q4 2026 – Q1 2027</div>
+      <ul>
+        <li>~200 industry agents (top 38 industries)</li>
+        <li>Specialist Q&amp;A (medical/legal/finance)</li>
+        <li>Multilingual full coverage</li>
+        <li>Pro Consumer subscription live</li>
+        <li>Voice mode in every consumer screen</li>
+      </ul>
+    </div>
+    <div class="ph">
+      <div class="num">Phase 3</div>
+      <h4>Marketplace</h4>
+      <div class="time">Q2-Q3 2027</div>
+      <ul>
+        <li>3rd party developer onboarding</li>
+        <li>Revenue split contracts</li>
+        <li>Agent STL grading live</li>
+        <li>Sandbox testing system</li>
+        <li>Model cards + audit</li>
+      </ul>
+    </div>
+    <div class="ph">
+      <div class="num">Phase 4</div>
+      <h4>Scale + global</h4>
+      <div class="time">Q4 2027 – 2028</div>
+      <ul>
+        <li>Arabic pack (GCC)</li>
+        <li>1000+ agents live</li>
+        <li>Enterprise SLA tier</li>
+        <li>White-label AI API</li>
+        <li>Cross-border revenue split</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,#2E1065,#5B21B6);color:#fff;border:none">
+  <h2 style="color:#fff"><span class="n" style="background:linear-gradient(135deg,var(--gold),var(--goldDk));color:#1A1A1A">✓</span>Plan status</h2>
+  <p style="color:rgba(255,255,255,.92)">AI Marketplace is the 6th pillar of EHB (after PSS · CRB · DMO · STL · Wallet · Franchise). Activates the "AI-native" promise made in the investor pitch. Build target: <code style="background:rgba(255,255,255,.10);color:#FBBF24;padding:1px 6px;border-radius:4px">EHB-V1-001/ehb-ai/</code> with gateway, agent registry, vendor onboarding modules.</p>
+  <p style="color:rgba(255,255,255,.6);font-size:11.5px;margin-top:14px">EHB AI Marketplace Master Plan v1.0 · Founder: Muhammad Rafi · May 22, 2026</p>
+</section>
+
+</div>
+</body>
+</html>
